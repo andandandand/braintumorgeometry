@@ -8,6 +8,7 @@ The [synthetic study](split-loss/README.md) includes a mirrored pair that the gl
 
 ## Explore the work
 
+- Follow the [MICCAI 2027 experimental plan and submission timeline](docs/superpowers/plans/2026-12-27-miccai-2027.md) or open the [Kanban board](https://github.com/users/andandandand/projects/20/views/1).
 - Read the [literature review](novelty-review.md) for prior methods and proposed comparisons.
 - Compare [2027 conference deadlines and Q1 journal options](venue-selection.md) for the surface split study.
 - Download [Differentiable box counting](Differentiable-box-counting.html) or the [slice explorer](split-loss/results/tumor-splits.html) and open the HTML file in a browser.
