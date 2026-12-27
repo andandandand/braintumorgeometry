@@ -3,6 +3,12 @@
 !.env.example
 data/
 
+# BraTS masks, per-subject measurements and private visualizations
+private-results/
+mlruns/
+mlartifacts/
+mlflow.db*
+
 # Local research sources
 /Paper.pdf
 /protocolo.pdf

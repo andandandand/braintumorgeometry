@@ -2,7 +2,7 @@
 
 Can a segmentation loss detect when a tumor boundary changes shape in one region while its overall surface statistics stay the same? This project compares global box counts and surface moments with a loss that measures how surface area is divided inside each region as a 3D grid gets finer.
 
-The [synthetic study](split-loss/README.md) includes a mirrored pair that the global measurements cannot distinguish and a second pair that also exposes a limitation of the local loss. All examples use synthetic shapes. Clinical performance remains untested.
+The [synthetic study](split-loss/README.md) includes a mirrored pair that the global measurements cannot distinguish and a second pair that exposes a limitation of the local loss. The [BraTS perturbation study](split-loss/brats/README.md) tests the descriptors on licensed whole-tumor annotations. Clinical performance remains untested.
 
 ![Synthetic surfaces, local discrepancies and optimization paths](split-loss/results/mirror-study.png)
 
