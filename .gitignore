@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+data/
+
+# Local research sources
+/Paper.pdf
+/protocolo.pdf
+
+# Local Python environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store

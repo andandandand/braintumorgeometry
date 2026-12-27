@@ -1,0 +1,177 @@
+<div id="surface-mri">
+  <style>
+    #surface-mri {
+      --ref:var(--viz-series-1,light-dark(#006c9c,#73caff));
+      --pred:var(--viz-series-2,light-dark(#c45a16,#ffab62));
+      --hot:var(--viz-series-3,light-dark(#7637a2,#cc87ff));
+      --ink:var(--foreground,CanvasText);
+      --paper:var(--background,Canvas);
+      --overlap:color-mix(in srgb,var(--ink) 22%,var(--paper));
+      --empty:color-mix(in srgb,var(--ink) 4%,var(--paper));
+      max-width:860px;margin-inline:auto;display:grid;gap:14px;color:var(--ink);
+      font-family:inherit;container-type:inline-size
+    }
+    #surface-mri .plates {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    #surface-mri .plate {display:grid;gap:8px;align-content:start}
+    #surface-mri canvas {width:100%;height:auto;display:block;border-radius:6px}
+    #surface-mri .legend {display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap}
+    #surface-mri .key {display:inline-flex;align-items:center;gap:5px}
+    #surface-mri i {display:inline-block;width:11px;height:11px;border-radius:2px}
+    #surface-mri .ramp {background:linear-gradient(to right,var(--empty),var(--hot));height:10px;width:62px;border-radius:2px}
+    #surface-mri .readings {display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 18px}
+    #surface-mri .readings div {display:grid;gap:2px}
+    #surface-mri .readings output {font-size:1.26em;font-weight:500;font-variant-numeric:tabular-nums}
+    #surface-mri .strip {display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+    #surface-mri .strip label {flex:1;min-width:145px}
+    @container (max-width:480px) {
+      #surface-mri .plates {grid-template-columns:1fr}
+      #surface-mri .readings {display:grid;grid-template-columns:1fr 1fr}
+    }
+  </style>
+  <h3>Where the tumor surface moves</h3>
+  <div class="viz-controls">
+    <label class="form-label">3D comparison
+      <select class="form-select" id="tumor-case">
+        <option value="mirror">Mirrored lobes</option>
+        <option value="caps">Equal-area caps</option>
+        <option value="ridges">Ridges within sibling boxes</option>
+        <option value="smooth">Lobes removed</option>
+        <option value="eroded">Smaller tumor</option>
+        <option value="same">Identical fields</option>
+      </select>
+    </label>
+    <label class="form-label">Parent → child
+      <select class="form-select" id="tumor-k">
+        <option value="4">6 → 3 mm</option>
+        <option value="3">12 → 6 mm</option>
+        <option value="2">24 → 12 mm</option>
+        <option value="1">48 → 24 mm</option>
+        <option value="0">96 → 48 mm</option>
+      </select>
+    </label>
+  </div>
+  <div class="strip">
+    <label class="form-label">Axial slice <output id="tumor-pos" class="tabular-nums"></output>
+      <input type="range" class="form-range" min="0" max="95" step="1" value="48" id="tumor-z">
+    </label>
+  </div>
+  <div class="plates">
+    <div class="plate">
+      <h3>Mask overlap</h3>
+      <canvas id="tumor-overlap" width="576" height="576" role="img" aria-label="Axial mask overlap at probability 0.5"></canvas>
+      <div class="legend text-small">
+        <span class="key"><i style="background:var(--ref)"></i>Reference only</span>
+        <span class="key"><i style="background:var(--pred)"></i>Prediction only</span>
+        <span class="key"><i style="background:var(--overlap)"></i>Both</span>
+      </div>
+    </div>
+    <div class="plate">
+      <h3>Loss per 3D parent box</h3>
+      <canvas id="tumor-heat" width="576" height="576" role="img" aria-label="Local loss in the 3D boxes containing this slice"></canvas>
+      <div class="legend text-small"><span id="tumor-low">0</span><span class="ramp"></span><output id="tumor-high"></output></div>
+      <div class="text-small" id="tumor-band"></div>
+    </div>
+  </div>
+  <div>
+    <h3>Full volume · five refinements</h3>
+    <div class="readings" aria-live="polite">
+      <div>Soft count loss<output id="tumor-count"></output></div>
+      <div>Moment loss (2, 3)<output id="tumor-moments"></output></div>
+      <div>Local split loss<output id="tumor-split"></output></div>
+      <div>Dice<output id="tumor-dice"></output></div>
+    </div>
+  </div>
+</div>
+<script>
+(()=>{
+  const root=document.getElementById("surface-mri")
+  const get=id=>root.querySelector("#tumor-"+id)
+  const data=EXPERIMENT_DATA
+  const kind=get("case"), z=get("z"), k=get("k")
+  const defaults={mirror:[48,4],caps:[53,2],ridges:[48,4],smooth:[48,4],eroded:[48,4],same:[48,4]}
+  const probe=document.createElement("span")
+  root.appendChild(probe)
+  function ink(color){
+    probe.style.color=color
+    return getComputedStyle(probe).color
+  }
+  const color=id=>ink("var(--"+id+")")
+  function mask(encoded,slice){
+    const raw=atob(encoded), a=new Uint8Array(96*96)
+    for(let i=0;i<raw.length;i+=4){
+      if(raw.charCodeAt(i)!==slice)continue
+      const offset=96*raw.charCodeAt(i+1)
+      a.fill(1,offset+raw.charCodeAt(i+2),offset+raw.charCodeAt(i+3))
+    }
+    return a
+  }
+  function grid(ctx,n){
+    ctx.beginPath()
+    for(let i=1;i<n;i++){
+      const u=i*576/n
+      ctx.moveTo(u,0);ctx.lineTo(u,576);ctx.moveTo(0,u);ctx.lineTo(576,u)
+    }
+    ctx.lineWidth=1;ctx.strokeStyle=color("ink");ctx.globalAlpha=.16;ctx.stroke();ctx.globalAlpha=1
+  }
+  function outline(ctx,a){
+    ctx.beginPath()
+    for(let i=0;i<a.length;i++){
+      const x=i%96*6, y=Math.floor(i/96)*6
+      if(x && a[i-1]!==a[i]){ctx.moveTo(x,y);ctx.lineTo(x,y+6)}
+      if(y && a[i-96]!==a[i]){ctx.moveTo(x,y);ctx.lineTo(x+6,y)}
+    }
+    ctx.strokeStyle=color("ink");ctx.globalAlpha=.62;ctx.lineWidth=1.6;ctx.stroke();ctx.globalAlpha=1
+  }
+  function fmt(x){return x<1e-12?"< 10⁻¹²":x<.0001?x.toExponential(2):x.toFixed(5)}
+  function draw(){
+    const d=data[kind.value], slice=+z.value, level=+k.value, n=2**level, size=96/n
+    const boxZ=Math.floor(slice/size), slabStart=boxZ*size, e=d.maps[level], peak=Math.max(...e)
+    const ref=mask(d.g,slice), pred=mask(d.p,slice)
+    const left=get("overlap").getContext("2d"), right=get("heat").getContext("2d")
+    for(const ctx of [left,right]){
+      ctx.fillStyle=color("empty");ctx.fillRect(0,0,576,576)
+    }
+    const palette=["",color("ref"),color("pred"),color("overlap")]
+    for(let i=0;i<ref.length;i++){
+      const tag=ref[i]+2*pred[i]
+      if(tag){left.fillStyle=palette[tag];left.fillRect((i%96)*6,Math.floor(i/96)*6,6,6)}
+    }
+    grid(left,n)
+    const width=576/n
+    if(peak>0){
+      right.fillStyle=color("hot")
+      for(let i=0;i<n*n;i++){
+        right.globalAlpha=e[boxZ*n*n+i]/peak
+        right.fillRect((i%n)*width,Math.floor(i/n)*width,width,width)
+      }
+      right.globalAlpha=1
+    }
+    grid(right,n);outline(right,ref);outline(right,pred)
+    get("high").textContent=peak>0?fmt(peak)+" peak at this scale":"No measurable contribution"
+    root.querySelector(".ramp").hidden=!(peak>0)
+    get("low").hidden=!(peak>0)
+    get("band").textContent="Box depth · slices "+(slabStart+1)+"–"+(slabStart+size)+"  ·  Both contours shown"
+    get("pos").textContent=(slice+1)+" / 96"
+    for(const key of ["count","moments","split","dice"])get(key).textContent=fmt(d[key])
+  }
+  function update(){
+    draw()
+    window.openai?.setWidgetState?.({modelContent:{phantom:kind.value,axialSlice:+z.value+1,parentMm:96/2**(+k.value)},privateContent:null})?.catch(()=>{})
+  }
+  function restore(state){
+    const s=state?.modelContent
+    if(s && Object.hasOwn(data,s.phantom)){
+      kind.value=s.phantom
+      if(Number.isInteger(s.axialSlice) && s.axialSlice>0 && s.axialSlice<=96)z.value=s.axialSlice-1
+      if([6,12,24,48,96].includes(s.parentMm))k.value=Math.log2(96/s.parentMm)
+    }
+    draw()
+  }
+  kind.addEventListener("change",()=>{const v=defaults[kind.value];z.value=v[0];k.value=v[1];update()})
+  k.addEventListener("change",update)
+  z.addEventListener("input",update)
+  window.addEventListener("openai:set_globals",e=>restore(e.detail?.globals?.widgetState))
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",draw)
+  restore(window.openai?.widgetState)
+})()
+</script>

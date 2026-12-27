@@ -1,0 +1,15 @@
+2.10.0a0+b558c986e8.nv25.11 NVIDIA GB10
+Running 15 items in this shard
+...............                                                          [100%]
+15 passed in 2.54s
+{'device': 'NVIDIA GB10', 'cuda': '13.0', 'torch': '2.10.0a0+b558c986e8.nv25.11', 'precision': 'float64', 'spacing_mm': [1, 1, 1], 'box_sides_mm': [96, 48, 24, 12, 6, 3], 'kappa': 0.5, 'delta_per_mm': 0.0001, 'eps': 1e-06, 'threshold': 0.5, 'cases': {}}
+mirror {'count': 0.0, 'moments': 3.944304526105059e-32, 'split': 0.14234793413936794, 'dice': 0.8864170896037065, 'field_gradient_l2': {'count': 0.0, 'moments': 9.791148355677553e-19, 'split': 0.0037947708272079573}}
+caps {'count': 0.0, 'moments': 0.0, 'split': 0.005223974225515806, 'dice': 0.9963423093901747, 'field_gradient_l2': {'count': 0.0, 'moments': 0.0, 'split': 0.00044760309935550286}}
+ridges {'count': 0.0, 'moments': 0.0, 'split': 4.161184586402537e-17, 'dice': 0.9969704620045443, 'field_gradient_l2': {'count': 0.0, 'moments': 0.0, 'split': 3.767333048267108e-19}}
+smooth {'count': 0.015899402799978396, 'moments': 0.02883394728971921, 'split': 0.13878277894797017, 'dice': 0.9066830862501776, 'field_gradient_l2': {'count': 0.0012078116528702475, 'moments': 0.0019891104240670255, 'split': 0.003820563659806733}}
+eroded {'count': 0.027305038930948253, 'moments': 0.05989720696672414, 'split': 0.2575404700831016, 'dice': 0.8035629277787769, 'field_gradient_l2': {'count': 0.001935693075970896, 'moments': 0.003960923204820833, 'split': 0.005945448815975635}}
+same {'count': 0.0, 'moments': 0.0, 'split': 7.955404387106691e-17, 'dice': 1.0, 'field_gradient_l2': {'count': 0.0, 'moments': 0.0, 'split': 6.13235313891638e-19}}
+mirror {'n': 24, 'count': {'min': 0.0, 'median': 0.0, 'max': 7.888609052210118e-32}, 'moments': {'min': 0.0, 'median': 9.860761315262648e-33, 'max': 4.930380657631324e-31}, 'split': {'min': 0.085366453731403, 'median': 0.1839276565418152, 'max': 0.22364928586066157}, 'dice': {'min': 0.8303180674730349, 'median': 0.8554670683463887, 'max': 0.9281102023245803}, 'mass_sort_max_mm2': {'min': 2.842170943040401e-14, 'median': 1.1368683772161603e-13, 'max': 1.8189894035458565e-12}}
+smooth {'n': 24, 'count': {'min': 0.006872623291789057, 'median': 0.01207038620084807, 'max': 0.0198717863291424}, 'moments': {'min': 0.010284129648018905, 'median': 0.02180901046258191, 'max': 0.038633071833378024}, 'split': {'min': 0.09359743646089813, 'median': 0.13133985148377803, 'max': 0.15789153914720908}, 'dice': {'min': 0.8935864143329535, 'median': 0.904770245263373, 'max': 0.916694662276955}, 'mass_sort_max_mm2': {'min': 881.7384767173389, 'median': 1057.0181330539117, 'max': 1295.4692890661627}}
+global {'method': 'global', 'step': 0, 'alpha': 0.1, 'loss': 0.0016666807503532776, 'derivative': 0.03112859450514633} {'method': 'global', 'step': 25, 'alpha': 0.0, 'loss': 3.944304526105059e-32, 'derivative': -3.3078045853543663e-18}
+split {'method': 'split', 'step': 0, 'alpha': 0.1, 'loss': 0.11945438547212449, 'derivative': -0.2218568019153982} {'method': 'split', 'step': 25, 'alpha': 1.0, 'loss': 7.955404387106691e-17, 'derivative': -2.4301184988915088e-18}
