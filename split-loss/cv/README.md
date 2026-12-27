@@ -48,3 +48,24 @@ bash cv/launch.sh -m cv.audit
 The tracker can replay a completed log without `--follow`. It persists a cursor and child run IDs across restarts. Every 16 updates it records the mean losses, pre-clipping gradient norm, empty-target fraction, ending learning rate and auxiliary weight. Per-arm training time excludes shared warm-up, calibration and scoring. Timings include sampling and optimization. Peak memory is the PyTorch allocation including cached inputs.
 
 The private output retains the preprocessing audit, cache, shared warm-up states, 20 final checkpoints, training logs, 80 binary masks and paired score records. The replay audit checks finite weights and probabilities, exact thresholded masks, scores, fold membership and logs. Only the aggregate summary, comparison chart, training chart, compute summary and verification counts go to the MLflow parent as artifacts. The 20 children carry fold-level metrics and training traces. No case IDs, model weights, MRI data or masks belong in this public repository.
+
+## Inspect wins and failures
+
+After verification, run the following from `split-loss/` with the same environment. These commands reuse the three requested sets of held-out, thresholded masks without retraining. The scripts recheck fold membership, all original scores, both directions of HD95, the detached volume and the exact Dice decomposition.
+
+```bash
+umask 077
+bash cv/launch.sh -m cv.cases
+bash cv/launch.sh -m cv.plate
+bash cv/launch.sh -m cv.build_cases
+"$ML" -B cv/log_cases.py "$STUDY_OUT" --revision "$(git rev-parse HEAD)"
+```
+
+Open `cases/geometry-atlas.html` in the private output directory. It contains selected 2D sections, projections and local aliases, with no external requests. The static `cases/examples.png` highlights four illustrative extremes chosen after viewing the results. Keep both files and `cases/analysis.json` private. Only `cases/aggregate.json` is uploaded as an artifact in a separate MLflow analysis run referencing the training parent.
+
+- **Case grouping.** The sign of the paired Dice change assigns cases to joint wins, joint losses or mixed results. A tie is separate. The atlas sorts within each group by the average of both changes. Selecting disagreement maximizes the area where at least one of the three predictions differs. The distant view maximizes the union of false positives more than 5 mm from reference tissue. If there are none it falls back to disagreement. The largest reference section and the 8 mm slab with the largest summed spread of split contributions are also available. Inspect ±3 adjacent axial slices. The depth projection shows silhouettes and can conceal mismatches along the viewing axis.
+- **Error sources.** Use 26-connectivity in 3D. A detached prediction shares no voxel with the reference. All other false positives are attached. For each comparison, hold reference volume fixed and substitute attached extra volume, detached extra volume and missed volume in the Dice formula. Average the marginal score changes across all six substitution orders. The resulting three contributions sum to the exact Dice difference in percentage points. This is arithmetic attribution. The ground-truth-assisted removal of detached components is an error diagnostic only.
+- **Local shape.** At each boundary voxel, measure the fraction of voxels inside the mask in a closed Euclidean ball of radius 4 or 8 mm. Compare with the fraction at the nearest opposing boundary voxel using the first array index to resolve ties. Average absolute differences weighted by exposed faces, then average the two directions and both radii. This voxel proxy can miss displacement and differs from the proposed mesh endpoint.
+- **Split maps.** Zero-pad the 1 mm masks into a 256³ field starting at (48, 8, 8) in z, y, x order. Normalize surface mass across this field and use the five transitions from 128→64 through 8→4 mm. Repeat with offsets (2, −3, 5) and (−3, 4, −2) mm. The atlas shows the finest parent contributions for the first origin, using a square-root color scale shared within a case. Heat reflects a post hoc discrepancy on hard masks. Training used soft probabilities on 2 mm patches. Heat does not measure gradients or establish a training mechanism.
+
+The four static views illustrate the largest minimum Dice gain among joint wins with less missed tissue and under 0.05 mL detached volume per method, the joint win with the most detached volume in the unified output, the joint loss with the largest Dice fall versus baseline, and the joint loss with the largest minimum HD95 increase. This is a retrospective case study. The selections and thresholds are descriptive.

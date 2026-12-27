@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>Whole-tumor geometry · BraTS 2023</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f7;color:#152e40;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1530px;margin:auto;padding:28px 3.2vw 44px}header,.row,.tabs,.legend,.control,.lead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row,.control,.lead{justify-content:space-between}header{margin-bottom:20px}.eyebrow{letter-spacing:.13em;color:#3c646c;font-size:11px;font-weight:700;text-transform:uppercase}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(25px,2.4vw,36px);letter-spacing:-.04em;line-height:1.2;margin:5px 0}
+h2{font-size:22px;letter-spacing:-.025em}h3{font-size:16px;letter-spacing:-.012em}small,.small{font-size:12px;color:#516875}p{color:#405967}
+#mainGrid{display:grid;grid-template-columns:305px minmax(0,1fr);align-items:start;gap:18px}
+aside,article,.strip{background:white;border:1px solid #dfe6e9;border-radius:13px;overflow:hidden}
+aside{padding:16px 13px}.stripe{height:3px;background:linear-gradient(to right,#087867 40%,#a35326 40%,#a35326 70%,#718492 70%)}
+.caseRow,.caseHead{display:grid;grid-template-columns:37px 1fr 1fr;align-items:center;gap:5px;width:100%;font-size:12px;line-height:1.15;padding:6px 5px}
+.caseHead{margin-top:7px;color:#536975;text-align:right;font-size:11px;font-weight:600}.caseHead span:first-child{text-align:left}
+button,select{font:inherit;color:inherit;cursor:pointer;background:white;border-radius:6px;border:1px solid #ccd7dd;padding:6px 10px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #397db7;outline-offset:2px}
+button:hover{background:#edf4f6}button[aria-pressed=true]:not(.caseRow){background:#173f52;color:#fff;border-color:#173f52}
+.caseRow{border:1px solid transparent;text-align:left;background:transparent}.caseRow[aria-pressed=true]{border-color:#50838c;background:#eaf4f5}.caseRow strong{font-size:12px}.group{font-size:11px;font-weight:700;color:#49616d;letter-spacing:.055em;text-transform:uppercase;border-top:1px solid #dfe7ea;margin-top:5px;padding:8px 4px 3px}
+.delta{display:flex;align-items:center;gap:4px;justify-content:space-between}.bar{position:relative;display:block;height:8px;flex:1;background:linear-gradient(to right,transparent 49%,#b4c5cc 49%,#b4c5cc 51%,transparent 51%)}.bar i{position:absolute;height:8px;min-width:1px;top:0;background:currentColor}
+.gain{color:#007361}.loss{color:#a44028}.delta b{width:37px;text-align:right;font-size:12px;font-weight:550}
+article{padding:20px 22px 18px}.tag{font-size:12px;font-weight:600;letter-spacing:.01em}.tabs{gap:4px}.tabs button,select{font-size:13px}.tabs button{padding:6px 9px}
+.control{margin:15px 0 11px}.canvases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}figure{background:#112536;border-radius:8px;overflow:hidden}canvas{width:100%;display:block;aspect-ratio:1.22}
+figcaption{display:flex;justify-content:space-between;align-items:center;padding:11px 12px 0;color:#e5f1f5;font-weight:600;font-size:14px;gap:6px;flex-wrap:wrap}
+figcaption b{font-size:12px;font-weight:400;color:#b5d1dc}.legend{gap:16px;margin:9px 0;font-size:12px;color:#445d6a}.sw{display:inline-block;width:11px;height:11px;margin-right:5px;vertical-align:-1px;border-radius:2px}
+#scrubber{display:flex;align-items:center;gap:8px;font-size:12px}input{accent-color:#096f66;max-width:110px}
+#take{font-size:15px;color:#152e40;line-height:1.45;padding:10px 0 1px}
+#note{min-height:1.5em;margin:3px 0 12px}.metrics{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}th,td{text-align:right;padding:5px 8px;border-bottom:1px solid #e8edef}th{font-size:12px;color:#4b6170;background:#f2f6f7;font-weight:600}th:first-child,td:first-child{text-align:left}td:first-child{color:#334f5e}td.best{font-weight:650;color:#00705f}
+.sub{margin:16px 0 6px}.sub small{font-weight:400}.hint{margin-top:8px;font-size:12px;line-height:1.5}details{margin-top:12px}summary{cursor:pointer;color:#28566a;font-size:13px;font-weight:600}
+.strip{margin-top:18px;padding:18px 22px}.explain{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.explain p{font-size:14px;margin-top:6px}.choice{display:none}footer{margin-top:15px;color:#526876;font-size:12px}
+@media(max-width:1130px){#mainGrid{grid-template-columns:267px minmax(0,1fr);gap:12px}main{padding:20px 2vw}article{padding:15px}aside{padding:14px 8px}.caseRow{padding:6px 3px}.caseHead{font-size:10px}figcaption{font-size:12px;padding:9px 9px 0}}
+@media(max-width:940px){#mainGrid{grid-template-columns:minmax(0,1fr)}article{grid-row:1}aside{grid-row:2}.choice{display:inline-block}.explain{grid-template-columns:1fr}.caseRow,.caseHead{grid-template-columns:55px 1fr 1fr}.caseRow{padding:9px 5px}.caseHead{font-size:12px}}
+@media(max-width:590px){main{padding:18px 9px}article,.strip{padding:12px}figcaption{font-size:11px;line-height:1.2;display:block;padding:7px 5px 0;min-height:43px}figcaption b{display:block;font-size:10px;margin-top:3px}canvas{aspect-ratio:1}.canvases{gap:3px}.legend{gap:8px}table{font-size:12px}td,th{padding:5px 4px}h2{font-size:19px}.tabs button{font-size:12px;padding:8px}.tag{font-size:11px}}
+</style></head>
+<body><main>
+<header><div><div class="eyebrow">BraTS 2023 &nbsp; / &nbsp; Whole tumor &nbsp; / &nbsp; 5-fold pilot</div>
+<h1>Where the unified loss helps and hurts</h1>
+<p id="summary"></p></div><div class="eyebrow">Private &nbsp; · &nbsp; 1 mm reference grid</div></header>
+<div id="mainGrid">
+<aside><h3>Change in Dice</h3><p class="small">Unified minus each comparator, in percentage points. Select a case to inspect its masks.</p>
+<div class="caseHead"><span>Case</span><span>vs Dice + CE</span><span>vs aligned</span></div><div id="list"></div></aside>
+<article>
+<div class="lead"><h2 id="caseName"></h2><select class="choice" aria-label="Case" id="selector"></select><span id="status" class="tag"></span></div>
+<p id="take" aria-live="polite"></p>
+<div class="control"><div id="views" class="tabs" aria-label="Matched viewing plane"></div>
+<label id="scrubber">Slice <output id="zz"></output><input type="range" min="-3" max="3" step="1" value="0" aria-label="Offset from selected slice" id="offset"></label></div>
+<div class="canvases" id="panels"></div><div id="key" class="legend"></div>
+<p id="note" class="small"></p>
+<div class="row sub"><h3>Whole-volume measurements</h3><small>Bold marks the best value before rounding</small></div>
+<div id="metrics" class="metrics"></div>
+<details><summary>Component counts, distance directions and grid sensitivity</summary><div id="more" class="metrics"></div></details>
+<div class="row sub"><h3>What changed Dice?</h3><small>Contributions in percentage points</small></div>
+<div id="phi" class="metrics"></div>
+<p class="hint">Positive terms helped the unified model. Negative terms hurt it. Each row partitions the exact 3D Dice change by averaging all six orders of replacing the three error volumes. Rounding can affect the sum.</p>
+</article></div>
+<section class="strip explain" id="interpret"></section>
+<section class="strip"><h3>Do the split maps agree with boundary accuracy?</h3><p class="hint" id="agreement"></p></section>
+<section class="strip"><h3>How to read the geometry</h3><p class="hint">Each panel shows a binary segmentation against the same whole-tumor reference. Slices use identical crops and scale within a row. All metrics use the full 3D masks, including off-slice errors. Attached extras lie in a 26-connected prediction touching the reference. Detached extras belong to components sharing no voxels with it. Missing tissue is any unpredicted reference voxel. The removal check uses ground truth and cannot be deployed on unseen scans.</p>
+<p class="hint">Local shape error compares the fraction of a 4 mm or 8 mm ball occupied by tumor at nearest opposing boundary voxels, averaging both directions with exposed-face weighting. It can miss displacement. Split energy measures how the normalized surface area divides among eight children in corresponding boxes. We recomputed it on thresholded native masks, using five refinements from 128→64 through 8→4 mm on a padded 256 mm field. The model trained on soft 128 mm patches at 2 mm. These comparisons describe final shapes and cannot establish why optimization produced them.</p></section>
+<footer>Development cohort · C01–C20 are local aliases. The 20 subjects each contributed one held-out prediction per method. The summaries describe this pilot only.</footer>
+</main><script type="application/json" id="bundle">__CASE_PAYLOAD__</script>
+<script>
+"use strict";
+
+const $=id=>document.getElementById(id);
+const {rows,stats,first}=JSON.parse($("bundle").textContent);
+const names=["Dice + CE","Aligned pooling","Unified split"],arms=["base","aligned","split"];
+const modes={change:"Disagreement",core:"Largest section",remote:"Distant extras",split:"Split map",projection:"Projection"};
+const fmt=(x,n=2)=>Number(x).toFixed(n), sign=(x,n=2)=> (x>0?"+":x<0?"−":"")+fmt(Math.abs(x),n);
+const maxD=Math.max(...rows.flatMap(r=>Object.values(r.delta).map(Math.abs)));
+const legend=(color,name)=>'<span><i class="sw" style="background:'+color+'"></i>'+name+'</span>';
+let current=rows.find(r=>r.case===first)||rows[0], mode="change";
+function button(txt,id,onclick){
+  let b=document.createElement("button");b.type="button";b.textContent=txt;b.id=id;b.onclick=onclick;return b
+}
+function bar(x){
+  const n=50*Math.abs(x)/maxD;
+  return '<span class="delta '+(x>0?'gain':'loss')+'"><span class="bar"><i style="width:'+n+'%;left:'+(x<0?50-n:50)+'%"></i></span><b>'+sign(x*100)+'</b></span>'
+}
+const groups=stats.groups;
+$("summary").textContent=groups["Higher than both"]+" cases with higher Dice than both comparators   ·   "+groups["Lower than both"]+" lower than both   ·   "+groups.Mixed+" mixed";
+for(const [g,n] of Object.entries(groups)){
+  if(!n)continue;
+  const h=document.createElement("div");h.className="group";h.textContent=g+"  ·  "+n;$("list").append(h);
+  const mean=r=>(r.delta.base+r.delta.aligned)/2;
+  for(const r of rows.filter(r=>r.group===g).sort((a,b)=>mean(b)-mean(a))){
+    let b=button("","pick"+r.case,()=>choose(r));b.className="caseRow";
+    b.innerHTML="<strong>"+r.case+"</strong>"+bar(r.delta.base)+bar(r.delta.aligned);
+    b.setAttribute("aria-label",r.case+", "+sign(100*r.delta.base)+" points versus Dice and CE, "+sign(100*r.delta.aligned)+" versus aligned");
+    $("list").append(b);
+    $("selector").add(new Option(r.case+" · "+g,r.case))
+  }
+}
+$("selector").onchange=e=>choose(rows.find(r=>r.case===e.target.value));
+for(const [k,v] of Object.entries(modes)){
+  $("views").append(button(v,"view"+k,()=>{mode=k;$("offset").value=0;paint()}))
+}
+$("offset").oninput=paint;
+for(let j=0;j<3;j++){
+  const fig=document.createElement("figure");
+  fig.innerHTML="<figcaption>"+names[j]+'<b id="score'+j+'"></b></figcaption><canvas id="canvas'+j+'" width="720" height="590"></canvas>';
+  $("panels").append(fig)
+}
+function decode(s,len){
+  const str=atob(s),x=new Uint8Array(len);let p=0;
+  for(let i=0;i<str.length;i+=3){let n=str.charCodeAt(i+1)+256*str.charCodeAt(i+2);x.fill(str.charCodeAt(i),p,p+n);p+=n}
+  if(p!==len)throw Error("Invalid section");
+  return x
+}
+const color=["#112536","#f779a5","#ffb743","#96d2ff"];
+function paint(){
+  const r=current,I=r.images,[y0,x0,y1,x1]=I.bounds,W=x1-x0,H=y1-y0;
+  let proj=mode==="projection",heat=mode==="split";
+  for(const k of Object.keys(modes))$("view"+k).setAttribute("aria-pressed",k===mode);
+  $("scrubber").style.display=proj?"none":"flex";
+  let z=proj?null:I.z[mode]+Number($("offset").value);
+  $("zz").textContent=z;
+  const bits=decode(proj?I.projection:I.planes[z],W*H);
+  let minX=W,maxX=-1,minY=H,maxY=-1,hasGT=false;
+  for(let i=0;i<bits.length;i++)if(bits[i]){
+    const x=i%W,y=(i-x)/W;minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y);
+    hasGT||=!!(bits[i]&1)
+  }
+  if(proj||heat||maxX<0){minX=0;minY=0;maxX=W-1;maxY=H-1}
+  const narrow=window.innerWidth<=590;
+  for(let j=0;j<3;j++){
+    const c=$("canvas"+j),ctx=c.getContext("2d");c.height=narrow?720:590;
+    const w=c.width,h=c.height,scale=Math.min((w-74)/(maxX-minX+9),(h-(narrow?158:100))/(maxY-minY+9),24);
+    const ox=Math.round((w-scale*(maxX+minX+1))/2),oy=Math.round((h-(narrow?94:45)-scale*(maxY+minY+1))/2);
+    ctx.fillStyle=color[0];ctx.fillRect(0,0,w,h);
+    const draw=(x,y,n)=>ctx.fillRect(Math.floor(ox+scale*x),Math.floor(oy+scale*y),Math.ceil(n*scale)+.25,Math.ceil(n*scale)+.25);
+    if(heat){
+      let m=decode(I.heat[Math.floor((z+48)/8)][j],32*32);
+      for(let i=0;i<m.length;i++)if(m[i]){
+        let v=m[i]/255;
+        ctx.fillStyle="rgb("+Math.round(17+238*v)+","+Math.round(37+157*v*v)+","+Math.round(54+50*v)+")";
+        draw(8*(i%32)-8-x0,8*Math.floor(i/32)-8-y0,8)
+      }
+    }
+    let count=0;
+    for(let i=0;i<bits.length;i++){
+      const b=bits[i],key=(b&1)+2*((b>>(j+1))&1);
+      if(!key)continue;
+      count++;
+      if(heat){
+        const edge=mask=>!!(b&mask)&&[i-1,i+1,i-W,i+W].some(l=>!(bits[l]&mask));
+        const ref=edge(1),pred=edge(2<<j);if(!ref&&!pred)continue;
+        ctx.fillStyle=ref&&pred?"#ffffff":ref?"#82efed":"#ff9ace"
+      }else ctx.fillStyle=color[key];
+      draw(i%W,Math.floor(i/W),1)
+    }
+    ctx.font=(narrow?"48":"27")+"px system-ui";ctx.fillStyle="#d8e6ed";
+    if(!count&&!heat){ctx.textAlign="center";ctx.fillText("No mask on this slice",w/2,h/2);ctx.textAlign="left"}
+    ctx.font=(narrow?"60":"29")+"px system-ui";
+    ctx.fillRect(29,h-(narrow?68:34),10*scale,narrow?10:5);ctx.fillText("10 mm",50+10*scale,h-(narrow?42:23));
+    c.setAttribute("aria-label",r.case+" "+names[j]+", "+(proj?"projected silhouette":"axial slice "+z));
+    $("score"+j).textContent="Dice "+fmt(r.scores[arms[j]].dice,4)
+  }
+  $("key").innerHTML=heat?legend("#82efed","Reference edge")+legend("#ff9ace","Predicted edge")+legend("#faad55","Larger split discrepancy"):
+    legend(color[3],proj?"Projected overlap":"Overlap")+legend(color[2],proj?"Prediction only":"Extra prediction")+legend(color[1],proj?"Reference only":"Missed tumor");
+  const notes={change:"Centered on the slice where the three predictions disagree most.",core:"Centered on the largest reference cross-section.",
+    remote:Math.max(...arms.map(a=>r.scores[a].far_fp_ml))>0?"Centered on the slice with the most extra voxels beyond 5 mm of the reference.":"No extras beyond 5 mm. Showing the disagreement view.",
+    split:"8 mm parent boxes in the current slab, with eight 4 mm children each. Shared square-root scale from 0 to "+I.heat_peak.toPrecision(3)+" across this case. White marks coincident edges.",
+    projection:"Axial silhouette over all slices. Projected overlap can hide errors at different depths."};
+  $("note").textContent=notes[mode]+(!hasGT&&!proj?" No reference tumor on this slice.":"")
+}
+
+
+function table(defs){
+  let out="<table><thead><tr><th>Measure</th><th>Dice + CE</th><th>Aligned</th><th>Unified</th></tr></thead><tbody>";
+  for(const [k,title,precision,dir] of defs){
+    const vals=arms.map(a=>typeof k==="function"?k(current.scores[a]):current.scores[a][k]);
+    const best=dir===1?Math.max(...vals):Math.min(...vals);
+    out+="<tr><td>"+title+"</td>"+vals.map(v=>'<td class="'+(v===best&&dir&&Math.min(...vals)!==Math.max(...vals)?"best":"")+'">'+fmt(v,precision)+"</td>").join("")+"</tr>"
+  }
+  return out+"</tbody></table>"
+}
+const labels={attached_fp_ml:"oversegmentation on connected tissue",detached_fp_ml:"disconnected false positives",fn_ml:"missed tumor"};
+function explain(r){
+  const u=r.scores.split;
+  function driver(a){
+    const [k,v]=Object.entries(r.phi[a]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]))[0];
+    const d=u[k]-r.scores[a][k];
+    return {k,v,d}
+  }
+  const b=driver("base"),l=driver("aligned");
+  const part=(x)=>labels[x.k]+" ("+sign(x.d)+" mL)";
+  let msg;
+  if(b.k===l.k && b.d*l.d>0){
+    const feature={fn_ml:"Missed tumor",detached_fp_ml:"Detached false-positive volume",attached_fp_ml:"Oversegmentation in connected regions"}[b.k];
+    msg=feature+" accounted for the largest part of both Dice differences. Unified had "+fmt(u[b.k])+" mL, compared with "+fmt(r.scores.base[b.k])+" for Dice + CE and "+fmt(r.scores.aligned[b.k])+" for aligned pooling."
+  }else{
+    msg="The biggest contributor versus Dice + CE was "+part(b)+". Versus aligned pooling it was "+part(l)+"."
+  }
+  return msg
+}
+function choose(r){
+  current=r;$("offset").value=0;
+  $("selector").value=r.case;
+  for(const a of rows)$("pick"+a.case).setAttribute("aria-pressed",a===r);
+  $("caseName").textContent=r.case+"  ·  Fold "+r.fold;
+  $("status").textContent=r.group+"   /   "+fmt(r.scores.split.ref_ml,1)+" mL reference";
+  $("take").textContent=explain(r);
+  mode=["base","aligned"].every(a=>Math.abs(r.phi[a].detached_fp_ml)===Math.max(...Object.values(r.phi[a]).map(Math.abs)))?"remote":"change";
+  $("metrics").innerHTML=table([["dice","Dice ↑",4,1],["surface_dice_2mm","Surface Dice at 2 mm ↑",4,1],["hd95_mm","HD95 (mm) ↓",2,-1],["fn_ml","Missed tumor (mL) ↓",2,-1],
+    ["attached_fp_ml","Attached extras (mL) ↓",2,-1],["detached_fp_ml","Detached extras (mL) ↓",2,-1],["ball","Local shape error ↓",4,-1],["split_energy","Split energy ↓",4,-1]]);
+  $("more").innerHTML=table([["pred_ml","Predicted tissue (mL)",2,0],["detached_count","Detached components",0,0],["missed_count","Wholly missed components",0,0],
+    ["far_fp_ml","Extras beyond 5 mm (mL)",3,-1],["deep_fn_ml","Misses over 5 mm inside (mL)",3,-1],["pred95","Prediction → reference P95 (mm)",2,-1],["ref95","Reference → prediction P95 (mm)",2,-1],
+    ["clean_hd","HD95 after removing detached (mm)",2,-1],["clean_dice","Dice after removing detached",4,1],["ball4","Local error at 4 mm",4,-1],["ball8","Local error at 8 mm",4,-1],
+    [s=>s.shifted[0],"Split energy, offset A",4,-1],[s=>s.shifted[1],"Split energy, offset B",4,-1]]);
+  $("phi").innerHTML="<table><thead><tr><th>Unified vs</th><th>Attached</th><th>Detached</th><th>Missed</th><th>Net Δ</th></tr></thead><tbody>"+
+   arms.slice(0,2).map((a,i)=>"<tr><td>"+(i?"Aligned":"Dice + CE")+"</td>"+[...Object.values(r.phi[a]),100*r.delta[a]].map(v=>'<td class="'+(v>.0005?"gain":v<-.0005?"loss":"")+'">'+(Math.abs(v)<.0005?"0.000":sign(v,3))+"</td>").join("")+"</tr>").join("")+"</tbody></table>";
+  paint()
+}
+const m=stats.means,c=stats.contrasts;
+const joint=stats.joint_wins;
+$("agreement").textContent="Unified had better surface Dice than both comparators on "+joint.surface_dice+" cases. In "+joint.surface_and_stable_split+" of those, it also had lower split energy at all three grid origins. Only "+joint.dice_and_surface_and_shape+" cases improved on both comparators for Dice, surface Dice and independent local shape error together. This is a retrospective check on the same masks.";
+const wins=rows.filter(r=>r.group==="Higher than both"),local=wins.filter(r=>r.scores.split.ball<Math.min(r.scores.base.ball,r.scores.aligned.ball)).length;
+const extreme=rows.reduce((a,b)=>a.delta.aligned>b.delta.aligned?a:b);
+const rest=100*rows.filter(r=>r!==extreme).reduce((a,r)=>a+r.delta.aligned,0)/(rows.length-1);
+$("interpret").innerHTML="<div><h3>Local shape and overlap</h3><p>In "+local+" of the "+wins.length+" joint Dice wins, unified also had lower local shape error than both comparators. Across all cases it won on that measure "+c.base.ball.better+" times against Dice + CE and "+c.aligned.ball.better+" against aligned pooling.</p></div>"+
+  "<div><h3>One case changes the average</h3><p>The largest gain over aligned pooling was "+extreme.case+" ("+sign(100*extreme.delta.aligned)+" points). The mean Dice change was "+sign(100*c.aligned.dice.mean,3)+" points across all 20 and "+sign(rest,3)+" if that case is left out.</p></div>"+
+  "<div><h3>What drives HD95?</h3><p>Removing detached predictions in all three methods reduced mean HD95 from "+fmt(m.split.hd95_mm)+" to "+fmt(m.split.clean_hd)+" mm for unified, from "+fmt(m.base.hd95_mm)+" to "+fmt(m.base.clean_hd)+" for Dice + CE and from "+fmt(m.aligned.hd95_mm)+" to "+fmt(m.aligned.clean_hd)+" for aligned pooling.</p></div>";
+choose(current);window.addEventListener("resize",paint)
+</script></body></html>
