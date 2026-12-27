@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
+<title>Whole-tumor surfaces · BraTS 2023 development pilot</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:32px 4vw 66px;background:#0d1d2b;color:#f5fafb;max-width:1450px;font:16px/1.5 system-ui,sans-serif}
+header{margin:0 0 20px;max-width:930px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(29px,3.8vw,52px);letter-spacing:-.04em;line-height:1.13;margin:13px 0 18px;font-weight:650}
+p,span{color:#bfd1de}
+header p+p{margin-top:9px}
+small{color:#86ded2;letter-spacing:.08em;text-transform:uppercase;font-weight:650;font-size:12px}
+h2{font-size:19px;font-weight:600;letter-spacing:-.02em;margin-bottom:19px}
+h2 span{font-size:15px;font-weight:400}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:12px 0;background:#0d1d2bf5;position:sticky;top:0;z-index:2;border-top:1px solid #294052;border-bottom:1px solid #294052}
+nav a{font-size:14px;min-width:36px;padding:6px 9px;border-radius:4px;text-align:center;background:#1a3446;color:#e3edf2;text-decoration:none}
+a:hover,a:focus-visible{background:#9eead8;color:#0d1d2b}
+article{border-bottom:1px solid #314657;padding:26px 0 32px;scroll-margin-top:125px;break-inside:avoid}
+article:target h2{color:#86ded2}
+.views{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+section{text-align:center}
+section h3{font-size:clamp(14px,1.35vw,19px);font-weight:550;min-height:1.5em}
+section img{display:block;width:100%;height:auto;aspect-ratio:1/1}
+section strong,section p{font-variant-numeric:tabular-nums}
+section p{font-size:14px}
+.warm{color:#ffb170}.cool{color:#5adcfc}
+@media(max-width:800px){.views{grid-template-columns:repeat(2,minmax(0,1fr))}nav{position:static}article{scroll-margin-top:6px}section h3{min-height:2.9em}section p{font-size:13px}}
+@media print{nav{display:none}body{print-color-adjust:exact}article{break-inside:avoid}}
+</style>
+<header>
+<small>Private · BraTS 2023 GLI · 20 out-of-fold comparisons</small>
+<h1>Surface detail across three training losses</h1>
+<p>Each row shows the same region from the same direction. Ranks run from the smoothest to the roughest reference. Select a rank below to jump to a tumor.</p>
+<p><b class="warm">Orange protrusions</b> have less tumor tissue nearby. <b class="cool">Blue recesses</b> have more. The tint shows a 4 mm Gaussian average at the visible surface. Display smoothing is 0.8 mm.</p>
+<p><b>R</b> is the mean percentage of interface area lost under 2 and 4 mm smoothing relative to 1 mm. Error averages the two absolute gaps in percentage points (pp). All components count, including those outside the reference-centered view. The camera looks along the z axis from the positive side.</p>
+</header>
+<nav aria-label="Select reference roughness rank">RANK_LINKS</nav>
+<main>CASE_PANELS</main>
+</html>
