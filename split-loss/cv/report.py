@@ -150,7 +150,7 @@ def _plot(s, path):
         label(x, 96, title, 10, muted, True, align)
 
     metrics = [
-        ("dice", "Dice", 3), ("surface_dice_2mm", "Surface Dice at 2 mm", 3),
+        ("dice", "Dice", 4), ("surface_dice_2mm", "Surface Dice at 2 mm", 4),
         ("hd95_mm", "HD95 (mm)", 2), ("assd_mm", "ASSD (mm)", 2),
         ("volume_error_pct", "Absolute volume error (%)", 2),
     ]

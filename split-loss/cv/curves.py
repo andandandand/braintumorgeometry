@@ -21,7 +21,7 @@ def main():
     summary = json.loads((report/"summary.json").read_text())
     resource = {}
     fig = plt.figure(figsize=(13, 8.5), dpi=150)
-    grid = fig.add_gridspec(2, 2, top=.82, bottom=.14, left=.08, right=.965, hspace=.5, wspace=.23)
+    grid = fig.add_gridspec(2, 2, top=.82, bottom=.14, left=.08, right=.965, hspace=.5, wspace=.37)
     ax, speed, dice, surface = [fig.add_subplot(g) for g in grid]
     fig.text(.055, .932, "Training and held-out performance", weight="bold", size=22, color="#172F43")
     fig.text(.055, .888, "Whole tumor   /   BraTS 2023     •     20 development cases     •     5 matched folds     •     DGX Spark",
