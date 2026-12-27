@@ -9,6 +9,7 @@ The [synthetic study](split-loss/README.md) includes a mirrored pair that the gl
 ## Explore the work
 
 - Read the [literature review](novelty-review.md) for prior methods and proposed comparisons.
+- Compare [2027 conference deadlines and Q1 journal options](venue-selection.md) for the surface split study.
 - Download [Differentiable box counting](Differentiable-box-counting.html) or the [slice explorer](split-loss/results/tumor-splits.html) and open the HTML file in a browser.
 - See the [PyTorch implementation](split-loss/split_loss.py), [experiment outputs](split-loss/results/) and [reproduction instructions](split-loss/README.md#reproduce).
 
