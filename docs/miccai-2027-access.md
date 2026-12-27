@@ -2,7 +2,7 @@
 
 *27 December 2026 · [Study plan](superpowers/plans/2026-12-27-miccai-2027.md) · [M02](https://github.com/users/andandandand/projects/20/views/1?pane=issue&itemId=358819904)*
 
-**The labeled adult glioma archive is accessible and a synthetic 3D U-Net step fits the DGX Spark.** Full staging, image quality control and the patient split are still pending. This check covers BraTS 2023 adult glioma (GLI) only.
+**The labeled adult glioma archive is accessible and a synthetic 3D U-Net step fits the DGX Spark.** This initial check covers BraTS 2023 adult glioma (GLI) only. See the [subsequent cohort audit](miccai-2027-cohort.md) for staging, image quality and the patient split.
 
 ## What was checked
 
@@ -23,9 +23,8 @@ The installed NVIDIA PyTorch 25.11 container ran offline on one GB10 with CUDA 1
 
 This checks basic compatibility and memory at the proposed patch size. It omits real input loading, the additional boundary and size terms, whole-volume validation and checkpointing. Use M08 for the training budget. On the Spark, [CPU and GPU share memory](https://docs.nvidia.com/dgx/dgx-spark-porting-guide/1.0.0/optimization.html). CUDA free memory alone excludes much of the reclaimable OS cache.
 
-## Before locking M02
+## Follow-up after the initial check
 
-- [ ] Confirm the [data-use and attribution requirements](https://www.synapse.org/Synapse:syn51156910/wiki/627000), local approvals and storage allocation. Keep credentials and temporary download links private.
-- [ ] Stage the labeled archive in approved private storage. Retain compressed NIfTIs and limit scratch space. A full dense float32 cache of four channels at the pilot dimensions would require about 166 GiB for 1,251 cases before labels or checkpoints.
-- [ ] Verify checksums, finite image data, label values, shapes, spacing and effective affines for every eligible case. Resolve duplicate scans, subject grouping and availability of center metadata. Verify all development visits are excluded.
-- [ ] Save private manifest and split hashes, exclusion counts and a sealed test set. Check the planned patient and site separation before starting the main experiment.
+See the [cohort audit](miccai-2027-cohort.md) for completed staging, image checks, exclusions and the verified split. Keep the [data-use and attribution requirements](https://www.synapse.org/Synapse:syn51156910/wiki/627000) with the study record and document applicable local review privately.
+
+Use a bounded cache for training. A full float32 cache of four channels at the pilot dimensions would require about 166 GiB for 1,251 cases before labels or checkpoints.

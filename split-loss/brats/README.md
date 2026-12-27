@@ -2,6 +2,8 @@
 
 This study evaluates segmentation losses on controlled changes to 20 annotated 3D tumors. No network is trained. The study measures which errors a descriptor distinguishes and where it assigns a penalty. A larger penalty has no inherent clinical meaning.
 
+The [full training cohort and split audit](../../docs/miccai-2027-cohort.md) covers the separate MICCAI study. It excludes all visits of these 20 development patients.
+
 ## Study design
 
 Use the [BraTS 2023 adult glioma training archive](https://www.synapse.org/Synapse:syn51514132) through an authorized Synapse account. Follow the [access, attribution and citation terms](https://www.synapse.org/Synapse:syn51156910/wiki/627000). The study uses only ground-truth segmentations, with all nonzero labels combined as whole tumor. There are no images, masks, patient-specific measurements or access credentials in the repository.
