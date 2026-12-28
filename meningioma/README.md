@@ -48,7 +48,7 @@ At 24 steps/year, refining the spacing from 1 to 0.5 mm changed the year-three w
 
 ## Reproduce the experiment
 
-Run from the repository root in an environment with NumPy, SciPy, Matplotlib and pytest. The reference run used an Apple silicon Mac CPU with Python 3.13, NumPy 2.5.5, SciPy 1.18.1, Matplotlib 3.11.2 and pytest 9.2.0. It did not use a DGX Spark or train a neural network.
+Run from the repository root in an environment with NumPy, SciPy, Matplotlib and pytest. The full test suite also needs PyTorch for the geometry loss tests. The reference run used an Apple silicon Mac CPU with Python 3.13, NumPy 2.5.5, SciPy 1.18.1, Matplotlib 3.11.2 and pytest 9.2.0. It did not use a DGX Spark or train a neural network.
 
 ```sh
 python -m pytest -q meningioma
@@ -58,6 +58,8 @@ python meningioma/study.py --out meningioma/results
 The [study script](study.py) writes the table, plot and a local `fields.npz` archive. The archive contains `years`, `spacing_mm` and three float32 arrays named `advection`, `combined` and `diffusion`. Each has shape `[4,48,96,96]` in time, Z, Y, X order. Index 0 is the initial state. The CSV uses the original float64 calculations.
 
 ## PhysicsNeMo on the DGX Spark
+
+The [geometry loss comparison](GEOMETRY.md) repeats this baseline with three seeds and explains [how the 3D Dice score is calculated](GEOMETRY.md#how-dice-was-computed).
 
 The [3D Fourier neural operator](https://docs.nvidia.com/physicsnemo/25.11/_modules/physicsnemo/models/fno/fno.html) reproduced the increase in edge width with diffusion, but it predicted a sharper boundary than the solver. On the original synthetic shape at 0.5 mm, the year-three width with diffusion was **3.95 mm for the FNO and 4.38 mm for the solver**. Their 0.5-thresholded masks still scored 0.963 Dice. All six saved fine-grid reference fields from the Spark's CPU matched the Mac results exactly in float32.
 

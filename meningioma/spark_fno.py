@@ -7,28 +7,33 @@ import time
 import numpy as np
 
 
-def score(pred, target):
+def score(pred, target, *, include_counts=False):
+    """Score one full 3D field. The synthetic reference mask is always nonempty."""
     p, y = pred.astype(np.float64), target.astype(np.float64)
     m, n = p >= 0.5, y >= 0.5
+    predicted, reference = np.count_nonzero(m), np.count_nonzero(n)
+    overlap = np.count_nonzero(m & n)
+    counts = dict(pred_voxels=predicted, ref_voxels=reference, overlap_voxels=overlap)
     return {
         "relative_l2": float(np.sqrt(np.sum((p-y)**2) / np.sum(y**2))),
         "volume_error_pct": float(100 * abs(p.sum() / y.sum() - 1)),
-        "dice": float(2 * np.count_nonzero(m & n) / (m.sum() + n.sum())),
+        "dice": 2 * overlap / (predicted + reference),
+        **(counts if include_counts else {}),
     }
 
 
-def fit(folder):
+def fit(folder, *, seed=2027, pairs=None, penalty=None):
     import torch
     import physicsnemo
     from physicsnemo.models.fno import FNO
 
-    seed, steps, batch_size = 2027, 600, 4
+    steps, batch_size = 600, 4
     torch.manual_seed(seed)
     config = dict(in_channels=5, out_channels=1, dimension=3, latent_channels=12,
                   num_fno_layers=3, num_fno_modes=[5, 6, 6], padding=0,
                   coord_features=False)
     net = FNO(**config).cuda()
-    with np.load(folder / "pairs.npz") as data:
+    with np.load(pairs if pairs is not None else folder / "pairs.npz") as data:
         split = int(data["split"])
         x, y = torch.from_numpy(data["x"]).cuda(), torch.from_numpy(data["y"]).cuda()
         designs = data["designs"]
@@ -47,19 +52,25 @@ def fit(folder):
         start = torch.logit(inputs[:, :1], eps=1e-6)
         return torch.sigmoid(start + inputs[:, 4:5] * net(inputs))
 
+    torch.cuda.reset_peak_memory_stats()
     torch.cuda.synchronize()
     start = time.perf_counter()
     losses = []
+    batches = []
     for step in range(steps):
         indices = torch.randint(split, (batch_size,), device="cuda")
+        if penalty is not None:
+            batches.append(indices)
+            penalty.prepare(step, predict, x[:split], y[:split], net)
         opt.zero_grad(set_to_none=True)
         pred = predict(x[indices])
-        loss = (pred - y[indices]).square().mean()
+        mse = (pred - y[indices]).square().mean()
+        loss = mse if penalty is None else penalty.loss(step + 1, mse, pred, y[indices])
         loss.backward()
         torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0, error_if_nonfinite=True)
         opt.step()
         schedule.step()
-        losses.append(loss.detach())
+        losses.append(mse.detach())
         if (step + 1) % 100 == 0:
             print(step + 1, "mean MSE over 100 updates", torch.stack(losses[-100:]).mean().item(),
                   "elapsed", round(time.perf_counter()-start, 2), flush=True)
@@ -68,6 +79,8 @@ def fit(folder):
     report["peak_allocated_mib"] = torch.cuda.max_memory_allocated() / 2**20
     report["mse_first_100"] = torch.stack(losses[:100]).mean().item()
     report["mse_last_100"] = torch.stack(losses[-100:]).mean().item()
+    if penalty is not None:
+        report.update(penalty.record(torch.stack(batches)))
     torch.save(net.state_dict(), folder / "weights.pt")
     net.eval()
     with torch.inference_mode():
