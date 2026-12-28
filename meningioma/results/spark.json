@@ -1,0 +1,403 @@
+{
+  "physicsnemo": "1.3.0",
+  "torch": "2.10.0a0+b558c986e8.nv25.11",
+  "cuda": "13.0",
+  "gpu": "NVIDIA GB10",
+  "train_fields": 144,
+  "test_fields": 24,
+  "seed": 2027,
+  "steps": 600,
+  "batch_size": 4,
+  "config": {
+    "in_channels": 5,
+    "out_channels": 1,
+    "dimension": 3,
+    "latent_channels": 12,
+    "num_fno_layers": 3,
+    "num_fno_modes": [
+      5,
+      6,
+      6
+    ],
+    "padding": 0,
+    "coord_features": false
+  },
+  "parameters": 623117,
+  "training_seconds": 20.236072761937976,
+  "peak_allocated_mib": 448.01513671875,
+  "mse_first_100": 0.0007481896900571883,
+  "mse_last_100": 0.00020068521553184837,
+  "reload_max_difference": 0.0,
+  "fno": {
+    "relative_l2": 0.07419065298960552,
+    "volume_error_pct": 5.2600823781062624,
+    "dice": 0.964847101147587
+  },
+  "persistence": {
+    "relative_l2": 0.30952356611493476,
+    "volume_error_pct": 28.22042064266257,
+    "dice": 0.8306798633681393
+  },
+  "per_field": [
+    {
+      "case": 0,
+      "diffusivity": 0.0,
+      "year": 1,
+      "fno": {
+        "relative_l2": 0.03988413398629596,
+        "volume_error_pct": 3.266592393769674,
+        "dice": 0.9748283752860412
+      },
+      "persistence": {
+        "relative_l2": 0.1958773486123899,
+        "volume_error_pct": 17.688132805537904,
+        "dice": 0.9019607843137255
+      }
+    },
+    {
+      "case": 0,
+      "diffusivity": 0.0,
+      "year": 2,
+      "fno": {
+        "relative_l2": 0.03433290666759164,
+        "volume_error_pct": 2.186317916149183,
+        "dice": 0.9855351976856316
+      },
+      "persistence": {
+        "relative_l2": 0.3284350075461926,
+        "volume_error_pct": 29.266644971788192,
+        "dice": 0.8232662192393736
+      }
+    },
+    {
+      "case": 0,
+      "diffusivity": 0.0,
+      "year": 3,
+      "fno": {
+        "relative_l2": 0.05375712884375749,
+        "volume_error_pct": 4.507091837069321,
+        "dice": 0.9800995024875622
+      },
+      "persistence": {
+        "relative_l2": 0.4184720463903057,
+        "volume_error_pct": 37.14363191330017,
+        "dice": 0.7674661105318039
+      }
+    },
+    {
+      "case": 0,
+      "diffusivity": 0.35,
+      "year": 1,
+      "fno": {
+        "relative_l2": 0.08751103223859076,
+        "volume_error_pct": 7.748644612750022,
+        "dice": 0.9592326139088729
+      },
+      "persistence": {
+        "relative_l2": 0.19185215174360967,
+        "volume_error_pct": 17.688132816520742,
+        "dice": 0.9177057356608479
+      }
+    },
+    {
+      "case": 0,
+      "diffusivity": 0.35,
+      "year": 2,
+      "fno": {
+        "relative_l2": 0.08879145044475549,
+        "volume_error_pct": 8.359201151016105,
+        "dice": 0.9593662151801686
+      },
+      "persistence": {
+        "relative_l2": 0.31239720118127823,
+        "volume_error_pct": 29.26664493911457,
+        "dice": 0.8392246294184721
+      }
+    },
+    {
+      "case": 0,
+      "diffusivity": 0.35,
+      "year": 3,
+      "fno": {
+        "relative_l2": 0.0682550892830675,
+        "volume_error_pct": 0.8498249804105296,
+        "dice": 0.9649537733820683
+      },
+      "persistence": {
+        "relative_l2": 0.39206418903355117,
+        "volume_error_pct": 37.1436317643999,
+        "dice": 0.7922497308934338
+      }
+    },
+    {
+      "case": 1,
+      "diffusivity": 0.0,
+      "year": 1,
+      "fno": {
+        "relative_l2": 0.015866869026138312,
+        "volume_error_pct": 0.9621874272380149,
+        "dice": 0.9980806142034548
+      },
+      "persistence": {
+        "relative_l2": 0.1535137341630641,
+        "volume_error_pct": 14.066712210098121,
+        "dice": 0.909853249475891
+      }
+    },
+    {
+      "case": 1,
+      "diffusivity": 0.0,
+      "year": 2,
+      "fno": {
+        "relative_l2": 0.06361128196793486,
+        "volume_error_pct": 5.85594706367798,
+        "dice": 0.9785123966942149
+      },
+      "persistence": {
+        "relative_l2": 0.26933590950268116,
+        "volume_error_pct": 24.32668359059805,
+        "dice": 0.8460038986354775
+      }
+    },
+    {
+      "case": 1,
+      "diffusivity": 0.0,
+      "year": 3,
+      "fno": {
+        "relative_l2": 0.176815422547188,
+        "volume_error_pct": 16.94979467727771,
+        "dice": 0.9241475295755045
+      },
+      "persistence": {
+        "relative_l2": 0.3565025965710389,
+        "volume_error_pct": 31.980876448352614,
+        "dice": 0.7905282331511839
+      }
+    },
+    {
+      "case": 1,
+      "diffusivity": 0.35,
+      "year": 1,
+      "fno": {
+        "relative_l2": 0.07025245702463286,
+        "volume_error_pct": 3.2837354500919735,
+        "dice": 0.9900596421471173
+      },
+      "persistence": {
+        "relative_l2": 0.16219313225442292,
+        "volume_error_pct": 14.066712241913859,
+        "dice": 0.921443736730361
+      }
+    },
+    {
+      "case": 1,
+      "diffusivity": 0.35,
+      "year": 2,
+      "fno": {
+        "relative_l2": 0.08060903034976968,
+        "volume_error_pct": 0.006030272354928812,
+        "dice": 0.9771528998242531
+      },
+      "persistence": {
+        "relative_l2": 0.269080088275384,
+        "volume_error_pct": 24.326683429128003,
+        "dice": 0.8767676767676768
+      }
+    },
+    {
+      "case": 1,
+      "diffusivity": 0.35,
+      "year": 3,
+      "fno": {
+        "relative_l2": 0.18884361540167324,
+        "volume_error_pct": 14.45503703076465,
+        "dice": 0.8738771110312612
+      },
+      "persistence": {
+        "relative_l2": 0.3456583950254295,
+        "volume_error_pct": 31.980876406138226,
+        "dice": 0.8330134357005758
+      }
+    },
+    {
+      "case": 2,
+      "diffusivity": 0.0,
+      "year": 1,
+      "fno": {
+        "relative_l2": 0.05553730533681723,
+        "volume_error_pct": 4.620016402631666,
+        "dice": 0.9742279020234291
+      },
+      "persistence": {
+        "relative_l2": 0.21812240773556668,
+        "volume_error_pct": 19.616288664584314,
+        "dice": 0.8820798514391829
+      }
+    },
+    {
+      "case": 2,
+      "diffusivity": 0.0,
+      "year": 2,
+      "fno": {
+        "relative_l2": 0.06675573444242103,
+        "volume_error_pct": 5.273042891967927,
+        "dice": 0.9644886363636364
+      },
+      "persistence": {
+        "relative_l2": 0.3729455487525409,
+        "volume_error_pct": 33.05853968142022,
+        "dice": 0.7890365448504983
+      }
+    },
+    {
+      "case": 2,
+      "diffusivity": 0.0,
+      "year": 3,
+      "fno": {
+        "relative_l2": 0.027431747789670315,
+        "volume_error_pct": 0.011583086009636645,
+        "dice": 0.9890758783584293
+      },
+      "persistence": {
+        "relative_l2": 0.48131947675397885,
+        "volume_error_pct": 42.57593996629332,
+        "dice": 0.7159005275056518
+      }
+    },
+    {
+      "case": 2,
+      "diffusivity": 0.35,
+      "year": 1,
+      "fno": {
+        "relative_l2": 0.09861265343937643,
+        "volume_error_pct": 9.128081124147824,
+        "dice": 0.9423547740930336
+      },
+      "persistence": {
+        "relative_l2": 0.2105845369727012,
+        "volume_error_pct": 19.616288610203682,
+        "dice": 0.8886810102899907
+      }
+    },
+    {
+      "case": 2,
+      "diffusivity": 0.35,
+      "year": 2,
+      "fno": {
+        "relative_l2": 0.10551130069102681,
+        "volume_error_pct": 10.475498821796592,
+        "dice": 0.9360193993657899
+      },
+      "persistence": {
+        "relative_l2": 0.3527339789557164,
+        "volume_error_pct": 33.05853971252024,
+        "dice": 0.7996632996632996
+      }
+    },
+    {
+      "case": 2,
+      "diffusivity": 0.35,
+      "year": 3,
+      "fno": {
+        "relative_l2": 0.06421404254629708,
+        "volume_error_pct": 0.23569220565665683,
+        "dice": 0.967397747480735
+      },
+      "persistence": {
+        "relative_l2": 0.4513416206508384,
+        "volume_error_pct": 42.57593979678691,
+        "dice": 0.7341576506955177
+      }
+    },
+    {
+      "case": 3,
+      "diffusivity": 0.0,
+      "year": 1,
+      "fno": {
+        "relative_l2": 0.038859895080836565,
+        "volume_error_pct": 2.800220484368321,
+        "dice": 0.9812108559498957
+      },
+      "persistence": {
+        "relative_l2": 0.20023755634923324,
+        "volume_error_pct": 18.04719132906325,
+        "dice": 0.8896473265073948
+      }
+    },
+    {
+      "case": 3,
+      "diffusivity": 0.0,
+      "year": 2,
+      "fno": {
+        "relative_l2": 0.039135417932363595,
+        "volume_error_pct": 1.924185473063278,
+        "dice": 0.9798068481123793
+      },
+      "persistence": {
+        "relative_l2": 0.3465212541167069,
+        "volume_error_pct": 30.80271837779822,
+        "dice": 0.8045267489711934
+      }
+    },
+    {
+      "case": 3,
+      "diffusivity": 0.0,
+      "year": 3,
+      "fno": {
+        "relative_l2": 0.05870627374283478,
+        "volume_error_pct": 4.721470378721349,
+        "dice": 0.9763550381957076
+      },
+      "persistence": {
+        "relative_l2": 0.4521745679072227,
+        "volume_error_pct": 40.071688922192806,
+        "dice": 0.7349624060150376
+      }
+    },
+    {
+      "case": 3,
+      "diffusivity": 0.35,
+      "year": 1,
+      "fno": {
+        "relative_l2": 0.08252494546860102,
+        "volume_error_pct": 7.154125304752734,
+        "dice": 0.9605012258240262
+      },
+      "persistence": {
+        "relative_l2": 0.19527164546145329,
+        "volume_error_pct": 18.04719119232141,
+        "dice": 0.9009216589861752
+      }
+    },
+    {
+      "case": 3,
+      "diffusivity": 0.35,
+      "year": 2,
+      "fno": {
+        "relative_l2": 0.08070574143073775,
+        "volume_error_pct": 7.028824238782894,
+        "dice": 0.9664894846313843
+      },
+      "persistence": {
+        "relative_l2": 0.3286017965549179,
+        "volume_error_pct": 30.802718014343878,
+        "dice": 0.8231578947368421
+      }
+    },
+    {
+      "case": 3,
+      "diffusivity": 0.35,
+      "year": 3,
+      "fno": {
+        "relative_l2": 0.09405019606815407,
+        "volume_error_pct": 4.438831850081337,
+        "dice": 0.952556765737493
+      },
+      "persistence": {
+        "relative_l2": 0.4233293962482099,
+        "volume_error_pct": 40.07168761948311,
+        "dice": 0.7540983606557377
+      }
+    }
+  ]
+}

@@ -6,7 +6,7 @@ from scipy.fft import dct, dstn, idstn
 from scipy.special import expit
 
 
-def initial_field(h=1.0):
+def initial_field(h=1.0, radii=(7, 9, 11)):
     """Smooth half ellipsoid in a 24 x 48 x 48 mm box with the dura at z=0."""
     n = round(24 / h)
     if not np.isclose(n * h, 24) or n < 2:
@@ -14,7 +14,8 @@ def initial_field(h=1.0):
     z = (np.arange(n) + 0.5) * h
     lateral = (np.arange(2 * n) + 0.5 - n) * h
     z, y, x = np.meshgrid(z, lateral, lateral, indexing="ij", sparse=True)
-    radius = np.sqrt((z / 7)**2 + (y / 9)**2 + (x / 11)**2)
+    rz, ry, rx = radii
+    radius = np.sqrt((z / rz)**2 + (y / ry)**2 + (x / rx)**2)
     return expit((1 - radius) / 0.065)
 
 

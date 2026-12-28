@@ -8,7 +8,7 @@
 
 The [dura mater](https://www.cancer.gov/publications/dictionaries/cancer-terms/def/dura-mater) is the tough outermost membrane covering the brain, just inside the skull. [Meningiomas often form along it](https://www.cancer.gov/rare-brain-spine-tumor/tumors/meningioma). In the figure, the top edge of each cross-section represents a small patch of dura. We assume it is flat and impermeable.
 
-This CPU experiment uses a synthetic half ellipsoid. The geometry, coefficients and times are illustrative. No patient data, fitted model or clinical prediction is involved. The velocity describes local expansion in a small patch. The simulation cannot estimate intracranial pressure, skull invasion or displacement of a patient's brain.
+The [numerical experiment](simulate.py) starts from a synthetic half ellipsoid. The [DGX Spark experiment](#physicsnemo-on-the-dgx-spark) trains a network on variations of this geometry. The coefficients and times are illustrative. Both experiments use synthetic data only. The velocity describes local expansion in a small patch. The simulation cannot estimate intracranial pressure, skull invasion or displacement of a patient's brain.
 
 ## What changed between runs?
 
@@ -57,9 +57,28 @@ python meningioma/study.py --out meningioma/results
 
 The [study script](study.py) writes the table, plot and a local `fields.npz` archive. The archive contains `years`, `spacing_mm` and three float32 arrays named `advection`, `combined` and `diffusion`. Each has shape `[4,48,96,96]` in time, Z, Y, X order. Index 0 is the initial state. The CSV uses the original float64 calculations.
 
-## Where PhysicsNeMo fits
+## PhysicsNeMo on the DGX Spark
 
-The **reference trajectories were computed with NumPy and SciPy**. A [PhysicsNeMo 3D FNO](https://github.com/NVIDIA/physicsnemo/blob/867625f64bb75387c1b102adc1763f1326fd4a91/physicsnemo/models/fno/fno.py#L60-L155) would be useful for repeated parameter sweeps after generating many more trajectories. For fixed boundaries, grid and moving-model physics, use five channels for $c_0$, $a$, $b$, $D$ and elapsed time. Broadcast the four scalar values. Set `dimension=3`, `in_channels=5` and `out_channels=1` to predict one future fraction field. Keep the stationary control separate. Vary initial geometry and parameters, hold out whole trajectories and anatomies, and compare the edge and volume errors with the numerical solver.
+The [3D Fourier neural operator](https://docs.nvidia.com/physicsnemo/25.11/_modules/physicsnemo/models/fno/fno.html) reproduced the increase in edge width with diffusion, but it predicted a sharper boundary than the solver. On the original synthetic shape at 0.5 mm, the year-three width with diffusion was **3.95 mm for the FNO and 4.38 mm for the solver**. Their 0.5-thresholded masks still scored 0.963 Dice. All six saved fine-grid reference fields from the Spark's CPU matched the Mac results exactly in float32.
+
+![Year-three slices of the numerical and PhysicsNeMo fields with signed errors](results/spark.png)
+
+The [1 mm evaluation](results/spark.json) averages 24 fields from **four held-out geometries**, each with two diffusion settings and three time points. Persistence uses the unchanged initial fraction at every horizon. Relative L2 divides the norm of the field error by the norm of the reference. The volume metric uses the integral of each continuous field.
+
+| Method | Mean Dice at 0.5 | Mean relative L2 | Mean absolute volume error |
+|---|---:|---:|---:|
+| Persistence | 0.831 | 30.95% | 28.22% |
+| PhysicsNeMo FNO | 0.965 | 7.42% | 5.26% |
+
+These are correlated snapshots of a small family of smooth, centered shapes. The model receives the true parameters and initial field. The experiment measures solver approximation. It does not demonstrate inference of growth rates from MRI, independent patient forecasting or faithful brain mechanics.
+
+**Training design.** The Spark CPU [generated](cases.py) 28 geometries with paired $D=0$ and $D=0.35$ runs. Each run used 24 solver steps per year. We reserved the original geometry and three other shapes before training. The GB10 [trained](spark_fno.py) on the other 144 fields. Five input channels encode the initial fraction, $a/0.30$, $b/0.35$, $D/0.35$ and elapsed years divided by three. The FNO produces a correction to the initial log odds, scaled by elapsed time and mapped to a fraction by a sigmoid. The only loss was mean squared error against the simulated fields. The network has no explicit PDE or flux constraint.
+
+**Execution.** NVIDIA PhysicsNeMo 1.3.0 ran in the cached NVIDIA PyTorch 25.11 container with CUDA 13.0. PhysicsNeMo 2.0 attempted to import a distributed tensor module absent from that PyTorch build. The 623,117-parameter model used batch size four and 600 AdamW updates. Two fresh runs took 20.24 and 9.84 seconds for the training loop alone. Peak PyTorch allocation was 448 MiB. The checkpoints and prediction archives were byte-identical across runs. A [fresh process](spark_replay.py) reloaded the checkpoint, reproduced all 24 outputs exactly and [tested the original shape at 0.5 mm](results/replay.json) without retraining.
+
+**Reproduce on a Spark.** From the repository root, run `bash meningioma/run_spark.sh` with Docker GPU access, the cached `nvcr.io/nvidia/pytorch:25.11-py3` image and uv available. Set `UV` to the uv executable if needed. The [launcher](run_spark.sh) installs wheels in a new directory, then runs the three stages with networking disabled. It prints the workspace path. Use its output directory as `OUT` and run `python meningioma/spark_figure.py "$OUT" "$OUT/spark.png"` to render the figure. The checkpoint, inputs and predictions stay outside version control.
+
+### Extending the model
 
 NVIDIA's [inverse PINN example](https://github.com/NVIDIA/physicsnemo/blob/867625f64bb75387c1b102adc1763f1326fd4a91/examples/cfd/inverse_pinns/train_inverse_pinn.py#L69-L94) illustrates an advection–diffusion residual for steady, incompressible 2D flow. Here the velocity has nonzero divergence. Include time dependence and the correct source term. The [3D Gray–Scott example](https://github.com/NVIDIA/physicsnemo/blob/867625f64bb75387c1b102adc1763f1326fd4a91/examples/cfd/gray_scott_rnn/README.md) shows how to organize initial states and target sequences.
 
