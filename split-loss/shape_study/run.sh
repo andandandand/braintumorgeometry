@@ -14,3 +14,4 @@ bash cv/launch.sh -m shape_study.train | tee "$STUDY_OUT/train.log"
 PRIOR_PILOT="$previous" bash cv/launch.sh -m shape_study.verify | tee "$STUDY_OUT/verify.log"
 bash cv/launch.sh -m shape_study.evaluate | tee "$STUDY_OUT/evaluate.log"
 bash cv/launch.sh -m shape_study.figure /out/summary.json /out/comparison.png
+bash cv/launch.sh -m shape_study.curvature_metric

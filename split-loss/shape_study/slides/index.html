@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,"><title>Can a loss preserve tumor shape? · Brain Tumor Geometry</title>
+<meta name="description" content="A paired, five-fold study of how three surface losses change whole-tumor segmentation in 20 BraTS development cases.">
+<link rel="stylesheet" href="vendor/reveal.css"><link rel="stylesheet" href="style.css">
+</head><body>
+<header>
+<div class="brand"><svg viewBox="0 0 42 39" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 10C14 -3 32 2 38 16S31 39 15 35 0 18 5 10Z"/><path d="M9 13C16 3 28 7 33 17S28 34 17 30 5 20 9 13Z"/><path d="M14 15C18 10 26 12 28 18S24 27 19 25 11 20 14 15Z"/></svg>Brain Tumor Geometry</div>
+<div class="tools"><button id="open" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4H5M8 4H18M2 10H5M8 10H18M2 16H5M8 16H18"/></svg>Outline</button><button id="full" title="Full screen" aria-label="Full screen"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12"/></svg></button></div>
+</header>
+<main class="reveal"><div class="slides">
+<section data-title="Study question" id="question"><div class="layout hero">
+<div class="words"><div class="eyebrow">BraTS 2023 &nbsp; / &nbsp; Adult glioma</div>
+<h1>Can a loss <br>preserve <br><em>tumor shape?</em></h1>
+<p>We compared three ways to teach a 3D U-Net to trace a tumor’s surface on MRI.</p>
+<div class="meta">20 patients <i></i> 5 folds <i></i> 1 mm voxels</div></div>
+<figure class="specimen"><canvas data-mode="cover" tabindex="0" aria-label="Synthetic tumor surface colored by curvature. Drag or use arrow keys to rotate."></canvas>
+<figcaption><span class="rotate">Drag to rotate</span><span>Synthetic surface</span></figcaption></figure>
+</div></section>
+<section data-title="What overlap misses" id="overlap"><div class="layout">
+<div class="words"><div class="eyebrow">Synthetic control</div><h2>Same volume. <br>Different boundary.</h2>
+<p>Reflecting a lobed shape moves its protrusions to the opposite side. Its volume, surface area and global box statistics stay the same.</p>
+<p>The two masks still overlap substantially. A local shape comparison can show <em>where</em> they disagree.</p></div>
+<figure class="mirror"><div id="outlinePlot"></div>
+<figcaption><span><b class="key mint"></b>Reference</span><span><b class="key coral"></b>Reflection</span></figcaption>
+<div class="numeric"><strong>0.8864</strong> 3D Dice after reflection</div></figure>
+</div></section>
+<section data-title="Matched training" id="design"><div class="layout">
+<div class="words"><div class="eyebrow">Experimental design</div><h2>Only the shape term changes.</h2>
+<p>All three methods use the same four MRI channels, whole-tumor labels, 64 mm crops and Dice plus signed boundary distance.</p>
+<p>Each fold starts with 64 shared updates. We calibrate the new term on training data and use the final model at step 512.</p></div>
+<div class="folds"><h3>Each patient is held out once</h3><div id="foldGrid" role="img" aria-label="Five rows of twenty subjects, each with a different group of four held out"></div>
+<div class="legend"><span><b class="block train"></b>16 train</span><span><b class="block hold"></b>4 held out</span></div>
+<p class="aside">The same five folds give 15 trained models and 60 whole-volume predictions. Patients are grouped by fold here.</p></div>
+</div></section>
+<section data-title="Local surface splits" id="splits"><div class="layout">
+<div class="words"><div class="eyebrow">Reference method</div><h2>How does the surface divide?</h2>
+<p>Divide a cube into eight smaller cubes. Compare how the prediction and annotation distribute their surface area inside that region.</p>
+<p>Repeat from 32 mm down to 2 mm. A swap between the smallest cubes in one region can escape this loss.</p>
+<div class="toggle" id="grid" aria-label="Grid spacing"><button data-value="32">32 mm</button><button data-value="16" aria-pressed="true">16 mm</button><button data-value="8">8 mm</button><button data-value="4">4 mm</button><button data-value="2">2 mm</button></div></div>
+<figure class="specimen"><canvas data-mode="grid" tabindex="0" aria-label="Synthetic 3D surface crossed by a cubical grid. Drag or use arrow keys to rotate."></canvas><figcaption><span class="rotate">Drag to rotate</span><span>Grid on a synthetic surface</span></figcaption></figure>
+</div></section>
+<section data-title="Local curvature" id="curvature"><div class="layout">
+<div class="words"><div class="eyebrow">New loss &nbsp; / &nbsp; Curvature</div><h2>Which way does the boundary bend?</h2>
+<p>We smooth both fields at 2 mm and measure signed mean curvature at the annotated surface. A bump and an indentation bend in opposite directions.</p>
+<p>We penalize differences in bending. A misplaced boundary can also change the score, and distant islands receive no direct curvature penalty.</p></div>
+<figure class="specimen"><canvas data-mode="map" tabindex="0" aria-label="Signed mean curvature on an interactive synthetic surface. Drag or use arrow keys to rotate."></canvas>
+<div class="scale"><div></div><figcaption><span>Concave</span><span>Flat</span><span>Convex</span></figcaption></div></figure>
+</div></section>
+<section data-title="Multiscale roughness" id="roughness"><div class="layout">
+<div class="words"><div class="eyebrow">New loss &nbsp; / &nbsp; Roughness</div><h2>Which details disappear with smoothing?</h2>
+<p>We measure the change in surface area at 2 and 4 mm relative to 1 mm. The loss matches those two changes to the annotation separately.</p>
+<p>Small islands and thin extensions can both affect this score. It cannot tell where a detail moved.</p>
+<div class="toggle" id="smooth" aria-label="Gaussian smoothing"><button data-value="1" aria-pressed="true">1 mm</button><button data-value="2">2 mm</button><button data-value="3">4 mm</button></div></div>
+<figure class="specimen"><canvas data-mode="smooth" data-level="1" tabindex="0" aria-label="Synthetic surface at the selected smoothing scale. Drag or use arrow keys to rotate."></canvas>
+<figcaption id="smoothCaption" aria-live="polite"></figcaption></figure>
+</div></section>
+<section data-title="What we measured" id="measures"><div class="layout">
+<div class="words"><div class="eyebrow">Evaluation</div><h2>Does a better shape score mean a better mask?</h2>
+<p>We compared each patient’s three predictions with the same annotation on the full MRI. We kept every predicted component.</p></div>
+<div class="rows">
+<div><h3>Overlap and distance</h3><p>Dice measures overlap. Surface Dice counts boundary agreement within 2 mm. HD95 measures the far end of boundary errors in millimeters.</p></div>
+<div><h3>Local shape</h3><p>At corresponding boundary points we compare the tumor fraction inside 4 and 8 mm balls. None of the three losses trains on this measure.</p></div>
+<div><h3>Roughness</h3><p>This error uses the final binary mask and the same smoothing scales as the roughness loss. It needs an independent check.</p></div>
+</div></div></section>
+<section data-title="Study results" id="results"><div class="layout stacked">
+<div class="eyebrow">Out-of-fold means &nbsp; / &nbsp; 20 patients</div><h2 id="resultTitle"></h2>
+<div id="resultsTable"></div><p class="aside" id="resultNote"></p>
+</div></section>
+<section data-title="Paired differences" id="uncertainty"><div class="layout stacked">
+<div class="eyebrow">Patient-level comparison</div><h2>How certain are the differences?</h2>
+<div class="toggle" id="metric" aria-label="Comparison metric"></div>
+<div id="plot" aria-live="polite"></div>
+<p class="aside">Dots show average gains over local splits. Lines show descriptive 95% intervals from 10,000 paired patient resamples. They leave out uncertainty from retraining.</p>
+</div></section>
+<section data-title="What the averages hide" id="diagnostics"><div class="layout">
+<div class="words"><div class="eyebrow">Secondary checks</div><h2>Large errors can shift the mean.</h2>
+<p>Roughness training reduced detached false-positive volume in 11 of 20 patients. Bigger increases in the other cases pushed the average up.</p>
+<div class="numbers"><div><strong>+31.46 mL</strong><small>Mean paired change</small></div><div><strong>−0.13 mL</strong><small>Median paired change</small></div></div>
+<p class="aside">Roughness minus local splits. Detached regions have no overlap with the annotation.</p></div>
+<div class="rows"><div><h3>What if we keep only the largest component?</h3><p>Mean roughness errors then differed by just 0.04 percentage points between splits and roughness training. This check can discard real lesions.</p></div>
+<div><h3>Did curvature matching help?</h3><p>In an extra check after training, curvature error fell in 12 of 20 patients. The mean change was −0.00040 mm⁻¹, with a 95% interval from −0.00547 to +0.00477. A benefit remains uncertain.</p></div></div>
+</div></section>
+<section data-title="Interpretation and sources" id="conclusion"><div class="layout">
+<div class="words"><div class="eyebrow">Interpretation</div><h2 id="conclusionTitle"></h2>
+<p id="conclusionBody"></p><p id="replayNote" class="aside"></p></div>
+<div class="rows">
+<div><h3>Where the evidence stops</h3><p>These 20 development cases informed earlier experiments. The folds share training patients, and a 64 mm crop can truncate a lesion.</p></div>
+<div><h3>What to test next</h3><p>Repeat the comparison with multiple training seeds and an independent cohort. Track missed lesions alongside detached false positives.</p></div>
+<div><h3>Study materials</h3><p><a id="source" href="" target="_blank" rel="noopener">Methods, code and aggregate results</a><br><a href="https://github.com/andandandand/braintumorgeometry/blob/09c4dea4e4604ae4abefeb5dbd9cc03f3e1b11e4/split-loss/README.md" target="_blank" rel="noopener">Synthetic surface experiment</a></p></div>
+</div></div></section>
+</div></main>
+<footer><span id="counter" aria-live="polite"></span><nav aria-label="Slide navigation" id="rail"></nav><div class="actions"><button id="prev">Previous</button><button id="next">Next</button></div></footer>
+<dialog id="menu"><div class="dialogHead"><h3>Study outline</h3><button id="close" aria-label="Close outline">Close</button></div><div id="items"></div></dialog>
+<script src="vendor/reveal.js"></script><script src="phantom.js"></script><script src="surface.js"></script><script src="results.js"></script><script src="deck.js"></script>
+</body></html>
