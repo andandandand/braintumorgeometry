@@ -8,6 +8,8 @@ The [synthetic study](split-loss/README.md) includes a mirrored pair that the gl
 
 ## Explore the work
 
+- Present [Beyond Dice](meningioma/presentation/README.md), an 11-slide interactive Reveal.js talk about the synthetic meningioma experiment.
+
 - See the [synthetic meningioma experiment](meningioma/README.md) and [DGX Spark results](meningioma/README.md#physicsnemo-on-the-dgx-spark) for pressure-driven growth, diffusion and a 3D neural surrogate.
 - Compare [geometry losses in PhysicsNeMo](meningioma/GEOMETRY.md) and see how a high Dice score can coexist with an overly sharp tumor boundary.
 - See the [native 1 mm BraTS U-Net comparison](split-loss/boundary/README.md) for the Dice and boundary baseline, both geometry additions and the surface roughness evaluation.

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#060a12">
+  <title>Beyond Dice — Brain Tumor Geometry</title>
+  <meta name="description" content="An interactive research talk about synthetic meningioma growth, 3D boundary width and NVIDIA PhysicsNeMo on DGX Spark.">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="vendor/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="vendor/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="vendor/reveal/reveal.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#/intro" aria-label="Brain Tumor Geometry, title slide"><img src="assets/mark.svg" alt="" width="34" height="34">Brain Tumor Geometry</a>
+    <div class="tools">
+      <button id="open" aria-haspopup="dialog" aria-controls="index" title="Slide overview (O)" aria-label="Slide overview">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Overview</span>
+      </button>
+      <button id="full" title="Fullscreen (F)" aria-label="Enter fullscreen"><svg viewBox="0 0 24 24"><path d="M9 3H3v6M15 3h6v6M3 15v6h6M21 15v6h-6"/></svg></button>
+    </div>
+  </header>
+  <main class="reveal" aria-label="Beyond Dice presentation">
+    <div class="slides">
+      <section id="intro" data-name="Beyond Dice">
+        <div class="inner cover">
+          <div class="cover-copy">
+            <div class="tag">Synthetic meningioma study</div>
+            <h1>Beyond <em>Dice</em></h1>
+            <p class="subtitle">Measuring the boundary of a growing brain tumor in 3D</p>
+            <p class="credit">NVIDIA PhysicsNeMo <i></i> DGX Spark</p>
+          </div>
+          <div class="hero"><img src="assets/brain.png" alt="Conceptual illustration of the brain in blue points with a small orange mass at its outer surface."></div>
+        </div>
+        <aside class="notes">A high overlap score can hide a boundary that is too sharp. We tested this with a synthetic meningioma and a neural model that learns from a numerical solver. The cover is an AI-generated illustration. Every measured field in the talk comes from the synthetic experiment.</aside>
+      </section>
+      <section id="model" data-name="The synthetic tumor">
+        <div class="inner split">
+          <div>
+            <div class="tag">The model</div>
+            <h2>Growth starts<br> at the <em>dura</em></h2>
+            <p>The dura is the tough outer membrane around the brain. We placed a smooth half ellipsoid against a flat patch of it.</p>
+            <p>Each voxel holds a tumor fraction from 0 to 1. Change the fraction to see which surface defines the edge.</p>
+          </div>
+          <figure class="model-figure">
+            <canvas id="surface" width="1200" height="780" role="img" aria-label="Initial half ellipsoid below a flat dural plane. Lower tumor fractions form larger surfaces."></canvas>
+            <figcaption class="flexcaption"><span>Tumor fraction</span><div class="options" id="levels" role="group" aria-label="Tumor fraction for 3D surface"><button data-value="0.9">90%</button><button data-value="0.5" aria-pressed="true">50%</button><button data-value="0.1">10%</button></div></figcaption>
+          </figure>
+        </div>
+        <aside class="notes">The local box is 48 by 48 by 24 mm. The three semiaxes are 11, 9 and 7 mm at the 50% surface. The analytical initial condition is a logistic function of ellipsoidal radius. Normal flow vanishes at the dura. This local approximation does not model an entire skull.</aside>
+      </section>
+      <section id="growth" data-name="Growth with and without diffusion">
+        <div class="inner">
+          <div class="tag">The numerical experiment</div>
+          <h2>Diffusion broadens the <em>edge</em></h2>
+          <p>Growth adds tumor volume. Pressure drives outward motion. Diffusion spreads the edge across more voxels.</p>
+          <div class="slice-pair">
+            <figure><figcaption>Growth and advection <b id="advWidth"></b></figcaption><canvas id="adv" width="960" height="380" role="img" aria-label="Center section of the synthetic tumor without diffusion"></canvas></figure>
+            <figure><figcaption>With added diffusion <b id="difWidth"></b></figcaption><canvas id="dif" width="960" height="380" role="img" aria-label="Center section of the synthetic tumor with diffusion"></canvas></figure>
+          </div>
+          <div class="year-row"><div class="options" id="years" role="group" aria-label="Simulation year"><button data-value="0">Initial</button><button data-value="1">Year 1</button><button data-value="2">Year 2</button><button data-value="3" aria-pressed="true">Year 3</button></div><span id="volume" class="muted" aria-live="polite"></span></div>
+        </div>
+        <aside class="notes">Both cases solve ∂c/∂t + ∇·(cv) = D∆c + g(t)c with v = −∇p and −∆p = g(t)c. The growth rate is 0.22 exp(−0.25t) per year. Compare zero diffusion to 0.35 mm² per year on the 0.5 mm grid. The upper face is the dura. The labels measure the distance along the central column between fractions 0.9 and 0.1. At year three the integrated volumes agree to three decimals, even though the widths differ.</aside>
+      </section>
+      <section id="spark" data-name="Training on DGX Spark">
+        <div class="inner">
+          <div class="tag">The forward model</div>
+          <h2>Learning the solver’s <em>next state</em></h2>
+          <p>A 3D Fourier neural operator (FNO) learned to predict the tumor fraction at a chosen year from the starting shape and growth parameters.</p>
+          <div class="pipeline">
+            <figure><canvas id="start" width="760" height="360" role="img" aria-label="Initial tumor section"></canvas><figcaption>Initial field<span>Growth, diffusion and time</span></figcaption></figure>
+            <figure><canvas id="operator" width="760" height="360" role="img" aria-label="Diagram of layered Fourier transforms in the neural operator"></canvas><figcaption>PhysicsNeMo FNO<span>Trained on NVIDIA GB10</span></figcaption></figure>
+            <figure><canvas id="end" width="760" height="360" role="img" aria-label="Predicted fraction at year three"></canvas><figcaption>Predicted 3D field<span>Year 3 with diffusion</span></figcaption></figure>
+          </div>
+          <p class="note">We trained on 144 fields from 24 shapes at 1 mm. We tested on four new shapes at 1 mm and 0.5 mm.</p>
+        </div>
+        <aside class="notes">A numerical finite-volume solver supplied the targets. The network receives the initial fraction, two growth parameters, diffusivity and the prediction horizon. It predicts one field directly, without stepping through all intermediate years. We used PhysicsNeMo 1.3.0, 623,117 parameters and 600 AdamW updates per run. Training used a 1 mm grid. The same models also ran at 0.5 mm without retraining.</aside>
+      </section>
+      <section id="overlap" data-name="Computing 3D Dice">
+        <div class="inner split">
+          <div>
+            <div class="tag">One held-out example</div>
+            <h2>What does<br> <em>0.9626</em> Dice mean?</h2>
+            <p>We labeled every voxel with a tumor fraction of at least 0.5. The model captured all 17,964 solver voxels and included 1,395 extra.</p>
+            <p class="note">Dice divides twice the overlap by the sum of the two mask sizes.</p>
+            <div class="formula" aria-label="Dice equals twice the intersection divided by the combined size of both masks"><span>Dice =</span><span class="fraction"><span>2 × 17,964</span><span>19,359 + 17,964</span></span></div>
+          </div>
+          <figure class="mask-figure">
+            <canvas id="mask" width="1000" height="540" role="img" aria-label="Central slice of the thresholded 3D masks, with an orange rim showing excess predicted voxels"></canvas>
+            <div class="legend"><span>Overlap</span><span>Prediction only</span></div>
+            <figcaption class="note">Central slice of the baseline prediction. Counts use the full 3D volume at year 3 with diffusion, 0.5 mm spacing and seed 2027.</figcaption>
+          </figure>
+        </div>
+        <aside class="notes">The reference comes from the solver. The prediction is the original model trained on mean squared error alone. Dice equals two times the intersection divided by the sum of both mask sizes. We compute one score per 3D field and average those scores equally. The original seed averaged 0.9648 across 24 fields at 1 mm. This example is a single field at 0.5 mm.</aside>
+      </section>
+      <section id="profile" data-name="Measuring boundary width">
+        <div class="inner split profile">
+          <div>
+            <div class="tag">The same example</div>
+            <h2>How sharp is<br> the <em>edge?</em></h2>
+            <p>Dice sees only the 50% cutoff. We measured how far the fraction falls from 90% to 10% along the central line into the brain.</p>
+            <dl class="readouts"><div><dt>Solver</dt><dd id="refWidth"></dd></div><div><dt>FNO</dt><dd id="netWidth"></dd></div></dl>
+          </div>
+          <figure><div class="options" id="profileMode" role="group" aria-label="Profile measurement"><button data-value="mask">Dice cutoff</button><button data-value="width" aria-pressed="true">Boundary width</button></div>
+            <svg id="chart" viewBox="0 0 660 390" role="img" aria-label="Tumor fraction versus depth. The FNO drops more steeply than the solver."></svg>
+            <figcaption class="legend"><span>Numerical solver</span><span>PhysicsNeMo FNO</span></figcaption>
+          </figure>
+        </div>
+        <aside class="notes">Switch between the 50% cutoff and the two crossings that define width. We linearly interpolate each crossing between adjacent voxel centers. In this example, the neural prediction is 0.425 mm too narrow. The solver is itself resolution dependent. Its 0.5 mm result is a numerical reference, not a measured biological thickness.</aside>
+      </section>
+      <section id="losses" data-name="Four geometry losses">
+        <div class="inner">
+          <div class="tag">The training comparison</div>
+          <h2>Four ways to reward <em>geometry</em></h2>
+          <p>We kept the mean squared error (MSE) on voxel fractions and added one extra objective at a time.</p>
+          <div class="loss-grid">
+            <figure><canvas width="500" height="260" id="global" role="img" aria-label="Several scales of boxes measuring a curved surface"></canvas><figcaption>Global<span>Match surface statistics across box sizes.</span></figcaption></figure>
+            <figure><canvas width="500" height="260" id="aligned" role="img" aria-label="Aligned spatial boxes marking the surface"></canvas><figcaption>Aligned<span>Match the share of surface area in each corresponding box.</span></figcaption></figure>
+            <figure><canvas width="500" height="260" id="split" role="img" aria-label="A region divided into finer child boxes"></canvas><figcaption>Local split<span>Match how each region divides its surface area among smaller boxes.</span></figcaption></figure>
+            <figure><canvas width="500" height="260" id="band" role="img" aria-label="The soft transition layer between two curves"></canvas><figcaption>Width control<span>Match the transition volume divided by the surface area.</span></figcaption></figure>
+          </div>
+          <p class="note">Five objectives including MSE alone, each trained with the same three seeds and batch orders.</p>
+        </div>
+        <aside class="notes">Global, aligned and local split reuse the project's three surface losses. Mirroring across the dura gives the cubic input they expect. Box sizes are 24, 12, 6 and 3 mm. The fourth term is a new width-sensitive control based on 4c(1−c). All measurements use the original half volume. We calibrated the four loss weights on training gradients after a shared 64-update warm-up.</aside>
+      </section>
+      <section id="results" data-name="Comparing width errors">
+        <div class="inner results">
+          <div class="tag">Across all held-out shapes</div>
+          <h2>Which loss improved <em>width?</em></h2>
+          <p class="note" id="basis"></p>
+          <div class="filters">
+            <div class="options" id="metric" role="group" aria-label="Width measurement"><button data-value="ray_mae_mm" aria-pressed="true">128 directions</button><button data-value="width_abs_mm">Centerline</button></div>
+            <div class="options" id="spacing" role="group" aria-label="Evaluation grid"><button data-value="1.0">1 mm</button><button data-value="0.5" aria-pressed="true">0.5 mm</button></div>
+          </div>
+          <div id="ranking" role="table" aria-label="Mean absolute width error and 3D Dice"></div>
+          <p id="verdict" aria-live="polite"></p>
+        </div>
+        <aside class="notes">Smaller mean absolute error is better. Each row averages 24 fields for each of three seeds. Along 128 directions from the center of the dural face, we took absolute differences before averaging. A ray can meet the surface obliquely. Toggle the measurement to see the local split loss improve radial error but increase centerline error. A clean repeat reproduced all 15 checkpoints and prediction sets exactly.</aside>
+      </section>
+      <section id="bias" data-name="When the error changes sign">
+        <div class="inner split">
+          <div>
+            <div class="tag">Error by diffusion setting</div>
+            <h2>The bias changes <em>direction</em></h2>
+            <p>At 0.5 mm, the baseline predicted an edge that was too wide without diffusion and too narrow with it.</p>
+            <p>Combining both settings hides some of that error. This is why we compare absolute differences.</p>
+          </div>
+          <figure class="biasplot">
+            <figcaption>Mean radial width bias <span>Prediction minus solver, in mm</span></figcaption>
+            <div id="biasrows"></div>
+            <div class="legend"><span>Without diffusion</span><span>With diffusion</span></div>
+          </figure>
+        </div>
+        <aside class="notes">The baseline radial bias was +0.236 mm without diffusion and −0.399 mm with diffusion. The width control reduced both magnitudes. Within the diffusion group, its centerline mean absolute error barely changed, from 0.487 to 0.486 mm. A pooled win should not be read as a fix for every profile.</aside>
+      </section>
+      <section id="inverse" data-name="From a scan back to growth">
+        <div class="inner split">
+          <div>
+            <div class="tag">Related work · glioma</div>
+            <h2>Can one scan reveal <em>growth rates?</em></h2>
+            <p>Faster growth over less time can produce the same shape. Learn-Morph-Infer estimates a starting location and two combinations of growth parameters from MRI masks.</p>
+            <p class="note">This example uses the paper’s glioma model. Our meningioma experiment tested forward prediction only.</p>
+          </div>
+          <figure class="inverse">
+            <figcaption>Two equivalent histories</figcaption>
+            <div class="options" id="histories" role="group" aria-label="Example parameter history"><button data-value="1" aria-pressed="true">400 days</button><button data-value="2">200 days</button></div>
+            <div id="historyValues" aria-live="polite"></div>
+            <div class="mu"><b>μ₁ = √(D<sub>w</sub>T)</b><strong>6.325 mm</strong></div>
+            <div class="mu"><b>μ₂ = √(ρT)</b><strong>2.000</strong></div>
+            <a href="https://arxiv.org/pdf/2111.04090#page=11" target="_blank" rel="noopener">Ezhov et al. · Learn-Morph-Infer, Fig. 2</a>
+          </figure>
+        </div>
+        <aside class="notes">The inverse network uses binary T1Gd and FLAIR segmentations in atlas coordinates. D sub w is white-matter diffusivity, rho is proliferation and T is time to detection. Halving T while doubling both rates leaves both products invariant in the reaction–diffusion model. The ratio μ₁/μ₂ describes a characteristic length scale, distinct from the 90–10% width used here. Both parameter histories are illustrative.</aside>
+      </section>
+      <section id="takeaway" data-name="Conclusions and sources">
+        <div class="inner split ending">
+          <div>
+            <div class="tag">Takeaway</div>
+            <h2>Measure the edge<br> <em>alongside</em> overlap.</h2>
+            <p>At 0.5 mm, the global loss cut radial width error by 5.2%. The width control cut it by 6.8%. Mean Dice stayed near 0.98.</p>
+            <p>These are four synthetic shapes. The results describe agreement with a solver and have no established clinical meaning.</p>
+          </div>
+          <nav class="sources" aria-label="Research sources">
+            <h3>Explore the work</h3>
+            <a href="https://github.com/andandandand/braintumorgeometry/blob/f9f39f8bf4bc0fbf5d01eee744aa441555336aa1/meningioma/README.md" target="_blank" rel="noopener">Growth equations and solver <small>Methods</small></a>
+            <a href="https://github.com/andandandand/braintumorgeometry/blob/f9f39f8bf4bc0fbf5d01eee744aa441555336aa1/meningioma/GEOMETRY.md" target="_blank" rel="noopener">DGX Spark study <small>Report</small></a>
+            <a href="assets/fields.csv" download>All 720 field scores <small>CSV</small></a>
+            <a href="https://arxiv.org/abs/2111.04090" target="_blank" rel="noopener">Learn-Morph-Infer <small>Paper</small></a>
+            <a href="https://doi.org/10.1016/j.cmpb.2020.105829" target="_blank" rel="noopener">Collin et al. on meningioma growth <small>Paper</small></a>
+          </nav>
+        </div>
+        <aside class="notes">Global was best among the three existing geometry losses for radial width. The new width control did slightly better. Both made smaller gains at the centerline. Future work could test whether geometry supervision helps inverse estimation on held-out simulations with known parameters. The sources include our full report, the original modeling paper, and the per-field Dice counts.</aside>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="counter"><span id="number">01</span> <span class="slash">/</span> <span id="total">11</span></div>
+    <div id="rail" aria-label="Slide navigation"></div>
+    <div class="navigation">
+      <button id="prev" title="Previous slide" aria-label="Previous slide" disabled><svg viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></svg></button>
+      <button id="next" title="Next slide" aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></svg></button>
+    </div>
+    <span id="announce" class="sr" aria-live="polite"></span>
+  </footer>
+  <dialog id="index" aria-labelledby="dialog-title">
+    <div class="dialog-top"><h2 id="dialog-title">Slide overview</h2><button id="close" aria-label="Close overview"><svg viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></svg></button></div>
+    <div id="contents"></div>
+    <div class="keys">← → &nbsp; Navigate &nbsp; · &nbsp; O &nbsp; Overview &nbsp; · &nbsp; F &nbsp; Fullscreen &nbsp; · &nbsp; S &nbsp; Speaker notes</div>
+  </dialog>
+  <script src="vendor/reveal/reveal.js"></script>
+  <script src="vendor/reveal/notes.js"></script>
+  <script src="assets/slices.js"></script>
+  <script src="assets/results.js"></script>
+  <script src="deck.js"></script>
+</body>
+</html>
