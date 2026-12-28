@@ -101,7 +101,7 @@ def calibrate(net, stream, seed):
     return weights, dict(zip(ARMS,map(float,med)))
 
 
-def fit(net,opt,stream,seed,arm,weight,first,last):
+def fit(net,opt,stream,seed,arm,weight,first,last,loss_fn=objective):
     net.train()
     history = []
     torch.cuda.synchronize()
@@ -113,7 +113,7 @@ def fit(net,opt,stream,seed,arm,weight,first,last):
         with torch.autocast("cuda",dtype=torch.bfloat16):
             z = net(x).float()
         lam = weight * min(1.,max(0.,(step-WARM)/RAMP))
-        loss, geom = objective(z,y,d,arm,lam)
+        loss, geom = loss_fn(z,y,d,arm,lam)
         loss.backward()
         grad = torch.nn.utils.clip_grad_norm_(net.parameters(),5.)
         opt.step()
@@ -134,10 +134,13 @@ def predict(net, image):
 
 
 def save_json(path, data):
-    path.write_text(json.dumps(data,indent=2,allow_nan=False))
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(data,indent=2,allow_nan=False))
+    tmp.replace(path)
 
 
-def main():
+def main(*, arms=ARMS, calibrator=calibrate, loss_fn=objective, extra_sources=()):
+    """Run a three-arm comparison, sharing the Dice + boundary warm-up."""
     torch.backends.cudnn.benchmark=False
     torch.backends.cudnn.deterministic=True
     if (ROOT/"config.json").exists():
@@ -145,8 +148,8 @@ def main():
     print("Validating and caching native development volumes",flush=True)
     cases, manifest = read_cases()
     files = [Path(p) for p in ("split_loss.py","boundary/train.py","cv/train.py","cv/data.py",
-                               "cv/model.py","cv/geometry.py","miccai/data.py")]
-    save_json(ROOT/"config.json",dict(arms=ARMS,folds=folds(),steps=STEPS,warm=WARM,
+                               "cv/model.py","cv/geometry.py","miccai/data.py",*extra_sources)]
+    save_json(ROOT/"config.json",dict(arms=arms,folds=folds(),steps=STEPS,warm=WARM,
               ramp=RAMP,calibration_batches=CAL,gradient_ratio=.1,spacing_mm=1,patch=64,
               levels=LEVELS,threshold=.5,seed_start=17,manifest_hash=manifest,
               gpu=torch.cuda.get_device_name(),pytorch=str(torch.__version__),cuda=torch.version.cuda,
@@ -159,9 +162,9 @@ def main():
         common, warm_s = fit(net,opt,stream,seed,"base",0.,1,WARM)
         shared=ROOT/f"warm_{fold}.pt"
         checkpoint(shared,net,opt,WARM)
-        weights,med=calibrate(net,stream,seed)
+        weights,med=calibrator(net,stream,seed)
         print(f"Fold {fold} calibrated weights {weights}", flush=True)
-        for arm in ARMS:
+        for arm in arms:
             out=ROOT/f"f{fold}_{arm}"
             out.mkdir()
             net,opt=new_model(seed)
@@ -170,7 +173,7 @@ def main():
             opt.load_state_dict(s["optimizer"])
             del s
             torch.cuda.reset_peak_memory_stats()
-            trace, elapsed=fit(net,opt,stream,seed,arm,weights[arm],WARM+1,STEPS)
+            trace, elapsed=fit(net,opt,stream,seed,arm,weights[arm],WARM+1,STEPS,loss_fn)
             peak=torch.cuda.max_memory_allocated()/2**20
             checkpoint(out/"final.pt",net,opt,STEPS)
             np.save(out/"history.npy",np.vstack((common,trace)))
