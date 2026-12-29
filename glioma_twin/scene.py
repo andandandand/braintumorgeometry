@@ -2,6 +2,7 @@
 
 Run with --input run.npz --out bundle/scene.usdc. Keep scene_assets/ beside
 the file. The scene and its textures inherit the input data's restrictions.
+An optional randomized trajectory adds a third, shuffled-automaton control.
 """
 import argparse
 import os
@@ -16,7 +17,7 @@ from skimage.measure import marching_cubes
 
 WIDTH, HEIGHT = 1920, 1080
 LEVEL = 0.20
-MODELS = ("Fisher", "Hybrid")
+CENTERS = {2: (490, 1430), 3: (320, 960, 1600)}
 MINT, GOLD, LILAC = (78, 223, 201), (255, 190, 85), (196, 159, 255)
 WHITE, MUTED = (233, 244, 249), (151, 181, 202)
 
@@ -111,6 +112,8 @@ def _texture(t1, field, baseline, label):
 
 def _plate(days, index, volumes, px_per_mm):
     day = days[index]
+    centers = CENTERS[len(volumes)]
+    control = len(volumes) == 3
     # Keep headings and scale in one camera-aligned plane outside the anatomy.
     img = Image.new("RGB", (WIDTH, HEIGHT), "#091421")
     draw = ImageDraw.Draw(img)
@@ -123,23 +126,29 @@ def _plate(days, index, volumes, px_per_mm):
     draw.rectangle((0, 0, WIDTH, 116), fill="#102337")
     draw.rectangle((56, 35, 63, 81), fill=MINT)
     text(84, 57, "Glioma growth", 44, bold=True)
-    text(505, 60, "Synthetic T1   /   BraTS annotation   /   Simulated growth", 25, MUTED)
+    text(505, 60, "Synthetic T1   /   BraTS annotation   /   One simulation per model", 25, MUTED)
     text(1858, 57, f"Day {day:02d}", 43, MINT, True, "rm")
-    draw.line((960, 155, 960, 879), fill=rule, width=2)
-    for center, title, vol in zip((490, 1430), ("Fisher–Kolmogorov", "FK + cellular automaton"), volumes):
-        text(center-398, 174, title, 32, bold=True)
-        text(center+398, 174, f"{vol:.1f} mL", 30, MINT, True, "rm")
-        draw.line((center-398, 214, center+398, 214), fill=rule, width=2)
-        text(center-405, 551, "L", 22, MUTED, True, "mm")
-        text(center+405, 551, "R", 22, MUTED, True, "mm")
+    for left, right in zip(centers, centers[1:]):
+        x = (left+right)//2
+        draw.line((x, 155, x, 879), fill=rule, width=2)
+    titles = (("Fisher–Kolmogorov", "FK + local CA", "FK + shuffled CA") if control
+              else ("Fisher–Kolmogorov", "FK + cellular automaton"))
+    half, font_size = (272, 29) if control else (398, 32)
+    for center, title, vol in zip(centers, titles, volumes):
+        text(center-half, 174, title, font_size, bold=True)
+        text(center+half, 174, f"{vol:.1f} mL", 29, MINT, True, "rm")
+        draw.line((center-half, 214, center+half, 214), fill=rule, width=2)
+        text(center-half-7, 551, "L", 22, MUTED, True, "mm")
+        text(center+half+7, 551, "R", 22, MUTED, True, "mm")
     draw.line((60, 905, 1860, 905), fill=rule, width=2)
     for x, label, color in [(84, "Density ≥ 0.20", MINT), (432, "Day 0 contour", GOLD),
                             (773, "BraTS label", LILAC)]:
         draw.rounded_rectangle((x, 943, x+29, 951), 4, color)
         text(x+45, 947, label, 23)
-    delta = volumes[1] - volumes[0]
+    delta = volumes[1] - volumes[2 if control else 0]
     label = f"{delta:+.2f}" if abs(delta) >= .005 else "0.00"
-    text(1100, 947, f"Hybrid − FK    {label} mL", 23, MINT, True)
+    comparison = "Local − shuffled" if control else "Hybrid − FK"
+    text(1060, 947, f"{comparison}    {label} mL", 23, MINT, True)
     span = 20 if px_per_mm < 9 else 5
     start = 1817 - span*px_per_mm
     draw.line((start, 948, 1817, 948), fill=WHITE, width=3)
@@ -176,11 +185,13 @@ def export_scene(source, out):
         days = days.astype(int).tolist()
         mm = float(data["spacing"].item())
         mask, brain, initial, labels = (data[key] for key in ("mask", "brain", "c0", "labels"))
-        fields = (data["fk"], data["hybrid"])
+        fields = {"Fisher": data["fk"], "Hybrid": data["hybrid"]}
+        if "randomized" in data:
+            fields["Randomized"] = data["randomized"]
     if not np.isfinite(mm) or mm <= 0 or mask.ndim != 3 or not mask.any():
         raise ValueError("Expected a non-empty 3D mask and positive isotropic spacing")
     if any(x.shape != mask.shape for x in (brain, initial, labels)) or any(
-            x.shape != (len(days), *mask.shape) for x in fields):
+            x.shape != (len(days), *mask.shape) for x in fields.values()):
         raise ValueError("All arrays must share the same 3D grid and time axis")
     # Use one plane for both models and every day, picked only from the baseline.
     z = int(np.argmax(initial.sum((1, 2))))
@@ -193,7 +204,9 @@ def export_scene(source, out):
         raise ValueError("No tissue at baseline tumor slice")
     bounds = ndi.find_objects(cortex.astype("u1"))[0]
     _, y, x = bounds
-    size = min(742/(x.stop-x.start), 623/(y.stop-y.start)) / mm
+    centers = dict(zip(fields, CENTERS[len(fields)]))
+    available_width = 502 if len(fields) == 3 else 742
+    size = min(available_width/(x.stop-x.start), 623/(y.stop-y.start)) / mm
     cx, cy = ((x.start+x.stop-w)*mm/2, (y.start+y.stop-h)*mm/2)
     out = Path(out).resolve()
     assets = out.parent / (out.stem + "_assets")
@@ -228,7 +241,7 @@ def export_scene(source, out):
     tumor_mat = _material(stage, "Front", (.055, .66, .52), emission=(.008, .085, .065))
     def panel(root, model):
         group = UsdGeom.Xform.Define(stage, f"{root}/{model}")
-        offset = -470 if model == "Fisher" else 470
+        offset = centers[model] - WIDTH/2
         group.AddTranslateOp().Set((offset/size-cx, 12/size-cy*np.cos(np.deg2rad(22)), 0))
         group.AddRotateXOp().Set(-22)
         return str(group.GetPath())
@@ -240,7 +253,7 @@ def export_scene(source, out):
     # Cap the inferior half just behind the textured slab.
     solid = ndi.gaussian_filter(cortex.astype("f"), .8)
     solid[z:] = 0
-    for model in MODELS:
+    for model in fields:
         base = panel("/World/Anatomy", model)
         _surface(stage, base+"/Cortex", solid, .5, origin, mm, cortex_mat)
     plane, quads, uv = _slice(ndi.binary_fill_holes(cortex[z]), mm)
@@ -248,11 +261,11 @@ def export_scene(source, out):
     backdrop = np.column_stack((backdrop, np.full(4, -500)))
     for i, d in enumerate(days):
         root = _snapshot(stage, i, days)
-        volumes = [np.count_nonzero(a[i] >= LEVEL)*mm**3/1000 for a in fields]
+        volumes = [np.count_nonzero(a[i] >= LEVEL)*mm**3/1000 for a in fields.values()]
         mat = painted(f"Caption{d}", _plate(days, i, volumes, size))
         _mesh(stage, root+"/Legend", backdrop, [[0, 1, 2, 3]], mat,
               [[0, 0], [1, 0], [1, 1], [0, 1]])
-        for model, series in zip(MODELS, fields):
+        for model, series in fields.items():
             group = panel(root, model)
             field = series[i]
             mat = painted(f"{model}{d}", _texture(brain[z], field[z], initial[z], labels[z] > 0))

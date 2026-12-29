@@ -15,6 +15,7 @@ import torch.nn.functional as F
 
 DAYS = (0, 7, 14, 28, 56)
 CUTOFF = 0.2
+SENSITIVITY = (.1, .2, .3, .5)
 
 
 def _pairs(a):
@@ -83,7 +84,7 @@ class _Patches:
 
 @torch.inference_mode()
 def simulate(c0, diffusion, mask, spacing, *, device="cpu", days=DAYS,
-             rho=0.025, contrast=0.5, patch_mm=4., seed=42, ensemble=3):
+             rho=0.025, contrast=0.5, patch_mm=4., seed=42, ensemble=3, shuffle_seed=None):
     """Return NumPy trajectories and ensemble summaries. The first draw is retained."""
     spacing = float(spacing)
     if not np.isfinite([spacing, rho, contrast, patch_mm]).all() or spacing <= 0 or rho < 0:
@@ -112,8 +113,13 @@ def simulate(c0, diffusion, mask, spacing, *, device="cpu", days=DAYS,
     steps = max(1, math.ceil(6 * dmax / (0.95 * spacing**2)))
     scale = 1 / (steps * spacing**2)
     patches = _Patches(tissue, width)
+    shuffled_volumes, records, region_rates, state_counts = [], [], [], []
+    cutoff_counts = []
+    first_shuffled = None
 
     def trajectory(draw_seed):
+        nonlocal first_shuffled
+        control = None
         c = start
         snapshots = [c]
         if draw_seed is None:
@@ -123,15 +129,43 @@ def simulate(c0, diffusion, mask, spacing, *, device="cpu", days=DAYS,
             rng = torch.Generator(device=device).manual_seed(draw_seed)
             migrating = (torch.rand(patches.active.shape, device=device,
                                     generator=rng) < 0.5) & patches.active
+            if shuffle_seed is not None:
+                if __package__:
+                    from .shuffle import ShuffledArm
+                else:
+                    from shuffle import ShuffledArm
+                control = ShuffledArm(patches, shuffle_seed + draw_seed - seed,
+                                      tissue, start, CUTOFF)
+                shuffled = start
+                paired = [shuffled]
         for day in range(1, int(days[-1]) + 1):
             if draw_seed is not None:
                 migrating = patches.switch(c, migrating, rng)
                 bias = (2 * patches.expand(migrating) - 1) * contrast
                 faces = _faces(d * (1 + bias), scale)
                 decay = torch.exp((-rho / steps) * (1 - bias))
+                if control is not None:
+                    matched, moved_bias = control.step(migrating, bias, d, rho, contrast, scale)
+                    moved_decay = torch.exp((-rho / steps) * (1 - moved_bias))
+                    shuffled = _advance(shuffled, _faces(matched, scale), moved_decay, steps)
+                    if day in days:
+                        paired.append(shuffled)
             c = _advance(c, faces, decay, steps)
             if day in days:
                 snapshots.append(c)
+        if control is not None:
+            trial = torch.stack(paired)
+            if not (trial.amin() >= 0 and trial.amax() <= 1):
+                raise ArithmeticError("Invalid shuffled trajectory")
+            if first_shuffled is None:
+                first_shuffled = trial
+            shuffled_volumes.append((trial >= CUTOFF).sum((1, 2, 3)))
+            records.append(torch.stack(control.rates))
+            state_counts.append(torch.stack(control.counts))
+            region_rates.append(torch.stack(control.region_rates))
+            cutoff_counts.append(torch.stack([
+                torch.stack([(a >= t).sum() for t in SENSITIVITY])
+                for a in (fk[-1], c, shuffled)]))
         return torch.stack(snapshots)
 
     fk = trajectory(None)
@@ -155,6 +189,14 @@ def simulate(c0, diffusion, mask, spacing, *, device="cpu", days=DAYS,
             raise ArithmeticError("Nonfinite or out-of-bounds density statistics")
     output["days"] = np.asarray(days, dtype=np.int32)
     output["ensemble_volumes_ml"] = torch.stack(volumes).cpu().numpy() * (spacing**3 / 1000)
+    if shuffle_seed is not None:
+        output.update(randomized=first_shuffled.cpu().numpy(),
+                      cutoffs=np.array(SENSITIVITY),
+                      last_day_volume_ml=torch.stack(cutoff_counts).cpu().numpy() * (spacing**3 / 1000),
+                      randomized_volumes_ml=torch.stack(shuffled_volumes).cpu().numpy() * (spacing**3 / 1000),
+                      daily_rates=torch.stack(records).cpu().numpy(),
+                      daily_counts=torch.stack(state_counts).cpu().numpy(),
+                      baseline_region_rates=torch.stack(region_rates).cpu().numpy())
     return output
 
 
@@ -175,6 +217,12 @@ def metrics(fields, mask, spacing):
             mae=float(np.abs(fk - ca)[mask].mean(dtype=np.float64)),
             ensemble_volume_mean_ml=float(volumes.mean()),
             ensemble_volume_std_ml=float(volumes.std())))
+        if "randomized" in fields:
+            shuffled = fields["randomized_volumes_ml"][:, i]
+            frames[-1].update(randomized_volume_ml=float(shuffled[0]),
+                              randomized_mean_ml=float(shuffled.mean()),
+                              randomized_std_ml=float(shuffled.std()),
+                              paired_difference_mean_ml=float((volumes-shuffled).mean()))
     return frames
 
 
@@ -188,6 +236,7 @@ def main(argv=None):
     parser.add_argument("--rho", type=float, default=0.025)
     parser.add_argument("--contrast", type=float, default=0.5)
     parser.add_argument("--patch-mm", type=float, default=4.)
+    parser.add_argument("--shuffle-seed", type=int, help="Add one fixed spatial shuffle per draw")
     args = parser.parse_args(argv)
     if args.out.suffix != ".npz" or args.input.resolve() == args.out.resolve():
         parser.error("--out must be a separate .npz file")

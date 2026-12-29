@@ -5,18 +5,22 @@ import subprocess
 import sys
 
 import numpy as np
+from PIL import Image
 from pxr import Usd, UsdGeom, UsdRender, UsdShade
 
 
-def _fixture(directory, days=(0, 7, 14, 28, 56)):
+def _fixture(directory, days=(0, 7, 14, 28, 56), *, randomized=False):
     z, y, x = np.indices((19, 27, 35))
     mask = ((z-9)/8)**2 + ((y-13)/12)**2 + ((x-17)/16)**2 < 1
     r = np.sqrt((z-10)**2 + (y-16)**2 + (x-23)**2)
     c0 = (r < 3.5).astype("f")
     fk = np.array([r < 3.5 + i/2 for i in range(len(days))], dtype="f") * mask
+    optional = {}
+    if randomized:
+        optional["randomized"] = np.array([r < 3.5 - i/4 for i in range(len(days))], dtype="f")
     path = directory / "synthetic.npz"
     np.savez(path, mask=mask, brain=mask*.8, labels=c0.astype("u1"), c0=c0,
-             spacing=1.5, days=days, fk=fk, hybrid=np.repeat(c0[None], len(days), axis=0))
+             spacing=1.5, days=days, fk=fk, hybrid=np.repeat(c0[None], len(days), axis=0), **optional)
     return path
 
 
@@ -63,6 +67,42 @@ def test_portable_scene_preserves_physical_orientation_and_held_snapshots(tmp_pa
     assert np.isclose((p[:, 0].min()+p[:, 0].max())/2, 9.0)
     assert np.ptp(surface(56, "Fisher")[:, 0]) > np.ptp(p[:, 0])
     np.testing.assert_array_equal(surface(56, "Hybrid"), p)
+    assert not stage.GetPrimAtPath("/World/Snapshots/Day56/Randomized")
+
+
+def test_three_models_share_scale_orientation_and_distinct_trajectories(tmp_path):
+    from glioma_twin.scene import export_scene
+
+    source = _fixture(tmp_path, randomized=True)
+    target = tmp_path / "compare.usdc"
+    export_scene(source, target)
+    stage = Usd.Stage.Open(str(target))
+    cam = UsdGeom.Camera.Get(stage, "/World/Camera")
+    width = UsdRender.Product.Get(stage, "/Render/Camera").GetResolutionAttr().Get()[0]
+    px_per_mm = 10*width/cam.GetHorizontalApertureAttr().Get()
+    panels = ("Fisher", "Hybrid", "Randomized")
+    initial, final = [], []
+    for model, x_center in zip(panels, (320, 960, 1600)):
+        base = UsdGeom.Xform.Get(stage, f"/World/Anatomy/{model}")
+        assert base
+        at = np.array(base.GetLocalTransformation())
+        assert np.isclose(width/2 + at[3, 0]*px_per_mm, x_center)
+        # Rigidly align every section with the corresponding anatomy.
+        np.testing.assert_allclose(at[:3, :3].T @ at[:3, :3], np.eye(3), atol=1e-6)
+        for day, measured in [(0, initial), (56, final)]:
+            path = f"/World/Snapshots/Day{day}/{model}"
+            np.testing.assert_allclose(UsdGeom.Xform.Get(stage, path).GetLocalTransformation(), at)
+            slab = np.array(UsdGeom.Mesh.Get(stage, path+"/Slice").GetPointsAttr().Get())
+            assert np.ptp(slab[:, 0]) * px_per_mm < 530  # Leave room for orientation letters.
+            tumor = np.array(UsdGeom.Mesh.Get(stage, path+"/Tumor").GetPointsAttr().Get())
+            measured.append(np.ptp(tumor[:, 0]))
+    assert initial[0] == initial[1] == initial[2]
+    assert final[0] > final[1] > final[2]  # Expanded, held fixed and shrunk.
+    # This small phantom produces a 5 mm bar. Inspect both end ticks in the
+    # actual caption image, independently of the stage's camera dimensions.
+    with Image.open(tmp_path / "compare_assets" / "Caption56.png") as img:
+        ticks = np.all(np.asarray(img)[942:955, 1740:] > 210, axis=(0, 2))
+    assert abs(np.ptp(np.flatnonzero(ticks))-2 - 5*px_per_mm) <= 1
 
 
 def test_rejects_ambiguous_time_axis(tmp_path):

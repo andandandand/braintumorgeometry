@@ -2,13 +2,13 @@
 
 [Project card](https://github.com/users/andandandand/projects/20/views/1?pane=issue&itemId=360749711) · [Scientific rationale](../docs/glioma-digital-twin.md) · [Run script](run_spark.sh)
 
-This experiment asks how a local switch between migration and proliferation changes a simulated glioma. It places one **real BraTS 2023 training annotation** in a **generated T1 brain**, solves two 3D models on the same grid and renders a paired axial cutaway with [Omniverse RTX](https://github.com/NVIDIA-Omniverse/ovrtx). The brain and lesion come from different sources. The resulting composite has no patient-specific timeline or clinical interpretation.
+This experiment asks how a local switch between migration and proliferation changes a simulated glioma. It places one **real BraTS 2023 training annotation** in a **generated T1 brain**, solves the models on the same 3D grid and renders aligned axial cutaways with [Omniverse RTX](https://github.com/NVIDIA-Omniverse/ovrtx). The brain and lesion come from different sources. The resulting composite has no patient-specific timeline or clinical interpretation.
 
 ## What the camera shows
 
 Select `/World/Camera` in an OpenUSD viewer with a 16∶9 viewport. Inspect time codes **0, 7, 14, 28 and 56**. The scene holds each snapshot until the next sample. The simulation uses days, with seven USD time codes per second. The optional silent video holds each of the five observations for two seconds to make it easy to compare them.
 
-The left panel shows Fisher–Kolmogorov (FK). The right shows FK with one stochastic cellular automaton (CA) realization, seed 42. The camera, axial cut, orientation and scale are fixed. The lilac outline marks the whole source annotation, gold marks the day-zero model contour and turquoise marks the current model region at density ≥ 0.20. The raised surface shows only the anterior part above the slice so the contours remain visible. Each volume and the signed hybrid-minus-FK difference use **all** voxels in 3D. A cutoff is a display rule. It has no calibrated MRI interpretation.
+The first panel shows Fisher–Kolmogorov (FK). The second shows FK with a local cellular automaton (CA), seed 42. The optional third shows the same CA state histories assigned to other patches. The camera, axial cut, orientation and scale are fixed. The lilac outline marks the whole source annotation, gold marks the day-zero model contour and turquoise marks the current model region at density ≥ 0.20. The raised surface shows only the anterior part above the slice so the contours remain visible. Volumes count all qualifying voxels in 3D. The caption reports local minus FK for two arms and local minus shuffled for three. A cutoff is a display rule with no calibrated MRI interpretation.
 
 ## Reproduce on a Spark
 
@@ -37,6 +37,30 @@ For another run on the same trusted machine, set `TWIN_RUNTIME` to the absolute 
 | `omniverse/scene.usdc` and `omniverse/scene_assets/` | Portable stage and its relative textures. Copy the entire directory together. |
 | `frames/day-*.png`, `comparison.mp4` | 1920 × 1080 RTX captures and the optional ten-second preview |
 
+## Three-model comparison
+
+The [shuffled control](https://github.com/users/andandandand/projects/20/views/1?pane=issue&itemId=360812224) asks how much the result changes when the same state histories occur elsewhere. After a successful two-model run, use its private output and the existing runtime. This step requires FFmpeg with libx264. It does not need the BraTS archive, source images or generator weights.
+
+```bash
+export REFERENCE_RUN=/absolute/private/path/to/the/two-model-run
+export TWIN_RUNTIME="$REFERENCE_RUN"  # Or the original installation used by that run
+bash glioma_twin/run_control.sh
+```
+
+[The runner](run_control.sh) creates a separate private job. It mounts only the prepared case as input to the offline CUDA solve. [The checker](check_control.py) compares the new inputs, deterministic FK trajectory, first local CA trajectory and eight local volume curves with the saved pair, requiring exact equality. All three simulations start from the same density. The checker also verifies bounds, exterior zeros, counts, matched rates, retained volumes and paired differences.
+
+### What the shuffle preserves
+
+- Each local draw (seeds 42–49) receives a distinct spatial permutation (seeds 1042–1049). [The shuffle](shuffle.py) moves 4 mm patch histories only between patches with the same number of tissue voxels. One permutation lasts all 56 days. The local CA continues to evolve against its own field. The control replays those states at their new locations and evolves a separate PDE.
+- This preserves the number of migrating patches, the number of migrating tissue voxels, the full temporal histories and the tissue-wide mean proliferation rate each day. The anatomical diffusivity map stays in place. Its association with migration can change, so the control multiplies all its diffusion coefficients each day by the ratio of local to shuffled tissue sums of D. The solver checks the corrected stability bound and the actual coefficient means before advancing.
+- Matching applies to the two CA scenarios, over the whole modeled brain. FK retains its original coefficients. Matching whole-brain averages does not ensure the same rates within the lesion, the same density-weighted rates or the same diffusion flux. The permutation disrupts both spatial coordination and the connection between a patch's state and the local tumor density. The experiment cannot separate those effects.
+
+### How to read the private results
+
+The [plot](plot_control.py) uses the mean of the eight individually thresholded volumes per stochastic arm. The Omniverse video and axial density map use only the first pair. For each of the five dates, `checks.json` includes the displayed volumes, density integrals, all three pairwise Dice scores, mean absolute density differences, symmetric differences in mL, and paired volume summaries. The final-day sensitivity table covers cutoffs 0.10, 0.20, 0.30 and 0.50 across all draws. The signed difference always uses local minus shuffled when comparing CA scenarios. Standard deviations use the population convention.
+
+In `comparison.npz`, `daily_rates` stores local and shuffled mean D, local and shuffled mean proliferation and the diffusion correction, in that order. `baseline_region_rates` repeats the four means inside the fixed day-zero density ≥ 0.20 region. `daily_counts` holds the corresponding two migrating patch counts, two migrating voxel counts and number of patches whose state differs. The first axes index paired draw and simulation day, starting at day 1. `last_day_volume_ml` indexes draw, model (FK, local, shuffled) and cutoff. The report can independently recompute the displayed trajectories' metrics. The other seven draws retain summary arrays, so inspecting their full fields requires replay.
+
 ## Model choices and controls
 
 1. [Preparation](prepare.py) resamples the generated intensity volume to a 1 mm RAS grid. The seeded search takes the first fitting, connected 12–55 mL training annotation with all three labels. It checks the source digest, reorients axes and uses a whole-voxel translation with exact containment. No lesion scaling, clipping or MRI intensity transplantation occurs. Placement follows the approximate relative site and does not establish anatomical correspondence. This selects for moderate, contiguous lesions.
@@ -46,7 +70,7 @@ For another run on the same trusted machine, set `TWIN_RUNTIME` to the absolute 
 
 The Spark run was replayed from generation with the same seeds. The saved comparison arrays matched byte for byte. Setting `--contrast 0 --ensemble 1` on [growth.py](growth.py) also reproduced the baseline exactly on CUDA at every saved time. [The independent checker](verify.py) verifies the inputs, day-zero equality, field bounds, exterior zeros, volume, integral, Dice and mean absolute error. It recomputes ensemble volume statistics from the saved curves. It cannot reconstruct discarded voxel trajectories.
 
-**A larger simulated region cannot establish better prediction.** The switching rule can change average rates as well as local shape. A stronger control would preserve the daily mix of states while randomizing their locations. A predictive comparison would also need unseen, dated follow-up images. The eight seeds quantify only variability from this automaton on one composite. The paired Dice compares two simulations. No clinical ground truth was used.
+**A larger simulated region cannot establish better prediction.** A predictive comparison would need unseen, dated follow-up images. The eight seeds quantify only simulation variability on one composite. The paired Dice compares simulations. No follow-up ground truth was used.
 
 ## Test without BraTS or a GPU
 
