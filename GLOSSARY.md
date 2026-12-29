@@ -1,0 +1,64 @@
+# Glioma growth and imaging
+
+These terms distinguish what an image shows, what a model assumes and what a simulation predicts. The [design record](docs/glioma-simulator-decisions.md) explains the choices behind the model.
+
+## Anatomy and observations
+
+**Source annotation** — A set of regions delineated on an MRI examination. Each label describes an imaging appearance and may cover a mixture of biological states.
+
+**Host anatomy** — The brain in which a lesion is placed for an experiment. A generated host and a **source annotation** can have different origins.
+
+**Placement** — One lesion located in one **host anatomy** by a specified spatial transformation. Placements can share a lesion or a host.
+
+**Baseline region** — The whole **source annotation** after placement, fixed at day zero for measuring spread beyond its boundary.
+_Avoid_ — Day-zero density contour, evolving tumor mask
+
+**Observation model** — A mapping from a **biological state** to an expected imaging appearance or segmentation. Its uncertainty affects how a simulation can be compared with an acquired image.
+
+## Biological state
+
+**Biological state** — The spatial distributions of cell populations, tissue damage, fluid and microenvironmental conditions at a simulated time.
+
+**Proliferating tumor** — Viable cells in a growth-favoring phenotype. Enhancement on MRI is a distinct observation.
+
+**Infiltrating tumor** — Viable cells in a migration-favoring phenotype. Such cells may be present inside or outside the **baseline region**.
+
+**Necrotic occupancy** — The fraction of tissue capacity occupied by dead tumor material. Death is irreversible even when dead material subsequently clears.
+
+**Edema** — Excess tissue fluid that can coexist with viable tumor or necrotic material. A fluid-sensitive MRI abnormality can have other contributors.
+
+**Oxygen availability** — Local oxygen accessible to cells after supply, transport and consumption.
+
+**Vascular abundance** — A measure of the local amount of vasculature. Effective blood supply and fluid leakage are distinct properties.
+_Avoid_ — Perfusion, permeability
+
+**Viable burden** — The spatial integral of the combined **proliferating tumor** and **infiltrating tumor** densities. With fractional occupancy and physical voxel volumes, its unit is equivalent occupied volume.
+
+**External viable burden** — **Viable burden** outside the fixed **baseline region**. It can change through migration, division or death.
+_Avoid_ — Migration rate, outward flux
+
+**Outward cellular flux** — The positive outward component of viable cell movement across the boundary of the **baseline region**, measured per unit time and area. Its integral counts outward crossings, including repeat crossings.
+
+**Net outward transport** — Cumulative outward crossings minus inward crossings over the same time interval. This signed quantity enters the balance of **external viable burden** along with division and death.
+
+## Experiments and displays
+
+**Paired draw** — Simulations for one **placement** with shared initial conditions and specified common random inputs. The pairing permits within-draw contrasts between model arms.
+
+**Local automaton** — A collection of local states whose transitions depend on nearby states, the microenvironment and chance. A state biases a biological process rather than representing an individual cell.
+
+**Global control** — A shuffled counterpart of the **local automaton** with selected rate means matched across all modeled tissue.
+
+**Regional control** — A shuffled counterpart with selected rate means matched separately within fixed groups of baseline voxels. A group can contain disconnected locations.
+_Avoid_ — Anatomical atlas region
+
+**Pre-feedback matching** — Matching the rates supplied by the **local automaton** before each simulation's biological feedback modifies them.
+
+**Post-feedback matching** — Matching selected effective rates after feedback in each simulation. This intervention can suppress differences that feedback would otherwise produce.
+
+**Analysis cutoff** — A numerical rule for including voxels in a reported region. It is independent of the settings used to display the region.
+
+**Transfer function** — A mapping from field values to display color and opacity. Changing it leaves the underlying measurements unchanged.
+
+**Ensemble exceedance frequency** — The fraction of specified draws in which a field reaches an **analysis cutoff** at a location and time. Its interpretation depends on which sources of variation were sampled.
+_Avoid_ — Patient risk, calibrated tumor probability

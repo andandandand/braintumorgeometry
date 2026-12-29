@@ -1,0 +1,162 @@
+# Glioma simulator design record
+
+**Accepted on 29 December 2026.** The project owner confirmed Q1–Q38 in four interview rounds. This is a research design. Acceptance does not imply implementation, biological calibration or clinical validation. [Round 5](glioma-viewer-round-5.md) contains open proposals.
+
+[Glossary](../GLOSSARY.md) · [Existing simulator](../glioma_twin/README.md) · [Research assessment](glioma-digital-twin.md) · [Documentation card](https://github.com/users/andandandand/projects/20/views/1?pane=issue&itemId=361465797)
+
+## What we are trying to learn
+
+Does local cellular organization change the accumulation of viable tumor beyond the original lesion when the control has matched kinetic rates? Compare the local and regionally matched models within each paired draw. Use the same physical coordinates, initial conditions, observation schedule and measurement definitions. Treat prediction of later patient MRI as a separate validation question.
+
+**Existing evidence.** The [ten-case workflow](../glioma_twin/README.md#ten-case-comparison) evolves one density per arm. It retains the first paired trajectories at days 0, 7, 14, 28 and 56, plus ensemble summaries. The [separate crossed-anatomy study](https://github.com/andandandand/braintumorgeometry/blob/b390a67975ef568793d2fc6581d54b84c6d21e30/glioma_twin/README.md#crossed-anatomy-experiment) used the original model family. Its placement method provides a precedent for the rigid comparison. Both studies use static source labels. A changing density contour cannot establish evolving edema, necrosis, oxygen or vascularization.
+
+## Decision tree
+
+| Branch | Accepted foundation | Consequence |
+|---|---|---|
+| Biology | Q1–2, Q6–9, Q15–19 | Six interacting fields on fixed anatomy first. Mechanics follows later. |
+| Experiment | Q10–11, Q20–22, Q29–31, Q34 | Preserve both model families. Pair the controls and account for shared lesions and hosts. |
+| Evidence | Q5, Q27–28, Q32–33 | Establish parameter recovery and biological plausibility before evaluating independent forecasts. |
+| Visualization | Q3–4, Q12–14, Q23–26, Q35–38 | Use one numerical reference for two viewers. Keep display settings independent of measurements. |
+
+Decision codes retain the original interview numbering. Equations below distinguish endpoint definitions from candidate biological laws. Rate constants, priors, validation tolerances and solver schedules still require specifications.
+
+## Round 1 — Purpose and scope
+
+| Decision | Accepted choice | Rationale and implications |
+|---|---|---|
+| Q1 · C | Evolve interacting biological fields. | Keep day-zero BraTS regions available as a reference. Q6 expands the initial five-field proposal to six. |
+| Q2 · C | Fix the host initially, then introduce biomechanical deformation. | Isolate growth, transport and switching before adding displacement and mass effect. |
+| Q3 · Both | Provide Omniverse and browser volume rendering. | Share the same registered simulation. Both environments need interactive opacity, rotation, clipping and time navigation. |
+| Q4 · C | Support exploration, comparison and spatial difference modes. | Inspect one brain, compare four models in synchronized views, or examine a signed difference. Allow camera, time, clipping and appearance to be linked. |
+| Q5 · B | Build a reproducible mechanistic research simulator. | Require conservation checks and sensitivity analysis. Patient-specific prediction requires separate evidence from later scans. |
+
+## Round 2 — Biological mechanisms and visualization
+
+**Q6 · B — Six fields.** Each field has a separate channel. The generated T1 and the original annotation are additional reference layers. The colors are starting presets and remain editable.
+
+| Symbol | Field | Initial display convention | Model role |
+|---|---|---|---|
+| P | Proliferating tumor | Red | Growth and phenotype transitions |
+| I | Infiltrating tumor | Orange | Migration and phenotype transitions |
+| N | Necrotic occupancy | Purple | Cell death and subsequent material clearance |
+| E | Edema | Yellow | Fluid accumulation, transport and reabsorption |
+| O | Oxygen availability | Blue gradient | Supply, diffusion and consumption |
+| V | Vascular abundance | Pink | Angiogenesis and vascular degradation |
+
+| Decision | Accepted choice | Rationale and implications |
+|---|---|---|
+| Q7 · C | Combine oxygen, density, neighboring states and randomness in switching. | Allow independent ablations. The migration and proliferation phenotypes can interconvert. Cell death is irreversible. |
+| Q8 · B | Model edema with a source, diffusion and clearance. | Edema can spread or recede independently of the visible tumor. Pressure-mediated transport belongs to the mechanics extension. |
+| Q9 · C | Couple a cellular automaton (CA) to population partial differential equations (PDEs). | The CA modulates local transitions. The PDEs advance densities. Count division, transport, phenotype exchange and death once each. |
+| Q10 · B | Retain the original family and add a multicompartment family. | Preserve the comparison with the single-density baseline and distinguish a change of biology from a change of control. |
+| Q11 · C | Cross ten distinct glioma geometries with ten generated brains. | Measure sensitivity to host anatomy and lesion geometry separately. The same lesion or host appears in many placements. |
+| Q12 · C | Provide ray-cast volume rendering, optional isosurfaces and synchronized axial, sagittal and coronal slices. | Use the slices to verify internal relationships when volumes overlap or occlude each other. |
+| Q13 · C | Provide independent transfer functions, histograms, nonlinear opacity curves and presets. | Offer simple controls first. Presets cover anatomical context, GrowCut, tumor core, invasion, edema, hypoxia and model differences. |
+| Q14 · A | Retain daily observations from day 0 to 56 inclusive for selected visualization runs. | Provide 57 states, forward and reverse playback, speed control, scrubbing and synchronized time. Store daily summaries for the remaining draws. |
+
+### Two model families
+
+| Arm | Existing single-density model | Planned six-field counterpart |
+|---|---|---|
+| M1 | Fisher–Kolmogorov | Deterministic coupled PDEs |
+| M2 | Local CA plus PDE | Local phenotype decisions coupled to the six fields |
+| M3 | Shuffled histories, globally matched | Shuffled control with matching across modeled tissue |
+| M4 | Shuffled histories, regionally matched | Shuffled control with matching within baseline groups |
+
+The original controls use the same permutation within a pair. The original eight groups cross four bands of initial density with two bands of baseline diffusivity. These groups can be disconnected. Define the six-field matching variables, regions, tolerances and failure rules explicitly before using the new controls.
+
+## Round 3 — Initialization, controls and computation
+
+| Decision | Accepted choice | Rationale and implications |
+|---|---|---|
+| Q15 · C | Sample probabilistic initial conditions around a deterministic reference. | Treat enhancing, necrotic and peritumoral labels as evidence about overlapping fields. Vary initialization separately from CA randomness. |
+| Q16 · B | Permit coexistence with a tissue occupancy constraint. | Use nonnegative fractions with P + I + N ≤ 1 and residual capacity H = 1 − P − I − N. Give E, O and V their own scales and units. |
+| Q17 · B | Solve a quasi-steady oxygen reaction–diffusion equation. | Recompute supply and consumption as biology changes. Check the approximation against a transient solution on smaller domains. |
+| Q18 · B | Use one vascular abundance field with distinct perfusion and permeability functions. | More vessels need not deliver more oxygen. Model oxygen delivery and leakage into edema separately. |
+| Q19 · A + B | Use passive edema in the reference experiment and enable edema-dependent migration separately. | Measure the added feedback without confusing it with the effect of spatial CA organization. |
+| Q20 · D | Compare matching before and after biological feedback in separate experiments. | Pre-feedback matching is primary. Post-feedback matching is a sensitivity test where feasible. Report residual mismatch and infeasible matches. |
+| Q21 · C | Combine integrated burdens, threshold sensitivity and geometric measurements. | Report viable, proliferating, infiltrating, necrotic, total tumor occupancy and edema integrals with units. Only fractional occupancy integrals are equivalent volumes. |
+| Q22 · D | Run rigid transplantation first and deformable registration separately. | Preserve shape in the primary experiment. Record displacement, containment, position, distortion and failed placements. Deformation changes morphology. |
+| Q23 · B | Verify a numerical reference before training neural surrogates. | Extend CUDA PyTorch finite volumes. Evaluate Warp kernels and CUDA Graphs where profiling warrants them. Reserve PhysicsNeMo for inverse studies and validated acceleration. |
+| Q24 · C | Maintain a multiresolution archive and reproducible replay. | Preserve selected full-precision trajectories, daily summaries, seeds, initialization, versions and checkpoints. Quantize display derivatives separately and check their errors. |
+| Q25 · Hybrid | Start with browser-side rendering and retain a high-fidelity Omniverse path. | The browser can explore precomputed fields independently of a running Spark. Remote streaming requires a later access and deployment decision. |
+| Q26 · C | Develop the renderer and biological solver in parallel, then integrate them in stages. | Early viewing can use existing arrays while each new mechanism is verified. |
+
+### Candidate mechanism and numerical checks
+
+The accepted mechanisms constrain the equations without fixing their coefficients. One candidate edema equation is
+
+$$
+\partial_t E=\nabla\cdot(D_E\nabla E)+S_E(P,I,O,V)-\lambda_E E.
+$$
+
+A candidate oxygen balance is
+
+$$
+0=\nabla\cdot(D_O\nabla O)+s_V F(V,P,I,N)(O_b-O)
+- (q_P P+q_I I)\frac{O}{K_O+O}.
+$$
+
+Here F represents effective perfusion. A separate leakage function contributes to the edema source. Changing oxygen can affect phenotype switching and death. Test whether a suspected hypoxia effect survives disabling each feedback path.
+
+For example, transferring a fraction from P to I changes neither P + I nor total occupancy. Death transfers occupancy into N. Clearance can then release capacity. Test these balances with transport disabled, then check no-flux conservation, positivity, spatial and temporal refinement, and a manufactured solution. Evaluate splitting, implicit treatment of stiff terms and adaptive substeps against these checks.
+
+### Delivery milestones
+
+| Milestone | Expected evidence |
+|---|---|
+| 1 · Viewer | Interactive rendering of existing 3D density fields with clearly static BraTS overlays. |
+| 2 · Solver | Six-field reference with verified balances, bounds and numerical convergence. |
+| 3 · Integration | One lesion, one host and four multicompartment arms with 57 daily states for selected draws. |
+| 4 · Replication | Ten lesions on one host with sensitivity and uncertainty analyses. |
+| 5 · Crossed study | Ten lesions across ten hosts with placement audits and crossed inference. |
+
+Milestones refer to the new platform. A single-density study at the same scale does not fulfill a six-field milestone. With one fixed initialization and parameter set per placement, eight paired CA draws and a deterministic M1, one full crossing costs 100 × (1 + 3 × 8) = 2,500 trajectories for one family and configuration. Recompute M1 whenever its inputs change. Extra feedback controls, initialization draws and registration methods increase the count.
+
+## Round 4 — Calibration, evidence and user experience
+
+| Decision | Accepted choice | Rationale and implications |
+|---|---|---|
+| Q27 · D | Use literature-informed distributions and selective inverse calibration. | Record units, provenance, range, distribution and status for each parameter. Distinguish measured, inferred, assumed and experimentally varied values. |
+| Q28 · D | Screen sensitivity, test recovery and then calibrate identifiable quantities. | Use Morris screening, targeted Sobol analysis, noisy synthetic recovery under different observation rules and selective Bayesian inference. Influence alone does not establish identifiability. |
+| Q29 · C | Separate uncertainty sources before studying selected interactions. | Distinguish initialization, parameters, CA draws, anatomy, observation mapping, numerical error and model structure. Assess numerical convergence separately. |
+| Q30 · H1 | Test the effect of spatial organization on invasion under kinetic matching. | H2 tests geometry beyond size. H3 tests the host effect. H4 concerns longitudinal prediction and H5 inverse recovery with geometry. Keep H4 and H5 as separate research questions. |
+| Q31 · B | Measure change in external viable burden from day 0 to day 56. | Compare M2 minus M4 within each pair. Track total viable burden, front displacement, cumulative outward flux and the earlier cutoff reversal separately. |
+| Q32 · B | Complete numerical checks, synthetic parameter recovery and biological plausibility studies, then prepare independent longitudinal validation. | Separate calibration scans from forecast targets, compare with simpler baselines and handle treated trajectories in a separate study. |
+| Q33 · D | Start with an interpretable MRI observation model and evaluate generative methods later. | Keep observed MRI, inferred initial fields, simulated fields and synthetic image appearances visually distinct. |
+| Q34 · C | Prespecify a small geometry panel and retain other descriptors for exploration. | Use surface-to-volume ratio, sphericity, multiscale surface complexity, curvature dispersion and registered front displacement. |
+| Q35 · C | Provide a dedicated private viewer integrated with the presentation. | Support reproducible links and embedded views that recover the intended case, anatomy, model, time and visualization settings within authorized access. |
+| Q36 · C | Provide composite and isolated volumes, anatomy context, clipping planes, local cutaways, projections, surfaces, differences and a 3D probe. | The probe links physical position with field values, model differences and time courses. The GrowCut preset uses translucent anatomy around independently colored layers. |
+| Q37 · C | Show individual trajectories, ensemble distributions, voxelwise uncertainty and time curves. | Report the number and source of draws. Label exceedance frequencies as simulation summaries. A mean field may resemble no individual realization. |
+| Q38 · D | Progress from precomputed playback to queued Spark solves and then validated surrogate inference. | Show the origin of each result. Changing an appearance control must never start a biological solve. |
+
+### Fixed endpoint and interpretation
+
+Let Ω be the modeled tissue and Ω₀ the original whole-tumor annotation in its placed coordinates. Hold Ω₀ fixed across the four paired arms. With fractional occupancy and physical voxel volume in mL,
+
+$$
+B_{\mathrm{out}}(t)=\int_{\Omega\setminus\Omega_0}(P+I)\,dV,
+\qquad \Delta B_{\mathrm{out}}=B_{\mathrm{out}}(56)-B_{\mathrm{out}}(0).
+$$
+
+The primary paired contrast is $\Delta B_{\mathrm{out}}^{M2}-\Delta B_{\mathrm{out}}^{M4}$ under pre-feedback matching. Positive values mean greater external accumulation under local organization. Initial infiltration can extend beyond Ω₀, which is why the baseline term matters. Record cumulative outward crossings separately from signed net transport. For a closed host with a fixed annotation boundary, the change in external viable burden equals outward transport minus inward transport plus external proliferation minus external death. Phenotype switches cancel in this balance.
+
+For the secondary reversal analysis, count day-56 volume with P + I at or above each cutoff. Check that the normalization is comparable to the prior single-density experiment. Compute M2 minus M4 within each draw and average within each placement before rounding. The original pattern requires a strictly negative mean at 0.20 and a strictly positive mean at 0.30. Report ties, opposite reversals and unchanged ordering separately. Analyze shared lesion and host effects explicitly. The placements are dependent, and repeated draws are simulation replicates.
+
+For a cutoff τ, report the fraction of specified draws with P + I ≥ τ at a voxel and time. Show the denominator and what was resampled. Eight CA realizations with a fixed initialization describe only CA variability. The old archives do not retain all draws as voxel fields.
+
+### Validation and geometry safeguards
+
+1. **Numerical verification.** Test the equations and integration rules before interpreting biological mechanisms.
+2. **Synthetic recovery.** Hide known parameters and perturb noise and the mapping to apparent MRI boundaries. The [inverse experiment](../glioma_inverse/README.md#sensitivity-to-mask-definitions) illustrates how cutoffs can affect recovery.
+3. **Biological plausibility.** Check simulated morphologies against relevant annotations and compare aggregate behavior with published ranges. Explore lacunarity, topology and directional invasion. Compare volume-matched spheres, ellipsoids, lobulated, multifocal and cavitated lesions with BraTS geometries. Vary smoothing, cutoff and resolution. [Synthetic counterexamples](../split-loss/README.md) motivate keeping spatially aligned measures.
+4. **Independent forecasting.** With frozen population parameters, a second dated scan can test a forecast from the first. If the second scan calibrates the individual model, reserve a third. Compare against persistence, radial extrapolation and deterministic PDEs. Keep later scans out of preprocessing and estimation. The [validation plan](glioma-digital-twin.md#what-would-count-as-a-successful-twin) distinguishes untreated and treatment-associated trajectories.
+
+### Architectural decisions
+
+- [Keep biology, imaging and appearance separate](adr/0001-separate-biology-from-imaging.md)
+- [Separate the two feedback controls](adr/0002-separate-feedback-controls.md)
+- [Share one numerical reference across viewers](adr/0003-share-a-numerical-reference.md)
+
+Keep all source data, derived case volumes, measurements, images, access credentials and private viewer links out of public commits. This document contains design choices and references to public methods only.
