@@ -1,24 +1,24 @@
 # Round 6 — What should drive the six-field simulation?
 
-**Open for review, 29 December 2026.** Q50–Q64 are proposals. No option in this round has been approved or run. The [decision record](glioma-simulator-decisions.md) covers Q1–Q49. The [viewer specification](glioma-viewer-round-5.md) and [glossary](../GLOSSARY.md) define the first milestone and its terminology.
+**Accepted on 29 December 2026.** The project owner selected the options marked **Accepted** for Q50–Q64. The [decision record](glioma-simulator-decisions.md) covers Q1–Q64. [Round 7](glioma-benchmarks-round-7.md) remains open. This design still requires implementation and experimental verification. The [viewer specification](glioma-viewer-round-5.md) and [glossary](../GLOSSARY.md) define the first milestone and its terminology.
 
 The primary experiment asks whether local organization changes the accumulation of viable tumor outside the fixed day-zero annotation. Its paired endpoint is the day-56 change in external viable burden in M2 minus the corresponding change in M4. A single density cannot distinguish death from migration. The new model should make each contribution auditable.
 
-| Accepted foundation | Questions now open | Consequence |
+| Accepted foundation | Accepted choices | Consequence |
 |---|---|---|
 | Six fields and fixed anatomy, Q6–9 and Q15–19 | Q50–53, Q56–57 | Determine how an evolving image can arise from conserved transfers, movement, growth and loss. |
 | Two model families and matched controls, Q10, Q20 and Q30–31 | Q54–55 | Define what a difference between two arms can establish. |
 | Parameter uncertainty and independent verification, Q27–29, Q32 and Q49 | Q58–60 | Specify the evidence needed before private integration. |
 | Selective replay and local rendering, Q24–26 and Q39–48 | Q61–64 | Bound computation, storage and display costs while protecting the volume data. |
 
-The equations below form one candidate if the recommended options are selected. Alternatives within a question are mutually exclusive for the reference run. An alternative may later be tested as a sensitivity analysis.
+The selected options define the reference design. Equations give its working mathematical form. Biological calibration, numerical convergence and predictive validation are pending. Other options remain available for sensitivity studies.
 
 ## What evolves inside a voxel?
 
 ### Q50 — How should the initial lesion map to six fields?
 
 - **A** · Use label-specific priors with a joint occupancy constraint, without anchoring to the existing density. Solve oxygen from the resulting initial fields.
-- **B · Recommended** · Anchor the reference viable burden to the legacy starting density. Split it into two phenotypes and sample spatially coherent alternatives around that reference.
+- **B · Accepted** · Anchor the reference viable burden to the legacy starting density. Split it into two phenotypes and sample spatially coherent alternatives around that reference.
 - **C** · Infer a pre-scan growth history before initializing the first experiment.
 
 The [existing initialization](../glioma_twin/prepare.py) uses a smoothed scalar prior and a small tail beyond the annotation. For a comparable reference, let $C_0=c_0$, $I_0=rC_0$, $P_0=(1-r)C_0$ and $N_0=n(1-C_0)$, where $r,n$ lie in $[0,1]$. Use the necrotic annotation to inform $n$ and the peritumoral abnormality to inform both $r$ and the initial fluid excess. Initialize vascular abundance around a host reference and solve the oxygen equation. A low viable prior in a necrotic area does not imply a known necrotic fraction.
@@ -28,7 +28,7 @@ Use the same initialization across the four arms in a paired draw. In sensitivit
 ### Q51 — How strictly should growth and movement be separated?
 
 - **A** · Permit both viable populations to divide and move at distinct rates from the start.
-- **B · Recommended** · Let P divide and I move in the first reference. Test residual proliferation of I and movement of P separately.
+- **B · Accepted** · Let P divide and I move in the first reference. Test residual proliferation of I and movement of P separately.
 - **C** · Let all viable cells move at the same rate and distinguish the populations only by division and switching.
 
 The strict split is a falsifiable simplification motivated by a [go-or-grow cellular automaton study](https://academic.oup.com/imammb/article-abstract/29/1/49/753882). Here $P,I,N$ are occupancy fractions, $C=P+I$ and $H=1-C-N$ is remaining capacity. With $a$ and $b$ denoting the P-to-I and I-to-P transition rates, a candidate balance is
@@ -46,16 +46,16 @@ Use a saturating growth response $g$ and immobile necrotic material. Exchange te
 ### Q52 — What does the automaton change directly?
 
 - **A** · Change the division and diffusion coefficients as in the original scalar experiment.
-- **B · Recommended** · Bias only the two phenotype transition rates. Keep the intrinsic division and motility laws common across arms.
+- **B · Accepted** · Bias only the two phenotype transition rates. Keep the intrinsic division and motility laws common across arms.
 - **C** · Change both transition rates and phenotype-specific division and diffusion.
 
-In the candidate model write $a=a_0 m_a(s) f_a(O,C)$ and $b=b_0 m_b(s) f_b(O,C)$. The local patch state $s$ favors one direction and disfavors the other. The positive multipliers equal one in deterministic M1. M2 uses the local state. M3 and M4 replay its permuted histories. The PDE alone transfers occupancy. Verify that setting the multipliers to one recovers M1 with all other stochasticity disabled.
+In the reference model write $a=a_0 m_a(s) f_a(O,C)$ and $b=b_0 m_b(s) f_b(O,C)$. The local patch state $s$ favors one direction and disfavors the other. The positive multipliers equal one in deterministic M1. M2 uses the local state. M3 and M4 replay its permuted histories. The PDE alone transfers occupancy. Verify that setting the multipliers to one recovers M1 with all other stochasticity disabled.
 
-This changes the interpretation of matching. In the recommended version the controls match the two imposed transition coefficients before the response functions act. Effective population movement and division can differ through the changing P and I fractions. Keep the original diffusion-and-proliferation comparison identifiable as a separate experiment.
+This changes the interpretation of matching. In the six-field family the controls match the two imposed transition coefficients before the response functions act. Effective population movement and division can differ through the changing P and I fractions. Keep the original diffusion-and-proliferation comparison identifiable as a separate experiment.
 
 ### Q53 — At what spatial and temporal scale should local decisions occur?
 
-- **A · Recommended** · Retain 4 mm patches, six face neighbors and one synchronous update per day. Test 2 and 8 mm patches and a half-day update separately.
+- **A · Accepted** · Retain 4 mm patches, six face neighbors and one synchronous update per day. Test 2 and 8 mm patches and a half-day update separately.
 - **B** · Use one state per simulation voxel and update at every numerical step.
 - **C** · Start with asynchronous events in continuous time.
 
@@ -69,7 +69,7 @@ As in the [original solver](../glioma_twin/growth.py), the state can exist in an
 
 - **A** · Use fixed baseline groups and weight imposed rates by the current viable-cell distribution in each arm.
 - **B** · Use physical voxel-volume weights and redefine the regional groups as the lesion grows.
-- **C · Recommended** · Match each externally imposed coefficient over fixed baseline tissue groups using physical voxel volumes. Audit the realized rates and cellular exposure separately.
+- **C · Accepted** · Match each externally imposed coefficient over fixed baseline tissue groups using physical voxel volumes. Audit the realized rates and cellular exposure separately.
 
 The three alternatives specify both the group rule and the weighting rule. For C, keep the [original eight groups](../glioma_twin/regional.py) for continuity, crossing baseline viable density bands split at 0.02, 0.20 and 0.50 with baseline diffusivity split at 0.075 mm²/day. Freeze the groups across arms within an initialization. M3 matches over all tissue. M4 matches in each nonempty group. Both use the same fixed permutation of patch histories within a pair. Preserve the tissue volume of each permuted patch and record the actual permutation, since seeds alone need not give the same layout on different hosts.
 
@@ -80,7 +80,7 @@ For each imposed rate and update, scale the raw shuffled mean to the local targe
 ### Q55 — What evidence would support a claim about neighboring cells?
 
 - **A** · Limit conclusions to local versus shuffled histories and leave neighbor effects unresolved.
-- **B · Recommended** · Add a paired sensitivity experiment with the neighbor term disabled while retaining the other local cues.
+- **B · Accepted** · Add a paired sensitivity experiment with the neighbor term disabled while retaining the other local cues.
 - **C** · Require a full factorial analysis of neighborhood, density and oxygen effects before the first comparison.
 
 Shuffling disrupts both spatial coordination and alignment with local oxygen and density. A difference between M2 and M4 alone cannot isolate neighbor interaction. For the sensitivity test, generate new local histories without the neighbor term, rerun the corresponding matched control and compare the two M2-minus-M4 contrasts using common random inputs. Record changes in overall switching frequency. This measures sensitivity to the neighbor term and its downstream effects. It is an additional experiment, outside the four primary arms.
@@ -90,7 +90,7 @@ Shuffling disrupts both spatial coordination and alignment with local oxygen and
 ### Q56 — How should oxygen, vascular abundance and edema interact?
 
 - **A** · Prescribe vascular changes from a time schedule independently of the tumor.
-- **B · Recommended** · Let hypoxic viable tissue promote a bounded vascular response. Separate oxygen delivery from fluid leakage and preserve a healthy reference state.
+- **B · Accepted** · Let hypoxic viable tissue promote a bounded vascular response. Separate oxygen delivery from fluid leakage and preserve a healthy reference state.
 - **C** · Resolve individual vessel segments and perfusion networks before the first run.
 
 [Swanson and colleagues](https://pmc.ncbi.nlm.nih.gov/articles/PMC3398690/) modeled interactions among glioma populations, vascular growth and necrosis. [A separate edema model](https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2013.00066/full) describes fluid leakage, spread and reabsorption. Our reduced equations are hypotheses. Neither paper validates these particular fields or coefficients.
@@ -113,7 +113,7 @@ These are tumor-associated changes relative to a healthy reference. Baseline hos
 
 ### Q57 — How should necrosis develop and clear?
 
-- **A · Recommended** · Use a smooth oxygen-dependent death rate and first-order clearance of necrotic occupancy. Test zero clearance as a limit.
+- **A · Accepted** · Use a smooth oxygen-dependent death rate and first-order clearance of necrotic occupancy. Test zero clearance as a limit.
 - **B** · Require a cumulative deprivation history before death, adding an internal memory variable.
 - **C** · Convert all viable occupancy below a hard oxygen threshold at an update.
 
@@ -124,7 +124,7 @@ For example, use $d_X(O)=d_{X,\max}/[1+(O/K_d)^p]$ for $X$ equal to P or I. This
 ### Q58 — How should parameter uncertainty enter the pilot?
 
 - **A** · Use one nominal parameter vector and vary one coefficient at a time.
-- **B · Recommended** · Build a unit-checked parameter register. Use a small set of bounded distributions for supported quantities and named stress scenarios for weakly constrained assumptions.
+- **B · Accepted** · Build a unit-checked parameter register. Use a small set of bounded distributions for supported quantities and named stress scenarios for weakly constrained assumptions.
 - **C** · Assign all unknowns broad independent priors and fit them jointly to the initial annotation.
 
 Each entry needs its symbol, mechanism, units, reference value, admissible interval, provenance, uncertainty type and correlations. Express time in days and distance in mm. Keep a versioned conversion from source units. Positive kinetic scales can use truncated log-normal distributions when evidence supports a multiplicative range. Use beta distributions for uncertain fractions on a bounded interval and a joint distribution for fractions that share capacity. Treat a zero-rate mechanism as an explicit scenario when appropriate. Keep uncertain model structures separate from parameter draws.
@@ -134,7 +134,7 @@ The [historical solver](../glioma_twin/README.md#model-choices-and-controls) use
 ### Q59 — Which discretization should protect limited tissue capacity?
 
 - **A** · Diffuse each viable population independently, then redistribute excess occupancy locally.
-- **B · Recommended** · Exchange material conservatively across cell faces, limiting movement by available space. Use bounded reaction updates and solve oxygen to a residual tolerance.
+- **B · Accepted** · Exchange material conservatively across cell faces, limiting movement by available space. Use bounded reaction updates and solve oxygen to a residual tolerance.
 - **C** · Begin with a monolithic implicit solve for all fields with inequality constraints.
 
 For cell centers $i,j$ separated by $h$, a candidate outward face flux for a mobile fraction $X$ is
@@ -152,12 +152,12 @@ Subdivide the update so simultaneous outgoing transfers cannot exceed the availa
 ### Q60 — How much numerical error is acceptable?
 
 - **A** · Accept any calculation with plausible images, bounded values and stable volume ordering.
-- **B · Recommended** · Set separate synthetic thresholds for balances, bounds, matching, oxygen and endpoint convergence. Flag unresolved signs before interpreting comparisons.
+- **B · Accepted** · Set separate synthetic thresholds for balances, bounds, matching, oxygen and endpoint convergence. Flag unresolved signs before interpreting comparisons.
 - **C** · Require bitwise identity across hardware, precisions, time steps and spatial grids.
 
-The following are proposed engineering targets for a synthetic pilot. They are subject to review before accessing private outcomes. They have no clinical interpretation.
+The following engineering targets are accepted for a synthetic pilot. Record any revisions before examining private outcomes. They have no clinical interpretation and have not yet been measured.
 
-| Test | Proposed evidence |
+| Test | Required evidence |
 |---|---|
 | Balance | For a closed synthetic domain, compare the change in total occupancy with integrated division minus clearance. Normalize absolute residual by the larger of initial occupancy, total absolute source and sink integrals, and one voxel of capacity. Require at most $10^{-8}$ in a short float64 reference test and $10^{-5}$ for the float32 replay with float64 reductions. |
 | External burden | Independently recompute the change outside the fixed annotation. Require agreement with net outward transport plus exterior division minus exterior death using the same precision targets and the corresponding exterior scale including transport. Test equilibrium and reversal of flow across the boundary. |
@@ -172,7 +172,7 @@ Use converged synthetic solutions and fixed physical patch histories to assess P
 ### Q61 — How large should the first Spark run and archive be?
 
 - **A** · Save all six full-precision fields every day for every realization.
-- **B · Recommended** · Profile one synthetic placement across four arms for 57 states. After verification, retain one private four-arm example in full and stream daily summaries for the other draws.
+- **B · Accepted** · Profile one synthetic placement across four arms for 57 states. After verification, retain one private four-arm example in full and stream daily summaries for the other draws.
 - **C** · Save only summary metrics and regenerate all visualization trajectories on demand.
 
 On an illustrative 240 × 240 × 155 grid, the uncompressed float32 field payload is $240\times240\times155\times6\times57\times4$ bytes per trajectory. The actual grid, auxiliary arrays, compression and checkpoint frequency will change the storage requirement.
@@ -194,7 +194,7 @@ The [original crossed study](https://github.com/andandandand/braintumorgeometry/
 ### Q62 — How should a private presentation reopen a view?
 
 - **A** · Provide instructions for restoring the camera and layers manually.
-- **B · Recommended** · Save a small local view recipe. The researcher opens the matching local data bundle and restores the recipe after the viewer verifies the data version.
+- **B · Accepted** · Save a small local view recipe. The researcher opens the matching local data bundle and restores the recipe after the viewer verifies the data version.
 - **C** · Export a separate self-contained private copy of the data for each saved view.
 
 Keep the presentation link generic. The local recipe can retain a bundle fingerprint, opaque selection keys, arm order, time, draw, camera, cut planes, opacity curves and probe. Keep identifiers, coordinates, paths, credentials, arrays and fingerprints out of public links and network requests. Treat recipes containing spatial information as private. If the bundle does not match, refuse restoration and show the discrepancy. Confirm the application makes no outgoing requests with a bundle loaded.
@@ -205,7 +205,7 @@ If verification fails, permit labeled index-space inspection only. Disable physi
 
 ### Q63 — What detail may the viewer sacrifice under memory pressure?
 
-- **A · Recommended** · Keep quantitative values at source precision. Use tested 16-bit continuous display textures, lossless categorical labels and a coarse preview during motion when needed.
+- **A · Accepted** · Keep quantitative values at source precision. Use tested 16-bit continuous display textures, lossless categorical labels and a coarse preview during motion when needed.
 - **B** · Retain full-precision display textures at all times and reduce the number of simultaneous channels.
 - **C** · Require full-resolution textures for every channel and disable paired mode on devices that exceed the budget.
 
@@ -214,11 +214,11 @@ On the example grid two arms, two dates and six 16-bit channels consume about 40
 ### Q64 — What if native interactive volumes fail on the Spark?
 
 - **A** · Hold both viewers until native volume interaction works on that machine.
-- **B · Recommended** · Report the native test separately. Release a verified browser milestone independently and retain Omniverse as an open requirement. Test a compatible authorized renderer with the same phantom if needed.
+- **B · Accepted** · Report the native test separately. Release a verified browser milestone independently and retain Omniverse as an open requirement. Test a compatible authorized renderer with the same phantom if needed.
 - **C** · Require successful native rendering on another authorized machine before releasing the browser milestone.
 
 Require editable opacity, camera rotation, a cut through nested structures and correct saved times in the native test. Record the runtime, device, stage, transfer function and outcome. A rendered movie or animated mesh does not meet the accepted volume requirement. No transfer of private data to another machine is implied by a synthetic compatibility test.
 
-## What depends on the answers?
+## What follows from this round?
 
-The chosen transition and transport laws determine which coefficients need priors, the stability bounds and the exact matched-rate audit. The proposed error thresholds need synthetic reference problems with declared tolerances before any private comparison. The measured Spark cost and display errors will determine checkpoint intervals, chunk sizes and safe concurrency. Keep these operational choices open until the underlying design and evidence are available.
+[Round 7](glioma-benchmarks-round-7.md) separates synthetic benchmark inputs from biological evidence, specifies how to test the switching and matching rules and proposes a first implementation sequence. Actual Spark timings, storage measurements and display tests will determine checkpoint intervals, chunk sizes and safe concurrency.

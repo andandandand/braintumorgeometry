@@ -8,7 +8,7 @@ The [synthetic study](split-loss/README.md) includes a mirrored pair that the gl
 
 ## Explore the work
 
-- Review the [49 glioma simulator decisions](docs/glioma-simulator-decisions.md), [shared terminology](GLOSSARY.md), [accepted volume viewer design](docs/glioma-viewer-round-5.md) and [open Round 6 questions](docs/glioma-solver-round-6.md).
+- Review the [64 glioma simulator decisions](docs/glioma-simulator-decisions.md), [shared terminology](GLOSSARY.md), [volume viewer](docs/glioma-viewer-round-5.md), [six-field solver](docs/glioma-solver-round-6.md) and [open Round 7 questions](docs/glioma-benchmarks-round-7.md).
 - Run the [DGX Spark glioma simulation](glioma_twin/README.md) to compare Fisher–Kolmogorov growth, a local cellular automaton and [two controls with global or regional rate matching](glioma_twin/README.md#four-model-comparison) in Omniverse RTX.
 - Read the [glioma digital twin assessment](docs/glioma-digital-twin.md) for a synthetic growth experiment, a hybrid cellular automaton and PDE proposal, and a test of what a later MRI could establish.
 - See the [BraTS glioma inverse-model study](glioma_inverse/README.md) for a DGX Spark comparison of diffusion-to-proliferation ratio recovery with three geometry losses.

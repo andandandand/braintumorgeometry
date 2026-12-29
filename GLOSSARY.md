@@ -25,6 +25,8 @@ _Avoid_ — Day-zero density contour, evolving tumor mask
 
 **Necrotic occupancy** — The fraction of tissue capacity occupied by dead tumor material. Death is irreversible even when dead material subsequently clears.
 
+**Remaining capacity** — The local fraction of tissue capacity left after accounting for **proliferating tumor**, **infiltrating tumor** and **necrotic occupancy**. Fluid, oxygen and vascular abundance have separate scales.
+
 **Edema** — Excess tissue fluid that can coexist with viable tumor or necrotic material. A fluid-sensitive MRI abnormality can have other contributors.
 
 **Oxygen availability** — Local oxygen accessible to cells after supply, transport and consumption.
@@ -46,6 +48,15 @@ _Avoid_ — Migration rate, outward flux
 **Paired draw** — Simulations for one **placement** with shared initial conditions and specified common random inputs. The pairing permits within-draw contrasts between model arms.
 
 **Local automaton** — A collection of local states whose transitions depend on nearby states, the microenvironment and chance. A state biases a biological process rather than representing an individual cell.
+
+**Patch switch** — A change in the local tendency to favor migration or proliferation. A patch switch can occur in an empty region without creating or moving cells.
+
+**Phenotype transfer** — Conversion between **proliferating tumor** and **infiltrating tumor** at the same location. The transfer preserves their combined occupancy.
+_Avoid_ — Patch switch, cell division
+
+**Imposed transition rate** — The rate coefficient assigned to one direction of **phenotype transfer** before the receiving simulation applies its local biological response. The actual amount transferred also depends on the available source population.
+
+**Neighborhood ablation** — A paired experiment that removes the influence of adjacent patch states on a **patch switch** while retaining the other local cues.
 
 **Global control** — A shuffled counterpart of the **local automaton** with selected rate means matched across all modeled tissue.
 

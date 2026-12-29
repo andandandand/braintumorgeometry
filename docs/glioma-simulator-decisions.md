@@ -1,6 +1,6 @@
 # Glioma simulator design record
 
-**Accepted through Round 5 on 29 December 2026.** The project owner confirmed Q1–Q49. This is a research design. Acceptance does not imply implementation, biological calibration or clinical validation. The [viewer specification](glioma-viewer-round-5.md) records the selected options and alternatives. [Round 6](glioma-solver-round-6.md) remains open.
+**Accepted through Round 6 on 29 December 2026.** The project owner confirmed Q1–Q64. This is a research design. Acceptance does not imply implementation, biological calibration or clinical validation. The [viewer specification](glioma-viewer-round-5.md) and [six-field solver specification](glioma-solver-round-6.md) retain the selected options and alternatives. [Round 7](glioma-benchmarks-round-7.md) remains open.
 
 [Glossary](../GLOSSARY.md) · [Existing simulator](../glioma_twin/README.md) · [Research assessment](glioma-digital-twin.md) · [Documentation card](https://github.com/users/andandandand/projects/20/views/1?pane=issue&itemId=361465797)
 
@@ -14,13 +14,13 @@ Does local cellular organization change the accumulation of viable tumor beyond 
 
 | Branch | Accepted foundation | Consequence |
 |---|---|---|
-| Biology | Q1–2, Q6–9, Q15–19 | Six interacting fields on fixed anatomy first. Mechanics follows later. |
-| Experiment | Q10–11, Q20–22, Q29–31, Q34 | Preserve both model families. Pair the controls and account for shared lesions and hosts. |
-| Evidence | Q5, Q27–28, Q32–33, Q48–49 | Verify the viewer and solver independently. Establish parameter recovery and biological plausibility before evaluating independent forecasts. |
-| Visualization | Q3–4, Q12–14, Q23–26, Q35–40, Q43–47 | Use one numerical reference for two viewers. Keep display settings independent of measurements. |
-| Access and exchange | Q41–42 | Load private research data locally. Use a shared manifest for scientific arrays and their display derivatives. |
+| Biology | Q1–2, Q6–9, Q15–19, Q50–53, Q56–57 | Six interacting fields on fixed anatomy first. The automaton biases phenotype transfer. Mechanics follows later. |
+| Experiment | Q10–11, Q20–22, Q29–31, Q34, Q54–55 | Preserve both model families. Match imposed rates, test the neighborhood contribution separately and account for shared lesions and hosts. |
+| Evidence | Q5, Q27–28, Q32–33, Q48–49, Q58–60 | Verify the viewer and solver independently. Establish parameter recovery and biological plausibility before evaluating independent forecasts. |
+| Visualization | Q3–4, Q12–14, Q23–26, Q35–40, Q43–47, Q63–64 | Use one numerical reference for two viewers. Keep display settings independent of measurements. |
+| Access and exchange | Q41–42, Q61–62 | Load private research data locally. Use a shared manifest, selective archives and reproducible local views. |
 
-Decision codes retain the original interview numbering. Equations below distinguish endpoint definitions from candidate biological laws. Rate constants, priors, validation tolerances and solver schedules still require specifications.
+Decision codes retain the original interview numbering. Q60 sets numerical acceptance targets. Specific rate values, priors, solver schedules and biological validation criteria still require evidence or review.
 
 ## Round 1 — Purpose and scope
 
@@ -58,14 +58,14 @@ Decision codes retain the original interview numbering. Equations below distingu
 
 ### Two model families
 
-| Arm | Existing single-density model | Planned six-field counterpart |
+| Arm | Existing single-density model | Accepted six-field design |
 |---|---|---|
 | M1 | Fisher–Kolmogorov | Deterministic coupled PDEs |
-| M2 | Local CA plus PDE | Local phenotype decisions coupled to the six fields |
-| M3 | Shuffled histories, globally matched | Shuffled control with matching across modeled tissue |
-| M4 | Shuffled histories, regionally matched | Shuffled control with matching within baseline groups |
+| M2 | Local CA plus PDE | Local CA biases the two phenotype transfer rates |
+| M3 | Shuffled histories, globally matched | Shuffled histories with imposed transfer rates matched across tissue |
+| M4 | Shuffled histories, regionally matched | Same shuffle with imposed transfer rates matched within baseline groups |
 
-The original controls use the same permutation within a pair. The original eight groups cross four bands of initial density with two bands of baseline diffusivity. These groups can be disconnected. Define the six-field matching variables, regions, tolerances and failure rules explicitly before using the new controls.
+Both families use the same permutation for the two controls within each pair. The eight groups cross four bands of initial density with two bands of baseline diffusivity. These groups can be disconnected. The original scalar comparison matches diffusion and proliferation. The six-field comparison matches both imposed phenotype transition coefficients before biological feedback. Q54 and Q60 define the checks.
 
 ## Round 3 — Initialization, controls and computation
 
@@ -172,11 +172,34 @@ The [full Round 5 record](glioma-viewer-round-5.md) retains the rejected options
 | Q48 · B | Verify geometry, source measurements, view replay, privacy and performance. | Check counts at 0.20 and 0.30 against the displayed draw, the sign of differences, independent transparency, physical alignment and network behavior. |
 | Q49 · B | Verify the six-field solver before a private integrated demonstration. | Require equation checks, conservation, oxygen balance, occupancy and positivity bounds, spatial and temporal refinement, and a reproducible synthetic run. Keep forecast validation separate. |
 
+## Round 6 — Six-field reference and integration
+
+The [Round 6 specification](glioma-solver-round-6.md) records the equations, units, numerical targets, alternatives and storage estimates. The reference model is a testable hypothesis. Its parameters have not been fitted to a patient.
+
+| Decision | Accepted choice | Rationale and implications |
+|---|---|---|
+| Q50 · B | Anchor initial viable occupancy to the previous scalar density. | Split the reference between P and I, allocate N from remaining capacity and test correlated initialization alternatives. Share inputs across paired arms. |
+| Q51 · B | Let P divide and I migrate. | Keep necrotic material immobile. Test departures from strict Go or Grow separately. |
+| Q52 · B | Let the CA bias only P-to-I and I-to-P transfer coefficients. | Use common intrinsic division and motility laws. Count each population transfer once. The neutral CA must recover deterministic M1. |
+| Q53 · A | Retain synchronous daily switches on 4 mm patches with six face neighbors. | Use oxygen, crowding, neighboring states and seeded randomness. Test 2 and 8 mm patches and half-day updates separately from PDE refinement. |
+| Q54 · C | Match imposed coefficients by physical volume over fixed baseline groups. | M3 matches globally and M4 within the eight groups. Log exposure, correction factors, disruption and infeasible matches. Preserve the separate post-feedback sensitivity experiment. |
+| Q55 · B | Repeat the paired comparison with the neighbor term disabled. | Shuffling also disturbs alignment with local cues. Compare the two M2 minus M4 contrasts to assess the contribution of the neighbor term. |
+| Q56 · B | Couple oxygen, vascular response and fluid leakage. | Separate perfusion from permeability. Require a stable healthy state, supply in each oxygen component and zero exterior flux. Keep edema feedback off in the primary experiment. |
+| Q57 · A | Use smooth oxygen-dependent death and first-order necrotic clearance. | Transfer deaths into N, audit capacity released by clearance and include a zero-clearance check. |
+| Q58 · B | Maintain a unit-checked parameter register. | Use supported bounded distributions and explicit stress scenarios for weakly constrained assumptions. Keep net scalar rates distinct from phenotype-specific rates. |
+| Q59 · B | Use conservative, capacity-limited fluxes and balanced reactions. | Subdivide or retry invalid steps. Account for signed transport across the original annotation and solve oxygen to a residual tolerance. |
+| Q60 · B | Apply separate numerical tests and flag unresolved signs. | Check balances, occupancy, matching, oxygen and convergence. For the primary contrast use 0.01 mL plus 1% of the absolute finer contrast. Retain the historical strict-sign test separately. |
+| Q61 · B | Profile a synthetic four-arm, 57-state Spark pilot, then archive selectively. | After verification keep one complete private comparison, stream summaries for other draws and verify replay before scaling up. |
+| Q62 · B | Restore a private view from local settings and a verified local bundle. | Verify host transforms and placement. If registration is uncertain, restrict inspection to index space. Keep the presentation link generic. |
+| Q63 · A | Test 16-bit display textures, lossless labels and progressive previews. | Preserve source precision for measurements and differences. Make reduced display resolution visible. |
+| Q64 · B | Evaluate browser and native volume rendering independently. | A verified browser milestone can ship first. Omniverse remains open until editable native volumes pass a separate test. |
+
 ## Architectural decisions
 
 - [Keep biology, imaging and appearance separate](adr/0001-separate-biology-from-imaging.md)
 - [Separate the two feedback controls](adr/0002-separate-feedback-controls.md)
 - [Share one numerical reference across viewers](adr/0003-share-a-numerical-reference.md)
 - [Keep the first viewer's research volumes local](adr/0004-keep-private-volumes-local.md)
+- [Let the automaton bias phenotype transfer](adr/0005-bias-phenotype-transfer.md)
 
 Keep all source data, derived case volumes, measurements, images, access credentials and private viewer links out of public commits. This document contains design choices and references to public methods only.

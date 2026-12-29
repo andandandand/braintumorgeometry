@@ -1,6 +1,6 @@
 # Round 5 — The first interactive volume viewer
 
-**Accepted on 29 December 2026.** The project owner selected the options marked **Accepted** for Q39–Q49. Other options are preserved for context. See the [complete design record](glioma-simulator-decisions.md), [glossary](../GLOSSARY.md) and [open Round 6 questions](glioma-solver-round-6.md). These are release requirements. Implementation and measured results are pending.
+**Accepted on 29 December 2026.** The project owner selected the options marked **Accepted** for Q39–Q49. Other options are preserved for context. See the [complete design record](glioma-simulator-decisions.md), [glossary](../GLOSSARY.md) and [six-field solver specification](glioma-solver-round-6.md). These are release requirements. Implementation and measured results are pending.
 
 The first milestone must let an investigator rotate a brain, look through it, hide a compartment and inspect how a simulation changed. The central constraint is that the [current solver](../glioma_twin/growth.py) saves one evolving density per arm. The [current renderer](../glioma_twin/scene.py) builds cutaways and surfaces. A genuine volume viewer needs the original three-dimensional arrays. A movie alone cannot support arbitrary views or a physical voxel probe.
 
@@ -130,4 +130,4 @@ Test phenotype transfer with transport off, death and clearance accounting, no-f
 
 The local bundle separates permission to inspect individual voxels from permission to view a presentation. If only a movie is available, the viewer cannot recover arbitrary slices or measurements. The accepted first milestone calls for a real browser volume and a separate native volume test. Each needs its own pass or failure record.
 
-[Round 6](glioma-solver-round-6.md) asks how to specify the six-field dynamics and numerical tests, budget the Spark pilot and make private views reproducible within a browser memory limit.
+[Round 6](glioma-solver-round-6.md) specifies six-field dynamics, numerical tests, selective archiving, local view restoration and the independent release of a verified browser milestone. [Round 7](glioma-benchmarks-round-7.md) contains the open benchmark and delivery choices.
