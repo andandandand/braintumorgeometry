@@ -1,0 +1,70 @@
+mdl 1.7;
+import ::df::*;
+import ::math::*;
+import ::state::*;
+import ::tex::*;
+
+// One voxel per millimeter. The last row of the first tile is Y=0.
+float2 tile_uv(float3 location, float slice) {
+    float row = math::floor(slice / 16.0);
+    float col = slice - 16.0 * row;
+    float2 xy = math::clamp(float2(location.x, location.y) + 80.0, float2(.5), float2(159.5));
+    return (float2(col, 9.0 - row) * 160.0 + xy) / float2(2560.0,1600.0);
+}
+
+float3 sample3(uniform texture_2d image, float3 location) {
+    float z = math::clamp(location.z + 79.5, 0.0, 159.0);
+    float low = math::floor(z);
+    float3 a = tex::lookup_float3(image, tile_uv(location, low));
+    float3 b = tex::lookup_float3(image, tile_uv(location, math::min(low + 1.0, 159.0)));
+    return math::lerp(a, b, z - low);
+}
+
+color integrate(float3 entry, uniform float3 ray, uniform float clip_z,
+                uniform texture_2d pin, uniform texture_2d eov, uniform texture_2d anatomy,
+                uniform float3 a, uniform float3 b, uniform float base,
+                uniform color pColor, uniform color iColor, uniform color nColor,
+                uniform color eColor, uniform color oColor, uniform color vColor,
+                uniform color brainColor) {
+    float3 dir = math::normalize(ray);
+    float T = 1.0;
+    color light = color(0.0);
+    for (int i=0; i<278; i++) {
+        float3 pos = entry + dir * (float(i) + .5);
+        if (math::max_value(math::abs(pos)) > 80.0 || T < .0001) break;
+        if (pos.z > clip_z) continue;
+        float3 m = math::min(sample3(pin, pos) / float3(.8, .2, .8), float3(1.0))*a;
+        float3 n = sample3(eov, pos)*b;
+        float brain = sample3(anatomy, pos).x * base;
+        float extinction = m.x + m.y + m.z + n.x + n.y + n.z + brain;
+        if (extinction > 0.0) {
+            color mix = m.x*pColor + m.y*iColor + m.z*nColor +
+                        n.x*eColor + n.y*oColor + n.z*vColor + brain*brainColor;
+            float alpha = 1.0 - math::exp(-extinction);
+            light += (T * alpha / extinction) * mix;
+            T *= 1.0 - alpha;
+        }
+    }
+    return light;
+}
+
+export material Placement(
+    uniform texture_2d pin = texture_2d(), uniform texture_2d eov = texture_2d(),
+    uniform texture_2d anatomy = texture_2d(),
+    uniform float3 ray = float3(0,0,-1), uniform float clip_z = 80.f,
+    uniform float3 center = float3(0.f), uniform float fluid_scale = 1.f,
+    uniform float gain_brain = 0.f, uniform float gain_P = 0.f,
+    uniform float gain_I = 0.f, uniform float gain_N = 0.f,
+    uniform float gain_E = 0.f, uniform float gain_O = 0.f, uniform float gain_V = 0.f,
+    uniform color tint_brain = color(1.), uniform color tint_P = color(1.,0.,0.),
+    uniform color tint_I = color(1.,.4,0.), uniform color tint_N = color(.6,0.,1.),
+    uniform color tint_E = color(1.,1.,0.), uniform color tint_O = color(0.,0.,1.),
+    uniform color tint_V = color(1.,0.,.6), uniform float brightness = 2300.f)
+= let {
+    float3 front = state::transform_point(state::coordinate_internal, state::coordinate_world, state::position());
+    color signal = integrate(front - center, ray, clip_z - center.z, pin, eov, anatomy,
+                             float3(gain_P,gain_I,gain_N), float3(gain_E*fluid_scale,gain_O,gain_V), gain_brain,
+                             tint_P, tint_I, tint_N, tint_E, tint_O, tint_V, tint_brain);
+} in material(
+    surface: material_surface(emission: material_emission(emission: df::diffuse_edf(), intensity: signal * brightness))
+);

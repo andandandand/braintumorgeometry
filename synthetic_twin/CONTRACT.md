@@ -1,5 +1,11 @@
 # Synthetic archive and display formats
 
+## Private placement · schema 2
+
+The [private pipeline](PLACEMENT.md) uses the GTV1 schema 2 directory and precision rules below with its own reader. It requires the complete cropped host on a 160³, 1 mm isotropic RAS grid, the verified first voxel center, and three in-region landmarks. Cropping removes only empty margins. Both daily and weekly views cover the same physical extent. The picker contains no source data. The optional embedded version contains the full selected private volume series. The WebGL cache limits are 768 MiB for decoded arrays and 256 MiB for display textures, exclusive of the source file, transient buffers and page.
+
+The private Zarr 3 archive stores each dynamic field as day by active tissue index in C-order ZYX. The fixed mask and spatial transform restore dense fields. This layout is distinct from the dense synthetic store below. The per-file SHA-256 inventory is stored outside the Zarr tree. See the [independent verifier](placement_verify.py).
+
 ## Coupled trajectories · schema 2
 
 The [computed trajectory](EVOLUTION.md) retains the GTV1 header described below. Schema 2 requires static anatomy and day-zero labels plus P, I, N, E, O and V for each requested arm and saved date. The paired M2 and M4 bundles store float64 O, float32 P, I, N, E, V and anatomy, and uint8 labels. Each field maps to a checked, independently compressed array. Identical blocks may share offsets through the same block ID. The [reader](evolution_reader.js) rejects unsupported geometry, times, types, references or lengths and verifies a block before exposing its data.

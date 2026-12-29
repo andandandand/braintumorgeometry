@@ -3,6 +3,7 @@ demo/GliomaLab.html -diff linguist-generated=true
 demo/broken.gtv binary
 demo/Omniverse-phantom.zip binary
 demo/GliomaEvolution.html -diff linguist-generated=true
+demo/PlacementViewer.html -diff linguist-generated=true
 demo/*.mp4 binary
 demo/Omniverse-evolution.zip binary
 results/evolution/*.zip binary

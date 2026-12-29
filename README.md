@@ -8,6 +8,7 @@ The [synthetic study](split-loss/README.md) includes a mirrored pair that the gl
 
 ## Explore the work
 
+- [Run the six-field solver in a generated brain](synthetic_twin/PLACEMENT.md) with an authorized BraTS training annotation. The [offline viewer](synthetic_twin/demo/PlacementViewer.html) opens locally supplied research bundles. The case data and derived images stay on the Spark.
 - [Watch 56 days of simulated glioma evolution](synthetic_twin/EVOLUTION.md) and explore viable tumor, edema and necrosis in 3D. The DGX Spark ran four coupled models on the same synthetic lesion.
 - Open the [synthetic 3D volume prototype](synthetic_twin/README.md) to inspect a cut through the lesion, compare scripted arms and measure computed fluid clearance.
 - Review the [90 glioma simulator decisions](docs/glioma-simulator-decisions.md), [shared terminology](GLOSSARY.md), [volume viewer](docs/glioma-viewer-round-5.md), [six-field solver](docs/glioma-solver-round-6.md), [synthetic benchmark](docs/glioma-benchmarks-round-7.md) and [implementation decisions](docs/glioma-implementation-round-8.md).

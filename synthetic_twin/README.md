@@ -1,5 +1,7 @@
 # Synthetic glioma volume prototype
 
+**[Private placement workflow](PLACEMENT.md)** covers the masked whole-brain solver, interactive volumes, Omniverse rendering and independent archive verification.
+
 **[Open the new coupled simulation, movie and Omniverse stage](EVOLUTION.md)** for all six fields over 57 dates. This page preserves the first checkpoint and its scripted controls.
 
 **29 December 2026 · [Round 8](../docs/glioma-implementation-round-8.md) · [Parameter register v1](../docs/glioma-parameter-register.md)**
