@@ -8,6 +8,7 @@ The [synthetic study](split-loss/README.md) includes a mirrored pair that the gl
 
 ## Explore the work
 
+- Read the [glioma digital twin assessment](docs/glioma-digital-twin.md) for a synthetic growth experiment, a hybrid cellular automaton and PDE proposal, and a test of what a later MRI could establish.
 - See the [BraTS glioma inverse-model study](glioma_inverse/README.md) for a DGX Spark comparison of diffusion-to-proliferation ratio recovery with three geometry losses.
 - See the [synthetic meningioma experiment](meningioma/README.md) and [DGX Spark results](meningioma/README.md#physicsnemo-on-the-dgx-spark) for pressure-driven growth, diffusion and a 3D neural surrogate.
 - Compare [geometry losses in PhysicsNeMo](meningioma/GEOMETRY.md) and see how a high Dice score can coexist with an overly sharp tumor boundary.
