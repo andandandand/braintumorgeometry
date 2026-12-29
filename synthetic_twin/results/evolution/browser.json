@@ -1,0 +1,530 @@
+{
+  "offline": true,
+  "browser": "159.0.8154.113",
+  "initial": {
+    "width": 1134,
+    "height": 542,
+    "cpuBytes": 2597760,
+    "peakCpuBytes": 2597760,
+    "cpuBudget": 100663296,
+    "textureBudget": 67108864,
+    "evictions": 0,
+    "playing": false,
+    "days": [
+      0,
+      7,
+      14,
+      21,
+      28,
+      35,
+      42,
+      49,
+      56
+    ],
+    "shape": [
+      36,
+      40,
+      44
+    ],
+    "metric": "viable",
+    "textureBytes": 1013760,
+    "peakTextureBytes": 1013760,
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)",
+    "step": 0.5,
+    "preview": false,
+    "frame": 1,
+    "day": 0,
+    "dataset": "coupled",
+    "pair": false,
+    "mode": "absolute",
+    "arm": "M2",
+    "cachedBlocks": 9,
+    "textures": 2
+  },
+  "initialPin": {
+    "xyz": [
+      12.5,
+      -4.5,
+      2.5
+    ],
+    "index": [
+      28,
+      19,
+      18
+    ],
+    "field": "T",
+    "day": 0,
+    "arm": "M2",
+    "value": 0.7418633252382278,
+    "baseline": 0.7418633252382278,
+    "other": 0.7418633252382278,
+    "change": 0,
+    "difference": 0,
+    "clipped": false
+  },
+  "playPause": true,
+  "weekly": {
+    "race": [
+      false,
+      true
+    ],
+    "probes": {
+      "P": {
+        "xyz": [
+          12.5,
+          -4.5,
+          2.5
+        ],
+        "index": [
+          28,
+          19,
+          18
+        ],
+        "field": "P",
+        "day": 28,
+        "arm": "M2",
+        "value": 0.44437557458877563,
+        "baseline": 0.5563974976539612,
+        "other": 0.24712848663330078,
+        "change": -0.11202192306518555,
+        "difference": 0.19724708795547485,
+        "clipped": false
+      },
+      "I": {
+        "xyz": [
+          12.5,
+          -4.5,
+          2.5
+        ],
+        "index": [
+          28,
+          19,
+          18
+        ],
+        "field": "I",
+        "day": 28,
+        "arm": "M2",
+        "value": 0.23498567938804626,
+        "baseline": 0.18546582758426666,
+        "other": 0.31746646761894226,
+        "change": 0.0495198518037796,
+        "difference": -0.082480788230896,
+        "clipped": false
+      },
+      "N": {
+        "xyz": [
+          12.5,
+          -4.5,
+          2.5
+        ],
+        "index": [
+          28,
+          19,
+          18
+        ],
+        "field": "N",
+        "day": 28,
+        "arm": "M2",
+        "value": 0.04412271827459335,
+        "baseline": 0.005162733141332865,
+        "other": 0.02739918790757656,
+        "change": 0.03895998513326049,
+        "difference": 0.016723530367016792,
+        "clipped": false
+      },
+      "E": {
+        "xyz": [
+          12.5,
+          -4.5,
+          2.5
+        ],
+        "index": [
+          28,
+          19,
+          18
+        ],
+        "field": "E",
+        "day": 28,
+        "arm": "M2",
+        "value": 0.3853267729282379,
+        "baseline": 0.15000000596046448,
+        "other": 0.350374311208725,
+        "change": 0.23532676696777344,
+        "difference": 0.03495246171951294,
+        "clipped": false
+      },
+      "O": {
+        "xyz": [
+          12.5,
+          -4.5,
+          2.5
+        ],
+        "index": [
+          28,
+          19,
+          18
+        ],
+        "field": "O",
+        "day": 28,
+        "arm": "M2",
+        "value": 0.36885545749989784,
+        "baseline": 0.3090977002635992,
+        "other": 0.41458452546093333,
+        "change": 0.05975775723629867,
+        "difference": -0.045729067961035486,
+        "clipped": false
+      },
+      "V": {
+        "xyz": [
+          12.5,
+          -4.5,
+          2.5
+        ],
+        "index": [
+          28,
+          19,
+          18
+        ],
+        "field": "V",
+        "day": 28,
+        "arm": "M2",
+        "value": 0.5869231224060059,
+        "baseline": 0.4000000059604645,
+        "other": 0.5555158257484436,
+        "change": 0.18692311644554138,
+        "difference": 0.031407296657562256,
+        "clipped": false
+      },
+      "T": {
+        "xyz": [
+          12.5,
+          -4.5,
+          2.5
+        ],
+        "index": [
+          28,
+          19,
+          18
+        ],
+        "field": "T",
+        "day": 28,
+        "arm": "M2",
+        "value": 0.6793612539768219,
+        "baseline": 0.7418633252382278,
+        "other": 0.564594954252243,
+        "change": -0.06250207126140594,
+        "difference": 0.11476629972457886,
+        "clipped": false
+      }
+    },
+    "measures": 57,
+    "a": {
+      "xyz": [
+        12.5,
+        -4.5,
+        2.5
+      ],
+      "index": [
+        28,
+        19,
+        18
+      ],
+      "field": "T",
+      "day": 28,
+      "arm": "M2",
+      "value": 0.6793612539768219,
+      "baseline": 0.7418633252382278,
+      "other": 0.564594954252243,
+      "change": -0.06250207126140594,
+      "difference": 0.11476629972457886,
+      "clipped": false
+    },
+    "beforeSwap": {
+      "xyz": [
+        12.5,
+        -4.5,
+        2.5
+      ],
+      "index": [
+        28,
+        19,
+        18
+      ],
+      "field": "T",
+      "day": 28,
+      "arm": "M2",
+      "value": 0.6793612539768219,
+      "baseline": 0.7418633252382278,
+      "other": 0.564594954252243,
+      "change": -0.06250207126140594,
+      "difference": 0.11476629972457886,
+      "clipped": false
+    },
+    "afterSwap": {
+      "xyz": [
+        12.5,
+        -4.5,
+        2.5
+      ],
+      "index": [
+        28,
+        19,
+        18
+      ],
+      "field": "T",
+      "day": 28,
+      "arm": "M4",
+      "value": 0.564594954252243,
+      "baseline": 0.7418633252382278,
+      "other": 0.6793612539768219,
+      "change": -0.1772683709859848,
+      "difference": -0.11476629972457886,
+      "clipped": false
+    },
+    "cut": {
+      "xyz": [
+        12.5,
+        -4.5,
+        2.5
+      ],
+      "index": [
+        28,
+        19,
+        18
+      ],
+      "field": "T",
+      "day": 28,
+      "arm": "M4",
+      "value": 0.564594954252243,
+      "baseline": 0.7418633252382278,
+      "other": 0.6793612539768219,
+      "change": -0.1772683709859848,
+      "difference": -0.11476629972457886,
+      "clipped": true
+    },
+    "replayed": true,
+    "rejected": 2,
+    "trace": 18,
+    "necrosis": {
+      "xyz": [
+        12.5,
+        -4.5,
+        2.5
+      ],
+      "index": [
+        28,
+        19,
+        18
+      ],
+      "field": "N",
+      "day": 56,
+      "arm": "M4",
+      "value": 0.03219690918922424,
+      "baseline": 0.005162733141332865,
+      "other": 0.046464357525110245,
+      "change": 0.02703417604789138,
+      "difference": -0.014267448335886002,
+      "clipped": false
+    },
+    "tumor": {
+      "xyz": [
+        12.5,
+        -4.5,
+        2.5
+      ],
+      "index": [
+        28,
+        19,
+        18
+      ],
+      "field": "T",
+      "day": 56,
+      "arm": "M4",
+      "value": 0.5215770155191422,
+      "baseline": 0.7418633252382278,
+      "other": 0.47935575991868973,
+      "change": -0.2202863097190857,
+      "difference": 0.04222125560045242,
+      "clipped": false
+    },
+    "visible": [
+      230,
+      115,
+      140,
+      255
+    ],
+    "hidden": [
+      24,
+      36,
+      50,
+      255
+    ],
+    "slabMax": 9.629498168850503e-7,
+    "glError": 0
+  },
+  "invalidImportRejected": true,
+  "dailyImportMs": 52.67387499999995,
+  "daily": {
+    "first": {
+      "xyz": [
+        12.5,
+        -4.5,
+        2.5
+      ],
+      "index": [
+        44,
+        27,
+        34
+      ],
+      "field": "T",
+      "day": 0,
+      "arm": "M2",
+      "value": 0.7418633252382278,
+      "baseline": 0.7418633252382278,
+      "other": 0.7418633252382278,
+      "change": 0,
+      "difference": 0,
+      "clipped": false
+    },
+    "last": {
+      "xyz": [
+        12.5,
+        -4.5,
+        2.5
+      ],
+      "index": [
+        44,
+        27,
+        34
+      ],
+      "field": "T",
+      "day": 56,
+      "arm": "M2",
+      "value": 0.47935575991868973,
+      "baseline": 0.7418633252382278,
+      "other": 0.5215770155191422,
+      "change": -0.2625075653195381,
+      "difference": -0.04222125560045242,
+      "clipped": false
+    },
+    "oxygen": {
+      "xyz": [
+        12.5,
+        -4.5,
+        2.5
+      ],
+      "index": [
+        44,
+        27,
+        34
+      ],
+      "field": "O",
+      "day": 17,
+      "arm": "M2",
+      "value": 0.36533992513069036,
+      "baseline": 0.3090977002635992,
+      "other": 0.39169989577047193,
+      "change": 0.056242224867091184,
+      "difference": -0.02635997063978157,
+      "clipped": false
+    },
+    "stats": {
+      "width": 420,
+      "height": 280,
+      "cpuBytes": 99876864,
+      "peakCpuBytes": 99876864,
+      "cpuBudget": 100663296,
+      "textureBudget": 67108864,
+      "evictions": 719,
+      "playing": false,
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56
+      ],
+      "shape": [
+        64,
+        64,
+        64
+      ],
+      "metric": "viable",
+      "textureBytes": 67108864,
+      "peakTextureBytes": 67108864,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)",
+      "step": 0.5,
+      "preview": false,
+      "frame": 97,
+      "day": 56,
+      "dataset": "coupled",
+      "pair": true,
+      "mode": "absolute",
+      "arm": "M2",
+      "cachedBlocks": 74,
+      "textures": 32
+    },
+    "frames": 57
+  },
+  "returnedToEmbedded": true,
+  "uncaughtErrors": 0,
+  "networkRequests": 0,
+  "savedKeys": [
+    0,
+    0,
+    0,
+    0
+  ]
+}

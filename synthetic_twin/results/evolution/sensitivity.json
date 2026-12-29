@@ -1,0 +1,116 @@
+{
+  "expected_runs": 23,
+  "completed_runs": 23,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49
+  ],
+  "positive_external_count": 6,
+  "mean_ml": 0.004469287554443452,
+  "median_ml": 0.003221988631929018,
+  "range_ml": [
+    -0.0017034938449453918,
+    0.013358575020407493
+  ],
+  "positive_to_negative_count": 8,
+  "negative_to_positive_count": 0,
+  "refinement": {
+    "coupled vs refine-space": {
+      "previous_ml": 0.004198374313612918,
+      "fine_ml": 0.00471526690780677,
+      "change_ml": 0.0005168925941938518,
+      "limit_ml": 0.010047152669078067,
+      "within_limit": true,
+      "sign_stable": true,
+      "resolved": true
+    },
+    "coupled vs refine-time": {
+      "previous_ml": 0.004198374313612918,
+      "fine_ml": 0.004150880043876759,
+      "change_ml": 4.749426973615911e-05,
+      "limit_ml": 0.010041508800438768,
+      "within_limit": true,
+      "sign_stable": true,
+      "resolved": true
+    },
+    "refine-space vs joint-fine": {
+      "previous_ml": 0.00471526690780677,
+      "fine_ml": 0.004720502668036142,
+      "change_ml": 5.2357602293717775e-06,
+      "limit_ml": 0.010047205026680361,
+      "within_limit": true,
+      "sign_stable": true,
+      "resolved": true
+    },
+    "refine-time vs joint-fine": {
+      "previous_ml": 0.004150880043876759,
+      "fine_ml": 0.004720502668036142,
+      "change_ml": 0.0005696226241593827,
+      "limit_ml": 0.010047205026680361,
+      "within_limit": true,
+      "sign_stable": true,
+      "resolved": true
+    },
+    "prescribed-base vs fixed-space": {
+      "previous_ml": 0.004198374313612918,
+      "fine_ml": 0.004074910933748566,
+      "change_ml": 0.00012346337986435252,
+      "limit_ml": 0.010040749109337485,
+      "within_limit": true,
+      "sign_stable": true,
+      "resolved": true
+    },
+    "prescribed-base vs fixed-refine-time": {
+      "previous_ml": 0.004198374313612918,
+      "fine_ml": 0.004203256168360037,
+      "change_ml": 4.8818547471185525e-06,
+      "limit_ml": 0.0100420325616836,
+      "within_limit": true,
+      "sign_stable": true,
+      "resolved": true
+    },
+    "fixed-space vs fixed-joint": {
+      "previous_ml": 0.004074910933748566,
+      "fine_ml": 0.004081149686400831,
+      "change_ml": 6.238752652265589e-06,
+      "limit_ml": 0.010040811496864008,
+      "within_limit": true,
+      "sign_stable": true,
+      "resolved": true
+    },
+    "fixed-refine-time vs fixed-joint": {
+      "previous_ml": 0.004203256168360037,
+      "fine_ml": 0.004081149686400831,
+      "change_ml": 0.00012210648195920548,
+      "limit_ml": 0.010040811496864008,
+      "within_limit": true,
+      "sign_stable": true,
+      "resolved": true
+    }
+  },
+  "base_replay_all_arm_metrics_identical": true,
+  "neighbors_effect_ml": 0.0007036718096482542,
+  "base_switch_fraction": 0.09543282645089286,
+  "no_neighbors_switch_fraction": 0.06866891043526786,
+  "reversal_crossings_days": [
+    14,
+    23,
+    38,
+    41,
+    50
+  ],
+  "mean_oxygen_iterations": 3.1026785714285716,
+  "day0_seconds": 0.7174449032172561,
+  "median_daily_compute_seconds": 0.0842796852812171,
+  "mean_day_io_seconds": 0.013676636536339564,
+  "preference_reversal_voxel_days": 6885,
+  "total_voxel_days": 14680064,
+  "all_arms_max_error": 4.915864003680055e-08,
+  "all_runs_max_oxygen_residual": 9.998146859451329e-08
+}

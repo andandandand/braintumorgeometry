@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "completed_days": 56,
+  "saved_states": 57,
+  "wall_seconds": 6.5271647879853845,
+  "compute_seconds": 5.037022263742983,
+  "io_seconds": 0.833964467048645,
+  "output_bytes": 1676509077,
+  "peak_cuda_bytes": 257976320,
+  "max_residual": 9.95471765482636e-08,
+  "max_balance": 1.939476400444043e-08,
+  "matched_max_error": 1.7434374277591758e-08,
+  "accepted_substeps": 224,
+  "rejected_substeps": 0,
+  "mean_disruption": 0.4055239107069705,
+  "low_disruption_days": [],
+  "factor_warning_days": [
+    17,
+    25,
+    26,
+    27,
+    29,
+    30,
+    31,
+    33
+  ],
+  "delta_external_ml": 0.004198374313612918,
+  "delta_020_ml": 0.079,
+  "delta_030_ml": -0.004
+}

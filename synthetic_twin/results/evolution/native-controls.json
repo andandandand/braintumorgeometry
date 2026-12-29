@@ -1,0 +1,46 @@
+{
+  "rgb_8bit_mae_control": {
+    "hold": 0.0,
+    "replay": 0.0
+  },
+  "rgb_8bit_mae_from_day0": {
+    "without_N": 0.300384521484375,
+    "no_E": 1.7272351582845051,
+    "week": 1.7341359456380208,
+    "last": 3.833965301513672
+  },
+  "isolated_blue_integral_relative_to_N": {
+    "only_N": 1.0,
+    "half_core": 0.6933619690219298,
+    "quarter_N": 0.4483047346608803,
+    "before_core": 0.0
+  },
+  "projected_N_center_xy_pixels": [
+    298.1675920702537,
+    283.9475118488675
+  ],
+  "stage_comparison": {
+    "0": {
+      "full_light_mae": 0.0,
+      "axial_oblique_mae": 13.271901448567709
+    },
+    "7": {
+      "full_light_mae": 0.0,
+      "axial_oblique_mae": 12.837318420410156
+    },
+    "28": {
+      "full_light_mae": 0.0,
+      "axial_oblique_mae": 13.036022186279297
+    },
+    "56": {
+      "full_light_mae": 0.0,
+      "axial_oblique_mae": 13.728333791097006
+    }
+  },
+  "interactive_desktop": "not tested by headless renderer",
+  "consecutive_day_mae": {
+    "intervals": 56,
+    "min": 0.07001368204752605,
+    "max": 0.6050847371419271
+  }
+}

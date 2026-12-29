@@ -10,6 +10,7 @@ mlartifacts/
 mlflow.db*
 
 # Local research sources
+/coupled-out/
 /Paper.pdf
 /protocolo.pdf
 

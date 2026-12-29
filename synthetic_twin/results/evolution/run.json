@@ -1,0 +1,39 @@
+{
+  "register": 1,
+  "grid_size": 64,
+  "spacing_mm": 1.0,
+  "dt_days": 0.25,
+  "save_every": 1,
+  "seed": 42,
+  "days": 56,
+  "device": "cuda",
+  "torch": "2.10.0a0+b558c986e8.nv25.11",
+  "numpy": "2.1.0",
+  "platform": "aarch64",
+  "hardware": "NVIDIA GB10",
+  "source_sha256": {
+    "scale_controls.py": "f6d29a187fc3b6a6c7cab809cc9a24b43181831c50ec1d76c8ea0432343b7598",
+    "scale.py": "fa61032e43093938691976c1ac7013331a8d1e1d4ac97eda16bc46c33166c74e",
+    "scale_ops.py": "b3b63bf0d1347c34741a275c620391e25f374d4941c918e775ce0e60893e8802",
+    "num_fields.py": "497886cb808b13ffe8652d60a7cb47a39db5746c795f5583566cc349caf3752d"
+  },
+  "input_sha256": "51bc2ec17168f9fa28ab9b64e47fb2e1a90b89b46478ec463c99dd00b9dab916",
+  "history_sha256": null,
+  "mode": "coupled",
+  "neighbors": true,
+  "gamma": 0.5,
+  "patch_oxygen": true,
+  "contrast": 0.5,
+  "origin_xyz_mm": [
+    -31.5,
+    -31.5,
+    -31.5
+  ],
+  "patch_origin_mm": [
+    -32,
+    -32,
+    -32
+  ],
+  "patch_mm": 4,
+  "precision": "P I N E V float32, O and reductions float64"
+}

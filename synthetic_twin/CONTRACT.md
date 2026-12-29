@@ -1,5 +1,13 @@
 # Synthetic archive and display formats
 
+## Coupled trajectories · schema 2
+
+The [computed trajectory](EVOLUTION.md) retains the GTV1 header described below. Schema 2 requires static anatomy and day-zero labels plus P, I, N, E, O and V for each requested arm and saved date. The paired M2 and M4 bundles store float64 O, float32 P, I, N, E, V and anatomy, and uint8 labels. Each field maps to a checked, independently compressed array. Identical blocks may share offsets through the same block ID. The [reader](evolution_reader.js) rejects unsupported geometry, times, types, references or lengths and verifies a block before exposing its data.
+
+The daily bundle spans 64³ voxels. The weekly bundle spans 36 × 40 × 44 voxels in ZYX starting at full index (16, 8, 16) in XYZ. Both use a 1 mm isotropic RAS grid and carry all 57 daily full-domain metric values for each arm. The [viewer](evolution.html) budgets 96 MiB for decoded arrays and 64 MiB for display textures. These limits exclude the compressed source, transient buffers, page and browser overhead. The [audited Zarr v3 store](evolution_audit.py) retains all four arms in TZYX order.
+
+## First checkpoint · schema 1
+
 Version 1 uses the [synthetic parameter register](../docs/glioma-parameter-register.md). The only supported grids in this prototype are axis-aligned, isotropic and sampled at 1 mm. Volumes are C-contiguous Z, Y, X arrays. The affine maps zero-based X, Y, Z indices to RAS millimeters at voxel centers. The 64³ cube starts at (−31.5, −31.5, −31.5) mm. The (32, 40, 48) crop starts at full index (6, 14, 20) in XYZ. Both are views of the same solution. The shell pin is at (17.5, −4.5, 2.5) mm, index (49, 27, 34) in the full grid or (43, 13, 14) in the crop.
 
 ## Producer

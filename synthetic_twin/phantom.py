@@ -85,7 +85,7 @@ def project(a, h):
     return out
 
 
-def generate(out):
+def generate(out, *, evolution=False):
     out = Path(out)
     out.mkdir(exist_ok=True, parents=True)
     mask = regions(*coordinates(ROI, .125))
@@ -114,14 +114,23 @@ def generate(out):
             raise ArithmeticError('occupancy check failed')
         report['grids'].append(dict(h_mm=h,external_ml=external,
                 projection_bias_ml=external-outside,relative_mass_error=error))
-        if h != 1:
+        if h != 1 and not evolution:
             continue
-        z,y,x = coordinates(((-32,32),)*3, 1)
+        z,y,x = coordinates(((-32,32),)*3, h)
         d['labels'] = regions(z,y,x)
-        d['marker'] = (regions(z,y,x,marker=True)==4).astype('u1')
+        if h == 1:
+            d['marker'] = (regions(z,y,x,marker=True)==4).astype('u1')
         d['brain'] = np.broadcast_to(np.where(x<6,.4,.8),c.shape).astype('<f4')
         d['V'] = np.full_like(d['P'],.4)
-        d['O'],report['oxygen'] = solve_oxygen(d['P'],d['I'],d['N'],1)
+        d['O'],oxygen = solve_oxygen(d['P'],d['I'],d['N'],h)
+        if evolution:
+            # Solver inputs must never contain the scripted Q84 display data.
+            report['grids'][-1]['oxygen'] = oxygen
+            solver = {k:v for k,v in d.items() if k != 'marker'}
+            np.savez_compressed(out/f'initial-{h:g}.npz',**solver,projectedE=d['E'])
+        if h != 1:
+            continue
+        report['oxygen'] = oxygen
         # Preserve the physical projection. Q84 uses center membership for the display test.
         d['projectedE'] = d['E'].copy()
         d['E'][d['labels']==2] = 1.
@@ -135,4 +144,6 @@ def generate(out):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out',required=True,type=Path)
-    print(json.dumps(generate(parser.parse_args().out),indent=2))
+    parser.add_argument('--evolution',action='store_true',help='write conservative solver inputs on all grids')
+    args = parser.parse_args()
+    print(json.dumps(generate(args.out,evolution=args.evolution),indent=2))

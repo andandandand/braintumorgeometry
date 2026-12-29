@@ -6,6 +6,8 @@
 
 ## What we are trying to learn
 
+The [coupled synthetic benchmark](../synthetic_twin/EVOLUTION.md) now reports 57 dates, four arms, eight paired draws and separate grid and time-step checks. It includes an interactive volume viewer and the native RTX material tests.
+
 Does local cellular organization change the accumulation of viable tumor beyond the original lesion when the control has matched kinetic rates? Compare the local and regionally matched models within each paired draw. Use the same physical coordinates, initial conditions, observation schedule and measurement definitions. Treat prediction of later patient MRI as a separate validation question.
 
 **Existing evidence.** The [ten-case workflow](../glioma_twin/README.md#ten-case-comparison) evolves one density per arm. It retains the first paired trajectories at days 0, 7, 14, 28 and 56, plus ensemble summaries. The [separate crossed-anatomy study](https://github.com/andandandand/braintumorgeometry/blob/b390a67975ef568793d2fc6581d54b84c6d21e30/glioma_twin/README.md#crossed-anatomy-experiment) used the original model family. Its placement method provides a precedent for the rigid comparison. Both studies use static source labels. A changing density contour cannot establish evolving edema, necrosis, oxygen or vascularization.
