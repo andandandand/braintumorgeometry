@@ -1,10 +1,10 @@
 # Round 8 — What must the first working comparison prove?
 
-**Open for review, 29 December 2026.** Q79–Q90 are proposals. The [accepted record](glioma-simulator-decisions.md) ends at Q78. The [version 1 parameter register](glioma-parameter-register.md) is frozen for synthetic verification. No implementation, measured performance or private run is claimed here.
+**Accepted on 29 December 2026.** The project owner selected the options marked **Accepted** for Q79–Q90. See the [complete decision record](glioma-simulator-decisions.md), [version 1 parameter register](glioma-parameter-register.md) and [prototype results](../synthetic_twin/README.md). These decisions set the tests. The results identify which tests have run.
 
 The first review should let a researcher reveal the core, pin an exact point in the surrounding fluid, advance time and distinguish a change within one model from a difference between two models. A separate numerical report should establish how much confidence to place in the values. The shared example needs known answers before the coupled simulator produces plausible pictures.
 
-| Accepted foundation | Open decisions | What the reviewer should be able to check |
+| Accepted foundation | Round 8 decisions | What the reviewer should be able to check |
 |---|---|---|
 | Q42, Q45, Q50, Q59, Q66, Q75 | Q79–80 | One physical location and one fixed lesion boundary survive cropping and grid changes. |
 | Q41–44, Q62–64 | Q81–83 | A local bundle loads safely, missing data stay visible as missing and the opacity control has a reproducible meaning. |
@@ -12,14 +12,14 @@ The first review should let a researcher reveal the core, pin an exact point in 
 | Q52–55, Q60, Q68–76 | Q86–88 | The numerical reference conserves the intended quantities and isolates one mechanism at a time. |
 | Q26, Q49, Q61, Q78 | Q90 | A first development pass has a clear stopping point before scaling to research data. |
 
-Each recommendation defines an independent choice. Worked examples describe how the recommendations fit together. Selecting a different option may change the corresponding example.
+The alternatives remain here to explain what each choice means. The worked examples apply to the accepted combination.
 
 ## Can we trust the geometry?
 
 ### Q79 — Which physical object should both viewers and the solver share?
 
 - **A** · Use the agreed off-center lesion and left-side landmark in the full 64 mm cube only.
-- **B · Recommended** · Use one mathematical lesion, its full cube and a translated crop with unequal axis lengths. Publish exact landmark coordinates for both views.
+- **B · Accepted** · Use one mathematical lesion, its full cube and a translated crop with unequal axis lengths. Publish exact landmark coordinates for both views.
 - **C** · Add an oblique, anisotropic grid and full resampling tests to the first review as well.
 
 Use the cube $[-32,32)^3$ in right, anterior, superior (RAS) millimeters. The synthetic tissue fills the cube. Center three nested ellipsoids at $(6,-4,2)$ mm. Their X, Y, Z radii are (14, 10, 8), (9, 7, 5) and (4, 3, 2) mm. Include points on a surface in its enclosed ellipsoid. Assign the innermost matching region first, from core to enhancing shell to peritumoral shell. The outer ellipsoid defines the fixed baseline. Its continuous volume is approximately 4.69145 mL. Report voxelized volume separately.
@@ -43,7 +43,7 @@ These are checks against analytic geometry. Verify a round trip through the mani
 
 - **A** · Use binary voxel-center membership on each grid and report the resulting boundary error.
 - **B** · Use one very fine binary reference mask and evaluate all projected solutions on that reference grid.
-- **C · Recommended** · Use fixed physical coverage fractions for the synthetic refinement tests. Keep native binary labels for historical measurements and test their sensitivity separately.
+- **C · Accepted** · Use fixed physical coverage fractions for the synthetic refinement tests. Keep native binary labels for historical measurements and test their sensitivity separately.
 
 Generate one high-resolution physical reference for the synthetic lesion. For center sampling, the outer ellipsoid occupies 4.691625 mL at 0.25 mm and 4.691515625 mL at 0.125 mm. Require the finer result and the change between levels each to be within 0.01% of the analytic volume. Halve the spacing again if necessary. Use the finer accepted reference for projection.
 
@@ -64,7 +64,7 @@ Check initial external viable burden independently by integrating on the fine re
 ### Q81 — Which storage layout should anchor the first release?
 
 - **A** · Use chunked HDF5 for the scientific archive and a separate exporter for each viewer.
-- **B · Recommended** · Use a versioned JSON manifest and Zarr v3 for new scientific arrays. Generate viewer-specific derivatives and adapt legacy NPZ archives without changing their meaning.
+- **B · Accepted** · Use a versioned JSON manifest and Zarr v3 for new scientific arrays. Generate viewer-specific derivatives and adapt legacy NPZ archives without changing their meaning.
 - **C** · Store independent per-field, per-date binary tiles and maintain a project-specific storage specification.
 
 Keep the manifest independent of the chosen container. Require the data version, model family, arm, draw, observation kind, saved days, grid shape, affine, axis order, crop offset, units, field type, precision, coverage, provenance, reference settings and asset checksums. Identify an individual trajectory, ensemble statistic, fixed annotation and summary-only result separately. A summary cannot satisfy a voxel request. A modeled zero has a different meaning from an unavailable value.
@@ -75,7 +75,7 @@ On import, reject contradictory transforms, mismatched array sizes, invalid vers
 
 ### Q82 — How should the private viewer open a large local bundle?
 
-- **A · Recommended** · Distribute a self-contained HTML viewer and a separately selected indexed data file. Read only the ranges needed for the current view.
+- **A · Accepted** · Distribute a self-contained HTML viewer and a separately selected indexed data file. Read only the ranges needed for the current view.
 - **B** · Distribute a self-contained viewer with a directory picker for the chunk tree.
 - **C** · Package the viewer as a desktop application with an embedded browser and a local reader.
 
@@ -86,7 +86,7 @@ Require a cold start offline, no network requests from the viewer, no automatic 
 ### Q83 — What should an opacity of 8% actually mean?
 
 - **A** · Interpret every slider over the same 1 mm path and adjust the presets if necessary.
-- **B · Recommended** · Keep the agreed percentages. Interpret anatomy over 100 mm and biological channels over 10 mm at the top of each transfer curve.
+- **B · Accepted** · Keep the agreed percentages. Interpret anatomy over 100 mm and biological channels over 10 mm at the top of each transfer curve.
 - **C** · Use a common 10 mm reference for all channels, including anatomy.
 
 At maximum intensity, 8% opacity per millimeter would absorb about 99.87% of the light along an 80 mm path. With an 8% reference over 100 mm the same path absorbs about 6.45%. This distinction determines whether the brain hides a deep lesion.
@@ -106,7 +106,7 @@ Test a homogeneous slab at steps of 0.25, 0.5, 1 and 2 mm. Include partial steps
 ### Q84 — What should someone be able to see in the first minute?
 
 - **A** · Open a single rotating volume with manual controls and let the researcher find the lesion.
-- **B · Recommended** · Open a stationary, lesion-centered view with faint anatomy, an obvious clipping handle, layer isolation, linked slices and a time control. Offer a guided comparison that remains fully interactive.
+- **B · Accepted** · Open a stationary, lesion-centered view with faint anatomy, an obvious clipping handle, layer isolation, linked slices and a time control. Offer a guided comparison that remains fully interactive.
 - **C** · Start directly in paired M2 and M4 view with linked cuts and a difference map.
 
 Start with the familiar [GrowCut-inspired colors](glioma-viewer-round-5.md#q44--what-should-a-voxel-containing-several-visible-layers-look-like). Offer a short path through brain context, core isolation, a clipped fluid layer and the paired comparison. Keep the case, field, model, day, draw and data origin visible. A stored annotation remains marked as fixed while time advances. Provide keyboard stepping, reset, labels independent of color and a visible indication when appearance is unlinked.
@@ -116,10 +116,10 @@ Use an explicitly labeled **scripted display test** before solver output exists.
 ### Q85 — What will count as an Omniverse volume result?
 
 - **A** · Use a renderer-specific native volume implementation first and add portable volume exchange afterward.
-- **B · Recommended** · Export OpenUSD volumes with relative OpenVDB field assets and test an editable native volume material on the Spark. Report export, rendering and interaction as distinct outcomes.
+- **B · Accepted** · Export OpenUSD volumes with relative OpenVDB field assets and test an editable native volume material on the Spark. Report export, rendering and interaction as distinct outcomes.
 - **C** · Require two native rendering paths to pass the same checks before reporting a native milestone.
 
-Use [OpenUSD field assets](https://openusd.org/release/api/class_usd_vol_open_v_d_b_asset.html) with the verified index-to-world mapping and actual saved dates. Test [NVIDIA RTX Scientific and IndeX settings](https://docs.omniverse.nvidia.com/materials-and-rendering/latest/rtx_scientific_index.html) if that runtime is available. These APIs document candidates. The installed ARM64 renderer still needs a direct compatibility test.
+Use [OpenUSD field assets](https://openusd.org/release/api/class_usd_vol_open_v_d_b_asset.html) with the verified index-to-world mapping and actual saved dates. Test [NVIDIA RTX Scientific and IndeX settings](https://docs.omniverse.nvidia.com/materials-and-rendering/latest/rtx_scientific_index.html) if that runtime is available. These APIs document candidates. Test the installed ARM64 renderer directly and retain any limitations in the results.
 
 Move the stage with its relative assets, reopen it, toggle two fields independently, change opacity without regenerating geometry, expose an interior landmark with a cut, rotate and switch between two saved dates. Record runtime versions, material, transform, device and outcome. A valid stage alone establishes export. A headless image alone establishes a render. Only live manipulation establishes interaction. Preserve the independent browser milestone if native interaction is unavailable.
 
@@ -127,7 +127,7 @@ Move the stage with its relative assets, reopen it, toggle two fields independen
 
 ### Q86 — How should each local biological update be calculated?
 
-- **A · Recommended** · Use exact solutions for the individual local processes with frozen inputs and record each actual increment.
+- **A · Accepted** · Use exact solutions for the individual local processes with frozen inputs and record each actual increment.
 - **B** · Use a common adaptive positive explicit integrator for the local processes.
 - **C** · Solve the coupled local reaction system implicitly after each transport update.
 
@@ -146,7 +146,7 @@ Use the realized changes for the global and exterior balances. A starting rate m
 ### Q87 — What must be preserved to isolate each experimental change?
 
 - **A** · Retain the required permutation, group map, seeds and restart records and regenerate patch draws in the original environment.
-- **B · Recommended** · Save the physical patch grid, independent random inputs or an exactly reproducible keyed stream, the actual permutation, frozen group map and accepted update history.
+- **B · Accepted** · Save the physical patch grid, independent random inputs or an exactly reproducible keyed stream, the actual permutation, frozen group map and accepted update history.
 - **C** · Save every intermediate field and every random draw for every step and realization.
 
 The [historical matcher](../glioma_twin/regional.py) builds groups from its supplied diffusivity. Keep a distinct baseline grouping map in the new family. A homogeneous mobility control at 0.10 mm²/day would otherwise move every voxel above the 0.075 boundary. Assert that the baseline group identities are unchanged when changing transport alone. Empty groups are unavailable and have no matching statistic.
@@ -163,12 +163,12 @@ Preserve the [destination-to-source permutation](../glioma_twin/shuffle.py) and 
 ### Q88 — How strict should the independent verification be?
 
 - **A** · Use the approved independent small-domain reference, Q60 thresholds and Q75 tests without additional verification cases.
-- **B · Recommended** · Add an independent calculation for each isolated mechanism and a small set of deliberately invalid inputs. Require both the expected passes and the expected failures.
+- **B · Accepted** · Add an independent calculation for each isolated mechanism and a small set of deliberately invalid inputs. Require both the expected passes and the expected failures.
 - **C** · Require two independent full solver implementations and agreement on every synthetic case.
 
-Retain all [Q60 thresholds](glioma-solver-round-6.md#q60--how-much-numerical-error-is-acceptable) and [Q75 examples](glioma-benchmarks-round-7.md#q75--which-synthetic-examples-should-establish-correctness). Proposed additional conditions follow.
+Retain all [Q60 thresholds](glioma-solver-round-6.md#q60--how-much-numerical-error-is-acceptable) and [Q75 examples](glioma-benchmarks-round-7.md#q75--which-synthetic-examples-should-establish-correctness). The following additional conditions apply.
 
-| Check | Proposed passing result |
+| Check | Passing result |
 |---|---|
 | Closed-form local updates | On bounded one-step examples, absolute errors at most $10^{-10}$ in float64 and $2\times10^{-6}$ in float32. Test zero-rate limits and full capacity. |
 | Fluid diffusion | Start a positive constant plus a cosine mode on a regular no-flux interval, extruded into 3D. Require absolute errors in both mean and amplitude of at most $10^{-9}$ for float64 and $5\times10^{-6}$ for float32 after one implicit step. Then refine toward the continuous solution. |
@@ -186,7 +186,7 @@ At fixed physical times, compute each field's root mean squared error weighted b
 
 - **A** · Evaluate the median on the 64 mm phantom and publish larger-volume measurements separately.
 - **B** · Require the single-view thresholds for full-resolution paired mode on every tested device.
-- **C · Recommended** · Check the agreed single-view targets at a stated quality on a representative full-size synthetic volume. Report paired mode and cold loads separately.
+- **C · Accepted** · Check the agreed single-view targets at a stated quality on a representative full-size synthetic volume. Report paired mode and cold loads separately.
 
 The small phantom establishes correctness. Use a second, entirely synthetic 240 × 240 × 155 test volume for performance, with fixed content, camera path, visible layers and quality settings. Log device, operating system, browser, GPU, actual drawing-buffer size, resident volume textures, decoded CPU memory and cache state. Replay three 15-second rotations and at least 20 cached time changes per run following warm-up.
 
@@ -195,13 +195,13 @@ At 1280 × 720, require at least 300 distinct frames in every 15-second rotation
 ### Q90 — How much implementation should be included before the first review?
 
 - **A** · Stop after the manifest, mathematical geometry and independently calculated expected values are reviewable.
-- **B · Recommended** · Stop at an end-to-end synthetic demonstration with an offline browser viewer, independent numerical checks and a separately recorded native volume outcome.
+- **B · Accepted** · Stop at an end-to-end synthetic demonstration with an offline browser viewer, independent numerical checks and a separately recorded native volume outcome.
 - **C** · Continue through the full four-arm, 57-state synthetic Spark profile before the first review.
 
-Under B, the first review would include a generated phantom and crop, a bundle with a known failure, scripted display checks, interactive transparency and clipping, saved-view replay and a separate outcome for each backend. Require at least one computed small-domain solution to pass through the same manifest into the browser. At a saved time compare the source-precision probe with an independent analytical value, such as the source-free fluid decay from Q69. Include the commands, data and parameter versions, numerical report and performance status. Label unavailable or unmeasured checks explicitly. A scripted change cannot stand in for a solver trajectory.
+The first review includes a generated phantom and crop, a bundle with a known failure, scripted display checks, interactive transparency and clipping, saved-view replay and a separate outcome for each backend. Require at least one computed small-domain solution to pass through the same manifest into the browser. At a saved time compare the source-precision probe with an independent analytical value, such as the source-free fluid decay from Q69. Include the commands, data and parameter versions, numerical report and performance status. Label unavailable or unmeasured checks explicitly. A scripted change cannot stand in for a solver trajectory.
 
-This is a **development checkpoint**. It cannot satisfy Q39's eventual private-placement requirement, the Q49 numerical acceptance gate or the full Spark profile. The [approved delivery sequence](glioma-benchmarks-round-7.md#q78--what-should-be-the-first-reviewable-implementation-milestone) still applies. No private inputs, presentation changes, cohort runs or release claims are part of the proposed first pass.
+This is a **development checkpoint**. It cannot satisfy Q39's eventual private-placement requirement, the Q49 numerical acceptance gate or the full Spark profile. The [approved delivery sequence](glioma-benchmarks-round-7.md#q78--what-should-be-the-first-reviewable-implementation-milestone) still applies. No private inputs, presentation changes, cohort runs or release claims are part of the first pass.
 
 ## What remains after this round?
 
-If the proposed scope is accepted, the next useful evidence should come from a working synthetic example. Choose final chunk sizes, compression, native backend configuration and the full-study budget from measurements. Revisit design only where implementation exposes a failed assumption or an unresolved trade-off. Keep biological calibration and longitudinal validation as separate research milestones.
+Use the [development report](../synthetic_twin/README.md) to separate measured results from outstanding checks. Choose final chunk sizes, compression, native backend configuration and the full-study budget from measurements. Revisit design only where implementation exposes a failed assumption or an unresolved trade-off. Keep biological calibration and longitudinal validation as separate research milestones.

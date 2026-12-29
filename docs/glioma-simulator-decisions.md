@@ -1,6 +1,6 @@
 # Glioma simulator design record
 
-**Accepted through Round 7 on 29 December 2026.** The project owner confirmed Q1–Q78. The [viewer specification](glioma-viewer-round-5.md), [six-field solver](glioma-solver-round-6.md) and [benchmark](glioma-benchmarks-round-7.md) record the selected options and alternatives. [Round 8](glioma-implementation-round-8.md) remains open. Design approval does not establish implementation, biological calibration or clinical validation.
+**Accepted through Round 8 on 29 December 2026.** The project owner confirmed Q1–Q90. The [viewer specification](glioma-viewer-round-5.md), [six-field solver](glioma-solver-round-6.md) and [benchmark](glioma-benchmarks-round-7.md) record the selected options and alternatives. [Round 8](glioma-implementation-round-8.md) defines the first synthetic prototype. Its [results](../synthetic_twin/README.md) are recorded separately. Design approval does not establish implementation, biological calibration or clinical validation.
 
 [Glossary](../GLOSSARY.md) · [Existing simulator](../glioma_twin/README.md) · [Research assessment](glioma-digital-twin.md) · [Documentation card](https://github.com/users/andandandand/projects/20/views/1?pane=issue&itemId=361465797)
 
@@ -16,9 +16,9 @@ Does local cellular organization change the accumulation of viable tumor beyond 
 |---|---|---|
 | Biology | Q1–2, Q6–9, Q15–19, Q50–53, Q56–57, Q66–71 | Six interacting fields on fixed anatomy first. The automaton biases phenotype transfer. Mechanics follows later. |
 | Experiment | Q10–11, Q20–22, Q29–31, Q34, Q54–55, Q72–73 | Preserve both model families. Match imposed rates, test the neighborhood contribution separately and account for shared lesions and hosts. |
-| Evidence | Q5, Q27–28, Q32–33, Q48–49, Q58–60, Q65, Q74–76 | Verify the viewer and solver independently. Establish parameter recovery and biological plausibility before evaluating independent forecasts. |
-| Visualization | Q3–4, Q12–14, Q23–26, Q35–40, Q43–47, Q63–64, Q77 | Distinguish absolute state, change over time and differences between arms. Keep display settings independent of measurements. |
-| Access and delivery | Q41–42, Q61–62, Q78 | Use a shared phantom and manifest, selective archives, local research bundles and independent viewer and solver reviews. |
+| Evidence | Q5, Q27–28, Q32–33, Q48–49, Q58–60, Q65, Q74–76, Q79–80, Q86–88 | Verify the viewer and solver independently. Establish parameter recovery and biological plausibility before evaluating independent forecasts. |
+| Visualization | Q3–4, Q12–14, Q23–26, Q35–40, Q43–47, Q63–64, Q77, Q83–85, Q89 | Distinguish absolute state, change over time and differences between arms. Keep display settings independent of measurements. |
+| Access and delivery | Q41–42, Q61–62, Q78, Q81–82, Q90 | Use a shared phantom and manifest, selective archives, local research bundles and independent viewer and solver reviews. |
 
 Decision codes retain the original interview numbering. Q60 sets numerical acceptance targets. The [synthetic parameter register, version 1](glioma-parameter-register.md), fixes the reference test settings. Patient-specific priors and biological validation criteria still require separate evidence.
 
@@ -214,6 +214,25 @@ The [Round 7 record](glioma-benchmarks-round-7.md) includes the mathematical def
 | Q76 · B | Isolate a failed pair, finish independent diagnostics and block the affected comparison and wider rollout. | Stop all work that depends on a failed shared input. Record expected and completed counts. Never substitute a seed. |
 | Q77 · B | Link appearance across time and arms by default and distinguish three display modes. | Show absolute state, change from the same arm's day zero or M2 minus M4. Label signed ranges and warn when scales are unlocked. |
 | Q78 · B | Start with the shared phantom and manifest, then develop and review viewer and solver in parallel. | Profile a full-size synthetic comparison before the private six-field pilot. Review the browser and native volume results independently. |
+
+## Round 8 — First synthetic prototype
+
+The [implementation specification](glioma-implementation-round-8.md) includes the alternatives, formulas, exact landmarks and test tolerances. The [prototype report](../synthetic_twin/README.md) describes the measured scope of this checkpoint.
+
+| Decision | Accepted choice | Rationale and implications |
+|---|---|---|
+| Q79 · B | Share one 64 mm phantom and an asymmetric crop. | Locate the same four landmarks in world coordinates, both grids, slices and the stage. Never solve a new problem on the crop. |
+| Q80 · C | Use a fixed fine-grid reference for exterior coverage. | Project conservatively and report boundary bias separately from conservation error. Preserve historical binary endpoints. |
+| Q81 · B | Use a versioned manifest and Zarr v3 scientific arrays. | Inventory every required chunk, preserve source precision and describe absent fields and legacy coverage explicitly. |
+| Q82 · A | Distribute a self-contained offline viewer that reads a selected indexed file by range. | Bound and verify each block. Save settings explicitly and reject incompatible views. |
+| Q83 · B | Interpret anatomy opacity over 100 mm and biological opacity over 10 mm. | Combine extinction before compositing and check step and channel-order invariance against a uniform slab. |
+| Q84 · B | Open on a stationary lesion with linked slices, clipping and layer isolation. | Keep the pin fixed during camera and appearance changes. Use scripted values to check change and signed differences. |
+| Q85 · B | Test portable OpenUSD volumes and relative OpenVDB files on the Spark. | Report relocation, actual volume rendering and live manipulation separately. |
+| Q86 · A | Use exact frozen-input local substeps. | Balance actual increments in the approved split order. The coupled integration still has discretization error. |
+| Q87 · B | Record physical patches, common random inputs, permutations, groups and accepted steps. | Separate replay from mechanistic changes. Preserve baseline groups when changing mobility. |
+| Q88 · B | Add independent mechanism tests and deliberate failure cases. | Verify closed forms, convergence, component oxygen support, invalid inputs and rollback. |
+| Q89 · C | Measure single-view performance on a full-size synthetic volume. | Fix the camera path, drawing buffer and quality. Report paired operation, cold import and refinement separately. |
+| Q90 · B | Stop for review after the first synthetic end-to-end demonstration. | Include a computed trajectory and independent reference, offline interactions, failure fixtures and a separate native outcome. Full 57-state profiling and private placement follow later. |
 
 ## Architectural decisions
 

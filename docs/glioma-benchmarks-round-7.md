@@ -1,6 +1,6 @@
 # Round 7 — From accepted mechanisms to a testable reference
 
-**Accepted on 29 December 2026.** The project owner selected the options marked **Accepted** for Q65–Q78. See the [complete decision record](glioma-simulator-decisions.md) and [synthetic parameter register, version 1](glioma-parameter-register.md) for the numerical inputs, sources, conversions and stress cases. These settings are for verification. Six-field runs and patient calibration remain unverified. [Round 8](glioma-implementation-round-8.md) is open.
+**Accepted on 29 December 2026.** The project owner selected the options marked **Accepted** for Q65–Q78. See the [complete decision record](glioma-simulator-decisions.md) and [synthetic parameter register, version 1](glioma-parameter-register.md) for the numerical inputs, sources, conversions and stress cases. These settings are for verification. See [Round 8](glioma-implementation-round-8.md) for the approved checks and the [prototype report](../synthetic_twin/README.md) for the scope of the small-domain run. Patient calibration remains unverified.
 
 The critical test is whether the same starting lesion and imposed rate means produce different external viable burdens when patch histories are rearranged. A plausible movie could hide a moving baseline, a missed mass transfer, an overly large matching correction or a display artifact. The following decisions establish how to distinguish these causes.
 

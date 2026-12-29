@@ -1,0 +1,33 @@
+{
+  "analytic_ml": 4.691445029360757,
+  "fine_ml": 4.691515625,
+  "coarse_ml": 4.691625,
+  "initial_viable_ml": 1.545001527485532,
+  "fine_external_ml": 0.12696376157281908,
+  "grids": [
+    {
+      "h_mm": 2,
+      "external_ml": 0.15446142168502017,
+      "projection_bias_ml": 0.02749766011220109,
+      "relative_mass_error": 2.0796668513274184e-09
+    },
+    {
+      "h_mm": 1,
+      "external_ml": 0.13390649367987179,
+      "projection_bias_ml": 0.006942732107052707,
+      "relative_mass_error": 3.511973285431969e-10
+    },
+    {
+      "h_mm": 0.5,
+      "external_ml": 0.12863114816593396,
+      "projection_bias_ml": 0.0016673865931148835,
+      "relative_mass_error": 3.0759025445790033e-10
+    }
+  ],
+  "oxygen": {
+    "iterations": 4,
+    "relative_residual": 3.479935195387776e-11,
+    "hypothetical_float32_residual": 1.010518618151059e-06,
+    "integrated_imbalance": 1.8034003801403742e-07
+  }
+}

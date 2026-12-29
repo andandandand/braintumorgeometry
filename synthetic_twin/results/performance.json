@@ -1,0 +1,254 @@
+{
+  "browser": "Chrome 159.0.8154.113",
+  "platform": "Darwin 25.6.0 arm64",
+  "headless": true,
+  "launchArgs": [
+    "--enable-gpu",
+    "--use-angle=metal"
+  ],
+  "offline": true,
+  "launchMs": 116.80904199999998,
+  "coldImportMs": 583.441125,
+  "protocol": "1280x720. rAF, new camera angle, completed WebGL readback. 2 mm motion, 1 mm still. Nearest-rank p95. Warmed both dates. Single view unless marked paired.",
+  "performance": {
+    "initial": {
+      "width": 1280,
+      "height": 720,
+      "cpuBytes": 285696000,
+      "peakCpuBytes": 285696000,
+      "textureBytes": 142848000,
+      "peakTextureBytes": 142848000,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)",
+      "step": 1,
+      "preview": false,
+      "frame": 4,
+      "day": 0,
+      "dataset": "stress",
+      "pair": false,
+      "mode": "absolute",
+      "arm": "M2",
+      "cachedBlocks": 8,
+      "textures": 2
+    },
+    "config": {
+      "version": 1,
+      "dataId": "1f6a004d418ad58149ad1807f368f0dfaba76f56263e090042ac60e69017c2bc",
+      "set": "stress",
+      "arm": "M2",
+      "day": 0,
+      "pair": false,
+      "mode": "absolute",
+      "field": "E",
+      "pin": [
+        34.5,
+        -4.5,
+        2
+      ],
+      "camera": [
+        0.44,
+        0.43,
+        1
+      ],
+      "axis": 2,
+      "cut": 77.5,
+      "outline": false,
+      "step": 1,
+      "linked": true,
+      "editing": 0,
+      "skins": [
+        [
+          {
+            "on": true,
+            "color": "#ffffff",
+            "opacity": 8,
+            "low": 0,
+            "high": 1,
+            "path": 100
+          },
+          {
+            "on": true,
+            "color": "#ff394b",
+            "opacity": 85,
+            "low": 0,
+            "high": 0.8,
+            "path": 10
+          },
+          {
+            "on": true,
+            "color": "#ff8a32",
+            "opacity": 45,
+            "low": 0,
+            "high": 0.2,
+            "path": 10
+          },
+          {
+            "on": true,
+            "color": "#bb72ff",
+            "opacity": 90,
+            "low": 0,
+            "high": 0.8,
+            "path": 10
+          },
+          {
+            "on": true,
+            "color": "#ffdf49",
+            "opacity": 25,
+            "low": 0,
+            "high": 1,
+            "path": 10
+          },
+          {
+            "on": false,
+            "color": "#4aabff",
+            "opacity": 30,
+            "low": 0,
+            "high": 1,
+            "path": 10
+          },
+          {
+            "on": false,
+            "color": "#ff87c4",
+            "opacity": 30,
+            "low": 0,
+            "high": 1,
+            "path": 10
+          }
+        ],
+        [
+          {
+            "on": true,
+            "color": "#ffffff",
+            "opacity": 8,
+            "low": 0,
+            "high": 1,
+            "path": 100
+          },
+          {
+            "on": true,
+            "color": "#ff394b",
+            "opacity": 85,
+            "low": 0,
+            "high": 0.8,
+            "path": 10
+          },
+          {
+            "on": true,
+            "color": "#ff8a32",
+            "opacity": 45,
+            "low": 0,
+            "high": 0.2,
+            "path": 10
+          },
+          {
+            "on": true,
+            "color": "#bb72ff",
+            "opacity": 90,
+            "low": 0,
+            "high": 0.8,
+            "path": 10
+          },
+          {
+            "on": true,
+            "color": "#ffdf49",
+            "opacity": 25,
+            "low": 0,
+            "high": 1,
+            "path": 10
+          },
+          {
+            "on": false,
+            "color": "#4aabff",
+            "opacity": 30,
+            "low": 0,
+            "high": 1,
+            "path": 10
+          },
+          {
+            "on": false,
+            "color": "#ff87c4",
+            "opacity": 30,
+            "low": 0,
+            "high": 1,
+            "path": 10
+          }
+        ]
+      ],
+      "range": 0.25
+    },
+    "runs": [
+      {
+        "paired": false,
+        "duration": 15000,
+        "frames": 902,
+        "p95FrameMs": 18.30000001192093,
+        "maxFrameMs": 22.200000047683716,
+        "cachedChanges": 20,
+        "p95ChangeMs": 23.30000001192093,
+        "maxChangeMs": 40.40000003576279,
+        "refinedMs": 176.69999998807907,
+        "peakTextureBytes": 214272000,
+        "peakCpuBytes": 357120000,
+        "cachedBlocks": 10,
+        "motionStepMm": 2,
+        "stillStepMm": 1
+      },
+      {
+        "paired": false,
+        "duration": 15000,
+        "frames": 900,
+        "p95FrameMs": 18.600000023841858,
+        "maxFrameMs": 21.80000001192093,
+        "cachedChanges": 20,
+        "p95ChangeMs": 19.399999976158142,
+        "maxChangeMs": 26.80000001192093,
+        "refinedMs": 170.5,
+        "peakTextureBytes": 214272000,
+        "peakCpuBytes": 357120000,
+        "cachedBlocks": 10,
+        "motionStepMm": 2,
+        "stillStepMm": 1
+      },
+      {
+        "paired": false,
+        "duration": 15000,
+        "frames": 901,
+        "p95FrameMs": 18.69999998807907,
+        "maxFrameMs": 20.599999964237213,
+        "cachedChanges": 20,
+        "p95ChangeMs": 20.899999976158142,
+        "maxChangeMs": 37.40000003576279,
+        "refinedMs": 180.30000001192093,
+        "peakTextureBytes": 214272000,
+        "peakCpuBytes": 357120000,
+        "cachedBlocks": 10,
+        "motionStepMm": 2,
+        "stillStepMm": 1
+      }
+    ],
+    "paired": {
+      "paired": true,
+      "duration": 15000,
+      "frames": 900,
+      "p95FrameMs": 18.599999964237213,
+      "maxFrameMs": 20.5,
+      "cachedChanges": 20,
+      "p95ChangeMs": 18.30000001192093,
+      "maxChangeMs": 18.80000001192093,
+      "refinedMs": 179.69999998807907,
+      "peakTextureBytes": 285696000,
+      "peakCpuBytes": 357120000,
+      "cachedBlocks": 10,
+      "motionStepMm": 2,
+      "stillStepMm": 1
+    },
+    "passed": true
+  },
+  "httpOrSocketRequests": 0,
+  "uncaughtErrors": 0,
+  "storedKeys": {
+    "local": 0,
+    "session": 0,
+    "indexedDB": 0,
+    "cacheStorage": 0
+  }
+}

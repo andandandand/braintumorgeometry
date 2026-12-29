@@ -1,0 +1,6 @@
+# Build products belong outside the tracked synthetic demo.
+*.npz
+*.zarr/
+*.gtv
+!demo/broken.gtv
+*.vdb

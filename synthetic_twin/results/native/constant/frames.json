@@ -1,0 +1,15 @@
+{
+  "ovrtx": "0.7.0.1794596436",
+  "ovstage": "0.4.0.1794520352",
+  "scene": "constant.usda",
+  "range_day0": [
+    0,
+    255
+  ],
+  "range_day7": [
+    0,
+    255
+  ],
+  "mean_abs_change_8bit": 0.28263092041015625,
+  "live_interaction": "untested in headless mode"
+}

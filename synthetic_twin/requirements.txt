@@ -1,0 +1,5 @@
+# Host on the DGX Spark, Python 3.12. Numerical worker uses the NVIDIA PyTorch image.
+numpy==2.6.0
+scipy==1.18.1
+zarr==3.5.0
+pytest==9.2.0

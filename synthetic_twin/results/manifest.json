@@ -1,0 +1,835 @@
+{
+  "schema": 1,
+  "register": 1,
+  "order": "ZYX",
+  "spacingMm": [
+    1,
+    1,
+    1
+  ],
+  "space": "RAS",
+  "center": "voxel",
+  "byteOrder": "little",
+  "units": {
+    "brain": "normalized intensity",
+    "P": "fraction",
+    "I": "fraction",
+    "N": "fraction",
+    "E": "relative fluid index",
+    "O": "normalized availability",
+    "V": "normalized abundance",
+    "labels": "categorical",
+    "coverage": "fraction",
+    "marker": "overlay",
+    "projectedE": "relative fluid index"
+  },
+  "sets": [
+    {
+      "id": "full",
+      "title": "Layered phantom",
+      "kind": "scripted",
+      "shape": [
+        64,
+        64,
+        64
+      ],
+      "origin": [
+        -31.5,
+        -31.5,
+        -31.5
+      ],
+      "affine": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -31.5
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -31.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -31.5
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "days": [
+        0,
+        7
+      ],
+      "arms": [
+        "M2",
+        "M4"
+      ],
+      "refs": {
+        "P": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "I": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "N": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "coverage": [
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "labels": [
+          [
+            4,
+            4
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "marker": [
+          [
+            5,
+            5
+          ],
+          [
+            5,
+            5
+          ]
+        ],
+        "brain": [
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "V": [
+          [
+            7,
+            7
+          ],
+          [
+            7,
+            7
+          ]
+        ],
+        "O": [
+          [
+            8,
+            8
+          ],
+          [
+            8,
+            8
+          ]
+        ],
+        "projectedE": [
+          [
+            9,
+            9
+          ],
+          [
+            9,
+            9
+          ]
+        ],
+        "E": [
+          [
+            10,
+            11
+          ],
+          [
+            10,
+            12
+          ]
+        ]
+      },
+      "fields": [
+        "brain",
+        "P",
+        "I",
+        "N",
+        "E",
+        "O",
+        "V"
+      ],
+      "model": "Q84 display test",
+      "static": [
+        "P",
+        "I",
+        "N",
+        "coverage",
+        "labels",
+        "marker",
+        "brain",
+        "V",
+        "O",
+        "projectedE"
+      ],
+      "settings": {
+        "day7ShellE": [
+          0.75,
+          0.875
+        ],
+        "day0ShellE": 1
+      },
+      "hasLabels": true,
+      "draw": "individual",
+      "coverage": "full domain",
+      "cropXYZ": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "crop",
+      "title": "Translated crop",
+      "kind": "scripted",
+      "shape": [
+        32,
+        40,
+        48
+      ],
+      "origin": [
+        -25.5,
+        -17.5,
+        -11.5
+      ],
+      "affine": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -25.5
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -17.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -11.5
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "days": [
+        0,
+        7
+      ],
+      "arms": [
+        "M2",
+        "M4"
+      ],
+      "refs": {
+        "P": [
+          [
+            13,
+            13
+          ],
+          [
+            13,
+            13
+          ]
+        ],
+        "I": [
+          [
+            14,
+            14
+          ],
+          [
+            14,
+            14
+          ]
+        ],
+        "N": [
+          [
+            15,
+            15
+          ],
+          [
+            15,
+            15
+          ]
+        ],
+        "coverage": [
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ]
+        ],
+        "labels": [
+          [
+            17,
+            17
+          ],
+          [
+            17,
+            17
+          ]
+        ],
+        "marker": [
+          [
+            18,
+            18
+          ],
+          [
+            18,
+            18
+          ]
+        ],
+        "brain": [
+          [
+            19,
+            19
+          ],
+          [
+            19,
+            19
+          ]
+        ],
+        "V": [
+          [
+            20,
+            20
+          ],
+          [
+            20,
+            20
+          ]
+        ],
+        "O": [
+          [
+            21,
+            21
+          ],
+          [
+            21,
+            21
+          ]
+        ],
+        "projectedE": [
+          [
+            22,
+            22
+          ],
+          [
+            22,
+            22
+          ]
+        ],
+        "E": [
+          [
+            23,
+            24
+          ],
+          [
+            23,
+            25
+          ]
+        ]
+      },
+      "fields": [
+        "brain",
+        "P",
+        "I",
+        "N",
+        "E",
+        "O",
+        "V"
+      ],
+      "model": "Q84 display test",
+      "static": [
+        "P",
+        "I",
+        "N",
+        "coverage",
+        "labels",
+        "marker",
+        "brain",
+        "V",
+        "O",
+        "projectedE"
+      ],
+      "settings": {
+        "day7ShellE": [
+          0.75,
+          0.875
+        ],
+        "day0ShellE": 1
+      },
+      "hasLabels": true,
+      "draw": "individual",
+      "coverage": "crop of full",
+      "cropXYZ": [
+        6,
+        14,
+        20
+      ]
+    },
+    {
+      "id": "fluid",
+      "title": "Uniform clearance",
+      "kind": "computed",
+      "shape": [
+        64,
+        64,
+        64
+      ],
+      "origin": [
+        -31.5,
+        -31.5,
+        -31.5
+      ],
+      "affine": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -31.5
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -31.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -31.5
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "days": [
+        0.0,
+        0.125
+      ],
+      "arms": [
+        "Reference"
+      ],
+      "refs": {
+        "brain": [
+          [
+            6,
+            6
+          ]
+        ],
+        "E": [
+          [
+            26,
+            27
+          ]
+        ]
+      },
+      "fields": [
+        "brain",
+        "E"
+      ],
+      "model": "Q69 source-free fluid",
+      "static": [
+        "brain"
+      ],
+      "settings": {
+        "clearancePerDay": 10.8,
+        "diffusionMm2PerDay": 66.528,
+        "steps": 96,
+        "method": "backward Euler"
+      },
+      "hasLabels": false,
+      "draw": "individual",
+      "coverage": "full domain",
+      "cropXYZ": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "pulse",
+      "title": "Diffusion and clearance",
+      "kind": "computed",
+      "shape": [
+        64,
+        64,
+        64
+      ],
+      "origin": [
+        -31.5,
+        -31.5,
+        -31.5
+      ],
+      "affine": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -31.5
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -31.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -31.5
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "days": [
+        0.0,
+        0.125
+      ],
+      "arms": [
+        "Reference"
+      ],
+      "refs": {
+        "brain": [
+          [
+            6,
+            6
+          ]
+        ],
+        "E": [
+          [
+            28,
+            29
+          ]
+        ]
+      },
+      "fields": [
+        "brain",
+        "E"
+      ],
+      "model": "Q69 source-free fluid",
+      "static": [
+        "brain"
+      ],
+      "settings": {
+        "clearancePerDay": 10.8,
+        "diffusionMm2PerDay": 66.528,
+        "steps": 96,
+        "method": "backward Euler"
+      },
+      "hasLabels": false,
+      "draw": "individual",
+      "coverage": "full domain",
+      "cropXYZ": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "offset": 0,
+      "length": 39982,
+      "decoded": 1048576,
+      "sha256": "1a077491499fe80c97257f773efd01cb6c44d1517d62a97bdcc30ccb5dbc7813",
+      "sourceHash": "b0836d279c834d013d6bc2d5158ee29a969eab4119998619e01d4ca842585a15",
+      "dtype": "<f4"
+    },
+    {
+      "offset": 39982,
+      "length": 39940,
+      "decoded": 1048576,
+      "sha256": "1aaaf8a333b7a37dbbd49cb33ae10086466a5a36695a4959c7b3b376889cbc5e",
+      "sourceHash": "7aaede901f9a56a7422e67031c05479c9af0310a322aabd54c6b8f95a2958f39",
+      "dtype": "<f4"
+    },
+    {
+      "offset": 79922,
+      "length": 7164,
+      "decoded": 1048576,
+      "sha256": "36ba321413ab7c7a5ffeb34b3f6605b49f11f27bf9a3a7cfdb78050f88b15a9c",
+      "sourceHash": "81cc165d8a35a8adae8b857531e82271221b6a3e165e05424f497952a93ba9cc",
+      "dtype": "<f4"
+    },
+    {
+      "offset": 87086,
+      "length": 7741,
+      "decoded": 1048576,
+      "sha256": "d3067b8a81a275279d260ea50b074b36fe5c09511177ae4d9dadf1fc98a1b001",
+      "sourceHash": "aa5b59e36f80d1e14a79cfd8900a7a12f09be7a65da607974789df9aa6c9145c",
+      "dtype": "<f4"
+    },
+    {
+      "offset": 94827,
+      "length": 1922,
+      "decoded": 262144,
+      "sha256": "13941efdda9a36ff5fdf6ca8f11e35c1866cbd96da1e98ef747eb65e155f4cf3",
+      "sourceHash": "5e17d7e85079d56454012a7e8fc85b13eafd0dee177652e1f06e3cb06f017dd4",
+      "dtype": "|u1"
+    },
+    {
+      "offset": 96749,
+      "length": 1214,
+      "decoded": 262144,
+      "sha256": "9beac6f5421a6c1458888ef7de0713f5ad41df01c4700c49109f4b903b5f4ecc",
+      "sourceHash": "bb1011ddf20deb42d7962bff7837c5d490b836315a1a874bc965e7283f4c2111",
+      "dtype": "|u1"
+    },
+    {
+      "offset": 97963,
+      "length": 8994,
+      "decoded": 1048576,
+      "sha256": "fbfc744bcfd3f748af95d1a1dd77f9c58eb57886d8e699a2eb733ee2a3d1a044",
+      "sourceHash": "1b6fa9d6c6090b67723d9302fbc1353c65459fb501835d7dbc09fe57582f9110",
+      "dtype": "<f4"
+    },
+    {
+      "offset": 106957,
+      "length": 5122,
+      "decoded": 1048576,
+      "sha256": "87e93eb7f950f4c5d1477ad4784146642ace69b1d2c54c43e8da5faf684a5bd0",
+      "sourceHash": "ef3f540efda16d3d30d78706ad6b83440b71a99a19e0f73b3d1d3deca3e44a98",
+      "dtype": "<f4"
+    },
+    {
+      "offset": 112079,
+      "length": 1644275,
+      "decoded": 2097152,
+      "sha256": "d8088e14177b8bd54ec9285b4b8483a550e6d7fecd915f799c4bb7641dd822db",
+      "sourceHash": "1258728ef6fca9bb11a4cd88464a18914e0b5029e00010acb107bf83ce163e58",
+      "dtype": "<f8"
+    },
+    {
+      "offset": 1756354,
+      "length": 9072,
+      "decoded": 1048576,
+      "sha256": "6afd21572e377bc4a52956942fccb94fcd46bdb179aff8eea22478688344d9c2",
+      "sourceHash": "bc35b0335c889d8f874c27f5164ad4f9079129fc828eeeaead554170301d5589",
+      "dtype": "<f4"
+    },
+    {
+      "offset": 1765426,
+      "length": 7574,
+      "decoded": 1048576,
+      "sha256": "f1baeabf30d91df82a8f7c4ee6aab92c20ea8f738a5c47247519c605354f86b1",
+      "sourceHash": "d9917eae98ae07653235a5d37a965f6a4153a4ef318dfbbe3ef3b20c927da3b1",
+      "dtype": "<f4"
+    },
+    {
+      "offset": 1773000,
+      "length": 7575,
+      "decoded": 1048576,
+      "sha256": "f194d3c11b34620c9b69933daf3150e3edbbb46f070125dffa575f370d8092ab",
+      "sourceHash": "618f41a6fdcbf8a0ff1dc7fc823a92ad48084c42e025651e586a366e60d4fe63",
+      "dtype": "<f4"
+    },
+    {
+      "offset": 1780575,
+      "length": 7575,
+      "decoded": 1048576,
+      "sha256": "d1d1f48b240d0e7ece4e9981555ab7634c3b7642cf24c2f5406fadd2abc3fcbf",
+      "sourceHash": "faa05c9d5f26b985af6900990a3b2fcbc7c26610f96c6742e93879f89e6e8271",
+      "dtype": "<f4"
+    },
+    {
+      "offset": 1788150,
+      "length": 32297,
+      "decoded": 245760,
+      "sha256": "65d29f06edabbacee34ae51c836f5c2b8e3c84412d4a658ada8e5a16eb71e3c7",
+      "sourceHash": "ca9e36fb1ab838332cfbae1c762a489728c915ac59dbf8e053e9ca5c4075eb1b",
+      "dtype": "<f4"
+    },
+    {
+      "offset": 1820447,
+      "length": 32269,
+      "decoded": 245760,
+      "sha256": "5625732b0bcc91e716434e909767ef20f331886cba99edbb08c1a7c37553907c",
+      "sourceHash": "0476689be118751bf6d94afbd2e852a52aa647de9628751b56dde74158c0c082",
+      "dtype": "<f4"
+    },
+    {
+      "offset": 1852716,
+      "length": 3446,
+      "decoded": 245760,
+      "sha256": "66a4fbbe1919e2d445edd0449c2bc22345a64b05505935f894ab775d92f8c8cb",
+      "sourceHash": "8eb14edaa0fb817e332d1a3affb1f4bf07df27205aed82730ceb8ee222da956a",
+      "dtype": "<f4"
+    },
+    {
+      "offset": 1856162,
+      "length": 4120,
+      "decoded": 245760,
+      "sha256": "c4a9ad4bbd0585484d704fbc9af5f9da401d8becededeb9f76a17c61d3b4be36",
+      "sourceHash": "1a4d17e4cfda0fb216318a5ce2de135e56a4a9d444285f6859999b28ccc7983a",
+      "dtype": "<f4"
+    },
+    {
+      "offset": 1860282,
+      "length": 999,
+      "decoded": 61440,
+      "sha256": "5a5753a1ef138589076d772f7fc2fec6832418e9b4401c9ef0e8dc188bdd43b5",
+      "sourceHash": "9a599c9f11ea0770afd5d1e1746a97744285c7305989d089b10d40e2e956c9d0",
+      "dtype": "|u1"
+    },
+    {
+      "offset": 1861281,
+      "length": 338,
+      "decoded": 61440,
+      "sha256": "b4efc299deb3a9b34e936e35973e3516b09add3b26e1ae8a2575ea200aae773f",
+      "sourceHash": "1830803ccd3ed2dc662a2086a3306d8af2b25aef612ce900d0e3845bcb248809",
+      "dtype": "|u1"
+    },
+    {
+      "offset": 1861619,
+      "length": 1962,
+      "decoded": 245760,
+      "sha256": "bc925e31bf18409136a8c7a67641265d68ed1d47d57fa55917d7dbbe5c014902",
+      "sourceHash": "d1ab8bda2c44bac28a3659fc81f7ede6c2f5202ee7e8ea7ab2ac746b0f98410b",
+      "dtype": "<f4"
+    },
+    {
+      "offset": 1863581,
+      "length": 1233,
+      "decoded": 245760,
+      "sha256": "eb83e3b5b4ec220c8f4631561105ef618b96e4348d75897968e5496972a446ab",
+      "sourceHash": "38c5ff9654979a5d28b438599c9a0eb9b758c0fc219ad6f59c48136ddc645433",
+      "dtype": "<f4"
+    },
+    {
+      "offset": 1864814,
+      "length": 411087,
+      "decoded": 491520,
+      "sha256": "fb558170eaba138e62776a179c835c906c95999c057ee86a919dbfda3c093177",
+      "sourceHash": "6a6b7f18acba77ce58fdba759548760b7e69085c88cd078959a5f9af0bf12164",
+      "dtype": "<f8"
+    },
+    {
+      "offset": 2275901,
+      "length": 5199,
+      "decoded": 245760,
+      "sha256": "bfb8dda76a93e5258a08829785f72d6fa98a00188772c834fc59693e7017e925",
+      "sourceHash": "e4e921273ebcbd72614a540386d819382f5ca1ad35c8edb9cceb3dd03c2bed31",
+      "dtype": "<f4"
+    },
+    {
+      "offset": 2281100,
+      "length": 3895,
+      "decoded": 245760,
+      "sha256": "9cc014459be21dad4471b6994b096cac877fb10ea1ac51bf7a1a06d073af37b7",
+      "sourceHash": "3690875b86e48b783374806ba31a89d81e3b69b773f62df8e8b1592fbbcbe95c",
+      "dtype": "<f4"
+    },
+    {
+      "offset": 2284995,
+      "length": 3894,
+      "decoded": 245760,
+      "sha256": "7a3ffc8a6fda6ef19823ee1b376e634de01a215e8986910532a4ef875dde7d98",
+      "sourceHash": "34a7d11b70a09b7aa456183f8171194fb4d8cede79e9eefc67bf4193ec0a964b",
+      "dtype": "<f4"
+    },
+    {
+      "offset": 2288889,
+      "length": 3898,
+      "decoded": 245760,
+      "sha256": "cdf76ebc75912923c46d339db81338bcd01103f34602ac1645eea09ce2e4c78c",
+      "sourceHash": "0f1ce56ad36b346cebfb29f6cf803d1d7455b13b8dfa4da267782a28efd59fb9",
+      "dtype": "<f4"
+    },
+    {
+      "offset": 2292787,
+      "length": 5121,
+      "decoded": 1048576,
+      "sha256": "59a1bf250faa3c43c3316d1b60d612d8315020886efac7ababb9660c0da90b83",
+      "sourceHash": "5e2290c3b28be730f9ee062994f940650073dacff8de973325c2de6486c74107",
+      "dtype": "<f4"
+    },
+    {
+      "offset": 2297908,
+      "length": 5124,
+      "decoded": 1048576,
+      "sha256": "e60f6d0df52a2267f15d9b10a01028865d1c0b87e77498d5b0a58c5d60ba365d",
+      "sourceHash": "500234902217355b24418085af10c3ad2f5e42ec1724ea47a90481766a2bb2b1",
+      "dtype": "<f4"
+    },
+    {
+      "offset": 2303032,
+      "length": 212434,
+      "decoded": 1048576,
+      "sha256": "824ea1c9abe3866f1233a4a635aa9d67cb3fd8a96abdb5350a466aae629e318b",
+      "sourceHash": "fb748ee0ac473a230aeb5ce8c06f7f9e9b8e3b9c91c1cb3d8ee629df0a2a1248",
+      "dtype": "<f4"
+    },
+    {
+      "offset": 2515466,
+      "length": 642182,
+      "decoded": 1048576,
+      "sha256": "fdd3ba74b87865ad500fe4a778701877f18c2f6223116eb9a94b9eb557970dff",
+      "sourceHash": "35519289dddbd68a10bcbefeaf2c814f1554cfbc204eddc6334f1ddfc8f47a9b",
+      "dtype": "<f4"
+    }
+  ],
+  "source": "Synthetic verification, no patient input"
+}

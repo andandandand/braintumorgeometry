@@ -1,0 +1,433 @@
+{
+  "browser": "Chrome 159.0.8154.113",
+  "platform": "Darwin 25.6.0 arm64",
+  "headless": true,
+  "launchArgs": [
+    "--enable-gpu",
+    "--use-angle=metal"
+  ],
+  "offline": true,
+  "launchMs": 115.67570799999999,
+  "tests": {
+    "full": {
+      "xyz": [
+        17.5,
+        -4.5,
+        2.5
+      ],
+      "index": [
+        49,
+        27,
+        34
+      ],
+      "field": "E",
+      "day": 0,
+      "arm": "M2",
+      "value": 1,
+      "baseline": 1,
+      "other": 1,
+      "change": 0,
+      "difference": 0,
+      "clipped": false
+    },
+    "crop": {
+      "xyz": [
+        17.5,
+        -4.5,
+        2.5
+      ],
+      "index": [
+        43,
+        13,
+        14
+      ],
+      "field": "E",
+      "day": 0,
+      "arm": "M2",
+      "value": 1,
+      "baseline": 1,
+      "other": 1,
+      "change": 0,
+      "difference": 0,
+      "clipped": false
+    },
+    "landmarks": [
+      [
+        -23.5,
+        10.5,
+        14.5
+      ],
+      [
+        6.5,
+        -4.5,
+        2.5
+      ],
+      [
+        12.5,
+        -4.5,
+        2.5
+      ],
+      [
+        17.5,
+        -4.5,
+        2.5
+      ]
+    ],
+    "indices": {
+      "full": [
+        [
+          8,
+          42,
+          46
+        ],
+        [
+          38,
+          27,
+          34
+        ],
+        [
+          44,
+          27,
+          34
+        ],
+        [
+          49,
+          27,
+          34
+        ]
+      ],
+      "crop": [
+        [
+          2,
+          28,
+          26
+        ],
+        [
+          32,
+          13,
+          14
+        ],
+        [
+          38,
+          13,
+          14
+        ],
+        [
+          43,
+          13,
+          14
+        ]
+      ]
+    },
+    "race": [
+      false,
+      true
+    ],
+    "left": {
+      "xyz": [
+        17.5,
+        -4.5,
+        2.5
+      ],
+      "index": [
+        49,
+        27,
+        34
+      ],
+      "field": "E",
+      "day": 7,
+      "arm": "M2",
+      "value": 0.75,
+      "baseline": 1,
+      "other": 0.875,
+      "change": -0.25,
+      "difference": -0.125,
+      "clipped": false
+    },
+    "right": {
+      "xyz": [
+        17.5,
+        -4.5,
+        2.5
+      ],
+      "index": [
+        49,
+        27,
+        34
+      ],
+      "field": "E",
+      "day": 7,
+      "arm": "M4",
+      "value": 0.875,
+      "baseline": 1,
+      "other": 0.75,
+      "change": -0.125,
+      "difference": 0.125,
+      "clipped": false
+    },
+    "clipped": {
+      "xyz": [
+        17.5,
+        -4.5,
+        2.5
+      ],
+      "index": [
+        49,
+        27,
+        34
+      ],
+      "field": "E",
+      "day": 7,
+      "arm": "M4",
+      "value": 0.875,
+      "baseline": 1,
+      "other": 0.75,
+      "change": -0.125,
+      "difference": 0.125,
+      "clipped": true
+    },
+    "replay": true,
+    "wrongViewsRejected": 2,
+    "uniform": {
+      "xyz": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "index": [
+        32,
+        32,
+        32
+      ],
+      "field": "E",
+      "day": 0.125,
+      "arm": "Reference",
+      "value": 0.261689692735672,
+      "baseline": 1,
+      "other": null,
+      "change": -0.738310307264328,
+      "difference": null,
+      "clipped": false
+    },
+    "exact": 0.2592402606458915,
+    "relativeError": 0.00944850187882773,
+    "pulse": {
+      "xyz": [
+        6.5,
+        -4.5,
+        2.5
+      ],
+      "index": [
+        38,
+        27,
+        34
+      ],
+      "field": "E",
+      "day": 0.125,
+      "arm": "Reference",
+      "value": 0.05533752590417862,
+      "baseline": 0.9591894745826721,
+      "other": null,
+      "change": -0.9038519486784935,
+      "difference": null,
+      "clipped": false
+    },
+    "oxygen": {
+      "xyz": [
+        17.5,
+        -4.5,
+        2.5
+      ],
+      "index": [
+        49,
+        27,
+        34
+      ],
+      "field": "O",
+      "day": 0,
+      "arm": "M2",
+      "value": 0.7702766881368676,
+      "baseline": 0.7702766881368676,
+      "other": 0.7702766881368676,
+      "change": 0,
+      "difference": 0,
+      "clipped": false
+    },
+    "centerRgba": {
+      "first": [
+        250,
+        144,
+        167,
+        255
+      ],
+      "core": [
+        176,
+        116,
+        236,
+        255
+      ],
+      "hidden": [
+        24,
+        36,
+        50,
+        255
+      ]
+    },
+    "slab": [
+      {
+        "step": 0.25,
+        "reverse": false,
+        "alpha": 0.6974586248397827,
+        "color": [
+          0.006506097968667746,
+          0.466480016708374,
+          0.22447244822978973
+        ],
+        "expectedAlpha": 0.6974576618899658,
+        "expectedColor": [
+          0.006506088421796328,
+          0.4664794117346343,
+          0.22447216173353518
+        ],
+        "error": 9.629498168850503e-7,
+        "format": "RGBA32F"
+      },
+      {
+        "step": 0.5,
+        "reverse": false,
+        "alpha": 0.6974582672119141,
+        "color": [
+          0.0065060933120548725,
+          0.4664798080921173,
+          0.22447232902050018
+        ],
+        "expectedAlpha": 0.6974576618899658,
+        "expectedColor": [
+          0.006506088421796328,
+          0.4664794117346343,
+          0.22447216173353518
+        ],
+        "error": 6.053219482327066e-7,
+        "format": "RGBA32F"
+      },
+      {
+        "step": 1,
+        "reverse": false,
+        "alpha": 0.6974577903747559,
+        "color": [
+          0.006506090518087149,
+          0.4664795398712158,
+          0.22447220981121063
+        ],
+        "expectedAlpha": 0.6974576618899658,
+        "expectedColor": [
+          0.006506088421796328,
+          0.4664794117346343,
+          0.22447216173353518
+        ],
+        "error": 1.2848479002958157e-7,
+        "format": "RGBA32F"
+      },
+      {
+        "step": 2,
+        "reverse": false,
+        "alpha": 0.6974577903747559,
+        "color": [
+          0.0065060886554419994,
+          0.46647945046424866,
+          0.22447218000888824
+        ],
+        "expectedAlpha": 0.6974576618899658,
+        "expectedColor": [
+          0.006506088421796328,
+          0.4664794117346343,
+          0.22447216173353518
+        ],
+        "error": 1.2848479002958157e-7,
+        "format": "RGBA32F"
+      },
+      {
+        "step": 0.25,
+        "reverse": true,
+        "alpha": 0.6974586248397827,
+        "color": [
+          0.006506097968667746,
+          0.466480016708374,
+          0.22447244822978973
+        ],
+        "expectedAlpha": 0.6974576618899658,
+        "expectedColor": [
+          0.006506088421796328,
+          0.4664794117346343,
+          0.22447216173353518
+        ],
+        "error": 9.629498168850503e-7,
+        "format": "RGBA32F"
+      },
+      {
+        "step": 0.5,
+        "reverse": true,
+        "alpha": 0.6974582672119141,
+        "color": [
+          0.0065060933120548725,
+          0.4664798080921173,
+          0.22447232902050018
+        ],
+        "expectedAlpha": 0.6974576618899658,
+        "expectedColor": [
+          0.006506088421796328,
+          0.4664794117346343,
+          0.22447216173353518
+        ],
+        "error": 6.053219482327066e-7,
+        "format": "RGBA32F"
+      },
+      {
+        "step": 1,
+        "reverse": true,
+        "alpha": 0.6974577903747559,
+        "color": [
+          0.006506090518087149,
+          0.4664795398712158,
+          0.22447220981121063
+        ],
+        "expectedAlpha": 0.6974576618899658,
+        "expectedColor": [
+          0.006506088421796328,
+          0.4664794117346343,
+          0.22447216173353518
+        ],
+        "error": 1.2848479002958157e-7,
+        "format": "RGBA32F"
+      },
+      {
+        "step": 2,
+        "reverse": true,
+        "alpha": 0.6974577903747559,
+        "color": [
+          0.0065060886554419994,
+          0.46647945046424866,
+          0.22447218000888824
+        ],
+        "expectedAlpha": 0.6974576618899658,
+        "expectedColor": [
+          0.006506088421796328,
+          0.4664794117346343,
+          0.22447216173353518
+        ],
+        "error": 1.2848479002958157e-7,
+        "format": "RGBA32F"
+      }
+    ],
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)",
+    "rejectedImports": 2
+  },
+  "httpOrSocketRequests": 0,
+  "uncaughtErrors": 0,
+  "storedKeys": {
+    "local": 0,
+    "session": 0,
+    "indexedDB": 0,
+    "cacheStorage": 0
+  }
+}
