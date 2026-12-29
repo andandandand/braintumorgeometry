@@ -8,6 +8,7 @@ The [synthetic study](split-loss/README.md) includes a mirrored pair that the gl
 
 ## Explore the work
 
+- See how we [combined local surface splits and curvature](split-loss/combined/README.md) in a paired comparison against splits alone.
 - Compare [local curvature, multiscale roughness and local surface splits](split-loss/shape_study/README.md) in matched 1 mm U-Nets on the same 20 development patients.
 - See the [native 1 mm BraTS U-Net comparison](split-loss/boundary/README.md) for the Dice and boundary baseline, both geometry additions and the surface roughness evaluation.
 - Follow the [MICCAI 2027 experimental plan and submission timeline](docs/superpowers/plans/2026-12-27-miccai-2027.md) or open the [Kanban board](https://github.com/users/andandandand/projects/20/views/1).

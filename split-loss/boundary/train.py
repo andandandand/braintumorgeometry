@@ -1,4 +1,4 @@
-"""Three matched 1 mm 3D U-Net arms on the 20 BraTS development scans."""
+"""Matched 1 mm 3D U-Net arms on the 20 BraTS development scans."""
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
@@ -139,8 +139,9 @@ def save_json(path, data):
     tmp.replace(path)
 
 
-def main(*, arms=ARMS, calibrator=calibrate, loss_fn=objective, extra_sources=()):
-    """Run a three-arm comparison, sharing the Dice + boundary warm-up."""
+def main(*, arms=ARMS, calibrator=calibrate, loss_fn=objective, extra_sources=(),
+         loss_factory=None):
+    """Run matched comparisons, sharing the Dice + boundary warm-up."""
     torch.backends.cudnn.benchmark=False
     torch.backends.cudnn.deterministic=True
     if (ROOT/"config.json").exists():
@@ -163,6 +164,7 @@ def main(*, arms=ARMS, calibrator=calibrate, loss_fn=objective, extra_sources=()
         shared=ROOT/f"warm_{fold}.pt"
         checkpoint(shared,net,opt,WARM)
         weights,med=calibrator(net,stream,seed)
+        fold_loss = loss_fn if loss_factory is None else loss_factory(med)
         print(f"Fold {fold} calibrated weights {weights}", flush=True)
         for arm in arms:
             out=ROOT/f"f{fold}_{arm}"
@@ -173,7 +175,7 @@ def main(*, arms=ARMS, calibrator=calibrate, loss_fn=objective, extra_sources=()
             opt.load_state_dict(s["optimizer"])
             del s
             torch.cuda.reset_peak_memory_stats()
-            trace, elapsed=fit(net,opt,stream,seed,arm,weights[arm],WARM+1,STEPS,loss_fn)
+            trace, elapsed=fit(net,opt,stream,seed,arm,weights[arm],WARM+1,STEPS,fold_loss)
             peak=torch.cuda.max_memory_allocated()/2**20
             checkpoint(out/"final.pt",net,opt,STEPS)
             np.save(out/"history.npy",np.vstack((common,trace)))
@@ -187,7 +189,7 @@ def main(*, arms=ARMS, calibrator=calibrate, loss_fn=objective, extra_sources=()
             print(f"Fold {fold}/5 {arm} done | {elapsed:.1f}s train | "
                   f"{time.monotonic()-then:.1f}s inference | 4 native predictions",flush=True)
         del stream
-    print("Complete: 15 fits, 60 predictions",flush=True)
+    print(f"Complete: {len(folds())*len(arms)} fits, {len(cases)*len(arms)} predictions",flush=True)
 
 
 if __name__=="__main__":

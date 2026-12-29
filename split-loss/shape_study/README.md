@@ -26,6 +26,10 @@ The table below gives **alternative minus local splits**. For Dice a negative va
 
 These are descriptive 95% percentile intervals over 10,000 paired patient resamples. The study used one seed per fold, overlapping training sets, small crops and previously examined patients. Mean HD95 remained high even with splits. The result does not establish clinical performance, equivalence or generalization to new centers. No data from the locked cohort entered this experiment.
 
+## Follow-up
+
+We also [combined splits with curvature](../combined/README.md) and retrained the split control on these same folds. Both methods used the same initial shape gradient strength.
+
 ## Checks and reproducibility
 
 - [Loss definitions, evaluation and private reproduction](METHODS.md) · [PyTorch losses](losses.py) · [Aggregate results](aggregate.json)
