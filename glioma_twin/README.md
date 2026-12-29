@@ -130,6 +130,29 @@ Keep all movies, USD assets, tables and slides in private storage. Case codes on
 
 For an exploratory time-step check, run `bash glioma_twin/refine_cohort.sh /absolute/path/to/printed/run` once. The script selects cases where the absolute mean local minus regional difference is at most 0.05 mL at either 0.20 or 0.30. This tolerance flags results near zero for numerical inspection. It has no clinical meaning. The script repeats all four arms with four nominal PDE steps per day, keeps daily CA updates and seeds fixed and writes verified results under `fine/`. Report these separately. The original estimates from all ten cases define the primary comparison.
 
+## Crossed anatomy experiment
+
+The [anatomy study](https://github.com/users/andandandand/projects/20/views/1?pane=issue&itemId=361380049) holds each lesion's geometry, initial density and grid position fixed across ten synthetic brains. Run from the repository root on the Spark with the private pilot installation, the ten-case run above, the cached NVIDIA image and FFmpeg. Use an empty, private output location with enough space for the prepared cases, field archives and OpenUSD assets.
+
+```bash
+umask 077
+export TWIN_RUNTIME=/absolute/private/path/to/pilot
+export COHORT_RUN=/absolute/private/path/to/ten-case-run
+export RUN_PARENT="$HOME/private-results"
+mkdir -p "$RUN_PARENT"
+bash glioma_twin/run_anatomy.sh
+```
+
+The [driver](run_anatomy.sh) copies source into a fresh private directory and records hashes. The generator verifies the original code and weights. B01 reuses the original synthetic T1 (seed 1234). B02–B10 use seeds 1235–1243. The only required BraTS-derived inputs are the previous ten prepared cases. The generator receives no BraTS mount.
+
+1. [Preparation](prepare_anatomy.py) translates each full label map and every nonzero sample of its starting density into the intersection of all ten tissue masks. It minimizes translation length in 4 mm increments to preserve the original CA lattice phase. There is no scaling, rotation, cropping or new smoothing. Each solve uses its host's full support and T1-derived diffusion map. The original host is rerun at the common position. A change from the earlier experiment on B01 can therefore reflect position.
+2. The [solver](solve_anatomy.py) runs deterministic FK once and the other three arms for eight paired draws in each of 100 cells. The [CUDA kernel](tissue.cu) omits exterior voxels, uses no-flux neighbors and retains dense CA pooling. The driver checks the first three results against full-grid references, comparing every field, dtype and summary. For a fresh dense-only run, use `bash glioma_twin/solve_hosts.sh --full-grid` after preparation. In an existing job, solved cells are skipped unless requested with `--replay N`. To verify the first N completed cells with the original solver, combine `--full-grid --replay N`.
+3. [Postprocessing](post_anatomy.py) audits each case independently. Inspect `checks.json` for regional and global matching errors, changed states and any extra diffusion substeps needed for numerical stability. The shuffled layout can vary with host tissue occupancy even at equal permutation seeds. Regional matching uses four baseline density bands, including the 0.20 boundary, split by baseline diffusivity. These choices constrain interpretation.
+4. [Analysis](anatomy_stats.py) writes `cross/anatomy.csv` with 12,800 day-56 volume entries, including repeated deterministic FK for alignment, and `cross/anatomy.json` with cell, host, lesion and pooled results. The primary reversal uses the sign of the eight-draw mean local minus regional volume at 0.20 and 0.30. A zero is a tie. A stable switch requires a lesion to retain a reversal on at least one brain and its absence on another after any one draw is dropped from each cell.
+5. In Omniverse open `cross/anatomy.usda` and select `/World/Camera`. On `/World` change the `brain`, `case` and `cutoff` variants. The master validates all 200 selections over days 0, 7, 14, 28 and 56. Relocate it together with all `B*/C*/omniverse/` folders. The [RTX renderer](anatomy_render.py) displays the first paired draw. The [media exporter](anatomy_media.py) checks view captions, writes both endpoint images per cell and encodes both time courses for C01 on every host.
+
+The crossed bootstrap resamples whole brain and lesion labels independently, preserving all paired draws within cells. Intervals describe sensitivity to the selected levels. Permuting brain labels within lesions tests a common host effect on signed differences, with Holm correction across the four cutoffs. The two exploratory binary tests evaluate alignment of counts across lesions and agreement across seeds for a given lesion and host. The latter permutes entire brain rows independently per draw to retain the dependence among lesions. Neither test establishes a causal effect of anatomy. The lesion-by-brain remainder includes finite-seed variation. The reference anatomy was used during selection, so the analysis also reports a B02–B10 subset. All outputs, including geometry, media and measurements, remain private.
+
 ## Model choices and controls
 
 1. [Preparation](prepare.py) resamples the generated intensity volume to a 1 mm RAS grid. The seeded search takes the first fitting, connected 12–55 mL training annotation with all three labels. It checks the source digest, reorients axes and uses a whole-voxel translation with exact containment. No lesion scaling, clipping or MRI intensity transplantation occurs. Placement follows the approximate relative site and does not establish anatomical correspondence. This selects for moderate, contiguous lesions.

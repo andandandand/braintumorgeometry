@@ -18,6 +18,46 @@ def test_rejects_unrestricted_input_before_starting_a_job(tmp_path):
     assert list(tmp_path.iterdir()) == [view]
 
 
+def test_anatomy_run_requires_the_entire_previous_grid(tmp_path):
+    runner = Path(__file__).with_name("run_anatomy.sh")
+    for script in ("run_anatomy.sh", "generate_anatomies.sh", "prepare_hosts.sh", "solve_hosts.sh"):
+        subprocess.run(["bash", "-n", str(runner.with_name(script))], check=True)
+    original = tmp_path / "out" / "C01"
+    original.mkdir(parents=True)
+    (original / "case.npz").write_bytes(b"stub")
+    env = {**os.environ, "RUN_PARENT": str(tmp_path), "TWIN_RUNTIME": str(tmp_path),
+           "COHORT_RUN": str(tmp_path)}
+    run = subprocess.run(["bash", str(runner)], text=True, capture_output=True, env=env)
+    assert run.returncode != 0 and "C02" in run.stderr
+    assert list(tmp_path.iterdir()) == [tmp_path / "out"]
+
+
+def test_reference_audit_computes_both_solvers_and_never_replaces_disagreement(tmp_path, monkeypatch):
+    import numpy as np
+    import pytest
+    from glioma_twin import solve_anatomy as solver
+    for i in range(1,11):
+        for j in range(1,11):
+            folder = tmp_path / f"B{i:02d}" / f"C{j:02d}"
+            folder.mkdir(parents=True)
+            (folder / "case.npz").touch()
+    calls = []
+
+    def fake(folder, sparse):
+        calls.append(sparse)
+        return {"field": np.array([1])}, {"day": 56}
+
+    monkeypatch.setattr(solver, "compute", fake)
+    solver.run(tmp_path, replay=2, full_grid=False)
+    assert calls.count(False) == 2 and calls.count(True) == 100
+    path = tmp_path / "B01/C01/comparison.npz"
+    np.savez(path, field=np.array([2]))
+    with pytest.raises(ValueError, match="Replay differs"):
+        solver.run(tmp_path, replay=2, full_grid=False)
+    with np.load(path) as evidence:
+        assert evidence["field"].item() == 2
+
+
 def test_control_requires_an_existing_pair_before_creating_a_job(tmp_path):
     runner = Path(__file__).with_name("run_control.sh")
     subprocess.run(["bash", "-n", str(runner)], check=True)

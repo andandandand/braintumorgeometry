@@ -70,7 +70,7 @@ def _mesh(stage, path, points, faces, mat, uv=None, normals=None):
     return mesh
 
 
-def _surface(stage, path, field, level, origin, mm, material):
+def _surface(field, level, origin, mm):
     if field.max() <= level:
         return
     # Close exposed faces even where a tumor meets the volume boundary.
@@ -81,7 +81,22 @@ def _surface(stage, path, field, level, origin, mm, material):
     a, b, c = p[faces].transpose(1, 0, 2)
     if np.sum(np.cross(b-a, c-a) * n[faces[:, 0]]) < 0:
         faces = faces[:, ::-1]
-    _mesh(stage, path, p, faces, material, normals=n)
+    return p, faces, n
+
+
+def _cut_surface(field, z, yc, level, origin, mm):
+    # The anterior cut starts at these two planes. Keep one voxel of sublevel
+    # context wherever the mesh is interpolated, and zero-pad only outside it.
+    cut = field[z:, yc:]
+    inside = cut >= np.float32(level)
+    if not inside.any():
+        return
+    slices = []
+    for axis, length in enumerate(inside.shape):
+        indices = np.flatnonzero(inside.any(axis=tuple(i for i in range(3) if i != axis)))
+        slices.append(slice(max(0, indices[0]-1), min(length, indices[-1]+2)))
+    offset = np.array([s.start for s in slices[::-1]]) + (0, yc, z)
+    return _surface(cut[tuple(slices)], level, origin - offset, mm)
 
 
 def _slice(mask, mm):
@@ -95,23 +110,33 @@ def _slice(mask, mm):
     return points, inverse.reshape(-1, 4), np.column_stack((x/w, y/h))
 
 
-def _texture(t1, field, baseline, label, level=LEVEL):
-    # Draw subvoxel contours in physical image space and flip rows once for USD UVs.
+def _texture_painter(t1, baseline, label, level):
+    # The T1 and reference contours are constant across all models and times.
     factor = max(3, min(8, round(1024 / max(t1.shape))))
     def scaled(a):
-        return ndi.zoom(a.astype("f"), factor, order=1, mode="nearest", grid_mode=True)
+        return ndi.zoom(a.astype("f", copy=False), factor, order=1, mode="nearest", grid_mode=True)
     gray = np.clip(scaled(t1), 0, 1)**1.15
     rgb = np.array([14, 26, 39]) + gray[..., None] * [191, 197, 200]
-    density = scaled(field)
-    alpha = np.clip((density-level)*.8 + .5, 0, .94) * (density >= level)
-    rgb += alpha[..., None] * (np.array(MINT) - rgb)
+    background = rgb.astype("uint8")
+    contours = []
     for region, color in [(scaled(label) >= .5, LILAC), (scaled(baseline) >= level, GOLD)]:
         edge = ndi.binary_dilation(region, iterations=max(1, factor//2)) ^ ndi.binary_erosion(region)
-        rgb[edge] = color
-    return Image.fromarray(rgb[::-1].astype("uint8"))
+        contours.append((np.nonzero(edge), color))
+
+    def paint(field):
+        density = scaled(field)
+        active = density >= level
+        alpha = np.clip((density[active]-level)*.8 + .5, 0, .94)
+        pixels = rgb[active]
+        image = background.copy()
+        image[active] = pixels + alpha[:, None] * (np.array(MINT) - pixels)
+        for edge, color in contours:
+            image[edge] = color
+        return Image.fromarray(np.ascontiguousarray(image[::-1]))
+    return paint
 
 
-def _plate(days, index, volumes, px_per_mm, level=LEVEL, case=None):
+def _plate(days, index, volumes, px_per_mm, level=LEVEL, case=None, brain_code=None):
     day = days[index]
     count = len(volumes)
     centers = CENTERS[count]
@@ -130,6 +155,8 @@ def _plate(days, index, volumes, px_per_mm, level=LEVEL, case=None):
     subtitle = "Synthetic T1   /   BraTS annotation   /   One simulation per model"
     if case:
         subtitle = f"{case}    /    Synthetic T1    /    BraTS annotation    /    Density ≥ {level:.2f}"
+    if brain_code:
+        subtitle = f"Synthetic brain {brain_code}    /    BraTS lesion {case}    /    Density ≥ {level:.2f}"
     text(505, 60, subtitle, 25, MUTED)
     text(1858, 57, f"Day {day:02d}", 43, MINT, True, "rm")
     for left, right in zip(centers, centers[1:]):
@@ -197,6 +224,11 @@ def export_scene(source, out, *, level=LEVEL, case=None):
     if level not in (.20, .30) or (case is not None and case not in
                                     {f"C{i:02d}" for i in range(1, 11)}):
         raise ValueError("Expected cutoff 0.20 or 0.30 and optional case C01 through C10")
+    _export_views(source, [(out, level)], case=case)
+
+
+def _export_views(source, targets, *, case, brain_code=None):
+    """Load each trajectory, smooth anatomy and triangulate the cortex once per cell."""
     with np.load(source, allow_pickle=False) as data:
         days = data["days"]
         if days.ndim != 1 or not len(days) or days[0] != 0 or not np.all(np.diff(days) > 0) or not np.all(days == days.astype(int)):
@@ -216,6 +248,8 @@ def export_scene(source, out, *, level=LEVEL, case=None):
     if any(x.shape != mask.shape for x in (brain, initial, labels)) or any(
             x.shape != (len(days), *mask.shape) for x in fields.values()):
         raise ValueError("All arrays must share the same 3D grid and time axis")
+    if brain_code and (len(fields) != 4 or days != [0, 7, 14, 28, 56]):
+        raise ValueError("Anatomy grid requires four models and all five snapshot days")
     # Use one plane for all models and every day, picked only from the baseline.
     z = int(np.argmax(initial.sum((1, 2))))
     yc = int(np.argmax(initial[z].sum(1)))
@@ -231,6 +265,19 @@ def export_scene(source, out, *, level=LEVEL, case=None):
     available_width, available_height = {2: (742, 623), 3: (502, 623), 4: (376, 480)}[len(fields)]
     size = min(available_width/(x.stop-x.start), available_height/(y.stop-y.start)) / mm
     cx, cy = ((x.start+x.stop-w)*mm/2, (y.start+y.stop-h)*mm/2)
+    solid = ndi.gaussian_filter(cortex.astype("f"), .8)
+    solid[z:] = 0
+    shell = _surface(solid, .5, origin, mm)
+    section = _slice(ndi.binary_fill_holes(cortex[z]), mm)
+    del solid, cortex
+    for target, level in targets:
+        paint = _texture_painter(brain[z], initial[z], labels[z] > 0, level)
+        _write_view(target, days, fields, mm, origin, z, yc, centers, size, cx, cy,
+                    shell, section, paint, level, case, brain_code)
+
+
+def _write_view(out, days, fields, mm, origin, z, yc, centers, size, cx, cy,
+                shell, section, paint, level, case, brain_code):
     out = Path(out).resolve()
     assets = out.parent / (out.stem + "_assets")
     assets.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -238,6 +285,11 @@ def export_scene(source, out, *, level=LEVEL, case=None):
     UsdGeom.SetStageMetersPerUnit(stage, .001)
     UsdGeom.SetStageUpAxis(stage, UsdGeom.Tokens.z)
     stage.SetDefaultPrim(UsdGeom.Xform.Define(stage, "/World").GetPrim())
+    if brain_code:
+        world = stage.GetDefaultPrim()
+        world.CreateAttribute("comparison:brain", Sdf.ValueTypeNames.Token).Set(brain_code)
+        world.CreateAttribute("comparison:case", Sdf.ValueTypeNames.Token).Set(case)
+        world.CreateAttribute("comparison:cutoff", Sdf.ValueTypeNames.Double).Set(level)
     stage.SetStartTimeCode(0)
     stage.SetEndTimeCode(days[-1])
     stage.SetFramesPerSecond(7)
@@ -270,35 +322,32 @@ def export_scene(source, out, *, level=LEVEL, case=None):
         return str(group.GetPath())
     def painted(name, image):
         file = assets / (name + ".png")
-        image.save(file)
+        image.save(file, compress_level=3)
         file.chmod(0o600)
         return _material(stage, name, (0, 0, 0), "./" + file.relative_to(out.parent).as_posix())
-    # Cap the inferior half just behind the textured slab.
-    solid = ndi.gaussian_filter(cortex.astype("f"), .8)
-    solid[z:] = 0
     for model in fields:
         base = panel("/World/Anatomy", model)
-        _surface(stage, base+"/Cortex", solid, .5, origin, mm, cortex_mat)
-    plane, quads, uv = _slice(ndi.binary_fill_holes(cortex[z]), mm)
+        if shell is not None:
+            _mesh(stage, base+"/Cortex", shell[0], shell[1], cortex_mat, normals=shell[2])
+    plane, quads, uv = section
     backdrop = np.array([[-960, -540], [960, -540], [960, 540], [-960, 540]]) / size
     backdrop = np.column_stack((backdrop, np.full(4, -500)))
     for i, d in enumerate(days):
         root = _snapshot(stage, i, days)
         volumes = [np.count_nonzero(a[i] >= np.float32(level))*mm**3/1000 for a in fields.values()]
-        mat = painted(f"Caption{d}", _plate(days, i, volumes, size, level, case))
+        mat = painted(f"Caption{d}", _plate(days, i, volumes, size, level, case, brain_code))
         _mesh(stage, root+"/Legend", backdrop, [[0, 1, 2, 3]], mat,
               [[0, 0], [1, 0], [1, 1], [0, 1]])
         for model, series in fields.items():
             group = panel(root, model)
             field = series[i]
-            mat = painted(f"{model}{d}", _texture(brain[z], field[z], initial[z], labels[z] > 0, level))
+            mat = painted(f"{model}{d}", paint(field[z]))
             _mesh(stage, group+"/Slice", plane, quads, mat, uv)
             # Retain the anterior half above the slice so both underlying contours
             # remain visible on the posterior half. Counts always use the full field.
-            cut = field.copy()
-            cut[:z] = 0
-            cut[:, :yc] = 0
-            _surface(stage, group+"/Tumor", cut, level, origin, mm, tumor_mat)
+            tumor = _cut_surface(field, z, yc, level, origin, mm)
+            if tumor is not None:
+                _mesh(stage, group+"/Tumor", tumor[0], tumor[1], tumor_mat, normals=tumor[2])
     stage.GetRootLayer().Save()
     out.chmod(0o600)
 

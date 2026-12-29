@@ -87,7 +87,7 @@ class _Patches:
 @torch.inference_mode()
 def simulate(c0, diffusion, mask, spacing, *, device="cpu", days=DAYS,
              rho=0.025, contrast=0.5, patch_mm=4., seed=42, ensemble=3, shuffle_seed=None,
-             regional=False, time_refinement=1):
+             regional=False, time_refinement=1, tissue_only=False):
     """Return NumPy trajectories and ensemble summaries. The first draw is retained."""
     spacing = float(spacing)
     if not np.isfinite([spacing, rho, contrast, patch_mm]).all() or spacing <= 0 or rho < 0:
@@ -118,6 +118,17 @@ def simulate(c0, diffusion, mask, spacing, *, device="cpu", days=DAYS,
     steps = time_refinement * max(1, math.ceil(6 * dmax / (0.95 * spacing**2)))
     scale = 1 / (steps * spacing**2)
     patches = _Patches(tissue, width)
+    make_faces, advance = _faces, _advance
+    def restore(a):
+        return a
+    if tissue_only:
+        if __package__:
+            from .tissue import Tissue
+        else:
+            from tissue import Tissue
+        patches = Tissue(tissue, patches)
+        start, d, tissue = map(patches.take, (start, d, tissue))
+        make_faces, advance, restore = patches.faces, patches.advance, patches.unpack
     shuffled_volumes, records, region_rates, state_counts = [], [], [], []
     cutoff_counts = []
     first_shuffled = None
@@ -138,7 +149,7 @@ def simulate(c0, diffusion, mask, spacing, *, device="cpu", days=DAYS,
         c = start
         snapshots = [c]
         if draw_seed is None:
-            faces = _faces(d, scale)
+            faces = make_faces(d, scale)
             decay = math.exp(-rho / steps)
         else:
             rng = torch.Generator(device=device).manual_seed(draw_seed)
@@ -160,12 +171,12 @@ def simulate(c0, diffusion, mask, spacing, *, device="cpu", days=DAYS,
             if draw_seed is not None:
                 migrating = patches.switch(c, migrating, rng)
                 bias = (2 * patches.expand(migrating) - 1) * contrast
-                faces = _faces(d * (1 + bias), scale)
+                faces = make_faces(d * (1 + bias), scale)
                 decay = torch.exp((-rho / steps) * (1 - bias))
                 if control is not None:
                     matched, moved_bias = control.step(migrating, bias, d, rho, contrast, scale)
                     moved_decay = torch.exp((-rho / steps) * (1 - moved_bias))
-                    shuffled = _advance(shuffled, _faces(matched, scale), moved_decay, steps)
+                    shuffled = advance(shuffled, make_faces(matched, scale), moved_decay, steps)
                     if day in days:
                         paired.append(shuffled)
                     if regional:
@@ -173,11 +184,11 @@ def simulate(c0, diffusion, mask, spacing, *, device="cpu", days=DAYS,
                         changed = patches.expand(migrating ^ moved)
                         region_d, region_rho, cycles = matcher.step(
                             d, rho, bias, moved_bias, matched, changed, scale)
-                        fourth = _advance(fourth, _faces(region_d, scale / cycles),
+                        fourth = advance(fourth, make_faces(region_d, scale / cycles),
                                           torch.exp(-region_rho / steps), steps, cycles)
                         if day in days:
                             fourth_frames.append(fourth)
-            c = _advance(c, faces, decay, steps)
+            c = advance(c, faces, decay, steps)
             if day in days:
                 snapshots.append(c)
         if control is not None:
@@ -218,14 +229,14 @@ def simulate(c0, diffusion, mask, spacing, *, device="cpu", days=DAYS,
             m2.addcmul_(delta, draw - mean)
         volumes.append((draw >= CUTOFF).sum((1, 2, 3)))
     fields = dict(fk=fk, hybrid=first, hybrid_mean=mean, hybrid_std=(m2 / ensemble).sqrt())
-    output = {key: value.cpu().numpy() for key, value in fields.items()}
+    output = {key: restore(value).cpu().numpy() for key, value in fields.items()}
     for value in output.values():
         if not (0 <= value.min() and value.max() <= 1.00001):
             raise ArithmeticError("Nonfinite or out-of-bounds density statistics")
     output["days"] = np.asarray(days, dtype=np.int32)
     output["ensemble_volumes_ml"] = torch.stack(volumes).cpu().numpy() * (spacing**3 / 1000)
     if shuffle_seed is not None:
-        output.update(randomized=first_shuffled.cpu().numpy(),
+        output.update(randomized=restore(first_shuffled).cpu().numpy(),
                       cutoffs=np.array(SENSITIVITY),
                       last_day_volume_ml=torch.stack(cutoff_counts).cpu().numpy() * (spacing**3 / 1000),
                       randomized_volumes_ml=torch.stack(shuffled_volumes).cpu().numpy() * (spacing**3 / 1000),
@@ -234,9 +245,11 @@ def simulate(c0, diffusion, mask, spacing, *, device="cpu", days=DAYS,
                       baseline_region_rates=torch.stack(region_rates).cpu().numpy())
     if regional:
         output.update(matcher.diagnostics(ensemble, int(days[-1])))
-        output.update(regional=first_regional.cpu().numpy(),
+        output.update(regional=restore(first_regional).cpu().numpy(),
                       regional_volumes_ml=torch.stack(region_volumes).cpu().numpy() * (spacing**3 / 1000),
                       regional_last_day_ml=torch.stack(region_cuts).cpu().numpy() * (spacing**3 / 1000))
+        if tissue_only:
+            output["region_ids"] = patches.unpack(torch.from_numpy(output["region_ids"]).to(device)).cpu().numpy()
     return output
 
 
