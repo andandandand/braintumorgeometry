@@ -1,6 +1,6 @@
 # Glioma simulator design record
 
-**Accepted on 29 December 2026.** The project owner confirmed Q1–Q38 in four interview rounds. This is a research design. Acceptance does not imply implementation, biological calibration or clinical validation. [Round 5](glioma-viewer-round-5.md) contains open proposals.
+**Accepted through Round 5 on 29 December 2026.** The project owner confirmed Q1–Q49. This is a research design. Acceptance does not imply implementation, biological calibration or clinical validation. The [viewer specification](glioma-viewer-round-5.md) records the selected options and alternatives. [Round 6](glioma-solver-round-6.md) remains open.
 
 [Glossary](../GLOSSARY.md) · [Existing simulator](../glioma_twin/README.md) · [Research assessment](glioma-digital-twin.md) · [Documentation card](https://github.com/users/andandandand/projects/20/views/1?pane=issue&itemId=361465797)
 
@@ -16,8 +16,9 @@ Does local cellular organization change the accumulation of viable tumor beyond 
 |---|---|---|
 | Biology | Q1–2, Q6–9, Q15–19 | Six interacting fields on fixed anatomy first. Mechanics follows later. |
 | Experiment | Q10–11, Q20–22, Q29–31, Q34 | Preserve both model families. Pair the controls and account for shared lesions and hosts. |
-| Evidence | Q5, Q27–28, Q32–33 | Establish parameter recovery and biological plausibility before evaluating independent forecasts. |
-| Visualization | Q3–4, Q12–14, Q23–26, Q35–38 | Use one numerical reference for two viewers. Keep display settings independent of measurements. |
+| Evidence | Q5, Q27–28, Q32–33, Q48–49 | Verify the viewer and solver independently. Establish parameter recovery and biological plausibility before evaluating independent forecasts. |
+| Visualization | Q3–4, Q12–14, Q23–26, Q35–40, Q43–47 | Use one numerical reference for two viewers. Keep display settings independent of measurements. |
+| Access and exchange | Q41–42 | Load private research data locally. Use a shared manifest for scientific arrays and their display derivatives. |
 
 Decision codes retain the original interview numbering. Equations below distinguish endpoint definitions from candidate biological laws. Rate constants, priors, validation tolerances and solver schedules still require specifications.
 
@@ -153,10 +154,29 @@ For a cutoff τ, report the fraction of specified draws with P + I ≥ τ at a v
 3. **Biological plausibility.** Check simulated morphologies against relevant annotations and compare aggregate behavior with published ranges. Explore lacunarity, topology and directional invasion. Compare volume-matched spheres, ellipsoids, lobulated, multifocal and cavitated lesions with BraTS geometries. Vary smoothing, cutoff and resolution. [Synthetic counterexamples](../split-loss/README.md) motivate keeping spatially aligned measures.
 4. **Independent forecasting.** With frozen population parameters, a second dated scan can test a forecast from the first. If the second scan calibrates the individual model, reserve a third. Compare against persistence, radial extrapolation and deterministic PDEs. Keep later scans out of preprocessing and estimation. The [validation plan](glioma-digital-twin.md#what-would-count-as-a-successful-twin) distinguishes untreated and treatment-associated trajectories.
 
-### Architectural decisions
+## Round 5 — First interactive volume viewer
+
+The [full Round 5 record](glioma-viewer-round-5.md) retains the rejected options, editable color and opacity defaults, and acceptance tests. These decisions define the first release. The four-view comparison and subsequent daily six-field playback remain in scope.
+
+| Decision | Accepted choice | Rationale and implications |
+|---|---|---|
+| Q39 · B | Qualify the viewer on an asymmetric phantom and one authorized private placement. | Check known landmarks first. Inspect all four original arms, the first paired draw and all five saved days on real geometry. |
+| Q40 · B | Start with one large brain and an optional synchronized pair. | Default to local CA and the regional control. Link time, camera, clipping and appearance. Label the signed M2 minus M4 difference and disable subtraction on unregistered grids. |
+| Q41 · A | Import a private bundle locally in a self-contained viewer. | Keep imported data off the network. A public demo contains only a generated phantom. Presentation access alone gives no access to the private arrays. |
+| Q42 · B | Use one versioned manifest across the solver and both viewers. | Adapt existing NPZ archives. Retain full-precision measurements, physical coordinates and provenance. Use chunked storage for new runs and separate display derivatives. |
+| Q43 · A | Prove desktop WebGL2 ray casting and test native OpenUSD volumes on the Spark in parallel. | Require interactivity and editable transfer functions. Report the native test separately. Existing surface renders cannot establish native volume support. |
+| Q44 · B | Control color and opacity independently for every layer. | Combine contributions at each sample before compositing along the ray. Support isolation and clipping. Test layer-order independence and opacity stability under changes in sampling distance. |
+| Q45 · B | Select an exact slice or clipping plane, or adjust the depth of a free-space selection. | Pin the physical location in all three slices and across linked views and time. Fading anatomy must leave the pin fixed. |
+| Q46 · A | Snap historical runs to days 0, 7, 14, 28 and 56. | Label static day-zero annotations separately. Keep the 57 daily states for selected future six-field runs. Never infer missing biological fields from display opacity. |
+| Q47 · A | Target ordinary desktop and laptop browsers. | Begin with 512 MiB of resident volume textures, at least 20 frames/s during rotation at 1280 × 720 in single view, and at most 500 ms for a cached time change. These targets await measurement. |
+| Q48 · B | Verify geometry, source measurements, view replay, privacy and performance. | Check counts at 0.20 and 0.30 against the displayed draw, the sign of differences, independent transparency, physical alignment and network behavior. |
+| Q49 · B | Verify the six-field solver before a private integrated demonstration. | Require equation checks, conservation, oxygen balance, occupancy and positivity bounds, spatial and temporal refinement, and a reproducible synthetic run. Keep forecast validation separate. |
+
+## Architectural decisions
 
 - [Keep biology, imaging and appearance separate](adr/0001-separate-biology-from-imaging.md)
 - [Separate the two feedback controls](adr/0002-separate-feedback-controls.md)
 - [Share one numerical reference across viewers](adr/0003-share-a-numerical-reference.md)
+- [Keep the first viewer's research volumes local](adr/0004-keep-private-volumes-local.md)
 
 Keep all source data, derived case volumes, measurements, images, access credentials and private viewer links out of public commits. This document contains design choices and references to public methods only.

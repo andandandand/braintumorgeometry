@@ -37,7 +37,7 @@ _Avoid_ — Perfusion, permeability
 **External viable burden** — **Viable burden** outside the fixed **baseline region**. It can change through migration, division or death.
 _Avoid_ — Migration rate, outward flux
 
-**Outward cellular flux** — The positive outward component of viable cell movement across the boundary of the **baseline region**, measured per unit time and area. Its integral counts outward crossings, including repeat crossings.
+**Outward cellular flux** — The positive part of the local net viable flux normal to the boundary of the **baseline region**, per unit time and area. Its integral measures outward passage and can include repeat passage, without identifying individual cells.
 
 **Net outward transport** — Cumulative outward crossings minus inward crossings over the same time interval. This signed quantity enters the balance of **external viable burden** along with division and death.
 
@@ -59,6 +59,14 @@ _Avoid_ — Anatomical atlas region
 **Analysis cutoff** — A numerical rule for including voxels in a reported region. It is independent of the settings used to display the region.
 
 **Transfer function** — A mapping from field values to display color and opacity. Changing it leaves the underlying measurements unchanged.
+
+**Saved state** — The fields retained from a particular simulation at a specified model time. A fixed **source annotation** shown alongside a saved state still describes the initial examination.
+_Avoid_ — Follow-up scan
+
+**Pinned location** — A point in the physical coordinate system of a **placement** that stays fixed across changes in opacity, time and registered model views.
+
+**Signed difference** — The value of a specified quantity in the first arm minus its value in the second arm at the same time and **paired draw**. For a spatial field, both values refer to the same physical location.
+_Avoid_ — Prediction error
 
 **Ensemble exceedance frequency** — The fraction of specified draws in which a field reaches an **analysis cutoff** at a location and time. Its interpretation depends on which sources of variation were sampled.
 _Avoid_ — Patient risk, calibrated tumor probability
