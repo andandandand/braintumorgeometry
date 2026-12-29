@@ -101,6 +101,35 @@ The private `checks.json` includes the mean and population SD across eight paire
 
 For stability, the regional solver may subdivide a diffusion update if its largest corrected diffusivity exceeds the shared explicit stability bound. The array `regional_subcycles` records this for every draw and day. Proliferation and CA update times stay fixed. For a time-step sensitivity run, repeat the CUDA invocation in [run_control.sh](run_control.sh) with `--regional --time-refinement 2` and a separate output path. This halves the nominal PDE time step for all four arms. Retain the same seeds and daily CA cadence. Compare paired changes against the original results, since the refined arrays should differ from the original three-model reference.
 
+## Ten-case comparison
+
+The [cohort experiment](https://github.com/users/andandandand/projects/20/views/1?pane=issue&itemId=361263107) tests the day-56 volume ordering at cutoffs 0.20 and 0.30. It reuses the original pilot installation and generated T1. Run on the Spark with the same restricted training view and pass the run directory printed by the solver to the renderer.
+
+```bash
+umask 077
+export TWIN_RUNTIME=/absolute/private/path/to/pilot
+export BRATS_DIR=/absolute/private/path/to/training-input
+export RUN_PARENT="$HOME/private-results"
+mkdir -p "$RUN_PARENT"
+bash glioma_twin/run_cohort.sh
+bash glioma_twin/render_cohort.sh /absolute/path/to/printed/run
+```
+
+The [selector](prepare_cohort.py) reproduces the first eligible training annotation in the original order (seed 2027), verifies that it matches the pilot, excludes it and keeps the next ten distinct eligible lesions. The training manifest enforces unique subjects. The selector checks cropped label geometry for duplicates independently of position. The original size, connectedness, three-label and full containment rules still apply. Placement, extent and label composition can all vary.
+
+The [CUDA runner](run_cohort.sh) uses the four-model configuration above with the same local and permutation seed ranges for every case. Only the offline preparation container sees the read-only training view. Each case has a deterministic FK run and eight paired draws for each of the other three arms. The [case audit](check_cohort_case.py) verifies inputs, rate matching, state changes, the first draw's fields, volume series, endpoint tables and the JSON summary.
+
+For each case, subtract regional-control volume from local CA volume at day 56. Average the eight paired differences. The pilot pattern requires a strictly negative mean at 0.20 and a strictly positive mean at 0.30. The [analysis](cohort_stats.py) uses integer voxel counts and classifies ties, unchanged signs and reverse-direction changes separately.
+
+* `out/cohort.csv` contains day-56 volumes by case, local seed, cutoff and model. FK values repeat for pairing. `out/cohort.json` reports equal-weight case means, between-case sample SDs and percentile intervals from 20,000 paired whole-case bootstrap samples (seed 2027). Intervals condition on the chosen seeds and host brain.
+* `band_delta_ml` subtracts the difference at 0.30 from that at 0.20 to measure local minus regional volume within [0.20, 0.30). `omit_one_seed` classifies the eight means after dropping one pair at a time for a lesion. `omit_one_case` classifies ten leave-one-case-out cohort means.
+* Each `out/C*/checks.json` contains six pairwise comparisons for the displayed draw, paired endpoint measurements at four cutoffs and the rate audit. `comparison.mp4` uses 0.20 and `threshold-030.mp4` uses 0.30. Both 100-second movies follow the same case order, showing the first draw only.
+* Open `out/cohort.usda` in Omniverse. Select `/World/Camera`, then use the `case` and `threshold` variant sets on `/World` to switch among C01–C10 and low020/high030. To relocate the stage, retain the master and all ten `C*/omniverse/` directories together. The [master exporter](cohort_scene.py) checks asset paths and snapshot visibility for all 20 selections. The [renderer](render_cohort.sh) keeps the camera and slice fixed between cutoffs within a case.
+
+Keep all movies, USD assets, tables and slides in private storage. Case codes only indicate selection order.
+
+For an exploratory time-step check, run `bash glioma_twin/refine_cohort.sh /absolute/path/to/printed/run` once. The script selects cases where the absolute mean local minus regional difference is at most 0.05 mL at either 0.20 or 0.30. This tolerance flags results near zero for numerical inspection. It has no clinical meaning. The script repeats all four arms with four nominal PDE steps per day, keeps daily CA updates and seeds fixed and writes verified results under `fine/`. Report these separately. The original estimates from all ten cases define the primary comparison.
+
 ## Model choices and controls
 
 1. [Preparation](prepare.py) resamples the generated intensity volume to a 1 mm RAS grid. The seeded search takes the first fitting, connected 12–55 mL training annotation with all three labels. It checks the source digest, reorients axes and uses a whole-voxel translation with exact containment. No lesion scaling, clipping or MRI intensity transplantation occurs. Placement follows the approximate relative site and does not establish anatomical correspondence. This selects for moderate, contiguous lesions.

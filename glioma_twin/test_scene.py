@@ -143,3 +143,31 @@ def test_rejects_ambiguous_time_axis(tmp_path):
     from glioma_twin.scene import export_scene
     with pytest.raises(ValueError, match="days"):
         export_scene(_fixture(tmp_path, (0, 7, 7)), tmp_path / "bad.usdc")
+
+
+def test_cohort_cutoff_controls_surface_texture_label_and_count(tmp_path, monkeypatch):
+    from glioma_twin import scene
+
+    labels = []
+    draw_text = ImageDraw.ImageDraw.text
+    def record(draw, xy, text, *args, **kwargs):
+        labels.append(text)
+        return draw_text(draw, xy, text, *args, **kwargs)
+    monkeypatch.setattr(ImageDraw.ImageDraw, "text", record)
+    source = _fixture(tmp_path, randomized=True, regional=True)
+    with np.load(source) as src:
+        fields = {k: src[k] for k in src.files}
+    fields["hybrid"] *= .25
+    np.savez(source, **fields)
+    for cutoff, name in ((.20, "lo"), (.30, "hi")):
+        target = tmp_path / (name + ".usdc")
+        labels.clear()
+        scene.export_scene(source, target, level=cutoff, case="C07")
+        stage = Usd.Stage.Open(str(target))
+        assert bool(stage.GetPrimAtPath("/World/Snapshots/Day56/Hybrid/Tumor")) == (cutoff == .20)
+        assert f"Density ≥ {cutoff:.2f}" in labels and any("C07" in s for s in labels)
+        assert ("0.0 mL" in labels) == (cutoff == .30)
+    a, b = [np.array(Image.open(tmp_path / (s+"_assets") / "Hybrid56.png")) for s in ("lo","hi")]
+    assert not np.array_equal(a,b)
+    with pytest.raises(ValueError):
+        scene.export_scene(source, target, level=.2, case="private identifier")

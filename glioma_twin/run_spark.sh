@@ -16,7 +16,7 @@ cd "$job"
 job=$PWD
 echo "Private run: $job"
 mkdir -p src/{glioma_twin,glioma_inverse} out/omniverse
-cp "$root"/glioma_twin/{*.py,run_spark.sh,run_control.sh} src/glioma_twin/
+cp "$root"/glioma_twin/{*.py,*.sh} src/glioma_twin/
 cp "$root/glioma_inverse/brats_masks.py" src/glioma_inverse/
 sha256sum src/*/*.py src/glioma_twin/*.sh > source.sha256
 image=$(docker image inspect --format '{{.Id}}' nvcr.io/nvidia/pytorch:25.11-py3)

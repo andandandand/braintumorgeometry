@@ -39,3 +39,21 @@ def test_four_arm_runner_requires_a_separate_three_arm_reference(tmp_path):
                                  "REFERENCE_RUN": str(pair), "THREE_MODEL_RUN": str(tmp_path)})
     assert result.returncode != 0 and "three-model" in result.stderr
     assert list(tmp_path.iterdir()) == [pair]
+
+
+def test_cohort_runner_preflight_stays_private(tmp_path):
+    runner = Path(__file__).with_name("run_cohort.sh")
+    for path in (runner, runner.with_name("render_cohort.sh"), runner.with_name("refine_cohort.sh")):
+        subprocess.run(["bash", "-n", str(path)], check=True)
+    view = tmp_path / "input"
+    view.mkdir()
+    for name in ("test.json", "train.json", "validation.json"):
+        (view / name).touch()
+    env = {**os.environ, "RUN_PARENT": str(tmp_path), "BRATS_DIR": str(view),
+           "TWIN_RUNTIME": str(tmp_path)}
+    run = subprocess.run(["bash", str(runner)], text=True, capture_output=True, env=env)
+    assert run.returncode != 0 and "training-input" in run.stderr
+    (view / "test.json").unlink()
+    run = subprocess.run(["bash", str(runner)], text=True, capture_output=True, env=env)
+    assert run.returncode != 0 and "pilot" in run.stderr
+    assert list(tmp_path.iterdir()) == [view]

@@ -95,7 +95,7 @@ def _slice(mask, mm):
     return points, inverse.reshape(-1, 4), np.column_stack((x/w, y/h))
 
 
-def _texture(t1, field, baseline, label):
+def _texture(t1, field, baseline, label, level=LEVEL):
     # Draw subvoxel contours in physical image space and flip rows once for USD UVs.
     factor = max(3, min(8, round(1024 / max(t1.shape))))
     def scaled(a):
@@ -103,15 +103,15 @@ def _texture(t1, field, baseline, label):
     gray = np.clip(scaled(t1), 0, 1)**1.15
     rgb = np.array([14, 26, 39]) + gray[..., None] * [191, 197, 200]
     density = scaled(field)
-    alpha = np.clip((density-LEVEL)*.8 + .5, 0, .94) * (density >= LEVEL)
+    alpha = np.clip((density-level)*.8 + .5, 0, .94) * (density >= level)
     rgb += alpha[..., None] * (np.array(MINT) - rgb)
-    for region, color in [(scaled(label) >= .5, LILAC), (scaled(baseline) >= LEVEL, GOLD)]:
+    for region, color in [(scaled(label) >= .5, LILAC), (scaled(baseline) >= level, GOLD)]:
         edge = ndi.binary_dilation(region, iterations=max(1, factor//2)) ^ ndi.binary_erosion(region)
         rgb[edge] = color
     return Image.fromarray(rgb[::-1].astype("uint8"))
 
 
-def _plate(days, index, volumes, px_per_mm):
+def _plate(days, index, volumes, px_per_mm, level=LEVEL, case=None):
     day = days[index]
     count = len(volumes)
     centers = CENTERS[count]
@@ -127,7 +127,10 @@ def _plate(days, index, volumes, px_per_mm):
     draw.rectangle((0, 0, WIDTH, 116), fill="#102337")
     draw.rectangle((56, 35, 63, 81), fill=MINT)
     text(84, 57, "Glioma growth", 44, bold=True)
-    text(505, 60, "Synthetic T1   /   BraTS annotation   /   One simulation per model", 25, MUTED)
+    subtitle = "Synthetic T1   /   BraTS annotation   /   One simulation per model"
+    if case:
+        subtitle = f"{case}    /    Synthetic T1    /    BraTS annotation    /    Density ≥ {level:.2f}"
+    text(505, 60, subtitle, 25, MUTED)
     text(1858, 57, f"Day {day:02d}", 43, MINT, True, "rm")
     for left, right in zip(centers, centers[1:]):
         x = (left+right)//2
@@ -154,7 +157,7 @@ def _plate(days, index, volumes, px_per_mm):
              "all tissue or within 8 regions defined by initial density and diffusivity.",
              23, MUTED, anchor="mm")
     draw.line((60, 905, 1860, 905), fill=rule, width=2)
-    for x, label, color in [(84, "Density ≥ 0.20", MINT), (432, "Day 0 contour", GOLD),
+    for x, label, color in [(84, f"Density ≥ {level:.2f}", MINT), (432, "Day 0 contour", GOLD),
                             (773, "BraTS label", LILAC)]:
         draw.rounded_rectangle((x, 943, x+29, 951), 4, color)
         text(x+45, 947, label, 23)
@@ -190,7 +193,10 @@ def _snapshot(stage, index, days):
     return root
 
 
-def export_scene(source, out):
+def export_scene(source, out, *, level=LEVEL, case=None):
+    if level not in (.20, .30) or (case is not None and case not in
+                                    {f"C{i:02d}" for i in range(1, 11)}):
+        raise ValueError("Expected cutoff 0.20 or 0.30 and optional case C01 through C10")
     with np.load(source, allow_pickle=False) as data:
         days = data["days"]
         if days.ndim != 1 or not len(days) or days[0] != 0 or not np.all(np.diff(days) > 0) or not np.all(days == days.astype(int)):
@@ -278,21 +284,21 @@ def export_scene(source, out):
     backdrop = np.column_stack((backdrop, np.full(4, -500)))
     for i, d in enumerate(days):
         root = _snapshot(stage, i, days)
-        volumes = [np.count_nonzero(a[i] >= LEVEL)*mm**3/1000 for a in fields.values()]
-        mat = painted(f"Caption{d}", _plate(days, i, volumes, size))
+        volumes = [np.count_nonzero(a[i] >= np.float32(level))*mm**3/1000 for a in fields.values()]
+        mat = painted(f"Caption{d}", _plate(days, i, volumes, size, level, case))
         _mesh(stage, root+"/Legend", backdrop, [[0, 1, 2, 3]], mat,
               [[0, 0], [1, 0], [1, 1], [0, 1]])
         for model, series in fields.items():
             group = panel(root, model)
             field = series[i]
-            mat = painted(f"{model}{d}", _texture(brain[z], field[z], initial[z], labels[z] > 0))
+            mat = painted(f"{model}{d}", _texture(brain[z], field[z], initial[z], labels[z] > 0, level))
             _mesh(stage, group+"/Slice", plane, quads, mat, uv)
             # Retain the anterior half above the slice so both underlying contours
             # remain visible on the posterior half. Counts always use the full field.
             cut = field.copy()
             cut[:z] = 0
             cut[:, :yc] = 0
-            _surface(stage, group+"/Tumor", cut, LEVEL, origin, mm, tumor_mat)
+            _surface(stage, group+"/Tumor", cut, level, origin, mm, tumor_mat)
     stage.GetRootLayer().Save()
     out.chmod(0o600)
 
@@ -301,7 +307,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--level", type=float, choices=(.20, .30), default=LEVEL)
+    parser.add_argument("--case", help="Anonymous cohort code C01 through C10")
     args = parser.parse_args()
     # Keep private geometry owner-only from the moment the CLI creates it.
     os.umask(0o077)
-    export_scene(args.input, args.out)
+    export_scene(args.input, args.out, level=args.level, case=args.case)
