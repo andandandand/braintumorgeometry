@@ -1,6 +1,6 @@
 # Glioma simulator design record
 
-**Accepted through Round 6 on 29 December 2026.** The project owner confirmed Q1–Q64. This is a research design. Acceptance does not imply implementation, biological calibration or clinical validation. The [viewer specification](glioma-viewer-round-5.md) and [six-field solver specification](glioma-solver-round-6.md) retain the selected options and alternatives. [Round 7](glioma-benchmarks-round-7.md) remains open.
+**Accepted through Round 7 on 29 December 2026.** The project owner confirmed Q1–Q78. The [viewer specification](glioma-viewer-round-5.md), [six-field solver](glioma-solver-round-6.md) and [benchmark](glioma-benchmarks-round-7.md) record the selected options and alternatives. [Round 8](glioma-implementation-round-8.md) remains open. Design approval does not establish implementation, biological calibration or clinical validation.
 
 [Glossary](../GLOSSARY.md) · [Existing simulator](../glioma_twin/README.md) · [Research assessment](glioma-digital-twin.md) · [Documentation card](https://github.com/users/andandandand/projects/20/views/1?pane=issue&itemId=361465797)
 
@@ -14,13 +14,13 @@ Does local cellular organization change the accumulation of viable tumor beyond 
 
 | Branch | Accepted foundation | Consequence |
 |---|---|---|
-| Biology | Q1–2, Q6–9, Q15–19, Q50–53, Q56–57 | Six interacting fields on fixed anatomy first. The automaton biases phenotype transfer. Mechanics follows later. |
-| Experiment | Q10–11, Q20–22, Q29–31, Q34, Q54–55 | Preserve both model families. Match imposed rates, test the neighborhood contribution separately and account for shared lesions and hosts. |
-| Evidence | Q5, Q27–28, Q32–33, Q48–49, Q58–60 | Verify the viewer and solver independently. Establish parameter recovery and biological plausibility before evaluating independent forecasts. |
-| Visualization | Q3–4, Q12–14, Q23–26, Q35–40, Q43–47, Q63–64 | Use one numerical reference for two viewers. Keep display settings independent of measurements. |
-| Access and exchange | Q41–42, Q61–62 | Load private research data locally. Use a shared manifest, selective archives and reproducible local views. |
+| Biology | Q1–2, Q6–9, Q15–19, Q50–53, Q56–57, Q66–71 | Six interacting fields on fixed anatomy first. The automaton biases phenotype transfer. Mechanics follows later. |
+| Experiment | Q10–11, Q20–22, Q29–31, Q34, Q54–55, Q72–73 | Preserve both model families. Match imposed rates, test the neighborhood contribution separately and account for shared lesions and hosts. |
+| Evidence | Q5, Q27–28, Q32–33, Q48–49, Q58–60, Q65, Q74–76 | Verify the viewer and solver independently. Establish parameter recovery and biological plausibility before evaluating independent forecasts. |
+| Visualization | Q3–4, Q12–14, Q23–26, Q35–40, Q43–47, Q63–64, Q77 | Distinguish absolute state, change over time and differences between arms. Keep display settings independent of measurements. |
+| Access and delivery | Q41–42, Q61–62, Q78 | Use a shared phantom and manifest, selective archives, local research bundles and independent viewer and solver reviews. |
 
-Decision codes retain the original interview numbering. Q60 sets numerical acceptance targets. Specific rate values, priors, solver schedules and biological validation criteria still require evidence or review.
+Decision codes retain the original interview numbering. Q60 sets numerical acceptance targets. The [synthetic parameter register, version 1](glioma-parameter-register.md), fixes the reference test settings. Patient-specific priors and biological validation criteria still require separate evidence.
 
 ## Round 1 — Purpose and scope
 
@@ -194,6 +194,27 @@ The [Round 6 specification](glioma-solver-round-6.md) records the equations, uni
 | Q63 · A | Test 16-bit display textures, lossless labels and progressive previews. | Preserve source precision for measurements and differences. Make reduced display resolution visible. |
 | Q64 · B | Evaluate browser and native volume rendering independently. | A verified browser milestone can ship first. Omniverse remains open until editable native volumes pass a separate test. |
 
+## Round 7 — Synthetic reference and experimental checks
+
+The [Round 7 record](glioma-benchmarks-round-7.md) includes the mathematical definitions, alternative choices and required tests. The [parameter register](glioma-parameter-register.md) separates assumed inputs from published examples. The reference values are accepted for verification only.
+
+| Decision | Accepted choice | Rationale and implications |
+|---|---|---|
+| Q65 · B | Freeze a versioned synthetic benchmark and keep a separate evidence table. | Check units, measurement process and biological interpretation before using any value as a prior. Never tune for the sign of a result. |
+| Q66 · B | Initialize by region and repeat with a uniform infiltrating share of 50%. | Use 25% infiltrating in the enhancing region and 75% in the peritumoral region. Allocate 85% of remaining capacity to N in the core. Preserve the baseline viable density. |
+| Q67 · B | Use explicit synthetic kinetics in days and millimeters. | Start with division at 0.04/day, neutral transfers at 0.10/day each, mobility of 0.05 and 0.15 mm²/day and a 28-day necrotic half-life. Test each mechanism separately. |
+| Q68 · A | Express steady oxygen using a diffusion length and two consumption-to-supply ratios. | Use 2 mm, 1 and 0.5 respectively. Common scaling leaves the steady solution invariant. Investigate the absolute time scale with transients. |
+| Q69 · B | Test normalized vascular and fluid dynamics plus a separate fast-fluid stress case. | Check the first three hours with subdaily refinement. Require decreasing error and less than 1% relative error at the finest clearance step. |
+| Q70 · B | Use the same direct oxygen response in every arm and an additional response at patch level in the CA. | Start with contrast and direct gain of 0.5. Remove each response path separately. Match inputs before feedback and report effective rates and actual transfer. |
+| Q71 · A | Initialize seeded 50/50 patch states and switch synchronously before each daily advance. | Save day zero first. Substeps, retries and restarts preserve the chosen biological event. Day 56 has no subsequent switch. |
+| Q72 · C | Check theoretical correction bounds, local preference reversals and actual shuffle disruption. | Flag disruption below 5% or factors outside 0.5–2. Retain warnings. Failed matches and out-of-bound factors block matched claims. |
+| Q73 · A | Remove the neighbor term using common random inputs and report switch frequency. | The contrast includes any change in switching frequency. A claim at fixed frequency requires another control. |
+| Q74 · B | Use a first-order split reference with bounded transfers, conservative transport and implicit edema. | Check oxygen by component. Start with 50 nonlinear iterations and six step halvings as failure limits. Compare a small float64 reference with Spark float32 and float64 reductions. |
+| Q75 · B | Share an asymmetric 64 mm phantom across both viewers and the solver. | Include analytic, manufactured, failure and restart tests. Refine on 2, 1 and 0.5 mm grids and 0.5, 0.25 and 0.125 day maximum intervals. Separate prescribed-history tests from coupled reruns. |
+| Q76 · B | Isolate a failed pair, finish independent diagnostics and block the affected comparison and wider rollout. | Stop all work that depends on a failed shared input. Record expected and completed counts. Never substitute a seed. |
+| Q77 · B | Link appearance across time and arms by default and distinguish three display modes. | Show absolute state, change from the same arm's day zero or M2 minus M4. Label signed ranges and warn when scales are unlocked. |
+| Q78 · B | Start with the shared phantom and manifest, then develop and review viewer and solver in parallel. | Profile a full-size synthetic comparison before the private six-field pilot. Review the browser and native volume results independently. |
+
 ## Architectural decisions
 
 - [Keep biology, imaging and appearance separate](adr/0001-separate-biology-from-imaging.md)
@@ -201,5 +222,6 @@ The [Round 6 specification](glioma-solver-round-6.md) records the equations, uni
 - [Share one numerical reference across viewers](adr/0003-share-a-numerical-reference.md)
 - [Keep the first viewer's research volumes local](adr/0004-keep-private-volumes-local.md)
 - [Let the automaton bias phenotype transfer](adr/0005-bias-phenotype-transfer.md)
+- [Keep the biological clock independent of numerical retries](adr/0006-separate-the-two-clocks.md)
 
 Keep all source data, derived case volumes, measurements, images, access credentials and private viewer links out of public commits. This document contains design choices and references to public methods only.

@@ -1,6 +1,6 @@
 # Round 6 — What should drive the six-field simulation?
 
-**Accepted on 29 December 2026.** The project owner selected the options marked **Accepted** for Q50–Q64. The [decision record](glioma-simulator-decisions.md) covers Q1–Q64. [Round 7](glioma-benchmarks-round-7.md) remains open. This design still requires implementation and experimental verification. The [viewer specification](glioma-viewer-round-5.md) and [glossary](../GLOSSARY.md) define the first milestone and its terminology.
+**Accepted on 29 December 2026.** The project owner selected the options marked **Accepted** for Q50–Q64. The [decision record](glioma-simulator-decisions.md) covers Q1–Q78, including the [Round 7 benchmark](glioma-benchmarks-round-7.md). This design still requires implementation and experimental verification. The [viewer specification](glioma-viewer-round-5.md) and [glossary](../GLOSSARY.md) define the first milestone and its terminology.
 
 The primary experiment asks whether local organization changes the accumulation of viable tumor outside the fixed day-zero annotation. Its paired endpoint is the day-56 change in external viable burden in M2 minus the corresponding change in M4. A single density cannot distinguish death from migration. The new model should make each contribution auditable.
 
@@ -221,4 +221,4 @@ Require editable opacity, camera rotation, a cut through nested structures and c
 
 ## What follows from this round?
 
-[Round 7](glioma-benchmarks-round-7.md) separates synthetic benchmark inputs from biological evidence, specifies how to test the switching and matching rules and proposes a first implementation sequence. Actual Spark timings, storage measurements and display tests will determine checkpoint intervals, chunk sizes and safe concurrency.
+[Round 7](glioma-benchmarks-round-7.md) separates synthetic benchmark inputs from biological evidence, specifies how to test the switching and matching rules and sets the initial implementation sequence. [Round 8](glioma-implementation-round-8.md) contains open implementation choices. Actual Spark timings, storage measurements and display tests will determine production settings.

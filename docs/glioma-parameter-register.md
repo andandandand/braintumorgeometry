@@ -1,6 +1,8 @@
 # Six-field parameter register for the synthetic benchmark
 
-**Draft for [Round 7](glioma-benchmarks-round-7.md), 29 December 2026.** The [mechanisms and numerical tests](glioma-solver-round-6.md) are accepted. The numbers below are proposed inputs for checking a simulator. No patient data were used to select them. No six-field run has validated them.
+**Version 1 · Accepted for synthetic verification in [Round 7](glioma-benchmarks-round-7.md) on 29 December 2026.** Use this register with the [six-field reference equations](glioma-solver-round-6.md). These inputs define a reproducible numerical experiment. They have no patient-specific calibration. No six-field run has validated them.
+
+Record the register version, exact input values, overrides and source revision with each run. Keep version 1 unchanged when testing alternatives. Assign a new version if the reference values change. Retain the original results and record the reason for the change before examining the new outcome.
 
 ## What the sources establish
 
@@ -13,13 +15,13 @@
 
 Use 86,400 s/day and 100 mm²/cm². Preserve the source definition when changing units. A normalized oxygen level of 0.4 has no specified conversion to a partial pressure in mmHg.
 
-## Synthetic inputs under review
+## Accepted synthetic inputs
 
 All entries in the next three tables are **assumed benchmark settings** unless explicitly marked as inherited. They are fixed across a paired comparison. The listed alternatives are discrete stress tests, with no sampling weights or claims about a population. Test one mechanism at a time before considering interactions. Source-specific distributions remain unassigned until the variable, time scale and measurement process agree with our model.
 
 ### Initial state · Q66
 
-For baseline viable occupancy $C_0$, use $I_0=rC_0$, $P_0=(1-r)C_0$ and $N_0=n(1-C_0)$. The table proposes values for a synthetic phantom patterned after the three annotation classes. Only the viable-density profile uses [legacy illustrative levels](../glioma_twin/prepare.py). For later private comparisons keep the actual stored $c_0$ including its smoothed transitions and tail.
+For baseline viable occupancy $C_0$, use $I_0=rC_0$, $P_0=(1-r)C_0$ and $N_0=n(1-C_0)$. The table specifies values for a synthetic phantom patterned after the three annotation classes. Only the viable-density profile uses [legacy illustrative levels](../glioma_twin/prepare.py). For later private comparisons keep the actual stored $c_0$ including its smoothed transitions and tail.
 
 | Phantom region | Nominal viable fraction before smoothing | Infiltrating share $r$ | Necrotic share of remaining capacity $n$ | Initial fluid index $E_0$ |
 |---|---:|---:|---:|---:|
@@ -32,7 +34,7 @@ Fractions must lie in $[0,1]$. E is a nonnegative relative index. Set $V_0=V_b$ 
 
 ### Population dynamics and switching · Q67, Q70–Q72
 
-| Quantity | Working unit | Proposed reference | Separate check or admissible range |
+| Quantity | Working unit | Version 1 reference | Separate check or admissible range |
 |---|---|---|---|
 | P division coefficient $\rho$ | day⁻¹ | 0.04 | 0.02 and 0.08. Set to zero for transfer tests. |
 | I mobility $D_I$ | mm²/day | 0.05 and 0.15 on the two synthetic tissue classes | A homogeneous 0.10 control. Keep the original grouping map frozen when changing mobility. |
@@ -50,7 +52,7 @@ The largest possible daily hazard in this candidate is 0.335/day, so the one-day
 
 ### Oxygen, vessels and fluid · Q68–Q69
 
-| Quantity | Working unit | Proposed reference | Separate check or admissible range |
+| Quantity | Working unit | Version 1 reference | Separate check or admissible range |
 |---|---|---|---|
 | Oxygen length scale $\ell_O=\sqrt{D_O/s_O}$ | mm | 2 | Test 1 and 4. Resolve the length scale on the refined grid. |
 | Consumption-to-supply ratios $u_P=q_P/s_O$, $u_I=q_I/s_O$ | dimensionless | 1 and 0.5 | Nonnegative. Test equality at 1. |

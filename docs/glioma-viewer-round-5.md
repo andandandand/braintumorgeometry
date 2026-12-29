@@ -130,4 +130,4 @@ Test phenotype transfer with transport off, death and clearance accounting, no-f
 
 The local bundle separates permission to inspect individual voxels from permission to view a presentation. If only a movie is available, the viewer cannot recover arbitrary slices or measurements. The accepted first milestone calls for a real browser volume and a separate native volume test. Each needs its own pass or failure record.
 
-[Round 6](glioma-solver-round-6.md) specifies six-field dynamics, numerical tests, selective archiving, local view restoration and the independent release of a verified browser milestone. [Round 7](glioma-benchmarks-round-7.md) contains the open benchmark and delivery choices.
+[Round 6](glioma-solver-round-6.md) specifies six-field dynamics, numerical tests, selective archiving, local view restoration and the independent release of a verified browser milestone. [Round 7](glioma-benchmarks-round-7.md) sets the shared benchmark and distinguishes absolute state, change from baseline and paired difference. [Round 8](glioma-implementation-round-8.md) covers the open implementation choices.
