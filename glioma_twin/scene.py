@@ -2,7 +2,8 @@
 
 Run with --input run.npz --out bundle/scene.usdc. Keep scene_assets/ beside
 the file. The scene and its textures inherit the input data's restrictions.
-An optional randomized trajectory adds a third, shuffled-automaton control.
+The optional randomized and regional trajectories show the same shuffled
+automaton histories with rates matched globally or within eight regions.
 """
 import argparse
 import os
@@ -17,7 +18,7 @@ from skimage.measure import marching_cubes
 
 WIDTH, HEIGHT = 1920, 1080
 LEVEL = 0.20
-CENTERS = {2: (490, 1430), 3: (320, 960, 1600)}
+CENTERS = {2: (490, 1430), 3: (320, 960, 1600), 4: (240, 720, 1200, 1680)}
 MINT, GOLD, LILAC = (78, 223, 201), (255, 190, 85), (196, 159, 255)
 WHITE, MUTED = (233, 244, 249), (151, 181, 202)
 
@@ -112,8 +113,8 @@ def _texture(t1, field, baseline, label):
 
 def _plate(days, index, volumes, px_per_mm):
     day = days[index]
-    centers = CENTERS[len(volumes)]
-    control = len(volumes) == 3
+    count = len(volumes)
+    centers = CENTERS[count]
     # Keep headings and scale in one camera-aligned plane outside the anatomy.
     img = Image.new("RGB", (WIDTH, HEIGHT), "#091421")
     draw = ImageDraw.Draw(img)
@@ -130,24 +131,36 @@ def _plate(days, index, volumes, px_per_mm):
     text(1858, 57, f"Day {day:02d}", 43, MINT, True, "rm")
     for left, right in zip(centers, centers[1:]):
         x = (left+right)//2
-        draw.line((x, 155, x, 879), fill=rule, width=2)
-    titles = (("Fisher–Kolmogorov", "FK + local CA", "FK + shuffled CA") if control
-              else ("Fisher–Kolmogorov", "FK + cellular automaton"))
-    half, font_size = (272, 29) if control else (398, 32)
+        draw.line((x, 155, x, 798 if count == 4 else 879), fill=rule, width=2)
+    titles = {
+        2: ("Fisher–Kolmogorov", "FK + cellular automaton"),
+        3: ("Fisher–Kolmogorov", "FK + local CA", "FK + shuffled CA"),
+        4: ("Fisher–Kolmogorov", "FK + local CA", "Global rate match", "Regional rate match"),
+    }[count]
+    half = {2: 398, 3: 272, 4: 204}[count]
     for center, title, vol in zip(centers, titles, volumes):
-        text(center-half, 174, title, font_size, bold=True)
-        text(center+half, 174, f"{vol:.1f} mL", 29, MINT, True, "rm")
-        draw.line((center-half, 214, center+half, 214), fill=rule, width=2)
+        if count == 4:
+            text(center, 172, title, 30, WHITE, True, "mm")
+            text(center, 228, f"{vol:.1f} mL", 35, MINT, True, "mm")
+        else:
+            text(center-half, 174, title, 29 if count == 3 else 32, bold=True)
+            text(center+half, 174, f"{vol:.1f} mL", 29, MINT, True, "rm")
+        line_y = 271 if count == 4 else 214
+        draw.line((center-half, line_y, center+half, line_y), fill=rule, width=2)
         text(center-half-7, 551, "L", 22, MUTED, True, "mm")
         text(center+half+7, 551, "R", 22, MUTED, True, "mm")
+    if count == 4:
+        text(WIDTH//2, 851, "Both controls use the same shuffled CA histories. Rates match across "
+             "all tissue or within 8 regions defined by initial density and diffusivity.",
+             23, MUTED, anchor="mm")
     draw.line((60, 905, 1860, 905), fill=rule, width=2)
     for x, label, color in [(84, "Density ≥ 0.20", MINT), (432, "Day 0 contour", GOLD),
                             (773, "BraTS label", LILAC)]:
         draw.rounded_rectangle((x, 943, x+29, 951), 4, color)
         text(x+45, 947, label, 23)
-    delta = volumes[1] - volumes[2 if control else 0]
+    delta = volumes[1] - volumes[0 if count == 2 else -1]
     label = f"{delta:+.2f}" if abs(delta) >= .005 else "0.00"
-    comparison = "Local − shuffled" if control else "Hybrid − FK"
+    comparison = {2: "Hybrid − FK", 3: "Local − shuffled", 4: "Local − regional"}[count]
     text(1060, 947, f"{comparison}    {label} mL", 23, MINT, True)
     span = 20 if px_per_mm < 9 else 5
     start = 1817 - span*px_per_mm
@@ -188,12 +201,16 @@ def export_scene(source, out):
         fields = {"Fisher": data["fk"], "Hybrid": data["hybrid"]}
         if "randomized" in data:
             fields["Randomized"] = data["randomized"]
+        if "regional" in data:
+            if "Randomized" not in fields:
+                raise ValueError("A regional trajectory requires the randomized control")
+            fields["Regional"] = data["regional"]
     if not np.isfinite(mm) or mm <= 0 or mask.ndim != 3 or not mask.any():
         raise ValueError("Expected a non-empty 3D mask and positive isotropic spacing")
     if any(x.shape != mask.shape for x in (brain, initial, labels)) or any(
             x.shape != (len(days), *mask.shape) for x in fields.values()):
         raise ValueError("All arrays must share the same 3D grid and time axis")
-    # Use one plane for both models and every day, picked only from the baseline.
+    # Use one plane for all models and every day, picked only from the baseline.
     z = int(np.argmax(initial.sum((1, 2))))
     yc = int(np.argmax(initial[z].sum(1)))
     _, h, w = mask.shape
@@ -205,8 +222,8 @@ def export_scene(source, out):
     bounds = ndi.find_objects(cortex.astype("u1"))[0]
     _, y, x = bounds
     centers = dict(zip(fields, CENTERS[len(fields)]))
-    available_width = 502 if len(fields) == 3 else 742
-    size = min(available_width/(x.stop-x.start), 623/(y.stop-y.start)) / mm
+    available_width, available_height = {2: (742, 623), 3: (502, 623), 4: (376, 480)}[len(fields)]
+    size = min(available_width/(x.stop-x.start), available_height/(y.stop-y.start)) / mm
     cx, cy = ((x.start+x.stop-w)*mm/2, (y.start+y.stop-h)*mm/2)
     out = Path(out).resolve()
     assets = out.parent / (out.stem + "_assets")

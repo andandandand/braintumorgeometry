@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Replay an existing matched pair. No access to BraTS or generator weights is needed.
+# Replay an existing pair, optionally comparing against its saved three-arm control.
 set -euo pipefail
 umask 077
 : "${REFERENCE_RUN:?set REFERENCE_RUN to the original two-model run directory}"
@@ -7,6 +7,19 @@ ref=$(cd "$REFERENCE_RUN" && pwd -P)
 if [[ ! -s "$ref/out/case.npz" || ! -s "$ref/out/comparison.npz" ]]; then
     echo "Missing two-model reference case or comparison" >&2
     exit 1
+fi
+reference="$ref/out/comparison.npz"
+mode=control
+options=()
+if [[ -n "${THREE_MODEL_RUN:-}" ]]; then
+    if [[ ! -s "$THREE_MODEL_RUN/out/comparison.npz" ]] ||
+       [[ "$THREE_MODEL_RUN/out/comparison.npz" -ef "$reference" ]]; then
+        echo "Missing separate three-model reference comparison" >&2
+        exit 1
+    fi
+    reference="$(cd "$THREE_MODEL_RUN" && pwd -P)/out/comparison.npz"
+    mode=regional
+    options+=(--regional)
 fi
 runtime=$(cd "${TWIN_RUNTIME:-$ref}" && pwd -P)
 py="$runtime/renderenv/bin/python"
@@ -31,17 +44,17 @@ solve=(docker run --rm --pull=never --gpus all --network none --read-only
        -v "$job/src:/work/src:ro" -v "$runtime/deps:/work/deps:ro"
        -v "$ref/out/case.npz:/case.npz:ro" -v "$job/out:/out"
        --entrypoint /work/deps/gen/bin/python "$image")
-"${solve[@]}" -m pytest -p no:cacheprovider -q glioma_twin/test_{growth,shuffle}.py
+"${solve[@]}" -m pytest -p no:cacheprovider -q glioma_twin/test_{growth,shuffle,regional}.py
 "${solve[@]}" -m glioma_twin.growth --input /case.npz --out /out/comparison.npz \
-    --device cuda --ensemble 8 --seed 42 --shuffle-seed 1042
+    --device cuda --ensemble 8 --seed 42 --shuffle-seed 1042 "${options[@]}"
 export XDG_CACHE_HOME="$runtime/render-cache"
 (
     cd src
-    "$py" -m pytest -q glioma_twin/test_{scene,runner,check_control,plot_control,render}.py
+    "$py" -m pytest -q glioma_twin/test_{scene,runner,check_control,check_regional,plot_control,plot_regional,render}.py
 )
-"$py" src/glioma_twin/check_control.py --reference "$ref/out/comparison.npz" \
+"$py" "src/glioma_twin/check_$mode.py" --reference "$reference" \
     --input out/comparison.npz --out out/checks.json
-"$py" src/glioma_twin/plot_control.py --input out/comparison.npz --out out/plot.png
+"$py" "src/glioma_twin/plot_$mode.py" --input out/comparison.npz --out out/plot.png
 "$py" src/glioma_twin/scene.py --input out/comparison.npz --out out/omniverse/scene.usdc
 "$py" -u src/glioma_twin/render.py --scene out/omniverse/scene.usdc \
     --out out/frames --passes 24 > rtx.log 2>&1

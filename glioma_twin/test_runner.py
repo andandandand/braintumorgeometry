@@ -26,3 +26,16 @@ def test_control_requires_an_existing_pair_before_creating_a_job(tmp_path):
                               "RUN_PARENT": str(tmp_path)})
     assert run.returncode != 0 and "two-model" in run.stderr
     assert not list(tmp_path.iterdir())
+
+
+def test_four_arm_runner_requires_a_separate_three_arm_reference(tmp_path):
+    pair = tmp_path / "pair"
+    (pair / "out").mkdir(parents=True)
+    for name in ("case.npz", "comparison.npz"):
+        (pair / "out" / name).write_bytes(b"synthetic stub")
+    runner = Path(__file__).with_name("run_control.sh")
+    result = subprocess.run(["bash", str(runner)], text=True, capture_output=True,
+                            env={**os.environ, "RUN_PARENT": str(tmp_path),
+                                 "REFERENCE_RUN": str(pair), "THREE_MODEL_RUN": str(tmp_path)})
+    assert result.returncode != 0 and "three-model" in result.stderr
+    assert list(tmp_path.iterdir()) == [pair]

@@ -31,13 +31,15 @@ def _faces(d, dt_over_dx2):
             for lo, hi in _pairs(d)]
 
 
-def _advance(c, faces, decay, substeps):
+def _advance(c, faces, decay, substeps, diffusion_substeps=1):
     for _ in range(substeps):
-        updated = c.clone()
-        for (lo, hi), (left, right), weight in zip(_pairs(c), _pairs(updated), faces):
-            flux = (hi - lo) * weight
-            left.add_(flux)
-            right.sub_(flux)
+        for _ in range(diffusion_substeps):
+            updated = c.clone()
+            for (lo, hi), (left, right), weight in zip(_pairs(c), _pairs(updated), faces):
+                flux = (hi - lo) * weight
+                left.add_(flux)
+                right.sub_(flux)
+            c = updated
         # Exact logistic reaction with the coefficients frozen for one PDE step.
         c = updated / (updated + (1 - updated) * decay)
     return c
@@ -84,7 +86,8 @@ class _Patches:
 
 @torch.inference_mode()
 def simulate(c0, diffusion, mask, spacing, *, device="cpu", days=DAYS,
-             rho=0.025, contrast=0.5, patch_mm=4., seed=42, ensemble=3, shuffle_seed=None):
+             rho=0.025, contrast=0.5, patch_mm=4., seed=42, ensemble=3, shuffle_seed=None,
+             regional=False, time_refinement=1):
     """Return NumPy trajectories and ensemble summaries. The first draw is retained."""
     spacing = float(spacing)
     if not np.isfinite([spacing, rho, contrast, patch_mm]).all() or spacing <= 0 or rho < 0:
@@ -110,15 +113,27 @@ def simulate(c0, diffusion, mask, spacing, *, device="cpu", days=DAYS,
     # Six faces, each <= Dmax. Use the worst allowed contrast for both arms
     # so changing the switch strength cannot also change the reference solution.
     dmax = 2 * float(diffusion[mask].max())
-    steps = max(1, math.ceil(6 * dmax / (0.95 * spacing**2)))
+    if not isinstance(time_refinement, int) or time_refinement < 1:
+        raise ValueError("Time refinement must be a positive integer")
+    steps = time_refinement * max(1, math.ceil(6 * dmax / (0.95 * spacing**2)))
     scale = 1 / (steps * spacing**2)
     patches = _Patches(tissue, width)
     shuffled_volumes, records, region_rates, state_counts = [], [], [], []
     cutoff_counts = []
     first_shuffled = None
+    first_regional = None
+    region_volumes, region_cuts = [], []
+    if regional:
+        if shuffle_seed is None:
+            raise ValueError("Regional matching requires a shuffle seed")
+        if __package__:
+            from .regional import RegionalMatch
+        else:
+            from regional import RegionalMatch
+        matcher = RegionalMatch(start, d, tissue)
 
     def trajectory(draw_seed):
-        nonlocal first_shuffled
+        nonlocal first_shuffled, first_regional
         control = None
         c = start
         snapshots = [c]
@@ -138,6 +153,9 @@ def simulate(c0, diffusion, mask, spacing, *, device="cpu", days=DAYS,
                                       tissue, start, CUTOFF)
                 shuffled = start
                 paired = [shuffled]
+                if regional:
+                    fourth = start
+                    fourth_frames = [fourth]
         for day in range(1, int(days[-1]) + 1):
             if draw_seed is not None:
                 migrating = patches.switch(c, migrating, rng)
@@ -150,6 +168,15 @@ def simulate(c0, diffusion, mask, spacing, *, device="cpu", days=DAYS,
                     shuffled = _advance(shuffled, _faces(matched, scale), moved_decay, steps)
                     if day in days:
                         paired.append(shuffled)
+                    if regional:
+                        moved = migrating.flatten()[control.index].view_as(migrating)
+                        changed = patches.expand(migrating ^ moved)
+                        region_d, region_rho, cycles = matcher.step(
+                            d, rho, bias, moved_bias, matched, changed, scale)
+                        fourth = _advance(fourth, _faces(region_d, scale / cycles),
+                                          torch.exp(-region_rho / steps), steps, cycles)
+                        if day in days:
+                            fourth_frames.append(fourth)
             c = _advance(c, faces, decay, steps)
             if day in days:
                 snapshots.append(c)
@@ -166,6 +193,14 @@ def simulate(c0, diffusion, mask, spacing, *, device="cpu", days=DAYS,
             cutoff_counts.append(torch.stack([
                 torch.stack([(a >= t).sum() for t in SENSITIVITY])
                 for a in (fk[-1], c, shuffled)]))
+            if regional:
+                field = torch.stack(fourth_frames)
+                if not (field.amin() >= 0 and field.amax() <= 1):
+                    raise ArithmeticError("Invalid regional trajectory")
+                if first_regional is None:
+                    first_regional = field
+                region_volumes.append((field >= CUTOFF).sum((1, 2, 3)))
+                region_cuts.append(torch.stack([(fourth >= t).sum() for t in SENSITIVITY]))
         return torch.stack(snapshots)
 
     fk = trajectory(None)
@@ -197,6 +232,11 @@ def simulate(c0, diffusion, mask, spacing, *, device="cpu", days=DAYS,
                       daily_rates=torch.stack(records).cpu().numpy(),
                       daily_counts=torch.stack(state_counts).cpu().numpy(),
                       baseline_region_rates=torch.stack(region_rates).cpu().numpy())
+    if regional:
+        output.update(matcher.diagnostics(ensemble, int(days[-1])))
+        output.update(regional=first_regional.cpu().numpy(),
+                      regional_volumes_ml=torch.stack(region_volumes).cpu().numpy() * (spacing**3 / 1000),
+                      regional_last_day_ml=torch.stack(region_cuts).cpu().numpy() * (spacing**3 / 1000))
     return output
 
 
@@ -223,6 +263,12 @@ def metrics(fields, mask, spacing):
                               randomized_mean_ml=float(shuffled.mean()),
                               randomized_std_ml=float(shuffled.std()),
                               paired_difference_mean_ml=float((volumes-shuffled).mean()))
+        if "regional" in fields:
+            region = fields["regional_volumes_ml"][:, i]
+            frames[-1].update(regional_volume_ml=float(region[0]),
+                              regional_mean_ml=float(region.mean()),
+                              regional_std_ml=float(region.std()),
+                              local_minus_regional_mean_ml=float((volumes-region).mean()))
     return frames
 
 
@@ -237,6 +283,9 @@ def main(argv=None):
     parser.add_argument("--contrast", type=float, default=0.5)
     parser.add_argument("--patch-mm", type=float, default=4.)
     parser.add_argument("--shuffle-seed", type=int, help="Add one fixed spatial shuffle per draw")
+    parser.add_argument("--regional", action="store_true", help="Also match rates within baseline regions")
+    parser.add_argument("--time-refinement", type=int, default=1,
+                        help="Multiply all arms' PDE steps per day for a time-step check")
     args = parser.parse_args(argv)
     if args.out.suffix != ".npz" or args.input.resolve() == args.out.resolve():
         parser.error("--out must be a separate .npz file")

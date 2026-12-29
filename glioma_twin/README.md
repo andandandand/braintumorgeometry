@@ -8,7 +8,7 @@ This experiment asks how a local switch between migration and proliferation chan
 
 Select `/World/Camera` in an OpenUSD viewer with a 16∶9 viewport. Inspect time codes **0, 7, 14, 28 and 56**. The scene holds each snapshot until the next sample. The simulation uses days, with seven USD time codes per second. The optional silent video holds each of the five observations for two seconds to make it easy to compare them.
 
-The first panel shows Fisher–Kolmogorov (FK). The second shows FK with a local cellular automaton (CA), seed 42. The optional third shows the same CA state histories assigned to other patches. The camera, axial cut, orientation and scale are fixed. The lilac outline marks the whole source annotation, gold marks the day-zero model contour and turquoise marks the current model region at density ≥ 0.20. The raised surface shows only the anterior part above the slice so the contours remain visible. Volumes count all qualifying voxels in 3D. The caption reports local minus FK for two arms and local minus shuffled for three. A cutoff is a display rule with no calibrated MRI interpretation.
+The first panel shows Fisher–Kolmogorov (FK). The second shows FK with a local cellular automaton (CA), seed 42. The third and fourth show the same shuffled CA histories with rates matched globally or regionally. The camera, axial cut, orientation and scale are fixed. The lilac outline marks the whole source annotation, gold marks the day-zero model contour and turquoise marks the current model region at density ≥ 0.20. The raised surface shows only the anterior part above the slice so the contours remain visible. Volumes count all qualifying voxels in 3D. The signed difference compares the local CA with FK for two panels, the global control for three and the regional control for four. A cutoff is a display rule with no calibrated MRI interpretation.
 
 ## Reproduce on a Spark
 
@@ -60,6 +60,46 @@ bash glioma_twin/run_control.sh
 The [plot](plot_control.py) uses the mean of the eight individually thresholded volumes per stochastic arm. The Omniverse video and axial density map use only the first pair. For each of the five dates, `checks.json` includes the displayed volumes, density integrals, all three pairwise Dice scores, mean absolute density differences, symmetric differences in mL, and paired volume summaries. The final-day sensitivity table covers cutoffs 0.10, 0.20, 0.30 and 0.50 across all draws. The signed difference always uses local minus shuffled when comparing CA scenarios. Standard deviations use the population convention.
 
 In `comparison.npz`, `daily_rates` stores local and shuffled mean D, local and shuffled mean proliferation and the diffusion correction, in that order. `baseline_region_rates` repeats the four means inside the fixed day-zero density ≥ 0.20 region. `daily_counts` holds the corresponding two migrating patch counts, two migrating voxel counts and number of patches whose state differs. The first axes index paired draw and simulation day, starting at day 1. `last_day_volume_ml` indexes draw, model (FK, local, shuffled) and cutoff. The report can independently recompute the displayed trajectories' metrics. The other seven draws retain summary arrays, so inspecting their full fields requires replay.
+
+## Four-model comparison
+
+The [regional experiment](https://github.com/users/andandandand/projects/20/views/1?pane=issue&itemId=360826840) tests how much closer a spatially shuffled model comes to the local CA when both models have the same daily mean diffusion and proliferation rates within each baseline region.
+
+Keep `REFERENCE_RUN` and `TWIN_RUNTIME` as above. Set `THREE_MODEL_RUN` to the completed three-model directory that contains `out/comparison.npz` with all four sensitivity cutoffs. The runner writes a fresh private job and keeps the previous runs intact.
+
+```bash
+export THREE_MODEL_RUN=/absolute/private/path/to/the/three-model-run
+bash glioma_twin/run_control.sh
+```
+
+Omit `THREE_MODEL_RUN` to run the three-model comparison again. For a case that already has the two earlier archives, the four-model solve only needs the original prepared input. The prior three-model archive serves as a reference during verification.
+
+### Fixed regional definitions
+
+[The matcher](regional.py) assigns each tissue voxel to one of eight groups before advancing the models. The groups cross four bands of initial normalized density with two bands of the baseline diffusion coefficient. Each row has a low-D group (D below 0.075 mm²/day) and a high-D group (D at or above 0.075 mm²/day).
+
+| Initial density | Low-D ID | High-D ID |
+|---|---:|---:|
+| Below 0.02 | 1 | 2 |
+| 0.02 to below 0.20 | 3 | 4 |
+| 0.20 to below 0.50 | 5 | 6 |
+| 0.50 and above | 7 | 8 |
+
+ID 0 denotes the exterior. These groups can be spatially disconnected. The cutoffs are modeling choices. The generated T1 supplies a brightness-based diffusion proxy without verified tissue classification.
+
+### How the fourth model works
+
+Both controls use **the identical permutation** within each pair. The regional control starts with the raw shuffled rates before the whole-brain correction. For each coefficient, day and group it multiplies the shuffled values by the sum of the local CA coefficients divided by the sum of the raw shuffled coefficients. Density itself is never rescaled. The unweighted tissue-voxel means therefore agree within each group. This also matches the means over all tissue and over the fixed day-zero density ≥ 0.20 region.
+
+The four models evolve separate density fields. Only the local CA updates its state from its own density. Both controls replay the resulting state histories. Daily corrections can change the range of coefficients and introduce jumps at group boundaries. Matching means does not guarantee identical cell-weighted exposure, diffusion fluxes or a matching evolving lesion. This is a controlled comparison of model assumptions.
+
+### Verification and interpretation
+
+[The independent checker](check_regional.py) compares every retained three-model array for exact equality. It reconstructs the eight groups, verifies rate means and scale factors, checks that the shuffle changed states inside the starting lesion in each draw and verifies field bounds and containment. The solver stores the actual coefficient means and the number of tissue voxels with a different binary state per group, day and draw. Full daily coefficient maps are not retained.
+
+The private `checks.json` includes the mean and population SD across eight paired draws and differences with the local CA at each observation. The final-day sensitivity table uses the same four cutoffs across all arms. The six pairwise Dice scores compare **the displayed first draw** at each cutoff. The report also includes density integrals, mean absolute differences and symmetric differences for that draw. [The plot](plot_regional.py) separates mean volume curves from the single-draw axial difference map.
+
+For stability, the regional solver may subdivide a diffusion update if its largest corrected diffusivity exceeds the shared explicit stability bound. The array `regional_subcycles` records this for every draw and day. Proliferation and CA update times stay fixed. For a time-step sensitivity run, repeat the CUDA invocation in [run_control.sh](run_control.sh) with `--regional --time-refinement 2` and a separate output path. This halves the nominal PDE time step for all four arms. Retain the same seeds and daily CA cadence. Compare paired changes against the original results, since the refined arrays should differ from the original three-model reference.
 
 ## Model choices and controls
 

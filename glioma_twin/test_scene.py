@@ -5,11 +5,12 @@ import subprocess
 import sys
 
 import numpy as np
-from PIL import Image
+import pytest
+from PIL import Image, ImageDraw
 from pxr import Usd, UsdGeom, UsdRender, UsdShade
 
 
-def _fixture(directory, days=(0, 7, 14, 28, 56), *, randomized=False):
+def _fixture(directory, days=(0, 7, 14, 28, 56), *, randomized=False, regional=False):
     z, y, x = np.indices((19, 27, 35))
     mask = ((z-9)/8)**2 + ((y-13)/12)**2 + ((x-17)/16)**2 < 1
     r = np.sqrt((z-10)**2 + (y-16)**2 + (x-23)**2)
@@ -18,6 +19,8 @@ def _fixture(directory, days=(0, 7, 14, 28, 56), *, randomized=False):
     optional = {}
     if randomized:
         optional["randomized"] = np.array([r < 3.5 - i/4 for i in range(len(days))], dtype="f")
+    if regional:
+        optional["regional"] = np.array([r < 3.5 + i/4 for i in range(len(days))], dtype="f")
     path = directory / "synthetic.npz"
     np.savez(path, mask=mask, brain=mask*.8, labels=c0.astype("u1"), c0=c0,
              spacing=1.5, days=days, fk=fk, hybrid=np.repeat(c0[None], len(days), axis=0), **optional)
@@ -70,19 +73,24 @@ def test_portable_scene_preserves_physical_orientation_and_held_snapshots(tmp_pa
     assert not stage.GetPrimAtPath("/World/Snapshots/Day56/Randomized")
 
 
-def test_three_models_share_scale_orientation_and_distinct_trajectories(tmp_path):
+@pytest.mark.parametrize("regional, centers, max_width", [
+    (False, (320, 960, 1600), 530),
+    (True, (240, 720, 1200, 1680), 390),
+])
+def test_controls_share_scale_orientation_and_distinct_trajectories(tmp_path, regional, centers, max_width):
     from glioma_twin.scene import export_scene
 
-    source = _fixture(tmp_path, randomized=True)
+    source = _fixture(tmp_path, randomized=True, regional=regional)
     target = tmp_path / "compare.usdc"
     export_scene(source, target)
     stage = Usd.Stage.Open(str(target))
     cam = UsdGeom.Camera.Get(stage, "/World/Camera")
     width = UsdRender.Product.Get(stage, "/Render/Camera").GetResolutionAttr().Get()[0]
     px_per_mm = 10*width/cam.GetHorizontalApertureAttr().Get()
-    panels = ("Fisher", "Hybrid", "Randomized")
+    panels = ("Fisher", "Hybrid", "Randomized") + (("Regional",) if regional else ())
+    assert [p.GetName() for p in stage.GetPrimAtPath("/World/Anatomy").GetChildren()] == list(panels)
     initial, final = [], []
-    for model, x_center in zip(panels, (320, 960, 1600)):
+    for model, x_center in zip(panels, centers):
         base = UsdGeom.Xform.Get(stage, f"/World/Anatomy/{model}")
         assert base
         at = np.array(base.GetLocalTransformation())
@@ -93,20 +101,45 @@ def test_three_models_share_scale_orientation_and_distinct_trajectories(tmp_path
             path = f"/World/Snapshots/Day{day}/{model}"
             np.testing.assert_allclose(UsdGeom.Xform.Get(stage, path).GetLocalTransformation(), at)
             slab = np.array(UsdGeom.Mesh.Get(stage, path+"/Slice").GetPointsAttr().Get())
-            assert np.ptp(slab[:, 0]) * px_per_mm < 530  # Leave room for orientation letters.
+            assert np.ptp(slab[:, 0]) * px_per_mm < max_width
             tumor = np.array(UsdGeom.Mesh.Get(stage, path+"/Tumor").GetPointsAttr().Get())
             measured.append(np.ptp(tumor[:, 0]))
-    assert initial[0] == initial[1] == initial[2]
+    assert len(set(initial)) == 1
     assert final[0] > final[1] > final[2]  # Expanded, held fixed and shrunk.
-    # This small phantom produces a 5 mm bar. Inspect both end ticks in the
-    # actual caption image, independently of the stage's camera dimensions.
+    if regional:
+        assert final[0] > final[3] > final[1]
+    # Inspect the scale in the actual caption independently of the camera.
     with Image.open(tmp_path / "compare_assets" / "Caption56.png") as img:
-        ticks = np.all(np.asarray(img)[942:955, 1740:] > 210, axis=(0, 2))
-    assert abs(np.ptp(np.flatnonzero(ticks))-2 - 5*px_per_mm) <= 1
+        ticks = np.all(np.asarray(img)[942:955, 1630:] > 210, axis=(0, 2))
+    assert abs(np.ptp(np.flatnonzero(ticks))-2 - (20 if regional else 5)*px_per_mm) <= 1
+
+
+def test_four_panel_labels_explain_matching_and_compare_local_with_regional(monkeypatch):
+    from glioma_twin.scene import _plate
+
+    labels = []
+    draw_text = ImageDraw.ImageDraw.text
+    def record(draw, xy, text, *args, **kwargs):
+        labels.append(text)
+        return draw_text(draw, xy, text, *args, **kwargs)
+    monkeypatch.setattr(ImageDraw.ImageDraw, "text", record)
+    plate = _plate([0, 56], 1, [67.26, 71.22, 71.89, 70.99], 2.5)
+    assert plate.size == (1920, 1080)
+    for title in ("Day 56", "Fisher–Kolmogorov", "FK + local CA", "Global rate match",
+                  "Regional rate match", "67.3 mL", "71.2 mL", "71.9 mL", "71.0 mL"):
+        assert title in labels
+    assert any("same shuffled" in s and "8 regions" in s for s in labels)
+    assert any("Local − regional" in s and "+0.23 mL" in s for s in labels)
+
+
+def test_regional_requires_global_control(tmp_path):
+    from glioma_twin.scene import export_scene
+
+    with pytest.raises(ValueError, match="randomized"):
+        export_scene(_fixture(tmp_path, regional=True), tmp_path / "bad.usdc")
 
 
 def test_rejects_ambiguous_time_axis(tmp_path):
     from glioma_twin.scene import export_scene
-    import pytest
     with pytest.raises(ValueError, match="days"):
         export_scene(_fixture(tmp_path, (0, 7, 7)), tmp_path / "bad.usdc")
