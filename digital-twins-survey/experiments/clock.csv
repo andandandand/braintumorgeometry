@@ -1,0 +1,3 @@
+dt_slow_days,fixed_dt_baseline_rms,matched_dt_baseline_rms,forecast_rms,base_slow_ml,base_fast_ml,future_slow_ml,future_fast_ml
+0.5,0.00131253646,0,0.1835869916,5.92,5.92,19.6,50.848
+0.25,0.0006737986277,0,0.1850072314,5.992,5.992,19.84,51.504

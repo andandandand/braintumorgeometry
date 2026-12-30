@@ -1,0 +1,39 @@
+# Review protocol
+
+Agreed 30 December 2026 after exploratory searches on 29 December. A critical methods survey with a bounded, reproducible discovery sample and purposive citation expansion. No registration, dual independent screening, exhaustive coverage or pooled effect estimate is claimed.
+
+## Questions and population
+
+Which mechanisms support a patient forecast, which parameters can imaging identify, what does measured molecular information add, how do updating and counterfactual simulation differ, and what evidence supports use in care? Center adult diffuse gliomas. Preserve historical diagnostic labels, including older low-grade and GBM cohorts. Include other intracranial tumors when they test transfer of a mechanism or outcome. Retain computational controls, preclinical methods and foundational theory when they resolve a specific methodological issue.
+
+## Search and eligibility
+
+Run six relevance-ranked PubMed searches from inception through 30 December 2026, screen the first 30 per query, and use up to 25 OpenAlex results per search for complementary discovery and bidirectional citation tracing around the recent neuro-oncology review. These are pragmatic per-query limits, not power calculations. Keep the date, returned rank, identifier, total when supplied, and title. Record any API gaps. Crossref supplies bibliography metadata. Supplement these samples with targeted primary literature from journal, proceedings, preprint and trial pages, prior reviews, data repositories and linked references. Use the published version when available. External web discovery is purposive and excluded from search denominators.
+
+Keep patient-specific dynamics and planning as core evidence. Label standalone biomarker, imaging, simulation and software work as enabling and trial context, reviews and theory as contextual. Omit unsupported product claims, general image analysis without a link to the questions, off-topic tumors, redundant accounts and abstracts superseded by fuller reports. A title can be relevant yet not selected for close reading. Preserve this distinction in the ledger. Match normalized DOI first, then inspect candidate titles and versions. Do not equate reports, distinct cohorts and observations.
+
+## Extraction and synthesis
+
+Record what was observed, fitted, held out and changed. Preserve endpoint units and cohort selection. Separate simulated, retrospective, temporal, external, prospective and interventional results. Record the highest directly demonstrated capability for the named task, alongside biological input, design, comparator and threats to validity. Unreported information is unknown. A trial of one shared regimen need not have a corresponding patient-specific twin. A later MRI used in fitting cannot serve as its own test. Use paired comparisons on identical eligible cases whenever estimating added value. Never average dissimilar outcomes. No inference about the prevalence of a method outside the selected evidence set.
+
+Inspect estimates against the cited record, prioritizing primary methods, tables and results. Identify records accessible only in summary form and restrict claims to reported information. Verify bibliographic identity by DOI and title. Refresh before submission, rerunning searches into a separate directory and reviewing changes. This protocol was specified after scoping and before the bounded search. See the accompanying ledger for deviations.
+
+## Frozen search and extraction record
+
+The archived sample contains 166 PubMed and 84 OpenAlex positions. All ten requests returned results. Fourteen repeat positions left 236 distinct works under the matching rules. Of these, 57 were selected, 113 fell outside the chosen tasks and 66 were adjacent reports for which another comparison was preferred. Ninety-eight further sources entered through targeted discovery. This yields 155 cited works. The [query export](screening/queries.csv) gives the requested expressions, service totals, retained counts and any returned warnings. The [decision log](screening/decisions.csv) retains every original position. Zero records required a separate earlier-version exclusion after matching in this sample.
+
+Targeted discovery covered mechanisms, computational inversions, radiogenomic and spatial assays, intervention reports, dataset releases, benchmark definitions and general mathematical results. Journal and conference pages, trial registries, preprint records and citation lists supported this step. There is no complete rank log or exclusion denominator for that route. The bounded search was not an exhaustive search of proceedings, preprint servers, trial registries or regional databases. Full texts were consulted selectively. Access depth is not coded consistently enough to report a full-text count. The stored checks support a critical narrative synthesis.
+
+### Reading the evidence files
+
+* The four headerless TSVs have fields in this order — key, DOI, working title, design, cohort, input, endpoint, finding, limitation, capability, molecular role, evaluation design and survey role. The generator replaces the working title with the bibliographic title. It preserves full available bylines in the CSV. Long bylines are shortened in print. The metadata file preserves Crossref records for the 155 cited DOIs, with narrow PubMed and formatting corrections documented in the generator.
+* The generated [evidence table](evidence.csv) contains one row per work. Search rows refer to one-based positions in the combined retrieval CSV, including repeated hits. “Targeted” indicates that no such hit was matched. The study key also identifies the citation in the bibliography, the supplement and related tables.
+* Capability 1 represents anatomy, 2 personalized simulation, 3 sequential updating, 4 a forecast evaluated against a withheld observation and 5 a clinically evaluated treatment comparison based on alternative trajectories. The selected capability does not imply all earlier steps were tested.
+* M0 records annotation, M1 stratification, M2 parameter conditioning, M3 regional modeling and M4 molecular evolution. The role may describe a biological contribution to a future model. The presence of a molecular code alone does not demonstrate forecasting value.
+* E0 records theory, E1 numerical simulation, E2 preclinical evaluation, E3 retrospective analysis, E4 external or temporal testing, E5 prospective observation and E6 an intervention. The design describes the focal comparison. An intervention can supply context for a proposed twin without testing a twin. NA designates an unassigned or inapplicable dimension.
+* [Core methods](core-methods.csv) adds timing, spatial units, comparators, computational details, uncertainty, code and data sources. “Not extracted” is unknown. A repository link indicates an identified implementation and makes no claim that its full workflow was run.
+* [Trial links](trial-links.csv) connects 20 reports with 16 registrations. A shared registration flags possible overlap. Distinct registrations alone cannot prove independent cohorts. These links support interpretation and are not an exhaustive trial search.
+
+### Refreshing discovery
+
+Run `python3 tools/search.py .build/new-search` from the survey directory with network access and curl. Use a fresh output directory for each run. This replays the archived date cutoff against changing indexes. For a later cutoff, revise both date filters in a separate copy. Compare returned groups and ranks with the frozen records before screening. Reconcile title and DOI matches and review new decisions manually. The row-specific classifications in `tools/evidence.py` apply exclusively to the archived order. Never apply them to a reordered or refreshed sample. The optional `tools/metadata.py` fetches missing records from Crossref. It is not required for the frozen rebuild.

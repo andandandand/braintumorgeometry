@@ -1,0 +1,6 @@
+twins	(glioma[tiab] OR glioblastoma[tiab] OR brain tumor*[tiab] OR brain tumour*[tiab] OR neuro-oncology[tiab]) AND ("digital twin*"[tiab] OR "virtual patient*"[tiab])
+growth	(glioma[tiab] OR glioblastoma[tiab]) AND ("tumor growth"[tiab] OR "tumour growth"[tiab]) AND ("reaction diffusion"[tiab] OR "mathematical model*"[tiab] OR mechanistic[tiab])
+inverse	(glioma[tiab] OR glioblastoma[tiab]) AND (inverse problem*[tiab] OR parameter estimation[tiab] OR identifiability[tiab] OR Bayesian calibration[tiab]) AND (imaging[tiab] OR MRI[tiab])
+molecular	(glioma[tiab] OR glioblastoma[tiab]) AND (radiogenomic*[tiab] OR "image localized"[tiab] OR "image guided biops*"[tiab]) AND (infiltration[tiab] OR proliferation[tiab] OR recurrence[tiab] OR spatial[tiab])
+therapy	(glioma[tiab] OR glioblastoma[tiab]) AND ("radiotherapy planning"[tiab] OR "radiation therapy planning"[tiab] OR "treatment response"[tiab]) AND ("mathematical model*"[tiab] OR "biophysical model*"[tiab] OR "patient-specific"[tiab])
+forecast	(glioma[tiab] OR glioblastoma[tiab]) AND (longitudinal[tiab] OR serial[tiab]) AND (MRI[tiab] OR imaging[tiab]) AND (forecast*[tiab] OR "growth prediction"[tiab] OR "growth model*"[tiab])

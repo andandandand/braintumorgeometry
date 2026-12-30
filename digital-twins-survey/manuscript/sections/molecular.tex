@@ -1,0 +1,94 @@
+\section{What molecular observations add to an imaging model}
+\label{sec:molecular}
+
+A patient returns during chemoradiation with increasing enhancement at the edge of a resection cavity. An assay from surgery describes the sampled tumor before treatment. Both viable disease and the effects of therapy can contribute to the new finding. For a model asked to predict the next scan, the assay could alter the interpretation of today's enhancement, the estimated sensitivity of surviving cells to future doses, or both. These uses require different observations for validation. A model that correctly recognizes treatment effect today may still give a poor estimate of how the remaining tumor will respond.
+
+We distinguish five roles for molecular information (Table~\ref{tab:molroles} and Fig.~\ref{fig:mol}). The distinction concerns the operation performed with a measurement. It applies equally to molecular data acquired from an individual and to biological studies that supply potential components of a twin. In the latter case the code identifies the process studied. Demonstrating a process in tissue leaves open whether its inclusion improves a patient's forecast. In particular, a longitudinal molecular study can supply evidence about evolution at M4 while providing no patient-specific imaging model at all.
+
+\begin{table}[tbp]
+\centering
+\caption{Molecular roles and the evidence needed to establish their value. Each comparison holds the prediction time and eligible patients fixed. A model may use the same marker in several ways.}
+\label{tab:molroles}
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}p{0.25\linewidth}p{0.335\linewidth}p{0.355\linewidth}@{}}
+\toprule
+Role & Use of the measurement & Discriminating test \\
+\midrule
+M0\quad Annotation & Relate a fitted quantity to an assay after fitting. & Replicate the association after adjustment for tumor size, grade and acquisition site. \\
+M1\quad Stratification & Define a subgroup, risk stratum or molecular class. & Check calibration within each stratum and at a new center. \\
+M2\quad Parameter conditioning & Let a measured marker change a rate, prior or response parameter. & Compare predictions of later observations with and without the marker. \\
+M3\quad Regional modeling & Assign spatially varying states or sensitivities using local biological evidence. & Test on registered tissue from held-out patients and compare with a uniform field. \\
+M4\quad Molecular evolution & Track changes in clone, cell-state or functional composition under therapy. & Predict a later assay or perturbation response against a fixed-state model. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{From a molecular association to a parameter}
+
+The direction of inference matters. \citet{molBaldock} compared a growth profile derived from MRI with tissue IDH1 status in 172 enhancing gliomas. IDH1-mutant tumors had a more diffuse profile. The authors attributed much of the difference to lower inferred proliferation. A larger ratio of dispersal to proliferation can therefore arise with unchanged cell motility. Using the association to assign a higher diffusion coefficient to every IDH-mutant tumor would give a mechanistic interpretation that the observation cannot support.
+
+A second example separates biological interpretation from planning. \citet{molMetz} estimated growth parameters in 124 cases from The Cancer Genome Atlas and 397 from the University of California, San Francisco. In the former cohort, activity in 11 proliferation pathways correlated with the inferred proliferation parameter. A separate analysis in 30 institutional cases compared model-derived radiation targets with subsequent recurrence. The molecular comparison supports an interpretation of the fitted parameter. The coverage experiment evaluates image-derived targets. To connect the two claims, the same patients would need plans generated with and without the pathway measurements and evaluated under common volume and dose constraints.
+
+Clinical strata provide useful starting points. In 911 high-grade IDH-mutant gliomas, homozygous \emph{CDKN2A} deletion had adverse prognostic significance across 1p/19q strata \citep{molCDKN}. A model using a combined \emph{CDKN2A/B} field should document which loci were assayed and whether loss was homozygous. The distinction between an isolated alteration and a molecular constellation also matters. In a historical series of 47 histologically grade II IDH-wildtype diffuse astrocytomas, cases with an isolated \emph{TERT} promoter mutation had relatively long survival \citep{molTERT}. Assigning a common growth rate from a single marker would suppress precisely the variability that a patient-specific model should estimate.
+
+One route to M2 is to let tissue measurements modify selected parameters while preserving patient-level variation. For example, for a positive rate $r_i$ in patient $i$, a proposed population model is
+\begin{equation}
+ \log(r_i/r_{\rm ref})=\beta^{\mathsf T}z_i+b_{s(i)}+\epsilon_i,
+ \qquad \epsilon_i\sim\mathcal{N}(0,\sigma_r^2),
+ \label{eq:molecular-prior}
+\end{equation}
+where $r_{\rm ref}$ fixes the units, $z_i$ contains assay results available at the prediction time, and $b_{s(i)}$ accounts for center effects. The residual variance controls how strongly the assay constrains the individual. A small fitted variance can be misleading if centers use different assays and enroll different disease subtypes. Estimating the coefficients and variance in training centers and testing predictive intervals in other centers gives a direct check on that assumption.
+
+\citet{molMazzocco} illustrate the value and limits of such conditioning in historically defined low-grade gliomas treated with temozolomide. Their model linked p53 overexpression, used as a surrogate for mutation, to drug efficacy and linked 1p/19q codeletion to the return of damaged quiescent cells to proliferation. Early measurements of mean tumor diameter informed predictions of response depth and duration. Of 120 patients, 77 contributed molecular information. The 43 used for external evaluation lacked these measurements. That design permits a check on population dynamics while leaving the added value of a measured marker in an independent patient unresolved. A more recent reaction--diffusion study introduced a proliferation modifier estimated by constrained inversion and interpreted using Ki-67 and IDH1 immunohistochemistry \citep{molIHC}. Its short-term comparison used the available cohort. Prospective use would require fixing how a new specimen sets the modifier before seeing the follow-up scan. A proliferation index, expressed as a fraction of stained cells, has no intrinsic time unit.
+
+\subsection{What can be inferred from MRI alone?}
+
+The reliability of an imaging surrogate varies with the target and population. An MRI and age model trained on 538 diffuse gliomas achieved an area under the receiver operating characteristic curve (AUROC) of 0.919 for IDH status in an independent imaging archive \citep{molIDH}. The winning BraTS 2021 classifier for \(O^6\)-methylguanine-DNA methyltransferase (MGMT) promoter methylation achieved an AUROC of 0.562 on 400 external cases \citep{molKim}. These studies address different populations, markers and protocols. Their results motivate a separate transport test for each proposed surrogate.
+
+There is a second problem even for an accurate surrogate. Let $Y$ denote all images already available to a model, $Z$ a tissue assay and $X$ the future state. For a fixed deterministic classifier $f$,
+\begin{equation}
+ p(X\mid Y,f(Y))=p(X\mid Y).
+ \label{eq:mol-double-use}
+\end{equation}
+The classifier may still encode a useful representation learned from external tissue labels, especially for a restricted predictor or a small training set. Multiplying an image likelihood by an independent likelihood for its own inferred label would count the same observation twice. Three fits on the same patients can isolate these effects. Start with imaging and treatment history. Add cross-fitted $f(Y)$ to test the value of the learned representation. In a separate fit, add measured $Z$ to the baseline model to test the value of acquiring tissue. If only a subset has tissue, reporting its composition and performance under missing assays is essential.
+
+A model may also use tissue to interpret treated MRI. In 135 postoperative examinations of 97 patients, \citet{molBelbadaoui} reported an AUROC of 0.809 for distinguishing recurrence from treatment effects using radiomics and automated cellular tumor volume. Adding chemotherapy, radiotherapy and MGMT status together increased the AUROC to 0.853. This joint increment concerns classification at the observed examination. To isolate the molecular contribution, both treatments should remain in the comparator. A separate test would then ask whether updating with that classification improves a later forecast.
+
+\subsection{Regional molecular inference and the biopsy observation}
+
+A population atlas can identify where tumors with a driver alteration tend to occur. For example, \citet{molDrivers} studied 357 IDH-wildtype glioblastomas, including 228 with advanced imaging. Assigning a driver to a particular margin within one tumor requires finer evidence. The Ivy atlas identified expression programs in microdissected compartments from the leading edge to regions around necrosis \citep{molIvy}. Spatial RNA and protein profiling subsequently identified both organized layers around hypoxic regions and less ordered tissue \citep{molLayers}. A smooth radial gradient may be a useful baseline, but the second pattern is a concrete test of its limitations.
+
+The measurement unit is especially important at an infiltrating margin. In MRI-localized specimens, neuronal and other nonneoplastic cells contributed substantially to the apparent expression profile outside enhancement \citep{molGill}. A regional assay averages several cell populations over a sample whose location is uncertain after tissue deformation. A simple observation model for a bulk molecular abundance $a_j$ in biopsy $j$ is
+\begin{equation}
+ a_j = \int_{\Omega} K_j(x)\sum_{k=1}^{K}w_k(x)\,m_k(x)\,{\rm d}x+\eta_j .
+ \label{eq:biopsy}
+\end{equation}
+Here $K_j$ is a normalized spatial kernel for specimen support and localization uncertainty, $w_k$ is the contribution of cell population $k$ to the assayed material, $m_k$ its marker abundance, and $\eta_j$ measurement error. For RNA, contributions depend on RNA yield as well as cell counts. Changing the mixture can change a bulk signature at fixed malignant-cell expression. A study can test that alternative explanation by adding pathology-based purity estimates and varying the kernel width over plausible registration errors.
+
+Early spatial radiogenomics related copy-number changes to MRI in 48 biopsies from 13 tumors, with large differences in accuracy across genes \citep{molHuRegional}. In a study of 95 biopsy sites in 25 patients, regional EGFR amplification accuracy was 75\% with patients held out in turn. Accuracy reached 83\% in the 72 lower-uncertainty samples and fell to 48\% in the other 23 \citep{molHuUQ}. A plan that acts only on reliable predictions must therefore report the volume and location excluded by its confidence rule. The biopsy fraction retained does not measure the fraction of a radiation target covered.
+
+Larger studies clarify what a regional map might represent. Among 313 biopsies from 68 patients, 111 sampled nonenhancing tissue. Sequencing identified subclonal changes in this compartment, and perfusion and diffusion features tracked regional differences in metabolic programs, immune signatures and proliferative phenotypes \citep{molHuOmics}. In a separate study, 202 localized biopsies from 58 patients related 14 MRI habitats to infiltrated, proliferative and inflammatory tissue patterns \citep{molCurtin}. The resulting transcriptional pseudotime orders biological states. Converting that order to a velocity in millimeters per day would require elapsed times and evidence for the direction of transitions.
+
+Two complementary tests illustrate how a regional estimate can be challenged. A hybrid proliferation--invasion and machine learning model achieved a correlation of 0.838 with histologic cell density in 82 biopsies from 18 patients, compared with 0.518 and 0.437 for its individual components under leave-one-patient-out evaluation \citep{molGaw}. In the prospective SupraGlio study, MRI-derived risk regions yielded an AUROC of 0.84 (95\% confidence interval 0.73--0.93) for histologically confirmed infiltration across 58 biopsies in 27 patients. A subset of 48 samples from 16 patients supported a transcriptional gradient \citep{molSupra}. The first study isolates a contribution to density estimation. The second prospectively tests a spatial prediction. Extending a resection on the basis of either map introduces a further outcome, the neurological cost of removing additional tissue.
+
+\subsection{From a regional state to a changing tumor}
+
+A model with several cell populations can explain recurrence through selection of a pre-existing population, conversion between phenotypes or both. Single-cell measurements and lineage tracing support four predominant plastic malignant states in glioblastoma whose relative abundance depends in part on genetic context \citep{molStates}. Serial sampling of barcoded patient-derived cultures over three weeks enabled estimation of growth and transition rates under perturbation \citep{molTransitions}. These experiments provide a way to distinguish mechanisms that would be confounded by two clinical volumes. For example, in a two-state model with conservative switching, switching terms cancel from the derivative of total cell number. Their consequences emerge indirectly through later differences in state-specific growth or treatment sensitivity. A second measurement sensitive to composition therefore changes what the model can learn.
+
+Clinical tissue pairs establish the diversity of the trajectories to be explained. In 304 adults with temporally separated glioma samples, recurrence phenotypes varied with IDH status, and hypermutation and acquired \emph{CDKN2A} deletions were associated with increased proliferating fractions \citep{molVarn}. Single-nucleus analyses of 121 tumors from 59 patients showed substantial between-patient variation after treatment, with particular trajectories associated with MGMT methylation and small deletions \citep{molTrajectories}. An imaging study with paired telomerase assays retained 20 of 32 enrolled patients with recurrent IDH-wildtype glioblastoma \citep{molTelomerase}. Tissue availability at recurrence depends on reoperability, survival and sampling location. Forecasts trained on these pairs target a selected population unless that observation process is explicitly addressed.
+
+Functional measurements can constrain different parts of a response model. In one glioblastoma case, incorporating fluoromisonidazole PET into a spatial model of hypoxia-dependent radiation resistance improved agreement with the post-treatment image \citep{molHypoxia}. A metabolic modeling study used human glucose-tracing data from eight patients to infer fluxes, combining isotope simulations with learning and, in a separate analysis, single-cell RNA measurements \citep{molFlux}. Mechanistic simulations of temozolomide damage and repair likewise made resistance depend on the activity of MGMT and alkylpurine-DNA-N-glycosylase \citep{molRepair}. Each addresses a specific biological quantity. Coupling it to MRI requires testing the proposed link between that quantity and local cell survival, including its stability over a course of therapy.
+
+The spatial pattern of subclones can be consistent with several histories. A study of localized EGFR and PDGFRA amplification in 25 patients compared cooperative, competitive and neutral hypotheses \citep{sClones}. Selection advantage and the order of mutations can both influence the resulting fractions. Diffusion, spectroscopy and perfusion associations beyond the visible lesion provide candidate observables \citep{sMeso}. A stringent test would predict clone fractions at previously unsampled locations and times, propagating registration and assay uncertainty.
+
+\art{.96}{molecules}{How a molecular result enters a forecast. A tissue assay can constrain a prior, test an inferred quantity or supply a subsequent outcome. A feature predicted from the input MRI shares its measurement history. Independent test subjects are needed in all three paths.}{fig:mol}
+
+\subsection{Clinical anchors for treatment comparisons}
+
+Randomized evidence gives useful constraints on the scale and direction of a plausible treatment response. In the MGMT substudy of a glioblastoma trial, 206 tumors were assessable. Among methylated cases, median survival was 21.7 months with radiotherapy plus temozolomide and 15.3 months with radiotherapy alone \citep{molHegi}. In the long-term RTOG 9402 analysis, median survival in the unplanned 1p/19q-codeleted subgroup was 14.7 years with procarbazine, lomustine and vincristine plus radiotherapy and 7.3 years with radiotherapy alone \citep{molPCV}. Subgroup survival provides a population check. It cannot determine a voxel-specific killing rate, and a significant difference in one subgroup alone does not establish a treatment-by-marker interaction.
+
+IDH inhibition illustrates how to separate three measurable effects. A perioperative trial estimated a 92.6\% reduction in tumor 2-hydroxyglutarate (2HG) with daily 50~mg vorasidenib relative to untreated controls \citep{molPD}. This establishes target engagement. In a different setting, spectroscopic imaging after radiation and chemotherapy showed a median 48.1\% decline in the 2HG-to-creatine ratio. Of 25 participants, 13 had paired scans and nine had detectable 2HG at both visits \citep{molSpectra}. This establishes a measurable longitudinal signal in a subset. In the randomized INDIGO trial, serial volumetry provided a third quantity, the difference in tumor growth between vorasidenib and placebo over a six-month interval \citep{molINDIGO}.
+
+These studies differ in intervention, population and measurement scale. A fall in metabolite production per cell can precede any change in cell number. A model that interprets the entire metabolic decline as cell death could consequently predict shrinkage while the lesion remains stable. A decisive test would obtain paired spectroscopy and structural imaging in the same patients, condition the forecast on early observations, then predict subsequent volume and metabolite changes jointly. The comparison with a volume-only model would show whether the molecular measurement improves the forecast at the time a treatment decision must be made.

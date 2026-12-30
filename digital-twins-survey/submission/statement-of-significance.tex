@@ -1,0 +1,105 @@
+% Standalone editable draft. Run pdflatex twice from this directory.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,geometry,xcolor,fancyhdr,hyperref}
+\geometry{left=22mm,right=22mm,top=23mm,bottom=22mm,headheight=15pt,headsep=11pt}
+\definecolor{navy}{HTML}{15374A}
+\definecolor{teal}{HTML}{006862}
+\definecolor{rust}{HTML}{993F21}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Statement of Significance | Draft for author review}}
+\newcommand{\guide}{\href{https://www.sciencedirect.com/journal/medical-image-analysis/publish/guide-for-authors}{MedIA Guide for Authors}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\q}[2]{\par\addvspace{8pt}{\sffamily\bfseries\color{navy}\makebox[2.2em][l]{#1}#2}\par\nobreak}
+\newcommand{\pending}{\textcolor{rust}{\sffamily\bfseries Author input required.}\enspace}
+\newcommand{\topic}[1]{{\sffamily\bfseries\color{navy}\fontsize{18}{22}\selectfont #1\par}\vspace{4pt}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{navy}Medical Image Analysis\quad\textcolor{teal}{/}\quad Statement of Significance}
+\fancyhead[R]{\small\sffamily\bfseries\color{rust}DRAFT FOR AUTHOR REVIEW}
+\fancyfoot[L]{\footnotesize\sffamily\color{rust}Complete all author checks and insert the journal's official prompts before submission.}
+\fancyfoot[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+% Local counts refresh when compiled in the package. Standalone fallback uses the archived draft.
+\IfFileExists{../manuscript/counts.tex}{\input{../manuscript/counts.tex}}{%
+  \newcommand{\nRecords}{250}\newcommand{\nUnique}{236}\newcommand{\nMatched}{57}%
+  \newcommand{\nTargeted}{98}\newcommand{\nIncluded}{155}}
+\begin{document}
+\topic{Significance and authorship checks}
+{\large\bfseries From Medical Images to Predictive Digital Twins of Brain Tumors: Mathematical Models, Radiogenomics, and Treatment Planning\par}
+\medskip
+\textcolor{teal}{\textsf{\textbf{Critical methods survey}}}\quad
+Adult diffuse glioma is the main application. The numerical demonstrations use simulated data throughout.
+
+\medskip
+\textbf{How to complete this draft.} These response numbers correspond to the 18 items in the \guide{}, under the submission checklist. The headings abbreviate the prompts. Insert all current questions from the journal alongside the final answers in one Word or PDF document. Resolve each marked item with all authors before upload. The journal warns that incomplete or irrelevant responses may lead to rejection without a further submission opportunity.
+
+\q{1}{Prior journal submissions}
+\pending Confirm the submission history with every author. If there was a prior submission, name the journal and describe substantive revisions within 300 words. Check eligibility before proceeding because MedIA bars resubmission of work it has rejected.
+
+\q{2}{Earlier peer-reviewed versions}
+\pending Confirm whether a peer-reviewed version exists, including a conference paper. If applicable, attach that paper, explain the extensions within 300 words and identify the introduction passage describing them. Distinguish any public preprint or code release from peer-reviewed publication.
+
+\q{3}{Associate editor nominations}
+\pending After the author list and countries are fixed, nominate three to five current \href{https://www.sciencedirect.com/journal/medical-image-analysis/about/editorial-board}{Associate Editors} and give a specific reason for each. Check expertise in longitudinal imaging, inverse modeling or spatial radiogenomics. Each nominee should work in a different country from every author. Check prior collaborations and other conflicts for each author. Avoid conflicted nominees and exclude Senior Editors and Executive Committee members. Explain any relevant previous collaboration the journal asks about.
+
+\q{4}{Methodological contribution}
+We distinguish what a model learns from a single image, repeated scans and independently measured molecular features by tracing each input to a forecast or treatment comparison and the evidence used to test it. A time-rescaling argument and three reproducible synthetic demonstrations show how an accurate reconstruction or narrow interval can coexist with a poor forecast.
+
+\q{5}{Relationship to the authors' publications}
+\pending Compare the survey with at least one relevant publication by a listed author, give its full reference and explain the distinct contribution within 300 words. If none exists, state this once the authors have confirmed it. Identify any reused code, text or illustrations and their provenance.
+
+\newpage
+\topic{Related work and scope of the evidence}
+\q{6}{Closest publications and differences}
+\textbf{Annie Singh and Gagandeep Singh} (first and last authors, 2026).
+Digital Twins in Neuro-Oncology: A Systematic Review of Current Implementations, Technical Strategies, and Clinical Applications. \emph{Radiology: Imaging Cancer}. \doi{10.1148/rycan.250567}. This implementation review motivates our examination of which observations can identify growth and test the value of changing treatment.
+
+\textbf{Wenyuan Cheng} (sole author, 2026).
+Clinically credible MRI radiogenomics in adult-type diffuse gliomas: intended use, transportability, and claim-conditioned evidence. \emph{Frontiers in Oncology}. \doi{10.3389/fonc.2026.1967874}. We ask how the source and uncertainty of a molecular variable affect a dynamic model and its subsequent predictions.
+
+\textbf{Andreas Christ S{\o}lvsten J{\o}rgensen and Vahid Shahrezaei} (first and last authors, 2023).
+Data-driven spatio-temporal modelling of glioblastoma. \emph{Royal Society Open Science}. \doi{10.1098/rsos.221444}. We extend discussion of modeling and inference to paired comparisons of longitudinal imaging with synthetic assays, including a misspecified link.
+
+\textbf{Andreas Mang and George Biros} (first and last authors, 2020).
+Integrated Biophysical Modeling and Image Analysis: Application to Neuro-Oncology. \emph{Annual Review of Biomedical Engineering}. \doi{10.1146/annurev-bioeng-062117-121105}. We connect image inversion to the evidence needed to update forecasts, compare interventions and establish benefit in care.
+
+\q{7}{Comparative performance}
+We claim no improvement over a clinical standard. Across 2,048 paired synthetic cases, adding an informative proxy to two radii reduced mean absolute volume percentage error at 56 days by 3.82 percentage points (paired 95\% bootstrap interval 3.41--4.21). An unmodeled proxy offset reversed the comparison. The simulation tests a dependence on assumptions. We report interval estimates from 2,000 paired resamples without significance tests or pooled clinical effects.
+
+\q{8}{Image extent and resolution}
+The survey analyzes published evidence. Its numerical solver covers each full synthetic domain at the generated resolution, with 1~mm spacing in two dimensions and 2~mm spacing in three dimensions. The one-dimensional traveling wave tests numerical convergence. The spherical example intentionally uses scalar radii to isolate information about speed. There is no patient image acquisition, cropping or resampling.
+
+\q{9}{Spatial displays}
+The growth figure presents the full synthetic domain in central axial and coronal sections at baseline and follow-up. Its volume calculation uses the entire three-dimensional array. The segmentation example displays the full two-dimensional domain.
+
+\q{10}{Location of the novelty claims}
+The survey describes its question, related literature and controlled comparisons. \pending Confirm that the final introduction and discussion explicitly address items 4--7, including the comparison with the authors' own work once item 5 is complete.
+
+\newpage
+\topic{Reproducibility and research integrity}
+\q{11}{Reproducibility and data separation}
+The package records searches, screening decisions, extracted evidence, code, seeds, analytical and refinement tests, and outputs. We withheld future radii and tested an independent configuration with changed future speed. We trained no machine-learning model on patient data. Clinical training folds, cross-validation and external patient testing do not apply.
+
+\q{12}{Sources, inclusion and sample counts}
+The bounded search yielded \nRecords{} records and \nUnique{} distinct entries. The synthesis combines \nMatched{} from this sample with \nTargeted{} targeted sources, for \nIncluded{} entries. We analyzed no patient-level data. The demonstrations use one synthetic 3D geometry, one 2D geometry with three thresholds and 32 paired noise realizations plus clean controls, and 2,048 radial cases per configuration. All cases were evaluated without a training split. Perturbations reuse draws where indicated.
+
+\q{13}{Bias and limitations}
+Ranked retrieval and purposive selection can favor prominent studies. The evidence records flag repeated cohorts, selective follow-up, tissue sampling and changing diagnoses. We avoid pooled effects and estimates of field-wide prevalence. Shared assumptions favor the matched simulation. Noise, proxy bias, a reversed link and future drift test specific failures.
+
+\q{14}{Access to code and data}
+The project package includes code, the evidence table, search records and synthetic outputs. External cohorts remain subject to their own terms. \pending Verify public access to the exact release, cite its persistent identifier and provide the data link at submission. Document any materials that cannot be deposited and explain why.
+
+\q{15}{Reporting in the manuscript}
+The draft presents spatial views, the simulation protocol, sample definitions and numerical checks. \pending Verify items 9--12 against the final figures, methods, results and archived supplement after any changes.
+
+\q{16}{Use of language models and verification}
+OpenAI Codex (GPT-6) assisted with literature discovery, screening and extraction, synthesis, drafting, code, figures and checks. The workflow linked records to sources, checked numerical outputs and reran simulations. \pending Verify the tool list, independently check citations and claims against original sources, review the code and displays, and record the actual human checks. Confirm an accurate disclosure before the references and in applicable captions. Human verification remains outstanding.
+
+\q{17}{Patient confidentiality}
+The examples use constructed geometries and synthetic draws. The evidence summaries use reported aggregates. \pending Audit the final manuscript, metadata, figures, archive and supplements for identifying information before attesting to confidentiality.
+
+\q{18}{Other comments for the publication office}
+No additional administrative comments are proposed.
+\end{document}

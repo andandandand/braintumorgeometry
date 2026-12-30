@@ -1,0 +1,5 @@
+arm,prior,mean_speed_mm_day,volume_mape
+A,bounded_grid,0.1887792186,46.89250915
+A,unbounded,0.1935591205,50.05627871
+B,bounded_grid,0.137253969,23.96467558
+B,unbounded,0.137253969,23.96467558

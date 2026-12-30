@@ -1,0 +1,59 @@
+\section{Identifiability and the value of an additional observation}
+\label{sec:inverse}
+
+\subsection{An ambiguity that persists even with perfect segmentation}
+
+A structural ambiguity exists when different parameters give identical observations in a noise-free model. Practical ambiguity arises when the differences are too small to resolve with the available measurements \citep{rRaue}. The distinction determines whether a more accurate segmentation could change the answer. Consider the autonomous Fisher--Kolmogorov problem on a fixed domain $\Omega$,
+\begin{equation}
+ \partial_t c = \nabla\!\cdot(D(r)\nabla c)+\rho(r)c(1-c),
+ \quad \boldsymbol{\nu}^{\mathsf T}D\nabla c=0,\qquad c(r,0)=c_0(r).
+ \label{eq:fk}
+\end{equation}
+The outward unit normal is $\boldsymbol{\nu}$. Let $D$ be a bounded uniformly positive definite tensor, $\rho$ bounded and nonnegative, and $0\le c_0\le1$. Assume a unique solution, an unknown elapsed time $T$ from the common seed to the baseline, and no known intervening forcing. The following elementary symmetry makes explicit the parameter combinations used in image-based inverse models \citep{compLMI,compPINN}.
+
+\noindent\textbf{Proposition.} For any $a>0$, the triples $(D,\rho,T)$ and $(aD,a\rho,T/a)$ generate the same baseline field. A further interval $h$ on the faster clock ($a>1$) corresponds to $ah$ on the original clock.
+
+\noindent\textbf{Proof.} Write $w(r,t)=c_{D,\rho}(r,at)$. Differentiation gives
+$\partial_t w=\nabla\cdot(aD\nabla w)+a\rho w(1-w)$.
+The flux at the boundary remains zero and $w(r,0)=c_0(r)$. Uniqueness gives $w=c_{aD,a\rho}$. Substituting $T/a+h$ proves
+\begin{equation}
+ c_{aD,a\rho}(r,T/a+h)=c_{D,\rho}(r,T+ah).
+\end{equation}
+At $h=0$ the two fields coincide. For $h>0$ they can differ whenever the solution evolves over the corresponding interval. \hfill$\square$
+
+Consequently any fixed observation operator applied to the present field inherits the ambiguity. For positive constant scalar coefficients, the length $\sqrt{D/\rho}$ and the product $\rho T$ are invariant. The minimum planar front speed $2\sqrt{D\rho}$ in a homogeneous unbounded medium scales by $a$. That asymptotic speed is neither the speed of every traveling solution nor a local law for an irregular finite brain. The example in Section~\ref{sec:experiments} uses a particular exact solution for verification. A dated second observation can break the symmetry if appreciable change is visible. A known intervention time, a measured absolute rate or a fixed independently constrained source age may do so as well. A second simultaneous sequence that only measures the same state more precisely cannot.
+
+\subsection{Priors, measurements and model discrepancy}
+
+Suppose the unknowns include an initial density, the transport tensor, tissue-specific proliferation, reaction to therapy and the observation parameters. A sparse source penalty favors certain solutions \citep{sJoint}. Noise and detection thresholds alter recovery even with two synthetic observations and directional information \citep{sNoise}. In 1,200 simulated tumors on six brain geometries, learning from contemporary contours addressed density reconstruction, while an earlier contour supplied timing information for individual coefficients \citep{sContour}. Uncertainty should therefore be reported for both the quantities identifiable under the experiment and the additional quantities fixed by convention. A prescription for choosing one point along a likelihood ridge does not measure where the patient lies on it.
+
+Bayesian inversion can expose alternatives. A seven-patient analysis found multiple posterior modes in some cases \citep{sBayes}. Sparse grids can approximate a costly image likelihood \citep{sLikelihood}, but the approximation should be checked near competing modes. A useful diagnostic is to profile an absolute time scale while refitting source location, width and visibility parameters, then plot the resulting forecasts at the planned clinical interval. A shallow profile may have little consequence for tomorrow's volume and a large consequence for the six-week margin. Sensitivity can also differ between estimating net expansion and separately inferring birth and death \citep{sBirth}.
+
+The distinction between numerical verification and biological adequacy is especially clear in transfer experiments. A reaction--diffusion model recovered controlled synthetic growth yet predicted experimental C6 glioma poorly \citep{sC6}. Known-generator studies can test whether a fitting procedure distinguishes modeled response mechanisms \citep{sIdent}. A different experiment is required to detect an omitted mechanism. In a poromechanical animal study, relative volume errors extended to 11.27\% at calibration and 36.03\% at prediction \citep{sPoro}. Model discrepancy can be represented explicitly in the observation or state transition, although a flexible discrepancy term may compete with the biological parameters it was intended to protect \citep{rKO}. Test such choices on intervals set aside before any selection.
+
+\subsection{What kind of molecular result can resolve a rate?}
+
+Write $\psi$ for position along the indistinguishable family and $Y$ for the current image. An assay $Z$ is useful for this ambiguity only if its conditional distribution changes along that family. A marker that informs $D/\rho$ alone leaves the common scale untouched. A measurement related to $\rho$ in units of inverse days can help, provided its tissue sample represents the relevant region and calibration transfers. This statement concerns information conditional on $Y$. Even independently acquired specimens can have correlated errors with imaging because sampling sites are chosen on the scan.
+
+Equation~\eqref{eq:mol-double-use} also applies to the time scale. For a frozen predictor $\widehat Z=f(Y)$, conditional on its training information, $I(\psi;\widehat Z\mid Y)=0$. An image-derived molecular feature may still regularize a restricted learner. Compare it with the original measurements on cases where the sampling process and the time of assay availability can be reconstructed. A synthetic proxy can verify this logic. Only a study with measured assays and later outcomes can establish the size of the clinical increment.
+
+\section{Assimilation, forecasting and tests of model complexity}
+\label{sec:updates}
+
+Let $s_k=(x_k,g_k,\theta)$ and $\mathcal D_k$ include observations and treatments known by the decision date. A sequential calculation alternates prediction and correction,
+\begin{align}
+ p^-(s_{k+1})&=\int p(s_{k+1}\mid s_k,u,\Delta_k)\,p(s_k\mid\mathcal D_k)\,ds_k,\\
+ p(s_{k+1}\mid\mathcal D_{k+1})&\propto
+ p(y_{k+1},z_{k+1}\mid s_{k+1},\mathcal D_k)\,p^-(s_{k+1}).
+\end{align}
+A sparse tissue series simply omits the tissue factor at a visit without sampling, subject to the observation design. If surgery is triggered by suspected progression, the reason for sampling is informative. A model that silently fills missing tissue values from the recurrence specimen can appear to predict resistance months before it was measurable.
+
+Sequential Monte Carlo can represent alternative initializations but needs diagnostics for weight collapse. Ensemble Kalman updates estimate cross-covariance from propagated samples \citep{rEvensen}. The correction is convenient for high-dimensional states, yet a linear update can mix separated invasion routes into an implausible average. A million correlated voxels should not be treated as a million independent measurements. One practical alternative is to assimilate regional summaries with an empirically estimated spatial covariance, then test the omitted spatial detail separately. Preserve the prior predictive image, the posterior state and the residual under the observation operator as separate artifacts.
+
+\subsection{A fair test of the update}
+
+Compare a frozen population model, a model personalized once, and a sequential version at a common forecast origin. Give all three the same anatomy, known treatment history and target interval. For example, a study of 17 postoperative intervals in ten patients explored 144 parameter choices \citep{sTrack}. Finding one that covers part of a known recurrence answers a different question from selecting that trajectory before the scan arrives. A fourth, simple extrapolation using the latest observed velocity distinguishes additional information from additional machinery. Evaluate the change in loss for the same person at the same horizon. If a patient contributes multiple forecasts, resample at patient level. Conditioning on having a late scan can favor individuals who survive long enough or remain well enough to return. Report how many remain eligible at each origin and how surveillance was scheduled \citep{sInterval}.
+
+The choice of loss changes the preferred mechanism. In a study of seven animals receiving fractionated radiation, changing model choice could improve voxel correlation while worsening volume prediction \citep{sFraction}. Serial MRI in 13 rats offered a way to test blood volume as well as tumor volume \citep{sVascular}. Bayesian comparison of mechanical formulations in longitudinal murine data favored different constitutive assumptions over time \citep{sSelect}. These observations support an incremental design. Add one module, specify the independent measurement it predicts and identify a simpler model that sees the same inputs. A module can be worth retaining for a spatial target even when it adds little to a volume endpoint.
+
+The practical forecast horizon should also be estimated. A simulation of 13 virtual tumors varied image resolution, sampling and noise \citep{sLimits}. In a different setting, four-parameter fits to 20 lower-grade glioma series informed simulations of when regrowth could be anticipated after radiotherapy \citep{sRegrow}. The two examples suggest reporting loss as a curve against elapsed time, stratified by growth regime. One can define a useful horizon as the longest prespecified interval over which the model still improves on a simple comparator within an acceptable error budget. If the threshold is chosen after seeing performance, it needs independent testing.

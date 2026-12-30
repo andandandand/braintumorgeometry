@@ -1,0 +1,251 @@
+index,group,rank,id,doi,title
+PubMed,twins,1,41341463,10.3389/fdgth.2025.1633539,Digital twins in healthcare: a comprehensive review and future directions.
+PubMed,twins,2,37000852,10.1371/journal.pcbi.1011002,Predicting regrowth of low-grade gliomas after radiotherapy.
+PubMed,twins,3,41330373,10.1016/j.cmet.2025.10.022,Digital twins for in vivo metabolic flux estimations in patients with brain cancer.
+PubMed,twins,4,41279885,10.1101/2024.08.22.609156,Virtual Clinical Trials of BMP4 Differentiation Therapy: Digital Twins to Aid Successful Glioblastoma Trial Design.
+PubMed,twins,5,15861502,10.3349/ymj.2005.46.2.275,Computational analysis of tumor angiogenesis patterns using a two-dimensional model.
+PubMed,twins,6,34393718,10.3389/fnins.2021.714318,Fuzzy System Based Medical Image Processing for Brain Disease Prediction.
+PubMed,twins,7,42867147,10.1093/neuonc/noag257,AI in Neuro-Oncology: An Overarching Review.
+PubMed,twins,8,34683177,10.3390/jpm11101036,Optimal Combinations of Chemotherapy and Radiotherapy in Low-Grade Gliomas: A Mathematical Approach.
+PubMed,twins,9,37983271,10.1371/journal.pcbi.1011208,Overcoming chemotherapy resistance in low-grade gliomas: A computational approach.
+PubMed,twins,10,22319429,10.1371/journal.pcbi.1002355,In silico experimentation of glioma microenvironment development and anti-tumor therapy.
+PubMed,twins,11,41336367,10.1109/embc58623.2025.11253016,A Personalized and Evidence-Based Clinical Decision Support System Using Ensemble Learning.
+PubMed,twins,12,38544238,10.3390/s24061975,Realistic 3D Phantoms for Validation of Microwave Sensing in Health Monitoring Applications.
+PubMed,twins,13,37190232,10.3390/cancers15082303,Advanced Radio Frequency Applicators for Thermal Magnetic Resonance Theranostics of Brain Tumors.
+PubMed,twins,14,37886348,10.3389/frai.2023.1222612,Predictive digital twin for optimizing patient-specific radiotherapy regimens under uncertainty in high-grade gliomas.
+PubMed,twins,15,37203579,10.3233/shti230345,Towards a Digital Twin in Human Brain: Brain Tumor Detection Using K-Means.
+PubMed,twins,16,40473100,10.1016/j.mbs.2025.109468,Patient-specific prediction of glioblastoma growth via reduced order modeling and neural networks.
+PubMed,twins,17,38298866,10.1117/1.nph.11.s1.s11505,Resolution-enhanced multi-core fiber imaging learned on a digital twin for cancer diagnosis.
+PubMed,twins,18,40455204,10.1063/5.0260252,A mathematical model of CAR-T cell therapy in combination with chemotherapy for malignant gliomas.
+PubMed,twins,19,40342863,,TumorTwin: A python framework for patient-specific digital twins in oncology.
+PubMed,twins,20,39376542,10.3389/fnins.2024.1454856,The digital twin in neuroscience: from theory to tailored therapy.
+PubMed,twins,21,39779740,10.1038/s41540-024-00478-7,Biopsy location and tumor-associated macrophages in predicting malignant glioma recurrence using an in-silico model.
+PubMed,twins,22,34305523,10.3389/fnins.2021.705323,Semi-Supervised Support Vector Machine for Digital Twins Based Brain Image Fusion.
+PubMed,twins,23,38137775,10.3390/jcm12247706,Diagnostic and Therapeutic Issues in Glioma Using Imaging Data: The Challenge of Numerical Twinning.
+PubMed,twins,24,18059395,10.1038/sj.bjc.6604125,A mathematical modelling tool for predicting survival of individual patients following resection of glioblastoma: a proof of principle.
+PubMed,twins,25,40172557,10.1098/rsta.2024.0212,Identifiability and model selection frameworks for models of high-grade glioma response to chemoradiation.
+PubMed,twins,26,42654116,10.3390/pharmaceutics18080999,Nanotechnology in Pediatric Neurology: Applications and Innovations.
+PubMed,twins,27,42116079,10.1186/s12911-026-03520-2,TumorTwin: a Python framework for patient-specific digital twins in oncology.
+PubMed,twins,28,40845580,10.1016/j.compbiomed.2025.110909,Mathematical model of tumor-macrophage dynamics in glioma to advance myeloid-targeted therapies.
+PubMed,twins,29,41014957,10.1016/j.jmbbm.2025.107210,"Quantification of intracellular mechanical fields in invasive cancer cells using digital volume correlation, confocal microscopy, and finite element method."
+PubMed,twins,30,38393660,10.1007/s10916-024-02037-3,NeuroIGN: Explainable Multimodal Image-Guided System for Precise Brain Tumor Surgery.
+PubMed,growth,1,37914930,10.1038/s41586-023-06678-1,Glioma synapses recruit mechanisms of adaptive plasticity.
+PubMed,growth,2,27879115,10.3934/mbe.201701i,Preface.
+PubMed,growth,3,33890549,10.1080/15548627.2021.1917132,MCOLN1/TRPML1 finely controls oncogenic autophagy in cancer by mediating zinc influx.
+PubMed,growth,4,42705231,10.1016/j.neuron.2026.08.008,Inhibitory circuits restrain adult glioma progression by suppressing calcium-driven oncogenic programs.
+PubMed,growth,5,29614985,10.1186/s12885-018-4281-1,Modeling treatment-dependent glioma growth including a dormant tumor cell subpopulation.
+PubMed,growth,6,31056285,10.1016/j.cmet.2019.04.004,Acyl-CoA-Binding Protein Drives Glioblastoma Tumorigenesis by Sustaining Fatty Acid Oxidation.
+PubMed,growth,7,40374596,10.1038/s41467-025-59614-4,Gabapentinoids confer survival benefit in human glioblastoma.
+PubMed,growth,8,38744809,10.1038/s41419-024-06718-2,METTL8 links mt-tRNA m(3)C modification to the HIF1α/RTK/Akt axis to sustain GBM stemness and tumorigenicity.
+PubMed,growth,9,36968241,10.1098/rsos.221444,Data-driven spatio-temporal modelling of glioblastoma.
+PubMed,growth,10,31873964,10.1002/14651858.cd013137.pub2,Interval brain imaging for adults with cerebral glioma.
+PubMed,growth,11,26170313,10.1073/pnas.1511759112,Glucose-dependent acetylation of Rictor promotes targeted cancer therapy resistance.
+PubMed,growth,12,41436803,10.1038/s41598-025-31931-0,Cancer neuroscience: illuminating the neural dimension of tumor biology.
+PubMed,growth,13,30855281,10.1172/jci123375,Cytomegalovirus promotes murine glioblastoma growth via pericyte recruitment and angiogenesis.
+PubMed,growth,14,29264779,10.1007/s00701-017-3423-6,Mathematical model of perineural tumor spread: a pilot study.
+PubMed,growth,15,28566701,10.1038/s41598-017-02462-0,Mathematical Analysis of Glioma Growth in a Murine Model.
+PubMed,growth,16,25244650,10.1001/jamaneurol.2014.1701,Emerging therapies for glioblastoma.
+PubMed,growth,17,41316207,10.1186/s12967-025-07393-3,Reduction of solid tumors by senescent cell immunization.
+PubMed,growth,18,33576874,10.1007/s00262-021-02872-0,Regulatory T cells promote glioma cell stemness through TGF-β-NF-κB-IL6-STAT3 signaling.
+PubMed,growth,19,31009624,10.1016/j.mbs.2019.04.004,Improved model prediction of glioma growth utilizing tissue-specific boundary effects.
+PubMed,growth,20,34098063,10.1016/j.canlet.2021.05.038,Mutant IDH1 promotes phagocytic function of microglia/macrophages in gliomas by downregulating ICAM1.
+PubMed,growth,21,32378450,10.1080/15476286.2020.1755112,LINC01198 facilitates gliomagenesis through activating PI3K/AKT pathway.
+PubMed,growth,22,24374745,10.1002/ijc.28699,Knockdown of Nrf2 suppresses glioblastoma angiogenesis by inhibiting hypoxia-induced activation of HIF-1α.
+PubMed,growth,23,17084863,10.1016/j.jtbi.2006.09.007,A mathematical model of the treatment and survival of patients with high-grade brain tumours.
+PubMed,growth,24,33470499,10.1002/stem.3337,Activation of estrogen receptor beta signaling reduces stemness of glioma stem cells.
+PubMed,growth,25,41703645,10.1093/neuonc/noag030,Tumor-associated astrocytes augment cholesterol synthesis to support glioblastoma growth through alternatively spliced QKI isoforms.
+PubMed,growth,26,30868396,10.1007/s10441-019-09343-1,Mathematical Modeling of Substrates Fluxes and Tumor Growth in the Brain.
+PubMed,growth,27,19489983,10.1111/j.1365-2184.2009.00613.x,"Virtual glioblastoma: growth, migration and treatment in a three-dimensional mathematical model."
+PubMed,growth,28,36057395,10.1016/j.jconrel.2022.08.051,Recent advances in drug delivery and targeting to the brain.
+PubMed,growth,29,31519750,10.1074/jbc.ra119.007796,The human cytomegalovirus-encoded G protein-coupled receptor UL33 exhibits oncomodulatory properties.
+PubMed,growth,30,21596889,10.1158/1535-7163.mct-10-1064,Silencing IL-13Rα2 promotes glioblastoma cell death via endogenous signaling.
+PubMed,inverse,1,32501772,10.1146/annurev-bioeng-062117-121105,Integrated Biophysical Modeling and Image Analysis: Application to Neuro-Oncology.
+PubMed,inverse,2,33071533,10.1137/19m1275280,IMAGE-DRIVEN BIOPHYSICAL TUMOR GROWTH MODEL CALIBRATION.
+PubMed,inverse,3,35003868,10.1364/boe.435932,L1-L2 norm regularization via forward-backward splitting for fluorescence molecular tomography.
+PubMed,inverse,4,34704089,10.1007/978-3-030-59713-9_53,Multiatlas Calibration of Biophysical Brain Tumor Growth Models with Mass Effect.
+PubMed,inverse,5,30605459,10.1371/journal.pone.0209891,Robust estimation of hemo-dynamic parameters in traditional DCE-MRI models.
+PubMed,inverse,6,35603364,10.3934/mbe.2022256,Tracking glioblastoma progression after initial resection with minimal reaction-diffusion models.
+PubMed,inverse,7,30019255,10.1007/s13760-018-0973-1,Personalized image-based tumor growth prediction in a convection-diffusion-reaction model.
+PubMed,inverse,8,35626134,10.3390/cancers14102530,Deep Learning for Reaction-Diffusion Glioma Growth Modeling: Towards a Fully Personalized Model?
+PubMed,inverse,9,27164582,10.1109/tmi.2016.2561098,MRI Based Bayesian Personalization of a Tumor Growth Model.
+PubMed,inverse,10,15471829,,18F-FDG PET of gliomas at delayed intervals: improved distinction between tumor and normal gray matter.
+PubMed,inverse,11,25963601,10.1007/s00285-015-0888-x,An inverse problem formulation for parameter estimation of a reaction-diffusion model of low grade gliomas.
+PubMed,inverse,12,25744200,10.1007/s00234-015-1502-z,The impact of reliable prebolus T 1 measurements or a fixed T 1 value in the assessment of glioma patients with dynamic contrast enhancing MRI.
+PubMed,inverse,13,38187909,10.1016/j.brain.2023.100084,Predicting the spatio-temporal response of recurrent glioblastoma treated with rhenium-186 labelled nanoliposomes.
+PubMed,inverse,14,40987314,10.1088/1361-6560/ae0aaf,Improved pharmacokinetic parameter estimation from DCE-MRI via spatial-temporal information-driven unsupervised learning.
+PubMed,inverse,15,24123598,10.1002/jmri.24268,T2*-correction in dynamic contrast-enhanced MRI from double-echo acquisitions.
+PubMed,inverse,16,31499714,10.3934/mbe.2019265,Patient-specific parameter estimates of glioblastoma multiforme growth dynamics from a model with explicit birth and death rates.
+PubMed,inverse,17,27647272,10.1007/s10928-016-9493-x,Assessment of DCE-MRI parameters for brain tumors through implementation of physiologically-based pharmacokinetic model approaches for Gd-DOTA.
+PubMed,inverse,18,33835238,10.1007/s00234-021-02703-0,"Accelerated 3D whole-brain T1, T2, and proton density mapping: feasibility for clinical glioma MR imaging."
+PubMed,inverse,19,31751214,10.1109/tbme.2019.2953732,Improved Block Sparse Bayesian Learning Method Using K-Nearest Neighbor Strategy for Accurate Tumor Morphology Reconstruction in Bioluminescence Tomography.
+PubMed,inverse,20,16997326,10.1016/j.jtbi.2006.07.025,"Ameboid cell motility: a model and inverse problem, with an application to live cell imaging data."
+PubMed,inverse,21,26040472,10.1088/1478-3975/12/4/046006,Predicting in vivo glioma growth with the reaction diffusion equation constrained by quantitative magnetic resonance imaging data.
+PubMed,inverse,22,34734215,10.1007/978-3-030-59728-3_26,Globally Optimized Super-Resolution of Diffusion MRI Data via Fiber Continuity.
+PubMed,inverse,23,37738180,10.1109/tbme.2023.3318087,Normalizing Flow-Based Distribution Estimation of Pharmacokinetic Parameters in Dynamic Contrast-Enhanced Magnetic Resonance Imaging.
+PubMed,inverse,24,32973540,10.3389/fphys.2020.00830,Quantifying Glioblastoma Drug Response Dynamics Incorporating Treatment Sensitivity and Blood Brain Barrier Penetrance From Experimental Data.
+PubMed,inverse,25,41207450,10.1016/j.mri.2025.110559,Deep learning approach for DCE-MRI parameter estimation: Evaluating signal intensity and concentration-time curve-based convolution-neural-networks.
+PubMed,inverse,26,28858856,10.1088/1361-6560/aa8989,Impact of fitting algorithms on errors of parameter estimates in dynamic contrast-enhanced MRI.
+PubMed,inverse,27,36328059,10.1002/jbio.202200126,A novel weighted auxiliary set matching pursuit method for glioma in Cerenkov luminescence tomography reconstruction.
+PubMed,inverse,28,30880856,10.1007/s00466-018-1589-2,An adjoint-based method for a linear mechanically-coupled tumor model: Application to estimate the spatial variation of murine glioma growth based on diffusion weighted magnetic resonance imaging.
+PubMed,inverse,29,40629688,10.1002/cnm.70057,Inverse Problem Regularization for 3D Multi-Species Tumor Growth Models.
+PubMed,inverse,30,38076515,,"Personalized Predictions of Glioblastoma Infiltration: Mathematical Models, Physics-Informed Neural Networks and Multimodal Scans."
+PubMed,molecular,1,41465586,10.3390/ijms262412162,"Glioblastoma-A Contemporary Overview of Epidemiology, Classification, Pathogenesis, Diagnosis, and Treatment: A Review Article."
+PubMed,molecular,2,38486342,10.1186/s40644-024-00682-y,Artificial intelligence-based MRI radiomics and radiogenomics in glioma.
+PubMed,molecular,3,27807748,10.1007/978-981-10-1503-8_8,Medical Imaging Informatics.
+PubMed,molecular,4,42127900,10.1016/j.xcrm.2026.102775,Predicting glioma survival and extracellular matrix remodeling through MRI radiogenomics.
+PubMed,molecular,5,30117304,10.1002/cam4.1672,Molecular profiles of tumor contrast enhancement: A radiogenomic analysis in anaplastic gliomas.
+PubMed,molecular,6,36551961,10.3390/biomedicines10123205,Beyond Imaging and Genetic Signature in Glioblastoma: Radiogenomic Holistic Approach in Neuro-Oncology.
+PubMed,molecular,7,21331940,10.1007/978-1-61779-062-1_16,Brain tumors.
+PubMed,molecular,8,34175548,10.1016/j.compmedimag.2021.101906,"Glioblastoma multiforme prognosis: MRI missing modality generation, segmentation and radiogenomic survival prediction."
+PubMed,molecular,9,28900832,10.1007/s11060-017-2617-3,Spatial discrimination of glioblastoma and treatment effect with histologically-validated perfusion and diffusion magnetic resonance imaging metrics.
+PubMed,molecular,10,25410316,10.1007/s11910-014-0506-0,Radiogenomics and imaging phenotypes in glioblastoma: novel observations and correlation with molecular characteristics.
+PubMed,molecular,11,37645667,10.7759/cureus.44214,Navigating Glioblastoma Diagnosis and Care: Transformative Pathway of Artificial Intelligence in Integrative Oncology.
+PubMed,molecular,12,26599106,10.1371/journal.pone.0141506,Multi-Parametric MRI and Texture Analysis to Visualize Spatial Histologic Heterogeneity and Tumor Extent in Glioblastoma.
+PubMed,molecular,13,30366279,10.1016/j.nicl.2018.10.014,A radiomic signature as a non-invasive predictor of progression-free survival in patients with lower-grade gliomas.
+PubMed,molecular,14,29704080,10.1007/s11060-018-2881-x,MR-spectroscopic imaging of glial tumors in the spotlight of the 2016 WHO classification.
+PubMed,molecular,15,37078100,10.1177/10732748231169149,Brain Tumor Radiogenomic Classification of O(6)-Methylguanine-DNA Methyltransferase Promoter Methylation in Malignant Gliomas-Based Transfer Learning.
+PubMed,molecular,16,33120534,10.3934/mbe.2020267,Identifying the spatial and temporal dynamics of molecularly-distinct glioblastoma sub-populations.
+PubMed,molecular,17,36841898,10.1038/s41598-023-30309-4,Radiogenomic classification for MGMT promoter methylation status using multi-omics fused feature space for least invasive diagnosis through mpMRI scans.
+PubMed,molecular,18,36001125,10.1007/s00330-022-09066-x,Image-based deep learning identifies glioblastoma risk groups with genomic and transcriptomic heterogeneity: a multi-center study.
+PubMed,molecular,19,34978700,10.1007/978-1-0716-1952-0_18,Magnetic Resonance Imaging in the Contemporary Management of Medulloblastoma: Current and Emerging Applications.
+PubMed,molecular,20,31482151,10.1007/978-3-030-11723-8_24,Multi-stage Association Analysis of Glioblastoma Gene Expressions with Texture and Spatial Patterns.
+PubMed,molecular,21,36621024,10.1016/j.neo.2022.100872,Subclonal evolution and expansion of spatially distinct THY1-positive cells is associated with recurrence in glioblastoma.
+PubMed,molecular,22,27864578,10.1177/1971400916678225,"Mesoscopic imaging of glioblastomas: Are diffusion, perfusion and spectroscopic measures influenced by the radiogenetic phenotype?"
+PubMed,molecular,23,26473782,10.3171/2015.4.jns142732,A combinatorial radiographic phenotype may stratify patient survival and be associated with invasion and proliferation characteristics in glioblastoma.
+PubMed,molecular,24,37993907,10.1186/s12967-023-04551-3,Biological underpinnings of radiomic magnetic resonance imaging phenotypes for risk stratification in IDH wild-type glioblastoma.
+PubMed,molecular,25,32112907,10.1016/j.canlet.2020.02.025,Imaging of intratumoral heterogeneity in high-grade glioma.
+PubMed,molecular,26,38782593,10.3174/ajnr.a8357,"Identification of a Single-Dose, Low-Flip-Angle-Based CBV Threshold for Fractional Tumor Burden Mapping in Recurrent Glioblastoma."
+PubMed,molecular,27,34519578,10.1148/radiol.2021203281,Biologic Pathways Underlying Prognostic Radiomics Phenotypes from Paired MRI and RNA Sequencing in Glioblastoma.
+PubMed,molecular,28,24596146,10.1002/nbm.3097,Characterization of metabolites in infiltrating gliomas using ex vivo ¹H high-resolution magic angle spinning spectroscopy.
+PubMed,molecular,29,21718954,10.1016/j.acra.2011.04.003,Correlation of immunohistologic and perfusion vascular parameters with MR contrast enhancement using image-guided biopsy specimens in gliomas.
+PubMed,molecular,30,40722849,10.3390/biomedicines13071778,"Radiomics and Radiogenomics in Differentiating Progression, Pseudoprogression, and Radiation Necrosis in Gliomas."
+PubMed,therapy,1,30758984,10.1200/cci.18.00066,Quantifying Uncertainty and Robustness in a Biomathematical Model-Based Patient-Specific Response Metric for Glioblastoma.
+PubMed,therapy,2,29293494,10.1371/journal.pcbi.1005924,Mathematical modeling identifies optimum lapatinib dosing schedules for the treatment of glioblastoma patients.
+PubMed,therapy,3,35020109,10.1007/s11060-021-03933-1,Radiomics for precision medicine in glioblastoma.
+PubMed,therapy,4,23333277,10.1016/j.celrep.2012.12.013,Patient-specific orthotopic glioblastoma xenograft models recapitulate the histopathology and biology of human glioblastomas in situ.
+PubMed,therapy,5,41785221,10.1371/journal.pone.0331423,An ex vivo functional biomarker of treatment response in pediatric low-grade glioma.
+PubMed,therapy,6,32522530,10.1016/j.ymeth.2020.06.003,"Radiomics in neuro-oncology: Basics, workflow, and applications."
+PubMed,therapy,7,31937234,10.1098/rsif.2019.0734,Mathematical deconvolution of CAR T-cell proliferation and exhaustion from real-time killing assay data.
+PubMed,therapy,8,24265748,10.1371/journal.pone.0079115,"Toward patient-specific, biologically optimized radiation therapy plans for the treatment of glioblastoma."
+PubMed,therapy,9,26015937,10.3978/j.issn.2305-5839.2015.03.57,Beyond the World Health Organization grading of infiltrating gliomas: advances in the molecular genetics of glioma classification.
+PubMed,therapy,10,33521637,10.1093/noajnl/vdaa118,Feature-based PET/MRI radiomics in patients with brain tumors.
+PubMed,therapy,11,25795318,10.1007/s11538-015-0067-7,Patient-specific mathematical neuro-oncology: using a simple proliferation and invasion tumor model to inform clinical practice.
+PubMed,therapy,12,32514049,10.1038/s41598-020-65956-4,Noninvasive diffusion magnetic resonance imaging of brain tumour cell size for the early detection of therapeutic response.
+PubMed,therapy,13,30504543,10.4103/0028-3886.246238,Basic principles of mathematical growth modeling applied to high-grade gliomas: A brief clinical review for clinicians.
+PubMed,therapy,14,26073722,10.1016/j.jtbi.2015.06.003,A mathematical model of pre-diagnostic glioma growth.
+PubMed,therapy,15,40565099,10.3390/ijms26125634,Epigenetic Alterations in Glioblastoma Multiforme as Novel Therapeutic Targets: A Scoping Review.
+PubMed,therapy,16,25375271,10.1038/bjc.2014.529,Interrogation of gossypol therapy in glioblastoma implementing cell line and patient-derived tumour models.
+PubMed,therapy,17,36497454,10.3390/cancers14235972,Three-Dimensional Cell Culture Systems in Pediatric and Adult Brain Tumor Precision Medicine.
+PubMed,therapy,18,32101537,10.1371/journal.pcbi.1007672,From cells to tissue: How cell scale heterogeneity impacts glioblastoma growth and treatment response.
+PubMed,therapy,19,28113925,10.1109/tmi.2016.2626443,Personalized Radiotherapy Planning Based on a Computational Tumor Growth Model.
+PubMed,therapy,20,32194436,10.3389/fphys.2020.00151,"Modeling Oncolytic Viral Therapy, Immune Checkpoint Inhibition, and the Complex Dynamics of Innate and Adaptive Immunity in Glioblastoma Treatment."
+PubMed,therapy,21,20484781,10.1088/0031-9155/55/12/001,Predicting the efficacy of radiotherapy in individual glioblastoma patients in vivo: a mathematical modeling approach.
+PubMed,therapy,22,23372647,10.1371/journal.pone.0051951,"Discriminating survival outcomes in patients with glioblastoma using a simulation-based, patient-specific response metric."
+PubMed,therapy,23,27374420,10.3892/or.2016.4878,Estimating subthreshold tumor on MRI using a 3D-DTI growth model for GBM: An adjunct to radiation therapy planning.
+PubMed,therapy,24,23565501,10.3389/fonc.2013.00062,From patient-specific mathematical neuro-oncology to precision medicine.
+PubMed,therapy,25,40593490,10.1038/s41467-025-60366-4,Individualizing glioma radiotherapy planning by optimization of a data and physics-informed discrete loss.
+PubMed,therapy,26,23816459,10.1016/j.compmedimag.2013.05.007,3D brain tumor segmentation in multimodal MR images based on learning population- and patient-specific feature sets.
+PubMed,therapy,27,43178290,10.3389/fonc.2026.1937855,Quantifying the impact of model choice on personalized radiotherapy planning for high-grade gliomas using mathematical modeling.
+PubMed,therapy,28,29264779,10.1007/s00701-017-3423-6,Mathematical model of perineural tumor spread: a pilot study.
+PubMed,therapy,29,30276440,10.1007/s00259-018-4180-3,Feasibility of multi-parametric PET and MRI for prediction of tumour recurrence in patients with glioblastoma.
+PubMed,therapy,30,42562016,10.1088/1361-6560/ae9687,Towards a clinically practical computational platform for systematically adapting radiation therapy for glioma patients.
+PubMed,forecast,1,34354762,10.1016/j.bspc.2019.101648,Longitudinal brain tumor segmentation prediction in MRI using feature and label fusion.
+PubMed,forecast,2,31898514,10.1186/s13014-019-1446-2,Forecasting tumor and vasculature response dynamics to radiation therapy via image based mathematical modeling.
+PubMed,forecast,3,38187909,10.1016/j.brain.2023.100084,Predicting the spatio-temporal response of recurrent glioblastoma treated with rhenium-186 labelled nanoliposomes.
+PubMed,forecast,4,21761700,10.1007/978-3-642-22092-0_60,A generative approach for image-based modeling of tumor growth.
+PubMed,forecast,5,21442275,10.1007/s11060-011-0567-8,"Cell invasion, motility, and proliferation level estimate (CIMPLE) maps derived from serial diffusion MR images in recurrent glioblastoma treated with bevacizumab."
+PubMed,forecast,6,37490381,10.1109/tmi.2023.3298637,Evaluating the Predictive Value of Glioma Growth Models for Low-Grade Glioma After Tumor Resection.
+PubMed,forecast,7,33917080,10.3390/cancers13081765,Towards an Image-Informed Mathematical Model of In Vivo Response to Fractionated Radiation Therapy.
+PubMed,forecast,8,21413079,10.1002/mrm.22688,Spatially quantifying microscopic tumor invasion and proliferation using a voxel-wise solution to a glioma growth model and serial diffusion MRI.
+PubMed,forecast,9,41037206,10.1007/s12031-025-02412-w,Deep Neural Network-Based Risk Prediction of Glioblastoma Multiforme Recurrence.
+PubMed,forecast,10,27374420,10.3892/or.2016.4878,Estimating subthreshold tumor on MRI using a 3D-DTI growth model for GBM: An adjunct to radiation therapy planning.
+PubMed,forecast,11,40389199,10.1016/j.jtbi.2025.112147,Hybrid of glioma growth model and deformable image registration for longitudinal brain MRIs synthesis.
+PubMed,forecast,12,42675182,10.1007/s10237-026-02121-2,Dynamic image-informed selection of biomechanical tumor growth models.
+PubMed,forecast,13,32605050,10.3390/jcm9072019,Tumor Volume Dynamics as an Early Biomarker for Patient-Specific Evolution of Resistance and Progression in Recurrent High-Grade Glioma.
+PubMed,forecast,14,40031286,10.1109/tmi.2025.3533038,Treatment-Aware Diffusion Probabilistic Model for Longitudinal MRI Generation and Diffuse Glioma Growth Prediction.
+PubMed,forecast,15,41154416,10.3390/cancers17203361,Investigating the Limits of Predictability of Magnetic Resonance Imaging-Based Mathematical Models of Tumor Growth.
+PubMed,forecast,16,42784780,10.1200/cci-25-00336,Patient-Specific Computational Framework to Spatiotemporally Forecast Treatment Response and Identify Biologically Informed Radiotherapy Targets in High-Grade Glioma.
+OpenAlex,model,1,W4410460171,10.1016/j.jtbi.2025.112147,Hybrid of glioma growth model and deformable image registration for longitudinal brain MRIs synthesis
+OpenAlex,model,2,W7111623071,,Image-informed mathematical modeling of low-grade glioma growth
+OpenAlex,model,3,W81626676,,Modeling Glioma Growth and Personalizing Growth Models in Medical Images
+OpenAlex,model,4,W4406754960,10.1109/tmi.2025.3533038,Treatment-Aware Diffusion Probabilistic Model for Longitudinal MRI Generation and Diffuse Glioma Growth Prediction
+OpenAlex,model,5,W4392810470,10.1186/s40644-024-00682-y,Artificial intelligence-based MRI radiomics and radiogenomics in glioma
+OpenAlex,model,6,W2343483759,10.1109/tmi.2016.2561098,MRI Based Bayesian Personalization of a Tumor Growth Model
+OpenAlex,model,7,W4206344290,10.1093/brain/awab340,An MRI radiomics approach to predict survival and tumour-infiltrating macrophages in gliomas
+OpenAlex,model,8,W3212555946,10.1016/j.media.2022.102672,Learn-Morph-Infer: A new way of solving the inverse problem for brain tumor modeling
+OpenAlex,model,9,W2751069891,10.1038/sdata.2017.117,Advancing The Cancer Genome Atlas glioma MRI collections with expert segmentation labels and radiomic features
+OpenAlex,model,10,W2956957746,10.1007/978-3-030-32245-8_89,Deep Probabilistic Modeling of Glioma Growth
+OpenAlex,model,11,W4280570767,10.3390/cancers14102530,Deep Learning for Reaction-Diffusion Glioma Growth Modeling: Towards a Fully Personalized Model?
+OpenAlex,model,12,W2556246626,10.1109/tmi.2016.2626443,Personalized Radiotherapy Planning Based on a Computational Tumor Growth Model
+OpenAlex,model,13,W4414550575,10.3389/fneur.2025.1646476,Application of algorithms based on improved YOLO in MRI image detection of brain tumors
+OpenAlex,model,14,W3154300213,10.1038/s41598-021-87887-4,Image-based personalization of computational models for predicting response of high-grade glioma to chemoradiation
+OpenAlex,model,15,W4412711063,10.1186/s12885-025-14557-3,A data assimilation framework for predicting the spatiotemporal response of high-grade gliomas to chemoradiation
+OpenAlex,model,16,W7160492143,10.1016/j.cma.2026.119305,An MRI-informed poromechanical model for organ-scale prediction of glioma growth
+OpenAlex,model,17,W3087896793,10.1200/po.20.00115,Personalized Multimodal Demarcation of Peritumoral Tissue in Glioma
+OpenAlex,model,18,W7240259508,10.1109/icndia68971.2026.11794297,Spatio-Temporal Deep Learning for Tumor Evolution Tracking in MRI/CT
+OpenAlex,model,19,W2740338093,10.48550/arxiv.1707.09409,Reaction-Diffusion Models for Glioma Tumor Growth
+OpenAlex,model,20,W2767326874,10.1098/rsif.2017.0490,The biology and mathematical modelling of glioma invasion: a review
+OpenAlex,model,21,W4412436616,10.1016/j.bioactmat.2025.07.015,A novel organoid model retaining the glioma microenvironment for personalized drug screening and therapeutic evaluation
+OpenAlex,model,22,W2900513026,10.3390/cancers10110456,Human Glioma Migration and Infiltration Properties as a Target for Personalized Radiation Medicine
+OpenAlex,model,23,W4395481560,10.3934/era.2024142,MRI-based model for accurate prediction of P53 gene status in gliomas
+OpenAlex,model,24,W7202275183,10.1186/s12916-026-05141-y,Biological domain shift and statistical nesting concerns in generative AI-based spatial tumor growth prediction for pediatric diffuse midline glioma
+OpenAlex,model,25,W2740785059,,Image-based modeling of tumor growth in patients with glioma.
+OpenAlex,twin,1,W7171976192,10.1002/9781394376490.ch13,Integrating Radiomics and Radiogenomics to Advance Precision Cancer Diagnostics and Treatment
+OpenAlex,twin,2,W7127658815,10.3389/fonc.2026.1745519,AI-driven radiogenomics in gynecologic oncology: from radiological digital biopsy to a new paradigm in precision therapy
+OpenAlex,twin,3,W7126205519,10.1016/j.critrevonc.2026.105171,Digital twins in oncology: From predictive modelling to personalised treatment strategies
+OpenAlex,twin,4,W4414544601,10.3390/ijms26199409,"CRISPR and Artificial Intelligence in Neuroregeneration: Closed-Loop Strategies for Precision Medicine, Spinal Cord Repair, and Adaptive Neuro-Oncology"
+OpenAlex,twin,5,W4415552742,10.7753/ijcatr1411.1001,Deep Learning-Based Computer Vision Models for Early Cancer Detection Using Multimodal Medical Imaging and Radiogenomic Integration Frameworks
+OpenAlex,twin,6,W7213427545,10.37349/ec.2026.1012122,A systematic review on cardiovascular risk stratification in the artificial intelligence paradigm using radiogenomics
+OpenAlex,twin,7,W4409212420,10.1038/s41746-025-01579-1,MRI-based digital twins to improve treatment response of breast cancer by optimizing neoadjuvant chemotherapy regimens
+OpenAlex,twin,8,W7161143741,10.3340/jkns.2026.0060,Digital Twins as the Implementation Layer of Precision Medicine in Pediatric Neurosurgery
+OpenAlex,twin,9,W7221181298,10.5281/zenodo.23256246,Next-Generation Cancer Treatment Using Digital Twins
+OpenAlex,twin,10,W7162193331,10.5281/zenodo.20345380,Oncology Reimagined: Treating Cancer Through Digital Twins
+OpenAlex,twin,11,W7167935341,10.5281/zenodo.21297549,Digital Twin Architectures for Personalized Cancer Imaging and Disease Progression Modeling
+OpenAlex,twin,12,W7116956281,10.3390/ijms27010122,Designing Neural Dynamics: From Digital Twin Modeling to Regeneration
+OpenAlex,twin,13,W4411413279,10.1186/s12967-025-06641-w,Spatial-temporal radiogenomics in predicting neoadjuvant chemotherapy efficacy for breast cancer: a comprehensive review
+OpenAlex,twin,14,W7162773287,10.7759/s44389-026-00092-0,Explainable Artificial Intelligence (XAI) for Personalized Prognosis and Treatment Optimization in Glioblastoma
+OpenAlex,twin,15,W7117120529,10.1007/s44446-025-00055-x,"AI-powered in silico twins: redefining precision medicine through simulation, personalization, and predictive healthcare"
+OpenAlex,twin,16,W4412757197,10.3390/ijms26157364,Precision Neuro-Oncology in Glioblastoma: AI-Guided CRISPR Editing and Real-Time Multi-Omics for Genomic Brain Surgery
+OpenAlex,twin,17,W7160503367,10.3389/fimmu.2026.1835999,Integrating biocomputational techniques for vaccine development for glioblastoma multiforme: a possible way of enhancing precision
+OpenAlex,twin,18,W7108217077,10.5281/zenodo.17774559,"AI Peer Review Acceleration of LLM-Generated Glioblastoma Clinical Trial Patient Matching ML, FDA/ICH/ISO, and FastAPI"
+OpenAlex,twin,19,W4412357129,10.1002/ird3.70027,AI‐Enhanced Predictive Imaging in Precision Medicine: Advancing Diagnostic Accuracy and Personalized Treatment
+OpenAlex,twin,20,W7162428469,10.5281/zenodo.20393952,Digital Biomarkers and AI in Oncology: Redefining Early Detection and Personalized Intervention
+OpenAlex,twin,21,W7219837130,,"The Rise of Predictive Oncology: Artificial Intelligence, Digital Biomarkers, and Personalized Cancer Care"
+OpenAlex,twin,22,W7221688926,10.1093/neuonc/noag257,AI in neuro-oncology: An overarching review
+OpenAlex,twin,23,W7222960412,10.3390/biom16101515,"Theranostic Imaging Agents: Integrating Molecular Diagnostics, Precision Therapeutics, and Artificial Intelligence"
+OpenAlex,twin,24,W7203441053,10.1016/j.ejca.2026.116991,"Artificial intelligence for brain cancer management: multimodal digital workflows for diagnosis, treatment planning, and longitudinal monitoring"
+OpenAlex,twin,25,W7219824735,,"Artificial Intelligence–Integrated Cancer Ecosystems: Multimodal Digital Biomarkers for Precision, Personalized, and Preventive Oncology"
+OpenAlex,forward,1,W7165179904,10.3390/medsci14020330,"Narrative Review of Digital Twins in the Health Domain: Development, Application, and Evidence Consolidation"
+OpenAlex,forward,2,W7171683353,10.3390/jcm15155928,"Laser Interstitial Thermal Therapy for High-Grade Gliomas: Current Evidence, Clinical Applications and Emerging Role of Artificial Intelligence"
+OpenAlex,forward,3,W7171797111,10.1016/j.ejrai.2026.100118,Three futures for the diagnostic radiologist: A structured disagreement about what AI actually changes
+OpenAlex,forward,4,W7204518959,10.4018/979-8-2600-0161-5.ch010,Digital Twins and In Silico Disease Models for Personalized Gene and Cell Therapy
+OpenAlex,forward,5,W7213649538,10.1016/j.inhs.2026.100116,"Human Digital Twins for precision healthcare: A state-of-the-art review of artificial intelligence, multiscale biology, and clinical decision intelligence"
+OpenAlex,forward,6,W7225145837,10.1109/icmla69890.2026.00188,A Digital Twin Framework for Glioblastoma Survival Prediction Using Explainable Machine Learning and Multimodal MRI Radiomic Features
+OpenAlex,forward,7,W7225746539,10.1016/j.compbiolchem.2026.109532,Digital twin oncology and multi-omics-driven artificial intelligence models for personalized drug response prediction: A systematic survey of emerging computational paradigms and clinical implementation challenges
+OpenAlex,forward,8,W7236618475,10.1109/icecst70429.2026.11781299,Leveraging Digital Twins and AI for Enhanced Clinical Decision Support in Neurological Disease Diagnosis
+OpenAlex,forward,9,W7248804186,10.1111/cpr.70302,AI ‐Powered Virtual Cells and Digital Twins: Decoding Tumour Cell Dynamics and Malignant Differentiation
+OpenAlex,backward,1,W4407173730,10.1136/bmj-2024-081554,FUTURE-AI: international consensus guideline for trustworthy and deployable artificial intelligence in healthcare
+OpenAlex,backward,2,W4393094536,10.1038/s41746-024-01073-0,Digital twins for health: a scoping review
+OpenAlex,backward,3,W2941876953,10.1109/access.2019.2909828,A Novel Cloud-Based Framework for the Elderly Healthcare Services Using Digital Twin
+OpenAlex,backward,4,W4205849845,10.1109/access.2021.3136458,Digital Twin in Aerospace Industry: A Gentle Introduction
+OpenAlex,backward,5,W4394065206,10.1016/j.datak.2024.102304,Artificial intelligence in digital twins—A systematic literature review
+OpenAlex,backward,6,W2888118590,10.1038/s41551-018-0282-2,Personalized virtual-heart technology for guiding the ablation of infarct-related ventricular tachycardia
+OpenAlex,backward,7,W4401459163,10.1016/j.patter.2024.101028,Concepts and applications of digital twins in healthcare and medicine
+OpenAlex,backward,8,W3010919171,10.1017/ilm.2020.5,Recommendation of the Council on Artificial Intelligence (OECD)
+OpenAlex,backward,9,W3180164722,10.3389/fnins.2021.705323,Semi-Supervised Support Vector Machine for Digital Twins Based Brain Image Fusion
+OpenAlex,backward,10,W4386914808,10.1016/s2589-7500(23)00156-5,Federated electronic health records for the European Health Data Space
+OpenAlex,backward,11,W4387533560,10.3389/frai.2023.1222612,Predictive digital twin for optimizing patient-specific radiotherapy regimens under uncertainty in high-grade gliomas
+OpenAlex,backward,12,W4410267832,10.1186/s12911-026-03520-2,TumorTwin: a Python framework for patient-specific digital twins in oncology
+OpenAlex,backward,13,W2160509269,10.1016/j.neuroimage.2007.03.008,Computer simulation of glioma growth and morphology
+OpenAlex,backward,14,W3102833601,10.1097/cce.0000000000000249,Development and Verification of a Digital Twin Patient Model to Predict Specific Treatment Response During the First 24 Hours of Sepsis
+OpenAlex,backward,15,W4376109912,10.1007/s11548-023-02863-9,Twin-S: a digital twin for skull base surgery
+OpenAlex,backward,16,W4405921370,10.3390/machines13010019,Edge Computing-Based Digital Twin Framework Based on ISO 23247 for Enhancing Data Processing Capabilities
+OpenAlex,backward,17,W4412102646,10.1038/s41598-025-08824-3,Design and analysis of TwinCardio framework to detect and monitor cardiovascular diseases using digital twin and deep neural network
+OpenAlex,backward,18,W4410218149,10.1016/j.ejrad.2025.112166,"Digital twins in radiology: A systematic review of applications, challenges, and future perspectives"
+OpenAlex,backward,19,W4412925204,10.3389/frai.2025.1624877,From data-driven cities to data-driven tumors: dynamic digital twins for adaptive oncology
+OpenAlex,backward,20,W2952202441,10.1523/eneuro.0083-18.2018,Modeling Brain Dynamics in Brain Tumor Patients Using the Virtual Brain
+OpenAlex,backward,21,W2908544445,10.1002/cnm.3180,A semi‐active human digital twin model for detecting severity of carotid stenoses from head vibration—A coupled computational mechanics and computer vision method
+OpenAlex,backward,22,W2119762775,10.1098/rsif.2014.1174,A patient-specific computational model of hypoxia-modulated radiation resistance in glioblastoma using 18 F-FMISO-PET
+OpenAlex,backward,23,W4280613381,10.1016/j.isci.2022.104395,Agent-based computational modeling of glioblastoma predicts that stromal density is central to oncolytic virus efficacy
+OpenAlex,backward,24,W3164820824,10.1016/j.bbcan.2021.188572,The case for AI-driven cancer clinical trials – The efficacy arm in silico
+OpenAlex,backward,25,W2889167864,10.1016/j.nicl.2018.08.032,Towards patient-specific modeling of brain tumor growth and formation of secondary nodes guided by DTI-MRI

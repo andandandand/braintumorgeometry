@@ -1,0 +1,74 @@
+\section{Which datasets can test a predictive twin?}
+\label{sec:data}
+
+The most useful denominator is the number of people with the required measurements on the correct side of the decision time. A large MRI collection can support initialization, a smaller paired subset can test a single forecast, and only a fraction of that subset may also have an assay taken before the forecast. We audited 12 resources or published analysis sets in the accompanying catalogue. Table~\ref{tab:data} shows which questions selected releases can address. These counts come from data descriptions and publications. We did not acquire or relink participant records.
+
+\subsection{Data linkage changes the estimand}
+
+BraTS established a common framework for evaluating segmentation \citep{rBRATS}. Its anatomical labels can initialize competing models under a shared convention. A high score on those labels gives no elapsed time since onset. The UCSF preoperative series pairs imaging with pathology \citep{rUCSF}. The corrected \href{https://www.cancerimagingarchive.net/collection/ucsf-pdgm/}{archive record} counts 501 studies in 495 distinct people. In UPenn-GBM, 611 patients have preoperative imaging, 515 of those have IDH information and 317 have MGMT status. Only 41 have both the preoperative and follow-up examinations described in that release \citep{rPenn}. The intersection of paired imaging and a specific assay must be counted directly.
+
+This distinction has consequences for measuring added value. In a postoperative classification analysis, requiring treatment and MGMT information reduced the available data from 243 examinations in 178 patients to 135 examinations in 97 \citep{molBelbadaoui}. Compare the imaging-only and combined methods in those same 97 patients, then assess how the imaging-only method performs in the excluded group where feasible. A change in the case mix may otherwise be attributed to an extra modality. Conversely, in GLASS, paired tissue from 304 individuals supports an analysis of evolution \citep{molVarn}. This denominator does not establish an equal number of time-aligned MRI trajectories.
+
+\begin{table}[tbp]
+\caption{Examples of valid tasks and restrictions imposed by the data. Counts are drawn from the specified releases. The supplement and machine-readable catalogue document access, detailed timing, molecular fields and overlap.}
+\label{tab:data}
+\small\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{\linewidth}{@{}p{.225\linewidth}YY@{}}
+\toprule
+Resource & What can be tested & Where the inference stops\\
+\midrule
+UCSF longitudinal \citep{rPost} & Two consecutive visits for each of 298 patients permit one forecast from a given baseline. & Using the second visit to update leaves no third visit in the pair for scoring that update.\\
+LUMIERE \citep{rLumi} & 638 study dates from 91 patients allow rolling forecasts and comparison with response assessments. & Irregular visit times and response labels are part of the measurement process.\\
+RHUH-GBM \citep{rRHUH} & 40 patients with preoperative, early postoperative and recurrence imaging support spatial mapping. & Selection for observed recurrence limits estimation of absolute recurrence risk.\\
+\href{https://www.cancerimagingarchive.net/collection/cfb-gbm/}{CFB-GBM v4} & 264 patients and 194 RTDOSE records enable checks of spatial exposure where linked. & The cohort selected deceased patients outside trials. T1 contrast counts decline from 264 to 163 to 118.\\
+MU-Glioma-Post \citep{rMU} & Post-treatment masks and metadata from 203 patients offer a test of transfer. & The paper reports 594 examinations and the \href{https://www.cancerimagingarchive.net/collection/mu-glioma-post/}{archive} lists 596 time points. Freeze a manifest before analysis.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Cohort identity follows the person}
+
+PREDICT-GBM includes 142 patients from Munich, 40 from RHUH and 61 from LUMIERE in its published 243-patient evaluation \citep{compPredict}. Counting these latter collections as two further independent validations of a model trained on the pooled resource would overstate transfer. The same issue arises upstream. The UPenn description reports 173 reused cases in BraTS and FeTS \citep{rPenn}. A frozen feature extractor or segmentation network can therefore have been exposed to an ostensible external case before downstream training begins.
+
+A defensible split records collection version, contributing institution, acquisition era, released subject crosswalks, and pretraining provenance. Group all visits, slices, patches and biopsies from a person together. Reserve at least one institution or time period for a final check when feasible. For a smaller sample, internal patient-level resampling estimates something useful, but its limited target population should be explicit. Where overlap cannot be resolved from the public record, mark independence as unknown.
+
+\section{Benchmarks tied to the intended decision}
+\label{sec:benchmark}
+
+Table~\ref{tab:benchmark} defines six tasks. They can share data and software, but a prediction can only be evaluated against the reference appropriate to its claim. The metric should reflect the downstream use and the independent sampling unit \citep{rMetrics}. For example, a broad probability map can capture all observed recurrence at the cost of irradiating most of the brain. Fixing the target volume prevents that trivial solution. Adding dose constraints and normal-tissue objectives changes the question again.
+
+\begin{table}[tbp]
+\caption{Proposed benchmark tasks. The final row requires evidence about interventions. It cannot be completed by collecting more forecasts under one treatment.}
+\label{tab:benchmark}
+\small\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}p{.21\linewidth}YY@{}}
+\toprule
+Task & Comparator and withheld information & Main readout and failure test\\
+\midrule
+B1 Reconstruction & Same scan and a second observer or assay. Compare with direct segmentation. & Surface distances in mm, volume and overlap. Inspect the infiltrative edge.\\
+B2 Parameter recovery & Known parameters in independent simulations. Include a population prior and a different generator. & Bias, joint coverage and prior sensitivity. Identify parameter combinations that remain ambiguous.\\
+B3 Future imaging & Hide a dated visit. Compare with persistence, constant velocity and a population model. & Error versus horizon, new foci, interval coverage and a proper score.\\
+B4 Recurrence site & Hold out recurrence. Compare with a geometric expansion at matched volume. & Patient-wise coverage, missed foci, added normal tissue and sensitivity to registration.\\
+B5 Treatment response & Prespecify delivered therapy and a landmark. Compare with history and clinical covariates. & Calibration, response error, timing of progression and censoring sensitivity.\\
+B6 Treatment policy & Compare feasible policies with identical access to imaging. Specify eligibility, assignment and follow-up. & Benefit, functional harm, toxicity, workload and decision utility with uncertainty.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{An estimand for incremental value}
+
+For a pair of forecasting systems $A$ and $B$, let $V_i(h)$ be the set of eligible origins for patient $i$ at horizon $h$. One target is
+\begin{equation}
+ \widehat\Delta(h)=\frac{1}{N_h}\sum_{i:|V_i(h)|>0}
+ \frac{1}{|V_i(h)|}\sum_{k\in V_i(h)}
+ \left[\ell(P^A_{ik,h},y_{ik,h})-\ell(P^B_{ik,h},y_{ik,h})\right].
+\end{equation}
+Each eligible individual gets equal weight regardless of visit frequency. A positive value favors $B$ for a loss minimized in expectation. Report how many patients contribute at each horizon and set the tolerance for irregular dates before fitting. For continuous burden, a proper distributional loss such as the continuous ranked probability score evaluates both location and dispersion \citep{rScore}. For spatial forecasts, complement regional probability scores with lesion-level sensitivity and a distance penalty for a missed focus. Report the proportion of cases on which the algorithm abstained.
+
+The paired comparison can remove the effect of using a different test set. It cannot remove a systematic change in imaging technique, treatment access or reasons for returning. Use separate evaluations for a new scanner, a new institution and a new clinical policy. When a system proposes an action, specify the harm of false escalation relative to missed progression. A threshold-based net benefit analysis can clarify those trade-offs when a credible outcome and threshold are available \citep{rUtility}. Spatial planning additionally requires the joint effect of many connected voxel decisions.
+
+\subsection{How far the selected evidence reaches}
+
+Figure~\ref{fig:evidence} shows where the focal comparisons sit. Most core reports concern fitting or forecasting under recorded management. Clinical trials in this survey usually address the plausibility, implementation or outcome of an adjacent intervention. Six of the 49 core sources received a molecular code. Only two directly examined parameter conditioning (M2). One used a p53 surrogate and 1p/19q in a model of chemotherapy response, with molecular information unavailable in the external series \citep{molMazzocco}. The other used a pathology-related modifier and assessed agreement within the available cohort \citep{molIHC}. The remaining four concerned annotation, stratification or regional biology \citep{molMetz,molBaldock,sClones,molHypoxia}. This tally excludes enabling work such as spatial assays without growth simulation. We found no example that linked a measured molecular update to an independently improved spatial forecast, a resulting change in plan and better outcomes in a comparative test of that policy. This is a finding about the selected reports. An individual link can have strong evidence while the combined policy remains unevaluated.
+
+\art{.96}{evidence}{Evaluation design by role in this survey. Each source contributes once under the design of its focal claim. Among 49 core sources, 29 were coded E3, 12 E4 and eight E1. Eleven of 12 interventional reports provided context. NA indicates no assigned design. Counts describe the selected material.}{fig:evidence}

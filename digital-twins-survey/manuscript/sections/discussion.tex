@@ -1,0 +1,73 @@
+\section{A reference architecture for testing treatment policies}
+\label{sec:architecture}
+
+The proposed architecture has two persistent records (Fig.~\ref{fig:arch}). The first contains observations and their provenance. The second contains dated predictions, uncertainty, candidate actions and the actual decision. When a forecast fails, these records allow investigators to distinguish a changed treatment, an unreliable measurement and a failure of the growth law. An updated image that replaces the archived prediction would erase this distinction.
+
+\art{1}{architecture}{Proposed interfaces for a patient-specific model. The observed trajectory supplies the next update. Alternatives are retained for audit with the constraints and assumptions used to generate them. A prospective policy study must determine the value of acting on the comparison.}{fig:arch}
+
+\subsection{What each module must return}
+
+The imaging module returns the physical coordinate frame, images, masks, uncertain boundaries, treatment dates, transformations and quality flags. It retains original image times and distinguishes a proposed plan from the delivered fractions. The biological module returns an assay value with its unit, location, collection date, processing method and uncertainty. A later surgical result should enter the record on the date when it became available for the clinical decision. Using the earlier specimen date to decide availability can leak information.
+
+The state estimator returns a distribution over states and parameters, together with the mechanisms fixed in advance. A minimal state might contain a viable burden and a visibility model. A more detailed candidate might separate proliferative and migratory cells, necrosis, oxygen, vasculature, edema, mechanical displacement, clonal composition, immune populations and tissue drug exposure. Include a field if it predicts an independently measured quantity or improves the decision under a prespecified comparison. Otherwise retain it as an alternative model for sensitivity analysis. Modeling drug transport across a heterogeneous blood--brain barrier, for instance, requires a way to distinguish exposure from cellular susceptibility. A low response can be fitted by either.
+
+The simulation module returns joint draws for feasible actions from the same uncertain patient state. It records solver failures and the range over which a surrogate was verified. The clinical interface should display the common baseline, the forecast interval, likely misses and potentially affected critical structures. A useful interface permits a clinician to inspect which assumptions reverse the preferred action. It can abstain if a scan lies outside the acquisition range, the state update is incompatible with all predicted trajectories, or rival plans change order under small plausible perturbations.
+
+\subsection{A counterfactual is an additional claim}
+
+Let $Y^u$ denote the trajectory under a policy $u$. A research optimization can be written as
+\begin{equation}
+ u^*=\arg\min_{u\in\mathcal U}\left\{
+ \mathbb{E}_{s,\theta\mid\mathcal D}\!\left[J_{\mathrm{tumor}}(Y^u)+
+ \lambda J_{\mathrm{toxicity}}(Y^u)\right]+\gamma\,\mathcal R(Y^u)\right\}.
+\end{equation}
+The admissible policies $\mathcal U$ encode feasibility and safety constraints. $\mathcal R$ can penalize a poor tail outcome. The weights express value judgments and should be varied with clinical and patient input. If rankings change with those weights, retain the trade-off curve. Hard limits on normal-tissue exposure should remain constraints even if a large predicted tumor benefit compensates for them in a weighted sum.
+
+Only one treatment course is observed for a particular patient. Retrospective comparisons require treatment consistency, support for the alternatives and adequate control of confounding. An emulated trial specifies eligibility, time zero, assignment, deviations, outcomes and analysis before using the data \citep{rTarget}. An adaptive policy is harder because the latest image may both reflect prior treatment and influence subsequent treatment. Conditioning indiscriminately on that image in a conventional regression can remove part of the effect of interest. For off-policy evaluation, report the observed probability of each action given the decision history, the frequency of unsupported actions and sensitivity to unmeasured prognostic factors. Inverse weighting cannot recover evidence where a feasible alternative was never given. A mechanistic model extrapolating there should expose the assumptions responsible for its answer.
+
+\section{Clinical translation and open research problems}
+
+\subsection{The most informative next study}
+
+A productive first test would enroll consecutive patients at several institutions before radiotherapy, retain reasons for missing tissue and follow a common acquisition protocol. At each prespecified landmark, archive forecasts from a population comparator, an imaging-only twin, the same model with measured molecular data and a model using a molecular estimate computed from images. Hold the treatment record and computational budget constant. Evaluate the next scan before any update. Repeat at a distinct site without adjusting thresholds. Where several centers share a pretraining dataset, reserve a center with documented independence or quantify the uncertainty in that assertion.
+
+The design should also ask whether the measurement makes a difference when other information is strong. The synthetic comparison in Fig.~\ref{fig:ablationmap} illustrates why. With a biased proxy, adding it to a single radius still helped in this construction. Once the model had two dated radii, the same proxy worsened mean volume error. A clinically useful study would report the incremental effect conditional on imaging history, assay timing and specimen quality. It should include the patients and marginal locations where the model fails, since sampling is often most selective in these regions.
+
+\art{.98}{ablation-map}{Change in 56-day mean absolute volume percentage error after adding the synthetic assay to one radius (C minus B) or two (G minus F). Points and paired 95\% bootstrap intervals use 2,048 realizations per condition. With a biased assay the two-radius error increased by 0.86 percentage points.}{fig:ablationmap}
+
+Run candidate plans in parallel with standard planning before asking anyone to act on them. Record agreement, clinician overrides, turnaround time and which proposed changes violate constraints. This stage can establish that a policy is usable and differs sufficiently from existing care to warrant a trial. A subsequent comparative study should give both groups the same access to imaging and contemporary adaptive planning. Prespecify cognitive and functional outcomes, steroid use, symptomatic adverse effects, quality of life, local control and survival as appropriate to the decision. Include the impact of missed visits and failed simulations in the policy evaluation.
+
+\subsection{Reporting and monitoring}
+
+The companion checklist translates these tests into 15 reporting domains. It complements reporting guidance for image analysis and clinical prediction \citep{rClaim,rTripod}, early evaluation of decision support \citep{rDecide} and lifecycle guidance for trustworthy clinical AI \citep{sFuture}. It is a proposal for this application. It has not undergone consensus development. For an updateable model, record both the patient posterior and the software or population model version. A model that changes every time a patient is scanned presents a different monitoring problem from a service that periodically retrains on all recent patients.
+
+Technical changes can resemble clinical drift. A site may change contrast agent, scanner software or segmentation method during follow-up. Monitoring should compare site-specific residuals and interval coverage before and after the change, with stable reference cases where possible. If uncertainty expands or cases move outside the validated range, suspend automated recommendations and retain ordinary clinical review. Keep raw imaging and individual tissue data under the appropriate governance. Derived three-dimensional anatomy and spatial biopsy coordinates can also identify individuals. Public reproducibility can begin with synthetic inputs, code, documented splits and aggregate checks.
+
+\section{Discussion}
+
+\subsection{Which advances are ready for a stronger test?}
+
+The clearest progress is in testing intermediate quantities. Regional tissue studies ask whether an image feature corresponds to infiltration. Matched-volume benchmarks ask whether a predicted region captures more of a later recurrence than a geometric rule. Longitudinal studies ask how much can be learned from early therapy. These comparisons are valuable because they can fail independently. If a method localizes disease well yet misses the time to progression, another high-resolution segmentation may be less useful than one additional dated observation. If a model predicts the next image but its dose ranking changes with the assumed response law, a treatment contrast is more informative than another image from the same regimen.
+
+For computational modeling, the most consequential distinction is between uncertainty in the initial state and uncertainty in its rate of evolution. An exact image of the former can leave the latter unresolved. Molecular data are attractive because they could restrict this ambiguity without waiting for another scan. The evidence varies with the direction of inference. Gene activity explaining an MRI-derived parameter, an assay entering a kinetic model and a randomized response difference between treatment groups answer related but distinct questions. An external comparison of the same patients with and without the assay would bring those lines of evidence closer together.
+
+The assumption that anatomy improves personalization also deserves direct testing. Propagate a common initial field on the patient's anatomy and on plausible reference anatomies. Then exchange the rate fields while preserving their population distribution. Compare the resulting predictions on a later image, stratifying by proximity to barriers and by registration uncertainty. Such a design separates the benefit of individual geometry from that of adapting rates to the same observation. A candidate hybrid simulator can be tested similarly by matching regional mean growth and then perturbing the local switching rules. If spatial accuracy survives the perturbation, attributing it to a specific local mechanism would be premature.
+
+\subsection{Limits of this synthesis}
+
+The bounded, relevance-ranked searches and targeted additions favor accessible and visible reports. Searching earlier modeling terminology reduced dependence on the phrase digital twin but cannot remove selection or language bias. We used AI-assisted retrieval, coding and checking without independent human duplicate adjudication. Some records permitted abstract-level verification only. The classification describes the chosen endpoint of each report, and alternative choices could shift individual cells in the evidence map. Clinical studies vary in diagnosis, timing, annotation rules and treatment. Cohort reuse and the unavailable linkage of some observations preclude treating the counts as independent evidence of effect.
+
+The numerical demonstrations isolate particular mechanisms under explicit assumptions. The ellipsoidal geometry lacks patient-specific tracts. Changing a threshold represents only one kind of observation error. The spherical calculation deliberately gives a synthetic assay a known statistical relationship with a rate, and the reference inference model shares its assumptions with the generator. No experimental result establishes the benefit of sequencing a patient, altering radiotherapy or choosing a surgical margin. The proposed architecture and checklist require evaluation with clinicians, patients and independent investigators.
+
+\section{Conclusions}
+
+A tumor model becomes useful for a particular decision when its uncertainties are small enough in the quantities that change that decision. In glioma, the shape of the present lesion can constrain spatial extent while leaving growth speed uncertain. A dated observation or a calibrated molecular measurement can reduce that uncertainty, and a biased measurement can make a precise forecast worse. The immediate opportunity is to test the incremental value of each observation on the same future visits. Treatment planning requires a further comparison of feasible policies, including the harms of acting on an erroneous forecast.
+
+\section*{Data and code availability}
+The \href{https://github.com/andandandand/braintumorgeometry/tree/codex/digital-twins-survey/digital-twins-survey}{companion repository} contains the search records, extracted evidence, dataset catalogue, synthetic experiments, verification tests and figure sources. The supplement lists the included works and their interpretation. The three computational experiments use only synthetic inputs. The clinical coverage plot reproduces published group means and their arithmetic differences. No individual patient data are redistributed.
+
+\section*{Ethics, authorship and declarations}
+This draft reviews published work and uses synthetic examples. No new patient data were collected or processed for the experiments. Authorship, contributions, affiliations, funding and competing interests await confirmation by the authors.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+OpenAI Codex assisted with search design, literature retrieval and selection, evidence extraction, mathematical exposition, drafting, software development, figures and consistency checks. Bibliographic metadata were checked against public records and selected findings were compared with source reports. The diagrams are explanatory, and experimental plots derive from the accompanying numerical outputs. Independent author verification of the literature, code, interpretation and final text remains pending.

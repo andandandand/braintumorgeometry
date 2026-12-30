@@ -1,0 +1,11401 @@
+{
+ "10.1002/14651858.cd013137.pub2": {
+  "authors": [
+   [
+    "Thompson",
+    "Gerard"
+   ],
+   [
+    "Lawrie",
+    "Theresa A"
+   ],
+   [
+    "Kernohan",
+    "Ashleigh"
+   ],
+   [
+    "Jenkinson",
+    "Michael D"
+   ]
+  ],
+  "doi": "10.1002/14651858.cd013137.pub2",
+  "kind": "journal-article",
+  "online": 2019,
+  "pages": "",
+  "title": "Interval brain imaging for adults with cerebral glioma",
+  "venue": "Cochrane Database of Systematic Reviews",
+  "volume": "2019",
+  "year": 2019
+ },
+ "10.1002/cnm.3734": {
+  "authors": [
+   [
+    "Tzirakis",
+    "Konstantinos"
+   ],
+   [
+    "Papanikas",
+    "Christos Panagiotis"
+   ],
+   [
+    "Sakkalis",
+    "Vangelis"
+   ],
+   [
+    "Tzamali",
+    "Eleftheria"
+   ],
+   [
+    "Papaharilaou",
+    "Yannis"
+   ],
+   [
+    "Caiazzo",
+    "Alfonso"
+   ],
+   [
+    "Stylianopoulos",
+    "Triantafyllos"
+   ],
+   [
+    "Vavourakis",
+    "Vasileios"
+   ]
+  ],
+  "doi": "10.1002/cnm.3734",
+  "kind": "journal-article",
+  "online": 2023,
+  "pages": "e3734",
+  "title": "An adaptive semi‐implicit finite element solver for brain cancer progression modeling",
+  "venue": "International Journal for Numerical Methods in Biomedical Engineering",
+  "volume": "39",
+  "year": 2023
+ },
+ "10.1002/cnm.70057": {
+  "authors": [
+   [
+    "Ghafouri",
+    "Ali"
+   ],
+   [
+    "Biros",
+    "George"
+   ]
+  ],
+  "doi": "10.1002/cnm.70057",
+  "kind": "journal-article",
+  "online": 2025,
+  "pages": "e70057",
+  "title": "Inverse Problem Regularization for 3D Multi‐Species Tumor Growth Models",
+  "venue": "International Journal for Numerical Methods in Biomedical Engineering",
+  "volume": "41",
+  "year": 2025
+ },
+ "10.1002/mrm.22688": {
+  "authors": [
+   [
+    "Ellingson",
+    "Benjamin M."
+   ],
+   [
+    "LaViolette",
+    "Peter S."
+   ],
+   [
+    "Rand",
+    "Scott D."
+   ],
+   [
+    "Malkin",
+    "Mark G."
+   ],
+   [
+    "Connelly",
+    "Jennifer M."
+   ],
+   [
+    "Mueller",
+    "Wade M."
+   ],
+   [
+    "Prost",
+    "Robert W."
+   ],
+   [
+    "Schmainda",
+    "Kathleen M."
+   ]
+  ],
+  "doi": "10.1002/mrm.22688",
+  "kind": "journal-article",
+  "online": 2010,
+  "pages": "1131-1143",
+  "title": "Spatially quantifying microscopic tumor invasion and proliferation using a voxel‐wise solution to a glioma growth model and serial diffusion MRI",
+  "venue": "Magnetic Resonance in Medicine",
+  "volume": "65",
+  "year": 2011
+ },
+ "10.1002/psp4.54": {
+  "authors": [
+   [
+    "Mazzocco",
+    "P"
+   ],
+   [
+    "Barthélémy",
+    "C"
+   ],
+   [
+    "Kaloshi",
+    "G"
+   ],
+   [
+    "Lavielle",
+    "M"
+   ],
+   [
+    "Ricard",
+    "D"
+   ],
+   [
+    "Idbaih",
+    "A"
+   ],
+   [
+    "Psimaras",
+    "D"
+   ],
+   [
+    "Renard",
+    "M‐A"
+   ],
+   [
+    "Alentorn",
+    "A"
+   ],
+   [
+    "Honnorat",
+    "J"
+   ],
+   [
+    "Delattre",
+    "J‐Y"
+   ],
+   [
+    "Ducray",
+    "F"
+   ],
+   [
+    "Ribba",
+    "B"
+   ]
+  ],
+  "doi": "10.1002/psp4.54",
+  "kind": "journal-article",
+  "online": 2015,
+  "pages": "728-737",
+  "title": "Prediction of Response to Temozolomide in Low‐Grade Glioma Patients Based on Tumor Size Dynamics and Genetic Characteristics",
+  "venue": "CPT: Pharmacometrics & Systems Pharmacology",
+  "volume": "4",
+  "year": 2015
+ },
+ "10.1006/jtbi.2000.2000": {
+  "authors": [
+   [
+    "KANSAL",
+    "A.R."
+   ],
+   [
+    "TORQUATO",
+    "S."
+   ],
+   [
+    "HARSH",
+    "G.R."
+   ],
+   [
+    "CHIOCCA",
+    "E.A."
+   ],
+   [
+    "DEISBOECK",
+    "T.S."
+   ]
+  ],
+  "doi": "10.1006/jtbi.2000.2000",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "367-382",
+  "title": "Simulated Brain Tumor Growth Dynamics Using a Three-Dimensional Cellular Automaton",
+  "venue": "Journal of Theoretical Biology",
+  "volume": "203",
+  "year": 2000
+ },
+ "10.1007/978-3-030-59713-9_53": {
+  "authors": [
+   [
+    "Subramanian",
+    "Shashank"
+   ],
+   [
+    "Scheufele",
+    "Klaudius"
+   ],
+   [
+    "Himthani",
+    "Naveen"
+   ],
+   [
+    "Biros",
+    "George"
+   ]
+  ],
+  "doi": "10.1007/978-3-030-59713-9_53",
+  "kind": "book-chapter",
+  "online": 2020,
+  "pages": "551-560",
+  "title": "Multiatlas Calibration of Biophysical Brain Tumor Growth Models with Mass Effect",
+  "venue": "Lecture Notes in Computer Science",
+  "volume": "",
+  "year": 2020
+ },
+ "10.1007/978-3-032-38172-9_64": {
+  "authors": [
+   [
+    "Biller",
+    "Valentin"
+   ],
+   [
+    "Bubeck",
+    "Niklas"
+   ],
+   [
+    "Zimmer",
+    "Lucas"
+   ],
+   [
+    "Erdur",
+    "Ayhan Can"
+   ],
+   [
+    "Nagar",
+    "Sandeep"
+   ],
+   [
+    "Meyer-Baese",
+    "Anke"
+   ],
+   [
+    "Rueckert",
+    "Daniel"
+   ],
+   [
+    "Wiestler",
+    "Benedikt"
+   ],
+   [
+    "Weidner",
+    "Jonas"
+   ]
+  ],
+  "doi": "10.1007/978-3-032-38172-9_64",
+  "kind": "book-chapter",
+  "online": 2026,
+  "pages": "675-685",
+  "title": "TumorFlow: Physics-Guided Longitudinal MRI Synthesis of Glioblastoma Growth",
+  "venue": "Lecture Notes in Computer Science",
+  "volume": "",
+  "year": 2026
+ },
+ "10.1007/978-3-642-22092-0_60": {
+  "authors": [
+   [
+    "Menze",
+    "Bjoern H."
+   ],
+   [
+    "Van Leemput",
+    "Koen"
+   ],
+   [
+    "Honkela",
+    "Antti"
+   ],
+   [
+    "Konukoglu",
+    "Ender"
+   ],
+   [
+    "Weber",
+    "Marc-André"
+   ],
+   [
+    "Ayache",
+    "Nicholas"
+   ],
+   [
+    "Golland",
+    "Polina"
+   ]
+  ],
+  "doi": "10.1007/978-3-642-22092-0_60",
+  "kind": "book-chapter",
+  "online": null,
+  "pages": "735-747",
+  "title": "A Generative Approach for Image-Based Modeling of Tumor Growth",
+  "venue": "Lecture Notes in Computer Science",
+  "volume": "",
+  "year": 2011
+ },
+ "10.1007/s00259-018-4180-3": {
+  "authors": [
+   [
+    "Lundemann",
+    "Michael"
+   ],
+   [
+    "Munck af Rosenschöld",
+    "Per"
+   ],
+   [
+    "Muhic",
+    "Aida"
+   ],
+   [
+    "Larsen",
+    "Vibeke A."
+   ],
+   [
+    "Poulsen",
+    "Hans S."
+   ],
+   [
+    "Engelholm",
+    "Svend-Aage"
+   ],
+   [
+    "Andersen",
+    "Flemming L."
+   ],
+   [
+    "Kjær",
+    "Andreas"
+   ],
+   [
+    "Larsson",
+    "Henrik B. W."
+   ],
+   [
+    "Law",
+    "Ian"
+   ],
+   [
+    "Hansen",
+    "Adam E."
+   ]
+  ],
+  "doi": "10.1007/s00259-018-4180-3",
+  "kind": "journal-article",
+  "online": 2018,
+  "pages": "603-613",
+  "title": "Feasibility of multi-parametric PET and MRI for prediction of tumour recurrence in patients with glioblastoma",
+  "venue": "European Journal of Nuclear Medicine and Molecular Imaging",
+  "volume": "46",
+  "year": 2019
+ },
+ "10.1007/s00285-015-0888-x": {
+  "authors": [
+   [
+    "Gholami",
+    "Amir"
+   ],
+   [
+    "Mang",
+    "Andreas"
+   ],
+   [
+    "Biros",
+    "George"
+   ]
+  ],
+  "doi": "10.1007/s00285-015-0888-x",
+  "kind": "journal-article",
+  "online": 2015,
+  "pages": "409-433",
+  "title": "An inverse problem formulation for parameter estimation of a reaction–diffusion model of low grade gliomas",
+  "venue": "Journal of Mathematical Biology",
+  "volume": "72",
+  "year": 2016
+ },
+ "10.1007/s00285-019-01383-y": {
+  "authors": [
+   [
+    "Subramanian",
+    "Shashank"
+   ],
+   [
+    "Gholami",
+    "Amir"
+   ],
+   [
+    "Biros",
+    "George"
+   ]
+  ],
+  "doi": "10.1007/s00285-019-01383-y",
+  "kind": "journal-article",
+  "online": 2019,
+  "pages": "941-967",
+  "title": "Simulation of glioblastoma growth using a 3D multispecies tumor model with mass effect",
+  "venue": "Journal of Mathematical Biology",
+  "volume": "79",
+  "year": 2019
+ },
+ "10.1007/s00466-018-1589-2": {
+  "authors": [
+   [
+    "Feng",
+    "Xinzeng"
+   ],
+   [
+    "Hormuth",
+    "David A."
+   ],
+   [
+    "Yankeelov",
+    "Thomas E."
+   ]
+  ],
+  "doi": "10.1007/s00466-018-1589-2",
+  "kind": "journal-article",
+  "online": 2018,
+  "pages": "159-180",
+  "title": "An adjoint-based method for a linear mechanically-coupled tumor model: application to estimate the spatial variation of murine glioma growth based on diffusion weighted magnetic resonance imaging",
+  "venue": "Computational Mechanics",
+  "volume": "63",
+  "year": 2019
+ },
+ "10.1007/s10236-003-0036-9": {
+  "authors": [
+   [
+    "Evensen",
+    "Geir"
+   ]
+  ],
+  "doi": "10.1007/s10236-003-0036-9",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "343-367",
+  "title": "The Ensemble Kalman Filter: theoretical formulation and practical implementation",
+  "venue": "Ocean Dynamics",
+  "volume": "53",
+  "year": 2003
+ },
+ "10.1007/s10237-026-02121-2": {
+  "authors": [
+   [
+    "Noman",
+    "Abdullah Al"
+   ],
+   [
+    "Singh",
+    "Pratyush Kumar"
+   ],
+   [
+    "Hormuth",
+    "David A."
+   ],
+   [
+    "Faghihi",
+    "Danial"
+   ]
+  ],
+  "doi": "10.1007/s10237-026-02121-2",
+  "kind": "journal-article",
+  "online": 2026,
+  "pages": "97",
+  "title": "Dynamic image-informed selection of biomechanical tumor growth models",
+  "venue": "Biomechanics and Modeling in Mechanobiology",
+  "volume": "25",
+  "year": 2026
+ },
+ "10.1007/s11060-011-0567-8": {
+  "authors": [
+   [
+    "Ellingson",
+    "Benjamin M."
+   ],
+   [
+    "Cloughesy",
+    "Timothy F."
+   ],
+   [
+    "Lai",
+    "Albert"
+   ],
+   [
+    "Nghiemphu",
+    "Phioanh L."
+   ],
+   [
+    "Pope",
+    "Whitney B."
+   ]
+  ],
+  "doi": "10.1007/s11060-011-0567-8",
+  "kind": "journal-article",
+  "online": 2011,
+  "pages": "91-101",
+  "title": "Cell invasion, motility, and proliferation level estimate (CIMPLE) maps derived from serial diffusion MR images in recurrent glioblastoma treated with bevacizumab",
+  "venue": "Journal of Neuro-Oncology",
+  "volume": "105",
+  "year": 2011
+ },
+ "10.1007/s11060-017-2617-3": {
+  "authors": [
+   [
+    "Prah",
+    "Melissa A."
+   ],
+   [
+    "Al-Gizawiy",
+    "Mona M."
+   ],
+   [
+    "Mueller",
+    "Wade M."
+   ],
+   [
+    "Cochran",
+    "Elizabeth J."
+   ],
+   [
+    "Hoffmann",
+    "Raymond G."
+   ],
+   [
+    "Connelly",
+    "Jennifer M."
+   ],
+   [
+    "Schmainda",
+    "Kathleen M."
+   ]
+  ],
+  "doi": "10.1007/s11060-017-2617-3",
+  "kind": "journal-article",
+  "online": 2017,
+  "pages": "13-21",
+  "title": "Spatial discrimination of glioblastoma and treatment effect with histologically-validated perfusion and diffusion magnetic resonance imaging metrics",
+  "venue": "Journal of Neuro-Oncology",
+  "volume": "136",
+  "year": 2018
+ },
+ "10.1007/s11060-019-03096-0": {
+  "authors": [
+   [
+    "Zhou",
+    "Hao"
+   ],
+   [
+    "Chang",
+    "Ken"
+   ],
+   [
+    "Bai",
+    "Harrison X."
+   ],
+   [
+    "Xiao",
+    "Bo"
+   ],
+   [
+    "Su",
+    "Chang"
+   ],
+   [
+    "Bi",
+    "Wenya Linda"
+   ],
+   [
+    "Zhang",
+    "Paul J."
+   ],
+   [
+    "Senders",
+    "Joeky T."
+   ],
+   [
+    "Vallières",
+    "Martin"
+   ],
+   [
+    "Kavouridis",
+    "Vasileios K."
+   ],
+   [
+    "Boaro",
+    "Alessandro"
+   ],
+   [
+    "Arnaout",
+    "Omar"
+   ],
+   [
+    "Yang",
+    "Li"
+   ],
+   [
+    "Huang",
+    "Raymond Y."
+   ]
+  ],
+  "doi": "10.1007/s11060-019-03096-0",
+  "kind": "journal-article",
+  "online": 2019,
+  "pages": "299-307",
+  "title": "Machine learning reveals multimodal MRI patterns predictive of isocitrate dehydrogenase and 1p/19q status in diffuse low- and high-grade gliomas",
+  "venue": "Journal of Neuro-Oncology",
+  "volume": "142",
+  "year": 2019
+ },
+ "10.1007/s11538-012-9786-1": {
+  "authors": [
+   [
+    "Martínez-González",
+    "Alicia"
+   ],
+   [
+    "Calvo",
+    "Gabriel F."
+   ],
+   [
+    "Pérez Romasanta",
+    "Luis A."
+   ],
+   [
+    "Pérez-García",
+    "Víctor M."
+   ]
+  ],
+  "doi": "10.1007/s11538-012-9786-1",
+  "kind": "journal-article",
+  "online": 2012,
+  "pages": "2875-2896",
+  "title": "Hypoxic Cell Waves Around Necrotic Cores in Glioblastoma: A Biomathematical Model and Its Therapeutic Implications",
+  "venue": "Bulletin of Mathematical Biology",
+  "volume": "74",
+  "year": 2012
+ },
+ "10.1007/s11538-026-01699-z": {
+  "authors": [
+   [
+    "Kao",
+    "Chiu-Yen"
+   ],
+   [
+    "Mohammadi",
+    "Seyyed Abbas"
+   ],
+   [
+    "Yousefnezhad",
+    "Mohsen"
+   ]
+  ],
+  "doi": "10.1007/s11538-026-01699-z",
+  "kind": "journal-article",
+  "online": 2026,
+  "pages": "137",
+  "title": "Personalized Spatiotemporal Radiotherapy for GBM: A PDE-Constrained Optimization Study",
+  "venue": "Bulletin of Mathematical Biology",
+  "volume": "88",
+  "year": 2026
+ },
+ "10.1016/j.acra.2011.04.003": {
+  "authors": [
+   [
+    "Jain",
+    "Rajan"
+   ],
+   [
+    "Narang",
+    "Jayant"
+   ],
+   [
+    "Gutierrez",
+    "Jorge"
+   ],
+   [
+    "Schultz",
+    "Lonni R."
+   ],
+   [
+    "Scarpace",
+    "Lisa"
+   ],
+   [
+    "Rosenblum",
+    "Mark"
+   ],
+   [
+    "Mikkelsen",
+    "Tom"
+   ],
+   [
+    "Rock",
+    "Jack P."
+   ]
+  ],
+  "doi": "10.1016/j.acra.2011.04.003",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "955-962",
+  "title": "Correlation of Immunohistologic and Perfusion Vascular Parameters with MR Contrast Enhancement Using Image-guided Biopsy Specimens in Gliomas",
+  "venue": "Academic Radiology",
+  "volume": "18",
+  "year": 2011
+ },
+ "10.1016/j.brain.2023.100084": {
+  "authors": [
+   [
+    "Christenson",
+    "Chase"
+   ],
+   [
+    "Wu",
+    "Chengyue"
+   ],
+   [
+    "Hormuth",
+    "David A."
+   ],
+   [
+    "Huang",
+    "Shiliang"
+   ],
+   [
+    "Bao",
+    "Ande"
+   ],
+   [
+    "Brenner",
+    "Andrew"
+   ],
+   [
+    "Yankeelov",
+    "Thomas E."
+   ]
+  ],
+  "doi": "10.1016/j.brain.2023.100084",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "100084",
+  "title": "Predicting the spatio-temporal response of recurrent glioblastoma treated with rhenium-186 labelled nanoliposomes",
+  "venue": "Brain Multiphysics",
+  "volume": "5",
+  "year": 2023
+ },
+ "10.1016/j.cell.2013.12.029": {
+  "authors": [
+   [
+    "Leder",
+    "Kevin"
+   ],
+   [
+    "Pitter",
+    "Ken"
+   ],
+   [
+    "LaPlant",
+    "Quincey"
+   ],
+   [
+    "Hambardzumyan",
+    "Dolores"
+   ],
+   [
+    "Ross",
+    "Brian D."
+   ],
+   [
+    "Chan",
+    "Timothy A."
+   ],
+   [
+    "Holland",
+    "Eric C."
+   ],
+   [
+    "Michor",
+    "Franziska"
+   ]
+  ],
+  "doi": "10.1016/j.cell.2013.12.029",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "603-616",
+  "title": "Mathematical Modeling of PDGF-Driven Glioblastoma Reveals Optimized Radiation Dosing Schedules",
+  "venue": "Cell",
+  "volume": "156",
+  "year": 2014
+ },
+ "10.1016/j.cell.2019.06.024": {
+  "authors": [
+   [
+    "Neftel",
+    "Cyril"
+   ],
+   [
+    "Laffy",
+    "Julie"
+   ],
+   [
+    "Filbin",
+    "Mariella G."
+   ],
+   [
+    "Hara",
+    "Toshiro"
+   ],
+   [
+    "Shore",
+    "Marni E."
+   ],
+   [
+    "Rahme",
+    "Gilbert J."
+   ],
+   [
+    "Richman",
+    "Alyssa R."
+   ],
+   [
+    "Silverbush",
+    "Dana"
+   ],
+   [
+    "Shaw",
+    "McKenzie L."
+   ],
+   [
+    "Hebert",
+    "Christine M."
+   ],
+   [
+    "Dewitt",
+    "John"
+   ],
+   [
+    "Gritsch",
+    "Simon"
+   ],
+   [
+    "Perez",
+    "Elizabeth M."
+   ],
+   [
+    "Gonzalez Castro",
+    "L. Nicolas"
+   ],
+   [
+    "Lan",
+    "Xiaoyang"
+   ],
+   [
+    "Druck",
+    "Nicholas"
+   ],
+   [
+    "Rodman",
+    "Christopher"
+   ],
+   [
+    "Dionne",
+    "Danielle"
+   ],
+   [
+    "Kaplan",
+    "Alexander"
+   ],
+   [
+    "Bertalan",
+    "Mia S."
+   ],
+   [
+    "Small",
+    "Julia"
+   ],
+   [
+    "Pelton",
+    "Kristine"
+   ],
+   [
+    "Becker",
+    "Sarah"
+   ],
+   [
+    "Bonal",
+    "Dennis"
+   ],
+   [
+    "Nguyen",
+    "Quang-De"
+   ],
+   [
+    "Servis",
+    "Rachel L."
+   ],
+   [
+    "Fung",
+    "Jeremy M."
+   ],
+   [
+    "Mylvaganam",
+    "Ravindra"
+   ],
+   [
+    "Mayr",
+    "Lisa"
+   ],
+   [
+    "Gojo",
+    "Johannes"
+   ],
+   [
+    "Haberler",
+    "Christine"
+   ],
+   [
+    "Geyeregger",
+    "Rene"
+   ],
+   [
+    "Czech",
+    "Thomas"
+   ],
+   [
+    "Slavc",
+    "Irene"
+   ],
+   [
+    "Nahed",
+    "Brian V."
+   ],
+   [
+    "Curry",
+    "William T."
+   ],
+   [
+    "Carter",
+    "Bob S."
+   ],
+   [
+    "Wakimoto",
+    "Hiroaki"
+   ],
+   [
+    "Brastianos",
+    "Priscilla K."
+   ],
+   [
+    "Batchelor",
+    "Tracy T."
+   ],
+   [
+    "Stemmer-Rachamimov",
+    "Anat"
+   ],
+   [
+    "Martinez-Lage",
+    "Maria"
+   ],
+   [
+    "Frosch",
+    "Matthew P."
+   ],
+   [
+    "Stamenkovic",
+    "Ivan"
+   ],
+   [
+    "Riggi",
+    "Nicolo"
+   ],
+   [
+    "Rheinbay",
+    "Esther"
+   ],
+   [
+    "Monje",
+    "Michelle"
+   ],
+   [
+    "Rozenblatt-Rosen",
+    "Orit"
+   ],
+   [
+    "Cahill",
+    "Daniel P."
+   ],
+   [
+    "Patel",
+    "Anoop P."
+   ],
+   [
+    "Hunter",
+    "Tony"
+   ],
+   [
+    "Verma",
+    "Inder M."
+   ],
+   [
+    "Ligon",
+    "Keith L."
+   ],
+   [
+    "Louis",
+    "David N."
+   ],
+   [
+    "Regev",
+    "Aviv"
+   ],
+   [
+    "Bernstein",
+    "Bradley E."
+   ],
+   [
+    "Tirosh",
+    "Itay"
+   ],
+   [
+    "Suvà",
+    "Mario L."
+   ]
+  ],
+  "doi": "10.1016/j.cell.2019.06.024",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "835-849.e21",
+  "title": "An Integrative Model of Cellular States, Plasticity, and Genetics for Glioblastoma",
+  "venue": "Cell",
+  "volume": "178",
+  "year": 2019
+ },
+ "10.1016/j.cell.2022.04.038": {
+  "authors": [
+   [
+    "Varn",
+    "Frederick S."
+   ],
+   [
+    "Johnson",
+    "Kevin C."
+   ],
+   [
+    "Martinek",
+    "Jan"
+   ],
+   [
+    "Huse",
+    "Jason T."
+   ],
+   [
+    "Nasrallah",
+    "MacLean P."
+   ],
+   [
+    "Wesseling",
+    "Pieter"
+   ],
+   [
+    "Cooper",
+    "Lee A.D."
+   ],
+   [
+    "Malta",
+    "Tathiane M."
+   ],
+   [
+    "Wade",
+    "Taylor E."
+   ],
+   [
+    "Sabedot",
+    "Thais S."
+   ],
+   [
+    "Brat",
+    "Daniel"
+   ],
+   [
+    "Gould",
+    "Peter V."
+   ],
+   [
+    "Wöehrer",
+    "Adelheid"
+   ],
+   [
+    "Aldape",
+    "Kenneth"
+   ],
+   [
+    "Ismail",
+    "Azzam"
+   ],
+   [
+    "Sivajothi",
+    "Santhosh K."
+   ],
+   [
+    "Barthel",
+    "Floris P."
+   ],
+   [
+    "Kim",
+    "Hoon"
+   ],
+   [
+    "Kocakavuk",
+    "Emre"
+   ],
+   [
+    "Ahmed",
+    "Nazia"
+   ],
+   [
+    "White",
+    "Kieron"
+   ],
+   [
+    "Datta",
+    "Indrani"
+   ],
+   [
+    "Moon",
+    "Hyo-Eun"
+   ],
+   [
+    "Pollock",
+    "Steven"
+   ],
+   [
+    "Goldfarb",
+    "Christine"
+   ],
+   [
+    "Lee",
+    "Ga-Hyun"
+   ],
+   [
+    "Garofano",
+    "Luciano"
+   ],
+   [
+    "Anderson",
+    "Kevin J."
+   ],
+   [
+    "Nehar-Belaid",
+    "Djamel"
+   ],
+   [
+    "Barnholtz-Sloan",
+    "Jill S."
+   ],
+   [
+    "Bakas",
+    "Spyridon"
+   ],
+   [
+    "Byrne",
+    "Annette T."
+   ],
+   [
+    "D’Angelo",
+    "Fulvio"
+   ],
+   [
+    "Gan",
+    "Hui K."
+   ],
+   [
+    "Khasraw",
+    "Mustafa"
+   ],
+   [
+    "Migliozzi",
+    "Simona"
+   ],
+   [
+    "Ormond",
+    "D. Ryan"
+   ],
+   [
+    "Paek",
+    "Sun Ha"
+   ],
+   [
+    "Van Meir",
+    "Erwin G."
+   ],
+   [
+    "Walenkamp",
+    "Annemiek M.E."
+   ],
+   [
+    "Watts",
+    "Colin"
+   ],
+   [
+    "Weiss",
+    "Tobias"
+   ],
+   [
+    "Weller",
+    "Michael"
+   ],
+   [
+    "Palucka",
+    "Karolina"
+   ],
+   [
+    "Stead",
+    "Lucy F."
+   ],
+   [
+    "Poisson",
+    "Laila M."
+   ],
+   [
+    "Noushmehr",
+    "Houtan"
+   ],
+   [
+    "Iavarone",
+    "Antonio"
+   ],
+   [
+    "Verhaak",
+    "Roel G.W."
+   ],
+   [
+    "Varn",
+    "Frederick S."
+   ],
+   [
+    "Johnson",
+    "Kevin C."
+   ],
+   [
+    "Martinek",
+    "Jan"
+   ],
+   [
+    "Huse",
+    "Jason T."
+   ],
+   [
+    "Nasrallah",
+    "MacLean P."
+   ],
+   [
+    "Wesseling",
+    "Pieter"
+   ],
+   [
+    "Cooper",
+    "Lee A.D."
+   ],
+   [
+    "Malta",
+    "Tathiane M."
+   ],
+   [
+    "Wade",
+    "Taylor E."
+   ],
+   [
+    "Sabedot",
+    "Thais S."
+   ],
+   [
+    "Brat",
+    "Daniel"
+   ],
+   [
+    "Gould",
+    "Peter V."
+   ],
+   [
+    "Wöehrer",
+    "Adelheid"
+   ],
+   [
+    "Aldape",
+    "Kenneth"
+   ],
+   [
+    "Ismail",
+    "Azzam"
+   ],
+   [
+    "Sivajothi",
+    "Santhosh K."
+   ],
+   [
+    "Barthel",
+    "Floris P."
+   ],
+   [
+    "Kim",
+    "Hoon"
+   ],
+   [
+    "Kocakavuk",
+    "Emre"
+   ],
+   [
+    "Ahmed",
+    "Nazia"
+   ],
+   [
+    "White",
+    "Kieron"
+   ],
+   [
+    "Datta",
+    "Indrani"
+   ],
+   [
+    "Moon",
+    "Hyo-Eun"
+   ],
+   [
+    "Pollock",
+    "Steven"
+   ],
+   [
+    "Goldfarb",
+    "Christine"
+   ],
+   [
+    "Lee",
+    "Ga-Hyun"
+   ],
+   [
+    "Garofano",
+    "Luciano"
+   ],
+   [
+    "Anderson",
+    "Kevin J."
+   ],
+   [
+    "Nehar-Belaid",
+    "Djamel"
+   ],
+   [
+    "Barnholtz-Sloan",
+    "Jill S."
+   ],
+   [
+    "Bakas",
+    "Spyridon"
+   ],
+   [
+    "Byrne",
+    "Annette T."
+   ],
+   [
+    "D’Angelo",
+    "Fulvio"
+   ],
+   [
+    "Gan",
+    "Hui K."
+   ],
+   [
+    "Khasraw",
+    "Mustafa"
+   ],
+   [
+    "Migliozzi",
+    "Simona"
+   ],
+   [
+    "Ryan Ormond",
+    "D."
+   ],
+   [
+    "Ha Paek",
+    "Sun"
+   ],
+   [
+    "Van Meir",
+    "Erwin G."
+   ],
+   [
+    "Walenkamp",
+    "Annemiek M.E."
+   ],
+   [
+    "Watts",
+    "Colin"
+   ],
+   [
+    "Weiss",
+    "Tobias"
+   ],
+   [
+    "Weller",
+    "Michael"
+   ],
+   [
+    "Alfaro",
+    "Kristin D."
+   ],
+   [
+    "Amin",
+    "Samirkumar B."
+   ],
+   [
+    "Ashley",
+    "David M."
+   ],
+   [
+    "Bock",
+    "Christoph"
+   ],
+   [
+    "Brodbelt",
+    "Andrew"
+   ],
+   [
+    "Bulsara",
+    "Ketan R."
+   ],
+   [
+    "Castro",
+    "Ana Valeria"
+   ],
+   [
+    "Connelly",
+    "Jennifer M."
+   ],
+   [
+    "Costello",
+    "Joseph F."
+   ],
+   [
+    "de Groot",
+    "John F."
+   ],
+   [
+    "Finocchiaro",
+    "Gaetano"
+   ],
+   [
+    "French",
+    "Pim J."
+   ],
+   [
+    "Golebiewska",
+    "Anna"
+   ],
+   [
+    "Hau",
+    "Ann C."
+   ],
+   [
+    "Hong",
+    "Chibo"
+   ],
+   [
+    "Horbinski",
+    "Craig"
+   ],
+   [
+    "Kannan",
+    "Kasthuri S."
+   ],
+   [
+    "Kouwenhoven",
+    "Mathilde CM."
+   ],
+   [
+    "Lasorella",
+    "Anna"
+   ],
+   [
+    "LaViolette",
+    "Peter S."
+   ],
+   [
+    "Ligon",
+    "Keith L."
+   ],
+   [
+    "Lowman",
+    "Allison K."
+   ],
+   [
+    "Mehta",
+    "Shwetal"
+   ],
+   [
+    "Miletic",
+    "Hrvoje"
+   ],
+   [
+    "Molinaro",
+    "Annette M."
+   ],
+   [
+    "Ng",
+    "Ho Keung"
+   ],
+   [
+    "Niclou",
+    "Simone P."
+   ],
+   [
+    "Niers",
+    "Johanna M."
+   ],
+   [
+    "Phillips",
+    "Joanna J."
+   ],
+   [
+    "Rabadan",
+    "Raul"
+   ],
+   [
+    "Rao",
+    "Ganesh"
+   ],
+   [
+    "Reifenberger",
+    "Guido"
+   ],
+   [
+    "Sanai",
+    "Nader"
+   ],
+   [
+    "Short",
+    "Susan C."
+   ],
+   [
+    "Sillevis Smitt",
+    "Peter"
+   ],
+   [
+    "Sloan",
+    "Andrew E."
+   ],
+   [
+    "Smits",
+    "Marion"
+   ],
+   [
+    "Snyder",
+    "James M."
+   ],
+   [
+    "Suzuki",
+    "Hiromichi"
+   ],
+   [
+    "Tabatabai",
+    "Ghazaleh"
+   ],
+   [
+    "Tanner",
+    "Georgette"
+   ],
+   [
+    "Tomaszewski",
+    "William H."
+   ],
+   [
+    "Wells",
+    "Michael"
+   ],
+   [
+    "Westerman",
+    "Bart A."
+   ],
+   [
+    "Wheeler",
+    "Helen"
+   ],
+   [
+    "Xie",
+    "Jichun"
+   ],
+   [
+    "Alfred Yung",
+    "W.K."
+   ],
+   [
+    "Zadeh",
+    "Gelareh"
+   ],
+   [
+    "Zhao",
+    "Junfei"
+   ],
+   [
+    "Palucka",
+    "Karolina"
+   ],
+   [
+    "Stead",
+    "Lucy F."
+   ],
+   [
+    "Poisson",
+    "Laila M."
+   ],
+   [
+    "Noushmehr",
+    "Houtan"
+   ],
+   [
+    "Iavarone",
+    "Antonio"
+   ],
+   [
+    "Verhaak",
+    "Roel GW."
+   ]
+  ],
+  "doi": "10.1016/j.cell.2022.04.038",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "2184-2199.e16",
+  "title": "Glioma progression is shaped by genetic evolution and microenvironment interactions",
+  "venue": "Cell",
+  "volume": "185",
+  "year": 2022
+ },
+ "10.1016/j.cell.2024.03.029": {
+  "authors": [
+   [
+    "Greenwald",
+    "Alissa C."
+   ],
+   [
+    "Darnell",
+    "Noam Galili"
+   ],
+   [
+    "Hoefflin",
+    "Rouven"
+   ],
+   [
+    "Simkin",
+    "Dor"
+   ],
+   [
+    "Mount",
+    "Christopher W."
+   ],
+   [
+    "Gonzalez Castro",
+    "L. Nicolas"
+   ],
+   [
+    "Harnik",
+    "Yotam"
+   ],
+   [
+    "Dumont",
+    "Sydney"
+   ],
+   [
+    "Hirsch",
+    "Dana"
+   ],
+   [
+    "Nomura",
+    "Masashi"
+   ],
+   [
+    "Talpir",
+    "Tom"
+   ],
+   [
+    "Kedmi",
+    "Merav"
+   ],
+   [
+    "Goliand",
+    "Inna"
+   ],
+   [
+    "Medici",
+    "Gioele"
+   ],
+   [
+    "Laffy",
+    "Julie"
+   ],
+   [
+    "Li",
+    "Baoguo"
+   ],
+   [
+    "Mangena",
+    "Vamsi"
+   ],
+   [
+    "Keren-Shaul",
+    "Hadas"
+   ],
+   [
+    "Weller",
+    "Michael"
+   ],
+   [
+    "Addadi",
+    "Yoseph"
+   ],
+   [
+    "Neidert",
+    "Marian C."
+   ],
+   [
+    "Suvà",
+    "Mario L."
+   ],
+   [
+    "Tirosh",
+    "Itay"
+   ]
+  ],
+  "doi": "10.1016/j.cell.2024.03.029",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "2485-2501.e26",
+  "title": "Integrative spatial analysis reveals a multi-layered organization of glioblastoma",
+  "venue": "Cell",
+  "volume": "187",
+  "year": 2024
+ },
+ "10.1016/j.cma.2018.12.008": {
+  "authors": [
+   [
+    "Scheufele",
+    "Klaudius"
+   ],
+   [
+    "Mang",
+    "Andreas"
+   ],
+   [
+    "Gholami",
+    "Amir"
+   ],
+   [
+    "Davatzikos",
+    "Christos"
+   ],
+   [
+    "Biros",
+    "George"
+   ],
+   [
+    "Mehl",
+    "Miriam"
+   ]
+  ],
+  "doi": "10.1016/j.cma.2018.12.008",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "533-567",
+  "title": "Coupling brain-tumor biophysical models and diffeomorphic image registration",
+  "venue": "Computer Methods in Applied Mechanics and Engineering",
+  "volume": "347",
+  "year": 2019
+ },
+ "10.1016/j.cma.2026.119305": {
+  "authors": [
+   [
+    "Andaloussi",
+    "M. Abbad"
+   ],
+   [
+    "Urcun",
+    "S."
+   ],
+   [
+    "Hormuth II",
+    "D.A."
+   ],
+   [
+    "Lorenzo",
+    "G."
+   ],
+   [
+    "Sciumè",
+    "G."
+   ],
+   [
+    "Wu",
+    "C."
+   ],
+   [
+    "Yankeelov",
+    "T.E."
+   ],
+   [
+    "Bordas",
+    "S.P.A."
+   ]
+  ],
+  "doi": "10.1016/j.cma.2026.119305",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "119305",
+  "title": "An MRI-informed poromechanical model for organ-scale prediction of glioma growth",
+  "venue": "Computer Methods in Applied Mechanics and Engineering",
+  "volume": "462",
+  "year": 2026
+ },
+ "10.1016/j.cmet.2025.10.022": {
+  "authors": [
+   [
+    "Meghdadi",
+    "Baharan"
+   ],
+   [
+    "Al-Holou",
+    "Wajd N."
+   ],
+   [
+    "Scott",
+    "Andrew J."
+   ],
+   [
+    "Mittal",
+    "Anjali"
+   ],
+   [
+    "Liang",
+    "Ningning"
+   ],
+   [
+    "Sravya",
+    "Palavalasa"
+   ],
+   [
+    "Achreja",
+    "Abhinav"
+   ],
+   [
+    "O’Brien",
+    "Alexandra"
+   ],
+   [
+    "Do",
+    "Kathy"
+   ],
+   [
+    "Wu",
+    "Zhe"
+   ],
+   [
+    "Feng",
+    "Jiane"
+   ],
+   [
+    "Qi",
+    "Nathan R."
+   ],
+   [
+    "Tarnal",
+    "Vijay"
+   ],
+   [
+    "Venneti",
+    "Sriram"
+   ],
+   [
+    "Miller",
+    "C. Ryan"
+   ],
+   [
+    "Sarkaria",
+    "Jann N."
+   ],
+   [
+    "Zhou",
+    "Weihua"
+   ],
+   [
+    "Lawrence",
+    "Theodore S."
+   ],
+   [
+    "Lyssiotis",
+    "Costas A."
+   ],
+   [
+    "Wahl",
+    "Daniel R."
+   ],
+   [
+    "Nagrath",
+    "Deepak"
+   ]
+  ],
+  "doi": "10.1016/j.cmet.2025.10.022",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "228-246.e17",
+  "title": "Digital twins for in vivo metabolic flux estimations in patients with brain cancer",
+  "venue": "Cell Metabolism",
+  "volume": "38",
+  "year": 2026
+ },
+ "10.1016/j.cmpb.2020.105443": {
+  "authors": [
+   [
+    "Ebrahimi Zade",
+    "Amir"
+   ],
+   [
+    "Shahabi Haghighi",
+    "Seyedhamidreza"
+   ],
+   [
+    "Soltani",
+    "Madjid"
+   ]
+  ],
+  "doi": "10.1016/j.cmpb.2020.105443",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "105443",
+  "title": "Reinforcement learning for optimal scheduling of Glioblastoma treatment with Temozolomide",
+  "venue": "Computer Methods and Programs in Biomedicine",
+  "volume": "193",
+  "year": 2020
+ },
+ "10.1016/j.cmpb.2020.105829": {
+  "authors": [
+   [
+    "Collin",
+    "Annabelle"
+   ],
+   [
+    "Copol",
+    "Cédrick"
+   ],
+   [
+    "Pianet",
+    "Vivien"
+   ],
+   [
+    "Colin",
+    "Thierry"
+   ],
+   [
+    "Engelhardt",
+    "Julien"
+   ],
+   [
+    "Kantor",
+    "Guy"
+   ],
+   [
+    "Loiseau",
+    "Hugues"
+   ],
+   [
+    "Saut",
+    "Olivier"
+   ],
+   [
+    "Taton",
+    "Benjamin"
+   ]
+  ],
+  "doi": "10.1016/j.cmpb.2020.105829",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "105829",
+  "title": "Spatial mechanistic modeling for prediction of the growth of asymptomatic meningiomas",
+  "venue": "Computer Methods and Programs in Biomedicine",
+  "volume": "199",
+  "year": 2021
+ },
+ "10.1016/j.dib.2023.109617": {
+  "authors": [
+   [
+    "Cepeda",
+    "Santiago"
+   ],
+   [
+    "García-García",
+    "Sergio"
+   ],
+   [
+    "Arrese",
+    "Ignacio"
+   ],
+   [
+    "Herrero",
+    "Francisco"
+   ],
+   [
+    "Escudero",
+    "Trinidad"
+   ],
+   [
+    "Zamora",
+    "Tomás"
+   ],
+   [
+    "Sarabia",
+    "Rosario"
+   ]
+  ],
+  "doi": "10.1016/j.dib.2023.109617",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "109617",
+  "title": "The Río Hortega University Hospital Glioblastoma dataset: A comprehensive collection of preoperative, early postoperative and recurrence MRI scans (RHUH-GBM)",
+  "venue": "Data in Brief",
+  "volume": "50",
+  "year": 2023
+ },
+ "10.1016/j.ijrobp.2021.12.152": {
+  "authors": [
+   [
+    "Glas",
+    "Martin"
+   ],
+   [
+    "Ballo",
+    "Matthew T."
+   ],
+   [
+    "Bomzon",
+    "Ze'ev"
+   ],
+   [
+    "Urman",
+    "Noa"
+   ],
+   [
+    "Levi",
+    "Shay"
+   ],
+   [
+    "Lavy-Shahaf",
+    "Gitit"
+   ],
+   [
+    "Jeyapalan",
+    "Suriya"
+   ],
+   [
+    "Sio",
+    "Terence T."
+   ],
+   [
+    "DeRose",
+    "Paul M."
+   ],
+   [
+    "Misch",
+    "Martin"
+   ],
+   [
+    "Taillibert",
+    "Sophie"
+   ],
+   [
+    "Ram",
+    "Zvi"
+   ],
+   [
+    "Hottinger",
+    "Andreas F."
+   ],
+   [
+    "Easaw",
+    "Jacob"
+   ],
+   [
+    "Kim",
+    "Chae-Yong"
+   ],
+   [
+    "Mohan",
+    "Suyash"
+   ],
+   [
+    "Stupp",
+    "Roger"
+   ]
+  ],
+  "doi": "10.1016/j.ijrobp.2021.12.152",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "1269-1278",
+  "title": "The Impact of Tumor Treating Fields on Glioblastoma Progression Patterns",
+  "venue": "International Journal of Radiation Oncology*Biology*Physics",
+  "volume": "112",
+  "year": 2022
+ },
+ "10.1016/j.ijrobp.2025.07.1423": {
+  "authors": [
+   [
+    "Hormuth",
+    "David A."
+   ],
+   [
+    "Farhat",
+    "Maguy"
+   ],
+   [
+    "Panthi",
+    "Bikash"
+   ],
+   [
+    "Langshaw",
+    "Holly"
+   ],
+   [
+    "Shanker",
+    "Mihir D."
+   ],
+   [
+    "Talpur",
+    "Wasif"
+   ],
+   [
+    "Thrower",
+    "Sara"
+   ],
+   [
+    "Goldman",
+    "Jodi"
+   ],
+   [
+    "Ty",
+    "Sophia"
+   ],
+   [
+    "Custer",
+    "Calliope"
+   ],
+   [
+    "Kowalski",
+    "Jeanne"
+   ],
+   [
+    "Yankeelov",
+    "Thomas E."
+   ],
+   [
+    "Chung",
+    "Caroline"
+   ]
+  ],
+  "doi": "10.1016/j.ijrobp.2025.07.1423",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "1413-1427",
+  "title": "Forecasting Chemoradiation Response Midtreatment for High-Grade Gliomas Through Patient-Specific Biology-Based Modeling",
+  "venue": "International Journal of Radiation Oncology*Biology*Physics",
+  "volume": "123",
+  "year": 2025
+ },
+ "10.1016/j.jtbi.2006.07.002": {
+  "authors": [
+   [
+    "Gevertz",
+    "Jana L."
+   ],
+   [
+    "Torquato",
+    "Salvatore"
+   ]
+  ],
+  "doi": "10.1016/j.jtbi.2006.07.002",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "517-531",
+  "title": "Modeling the effects of vasculature evolution on early brain tumor growth",
+  "venue": "Journal of Theoretical Biology",
+  "volume": "243",
+  "year": 2006
+ },
+ "10.1016/j.jtbi.2011.07.012": {
+  "authors": [
+   [
+    "Tektonidis",
+    "Marco"
+   ],
+   [
+    "Hatzikirou",
+    "Haralambos"
+   ],
+   [
+    "Chauvière",
+    "Arnaud"
+   ],
+   [
+    "Simon",
+    "Matthias"
+   ],
+   [
+    "Schaller",
+    "Karl"
+   ],
+   [
+    "Deutsch",
+    "Andreas"
+   ]
+  ],
+  "doi": "10.1016/j.jtbi.2011.07.012",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "131-147",
+  "title": "Identification of intrinsic in vitro cellular mechanisms for glioma invasion",
+  "venue": "Journal of Theoretical Biology",
+  "volume": "287",
+  "year": 2011
+ },
+ "10.1016/j.jtbi.2025.112147": {
+  "authors": [
+   [
+    "Zhong",
+    "Fulian"
+   ],
+   [
+    "Liu",
+    "Yujian"
+   ],
+   [
+    "Zhong",
+    "Jianquan"
+   ],
+   [
+    "He",
+    "Ling"
+   ],
+   [
+    "Tang",
+    "Zhonglan"
+   ],
+   [
+    "Zhang",
+    "Jing"
+   ]
+  ],
+  "doi": "10.1016/j.jtbi.2025.112147",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "112147",
+  "title": "Hybrid of glioma growth model and deformable image registration for longitudinal brain MRIs synthesis",
+  "venue": "Journal of Theoretical Biology",
+  "volume": "610",
+  "year": 2025
+ },
+ "10.1016/j.mbs.2017.02.003": {
+  "authors": [
+   [
+    "Bogdańska",
+    "M.U."
+   ],
+   [
+    "Bodnar",
+    "M."
+   ],
+   [
+    "Belmonte-Beitia",
+    "J."
+   ],
+   [
+    "Murek",
+    "M."
+   ],
+   [
+    "Schucht",
+    "P."
+   ],
+   [
+    "Beck",
+    "J."
+   ],
+   [
+    "Pérez-García",
+    "V.M."
+   ]
+  ],
+  "doi": "10.1016/j.mbs.2017.02.003",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "1-13",
+  "title": "A mathematical model of low grade gliomas treated with temozolomide and its therapeutical implications",
+  "venue": "Mathematical Biosciences",
+  "volume": "288",
+  "year": 2017
+ },
+ "10.1016/j.mbs.2019.04.004": {
+  "authors": [
+   [
+    "Jacobs",
+    "Joshua"
+   ],
+   [
+    "Rockne",
+    "Russell C."
+   ],
+   [
+    "Hawkins-Daarud",
+    "Andrea J."
+   ],
+   [
+    "Jackson",
+    "Pamela R."
+   ],
+   [
+    "Johnston",
+    "Sandra K."
+   ],
+   [
+    "Kinahan",
+    "Paul"
+   ],
+   [
+    "Swanson",
+    "Kristin R."
+   ]
+  ],
+  "doi": "10.1016/j.mbs.2019.04.004",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "59-66",
+  "title": "Improved model prediction of glioma growth utilizing tissue-specific boundary effects",
+  "venue": "Mathematical Biosciences",
+  "volume": "312",
+  "year": 2019
+ },
+ "10.1016/j.mbs.2025.109468": {
+  "authors": [
+   [
+    "Cerrone",
+    "D."
+   ],
+   [
+    "Riccobelli",
+    "D."
+   ],
+   [
+    "Gazzoni",
+    "S."
+   ],
+   [
+    "Vitullo",
+    "P."
+   ],
+   [
+    "Ballarin",
+    "F."
+   ],
+   [
+    "Falco",
+    "J."
+   ],
+   [
+    "Acerbi",
+    "F."
+   ],
+   [
+    "Manzoni",
+    "A."
+   ],
+   [
+    "Zunino",
+    "P."
+   ],
+   [
+    "Ciarletta",
+    "P."
+   ]
+  ],
+  "doi": "10.1016/j.mbs.2025.109468",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "109468",
+  "title": "Patient-specific prediction of glioblastoma growth via reduced order modeling and neural networks",
+  "venue": "Mathematical Biosciences",
+  "volume": "387",
+  "year": 2025
+ },
+ "10.1016/j.media.2022.102672": {
+  "authors": [
+   [
+    "Ezhov",
+    "Ivan"
+   ],
+   [
+    "Scibilia",
+    "Kevin"
+   ],
+   [
+    "Franitza",
+    "Katharina"
+   ],
+   [
+    "Steinbauer",
+    "Felix"
+   ],
+   [
+    "Shit",
+    "Suprosanna"
+   ],
+   [
+    "Zimmer",
+    "Lucas"
+   ],
+   [
+    "Lipkova",
+    "Jana"
+   ],
+   [
+    "Kofler",
+    "Florian"
+   ],
+   [
+    "Paetzold",
+    "Johannes C."
+   ],
+   [
+    "Canalini",
+    "Luca"
+   ],
+   [
+    "Waldmannstetter",
+    "Diana"
+   ],
+   [
+    "Menten",
+    "Martin J."
+   ],
+   [
+    "Metz",
+    "Marie"
+   ],
+   [
+    "Wiestler",
+    "Benedikt"
+   ],
+   [
+    "Menze",
+    "Bjoern"
+   ]
+  ],
+  "doi": "10.1016/j.media.2022.102672",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "102672",
+  "title": "Learn-Morph-Infer: A new way of solving the inverse problem for brain tumor modeling",
+  "venue": "Medical Image Analysis",
+  "volume": "83",
+  "year": 2023
+ },
+ "10.1016/j.media.2024.103423": {
+  "authors": [
+   [
+    "Zhang",
+    "Ray Zirui"
+   ],
+   [
+    "Ezhov",
+    "Ivan"
+   ],
+   [
+    "Balcerak",
+    "Michal"
+   ],
+   [
+    "Zhu",
+    "Andy"
+   ],
+   [
+    "Wiestler",
+    "Benedikt"
+   ],
+   [
+    "Menze",
+    "Bjoern"
+   ],
+   [
+    "Lowengrub",
+    "John S."
+   ]
+  ],
+  "doi": "10.1016/j.media.2024.103423",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "103423",
+  "title": "Personalized predictions of Glioblastoma infiltration: Mathematical models, Physics-Informed Neural Networks and multimodal scans",
+  "venue": "Medical Image Analysis",
+  "volume": "101",
+  "year": 2025
+ },
+ "10.1016/j.physa.2025.130899": {
+  "authors": [
+   [
+    "Roblero",
+    "Jorge"
+   ],
+   [
+    "Martín-Landrove",
+    "Miguel"
+   ]
+  ],
+  "doi": "10.1016/j.physa.2025.130899",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "130899",
+  "title": "Morphological and fractal properties of meningioma growth",
+  "venue": "Physica A: Statistical Mechanics and its Applications",
+  "volume": "677",
+  "year": 2025
+ },
+ "10.1016/s0092-8240(79)80020-8": {
+  "authors": [
+   [
+    "ABLOWITZ",
+    "M"
+   ],
+   [
+    "ZEPPETELLA",
+    "A"
+   ]
+  ],
+  "doi": "10.1016/s0092-8240(79)80020-8",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "835-840",
+  "title": "Explicit solutions of Fisher's equation for a special wave speed",
+  "venue": "Bulletin of Mathematical Biology",
+  "volume": "41",
+  "year": 1979
+ },
+ "10.1016/s1470-2045(06)70665-9": {
+  "authors": [
+   [
+    "Stummer",
+    "Walter"
+   ],
+   [
+    "Pichlmeier",
+    "Uwe"
+   ],
+   [
+    "Meinel",
+    "Thomas"
+   ],
+   [
+    "Wiestler",
+    "Otmar Dieter"
+   ],
+   [
+    "Zanella",
+    "Friedhelm"
+   ],
+   [
+    "Reulen",
+    "Hans-Jürgen"
+   ]
+  ],
+  "doi": "10.1016/s1470-2045(06)70665-9",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "392-401",
+  "title": "Fluorescence-guided surgery with 5-aminolevulinic acid for resection of malignant glioma: a randomised controlled multicentre phase III trial",
+  "venue": "The Lancet Oncology",
+  "volume": "7",
+  "year": 2006
+ },
+ "10.1016/s1470-2045(25)00472-3": {
+  "authors": [
+   [
+    "Cloughesy",
+    "Timothy F"
+   ],
+   [
+    "van den Bent",
+    "Martin J"
+   ],
+   [
+    "Touat",
+    "Mehdi"
+   ],
+   [
+    "Blumenthal",
+    "Deborah T"
+   ],
+   [
+    "Peters",
+    "Katherine B"
+   ],
+   [
+    "Ellingson",
+    "Benjamin M"
+   ],
+   [
+    "Clarke",
+    "Jennifer L"
+   ],
+   [
+    "Mendez",
+    "Joe"
+   ],
+   [
+    "Yust-Katz",
+    "Shlomit"
+   ],
+   [
+    "Welsh",
+    "Liam"
+   ],
+   [
+    "Mason",
+    "Warren P"
+   ],
+   [
+    "Ducray",
+    "Francois"
+   ],
+   [
+    "Umemura",
+    "Yoshie"
+   ],
+   [
+    "Nabors",
+    "Burt"
+   ],
+   [
+    "Holdhoff",
+    "Matthias"
+   ],
+   [
+    "Hottinger",
+    "Andreas F"
+   ],
+   [
+    "Arakawa",
+    "Yoshiki"
+   ],
+   [
+    "Sepulveda",
+    "Juan M"
+   ],
+   [
+    "Wick",
+    "Wolfgang"
+   ],
+   [
+    "Soffietti",
+    "Riccardo"
+   ],
+   [
+    "Perry",
+    "James"
+   ],
+   [
+    "Giglio",
+    "Pierre"
+   ],
+   [
+    "de la Fuente",
+    "Macarena"
+   ],
+   [
+    "Maher",
+    "Elizabeth"
+   ],
+   [
+    "Bottomley",
+    "Andrew"
+   ],
+   [
+    "Tron",
+    "Adriana E"
+   ],
+   [
+    "Yi",
+    "Denise"
+   ],
+   [
+    "Zhao",
+    "Dan"
+   ],
+   [
+    "Pandya",
+    "Shuchi S"
+   ],
+   [
+    "Steelman",
+    "Lori"
+   ],
+   [
+    "Hassan",
+    "Islam"
+   ],
+   [
+    "Wen",
+    "Patrick Y"
+   ],
+   [
+    "Mellinghoff",
+    "Ingo K"
+   ]
+  ],
+  "doi": "10.1016/s1470-2045(25)00472-3",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "1665-1675",
+  "title": "Vorasidenib in IDH1-mutant or IDH2-mutant low-grade glioma (INDIGO): secondary and exploratory endpoints from a randomised, double-blind, placebo-controlled, phase 3 trial",
+  "venue": "The Lancet Oncology",
+  "volume": "26",
+  "year": 2025
+ },
+ "10.1016/s1470-2045(26)00088-4": {
+  "authors": [
+   [
+    "Detsky",
+    "Jay S"
+   ],
+   [
+    "Chan",
+    "Adrian Wai"
+   ],
+   [
+    "Moore-Palhares",
+    "Daniel"
+   ],
+   [
+    "Safavi",
+    "Amir H"
+   ],
+   [
+    "Perry",
+    "James"
+   ],
+   [
+    "Fat",
+    "Mary Jane Lim"
+   ],
+   [
+    "Atenafu",
+    "Eshetu G"
+   ],
+   [
+    "Das",
+    "Sunit"
+   ],
+   [
+    "Lipsman",
+    "Nir"
+   ],
+   [
+    "Heyn",
+    "Chris"
+   ],
+   [
+    "Maralani",
+    "Pejman"
+   ],
+   [
+    "Czarnota",
+    "Gregory J"
+   ],
+   [
+    "Ruschin",
+    "Mark"
+   ],
+   [
+    "Keller",
+    "Brian"
+   ],
+   [
+    "Lau",
+    "Angus"
+   ],
+   [
+    "Chen",
+    "Hanbo"
+   ],
+   [
+    "Myrehaug",
+    "Sten D"
+   ],
+   [
+    "Soliman",
+    "Hany"
+   ],
+   [
+    "Tseng",
+    "Chia-Lin"
+   ],
+   [
+    "Sahgal",
+    "Arjun"
+   ]
+  ],
+  "doi": "10.1016/s1470-2045(26)00088-4",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "729-737",
+  "title": "MRI-guided adaptive radiotherapy for high grade glioma (UNITED): a single-centre, single-arm, non-inferiority, phase 2 trial",
+  "venue": "The Lancet Oncology",
+  "volume": "27",
+  "year": 2026
+ },
+ "10.1038/s41467-023-41559-1": {
+  "authors": [
+   [
+    "Hu",
+    "Leland S."
+   ],
+   [
+    "D’Angelo",
+    "Fulvio"
+   ],
+   [
+    "Weiskittel",
+    "Taylor M."
+   ],
+   [
+    "Caruso",
+    "Francesca P."
+   ],
+   [
+    "Fortin Ensign",
+    "Shannon P."
+   ],
+   [
+    "Blomquist",
+    "Mylan R."
+   ],
+   [
+    "Flick",
+    "Matthew J."
+   ],
+   [
+    "Wang",
+    "Lujia"
+   ],
+   [
+    "Sereduk",
+    "Christopher P."
+   ],
+   [
+    "Meng-Lin",
+    "Kevin"
+   ],
+   [
+    "De Leon",
+    "Gustavo"
+   ],
+   [
+    "Nespodzany",
+    "Ashley"
+   ],
+   [
+    "Urcuyo",
+    "Javier C."
+   ],
+   [
+    "Gonzales",
+    "Ashlyn C"
+   ],
+   [
+    "Curtin",
+    "Lee"
+   ],
+   [
+    "Lewis",
+    "Erika M."
+   ],
+   [
+    "Singleton",
+    "Kyle W."
+   ],
+   [
+    "Dondlinger",
+    "Timothy"
+   ],
+   [
+    "Anil",
+    "Aliya"
+   ],
+   [
+    "Semmineh",
+    "Natenael B."
+   ],
+   [
+    "Noviello",
+    "Teresa"
+   ],
+   [
+    "Patel",
+    "Reyna A."
+   ],
+   [
+    "Wang",
+    "Panwen"
+   ],
+   [
+    "Wang",
+    "Junwen"
+   ],
+   [
+    "Eschbacher",
+    "Jennifer M."
+   ],
+   [
+    "Hawkins-Daarud",
+    "Andrea"
+   ],
+   [
+    "Jackson",
+    "Pamela R."
+   ],
+   [
+    "Grunfeld",
+    "Itamar S."
+   ],
+   [
+    "Elrod",
+    "Christian"
+   ],
+   [
+    "Mazza",
+    "Gina L."
+   ],
+   [
+    "McGee",
+    "Sam C."
+   ],
+   [
+    "Paulson",
+    "Lisa"
+   ],
+   [
+    "Clark-Swanson",
+    "Kamala"
+   ],
+   [
+    "Lassiter-Morris",
+    "Yvette"
+   ],
+   [
+    "Smith",
+    "Kris A."
+   ],
+   [
+    "Nakaji",
+    "Peter"
+   ],
+   [
+    "Bendok",
+    "Bernard R."
+   ],
+   [
+    "Zimmerman",
+    "Richard S."
+   ],
+   [
+    "Krishna",
+    "Chandan"
+   ],
+   [
+    "Patra",
+    "Devi P."
+   ],
+   [
+    "Patel",
+    "Naresh P."
+   ],
+   [
+    "Lyons",
+    "Mark"
+   ],
+   [
+    "Neal",
+    "Matthew"
+   ],
+   [
+    "Donev",
+    "Kliment"
+   ],
+   [
+    "Mrugala",
+    "Maciej M."
+   ],
+   [
+    "Porter",
+    "Alyx B."
+   ],
+   [
+    "Beeman",
+    "Scott C."
+   ],
+   [
+    "Jensen",
+    "Todd R."
+   ],
+   [
+    "Schmainda",
+    "Kathleen M."
+   ],
+   [
+    "Zhou",
+    "Yuxiang"
+   ],
+   [
+    "Baxter",
+    "Leslie C."
+   ],
+   [
+    "Plaisier",
+    "Christopher L."
+   ],
+   [
+    "Li",
+    "Jing"
+   ],
+   [
+    "Li",
+    "Hu"
+   ],
+   [
+    "Lasorella",
+    "Anna"
+   ],
+   [
+    "Quarles",
+    "C. Chad"
+   ],
+   [
+    "Swanson",
+    "Kristin R."
+   ],
+   [
+    "Ceccarelli",
+    "Michele"
+   ],
+   [
+    "Iavarone",
+    "Antonio"
+   ],
+   [
+    "Tran",
+    "Nhan L."
+   ]
+  ],
+  "doi": "10.1038/s41467-023-41559-1",
+  "kind": "journal-article",
+  "online": 2023,
+  "pages": "6066",
+  "title": "Integrated molecular and multiparametric MRI mapping of high-grade glioma identifies regional biologic signatures",
+  "venue": "Nature Communications",
+  "volume": "14",
+  "year": 2023
+ },
+ "10.1038/s41467-025-60366-4": {
+  "authors": [
+   [
+    "Balcerak",
+    "Michal"
+   ],
+   [
+    "Weidner",
+    "Jonas"
+   ],
+   [
+    "Karnakov",
+    "Petr"
+   ],
+   [
+    "Ezhov",
+    "Ivan"
+   ],
+   [
+    "Litvinov",
+    "Sergey"
+   ],
+   [
+    "Koumoutsakos",
+    "Petros"
+   ],
+   [
+    "Amiranashvili",
+    "Tamaz"
+   ],
+   [
+    "Zhang",
+    "Ray Zirui"
+   ],
+   [
+    "Lowengrub",
+    "John S."
+   ],
+   [
+    "Yakushev",
+    "Igor"
+   ],
+   [
+    "Wiestler",
+    "Benedikt"
+   ],
+   [
+    "Menze",
+    "Bjoern"
+   ]
+  ],
+  "doi": "10.1038/s41467-025-60366-4",
+  "kind": "journal-article",
+  "online": 2025,
+  "pages": "5982",
+  "title": "Individualizing glioma radiotherapy planning by optimization of a data and physics-informed discrete loss",
+  "venue": "Nature Communications",
+  "volume": "16",
+  "year": 2025
+ },
+ "10.1038/s41467-026-72545-y": {
+  "authors": [
+   [
+    "Akbari",
+    "Hamed"
+   ],
+   [
+    "Mohan",
+    "Suyash"
+   ],
+   [
+    "Liu",
+    "Fang"
+   ],
+   [
+    "Jiang",
+    "Cecilia"
+   ],
+   [
+    "Fathi Kazerooni",
+    "Anahita"
+   ],
+   [
+    "Berger",
+    "Melanie"
+   ],
+   [
+    "Rathore",
+    "Saima"
+   ],
+   [
+    "Bilello",
+    "Michel"
+   ],
+   [
+    "Sako",
+    "Chiharu"
+   ],
+   [
+    "Garcia",
+    "Jose"
+   ],
+   [
+    "Brem",
+    "Steven"
+   ],
+   [
+    "Bakas",
+    "Spyridon"
+   ],
+   [
+    "Mamourian",
+    "Elizabeth"
+   ],
+   [
+    "Pepin",
+    "Abigail"
+   ],
+   [
+    "James",
+    "Paul"
+   ],
+   [
+    "Dorsey",
+    "Jay"
+   ],
+   [
+    "Singh",
+    "Ashish"
+   ],
+   [
+    "Parker",
+    "Drew"
+   ],
+   [
+    "Verma",
+    "Ragini"
+   ],
+   [
+    "Cao",
+    "Quy"
+   ],
+   [
+    "Bagley",
+    "Stephen J."
+   ],
+   [
+    "Desai",
+    "Arati"
+   ],
+   [
+    "O’Rourke",
+    "Donald M."
+   ],
+   [
+    "Shinohara",
+    "Russell T."
+   ],
+   [
+    "Nasrallah",
+    "MacLean P."
+   ],
+   [
+    "Teo",
+    "Boon-Keng Kevin"
+   ],
+   [
+    "Kurtz",
+    "Goldie"
+   ],
+   [
+    "Shukla",
+    "Gaurav"
+   ],
+   [
+    "Alonso-Basanta",
+    "Michelle"
+   ],
+   [
+    "Lustig",
+    "Robert A."
+   ],
+   [
+    "Davatzikos",
+    "Christos"
+   ]
+  ],
+  "doi": "10.1038/s41467-026-72545-y",
+  "kind": "journal-article",
+  "online": 2026,
+  "pages": "6413",
+  "title": "Personalized machine learning-guided radiation dose escalation in newly diagnosed glioblastoma: prospective pilot study",
+  "venue": "Nature Communications",
+  "volume": "17",
+  "year": 2026
+ },
+ "10.1038/s41540-024-00478-7": {
+  "authors": [
+   [
+    "Shojaee",
+    "Pejman"
+   ],
+   [
+    "Weinholtz",
+    "Edwin"
+   ],
+   [
+    "Schaadt",
+    "Nadine S."
+   ],
+   [
+    "Feuerhake",
+    "Friedrich"
+   ],
+   [
+    "Hatzikirou",
+    "Haralampos"
+   ]
+  ],
+  "doi": "10.1038/s41540-024-00478-7",
+  "kind": "journal-article",
+  "online": 2025,
+  "pages": "3",
+  "title": "Biopsy location and tumor-associated macrophages in predicting malignant glioma recurrence using an in-silico model",
+  "venue": "npj Systems Biology and Applications",
+  "volume": "11",
+  "year": 2025
+ },
+ "10.1038/s41588-025-02168-4": {
+  "authors": [
+   [
+    "Spitzer",
+    "Avishay"
+   ],
+   [
+    "Johnson",
+    "Kevin C."
+   ],
+   [
+    "Nomura",
+    "Masashi"
+   ],
+   [
+    "Garofano",
+    "Luciano"
+   ],
+   [
+    "Nehar-belaid",
+    "Djamel"
+   ],
+   [
+    "Darnell",
+    "Noam Galili"
+   ],
+   [
+    "Greenwald",
+    "Alissa C."
+   ],
+   [
+    "Bussema",
+    "Lillian"
+   ],
+   [
+    "Oh",
+    "Young Taek"
+   ],
+   [
+    "Varn",
+    "Frederick S."
+   ],
+   [
+    "D’Angelo",
+    "Fulvio"
+   ],
+   [
+    "Gritsch",
+    "Simon"
+   ],
+   [
+    "Anderson",
+    "Kevin J."
+   ],
+   [
+    "Migliozzi",
+    "Simona"
+   ],
+   [
+    "Gonzalez Castro",
+    "L. Nicolas"
+   ],
+   [
+    "Chowdhury",
+    "Tamrin"
+   ],
+   [
+    "Robine",
+    "Nicolas"
+   ],
+   [
+    "Reeves",
+    "Catherine"
+   ],
+   [
+    "Park",
+    "Jong Bae"
+   ],
+   [
+    "Lipsa",
+    "Anuja"
+   ],
+   [
+    "Hertel",
+    "Frank"
+   ],
+   [
+    "Golebiewska",
+    "Anna"
+   ],
+   [
+    "Niclou",
+    "Simone P."
+   ],
+   [
+    "Nusrat",
+    "Labeeba"
+   ],
+   [
+    "Kellet",
+    "Sorcha"
+   ],
+   [
+    "Das",
+    "Sunit"
+   ],
+   [
+    "Moon",
+    "Hyo-Eun"
+   ],
+   [
+    "Paek",
+    "Sun Ha"
+   ],
+   [
+    "Bielle",
+    "Franck"
+   ],
+   [
+    "Laurenge",
+    "Alice"
+   ],
+   [
+    "Di Stefano",
+    "Anna Luisa"
+   ],
+   [
+    "Mathon",
+    "Bertrand"
+   ],
+   [
+    "Picca",
+    "Alberto"
+   ],
+   [
+    "Sanson",
+    "Marc"
+   ],
+   [
+    "Tanaka",
+    "Shota"
+   ],
+   [
+    "Saito",
+    "Nobuhito"
+   ],
+   [
+    "Ashley",
+    "David M."
+   ],
+   [
+    "Keir",
+    "Stephen T."
+   ],
+   [
+    "Ligon",
+    "Keith L."
+   ],
+   [
+    "Huse",
+    "Jason T."
+   ],
+   [
+    "Yung",
+    "W. K. Alfred"
+   ],
+   [
+    "Lasorella",
+    "Anna"
+   ],
+   [
+    "Iavarone",
+    "Antonio"
+   ],
+   [
+    "Verhaak",
+    "Roel G. W."
+   ],
+   [
+    "Tirosh",
+    "Itay"
+   ],
+   [
+    "Suvà",
+    "Mario L."
+   ]
+  ],
+  "doi": "10.1038/s41588-025-02168-4",
+  "kind": "journal-article",
+  "online": 2025,
+  "pages": "1168-1178",
+  "title": "Deciphering the longitudinal trajectories of glioblastoma ecosystems by integrative single-cell genomics",
+  "venue": "Nature Genetics",
+  "volume": "57",
+  "year": 2025
+ },
+ "10.1038/s41591-022-01772-9": {
+  "authors": [
+   [
+    "Vasey",
+    "Baptiste"
+   ],
+   [
+    "Nagendran",
+    "Myura"
+   ],
+   [
+    "Campbell",
+    "Bruce"
+   ],
+   [
+    "Clifton",
+    "David A."
+   ],
+   [
+    "Collins",
+    "Gary S."
+   ],
+   [
+    "Denaxas",
+    "Spiros"
+   ],
+   [
+    "Denniston",
+    "Alastair K."
+   ],
+   [
+    "Faes",
+    "Livia"
+   ],
+   [
+    "Geerts",
+    "Bart"
+   ],
+   [
+    "Ibrahim",
+    "Mudathir"
+   ],
+   [
+    "Liu",
+    "Xiaoxuan"
+   ],
+   [
+    "Mateen",
+    "Bilal A."
+   ],
+   [
+    "Mathur",
+    "Piyush"
+   ],
+   [
+    "McCradden",
+    "Melissa D."
+   ],
+   [
+    "Morgan",
+    "Lauren"
+   ],
+   [
+    "Ordish",
+    "Johan"
+   ],
+   [
+    "Rogers",
+    "Campbell"
+   ],
+   [
+    "Saria",
+    "Suchi"
+   ],
+   [
+    "Ting",
+    "Daniel S. W."
+   ],
+   [
+    "Watkinson",
+    "Peter"
+   ],
+   [
+    "Weber",
+    "Wim"
+   ],
+   [
+    "Wheatstone",
+    "Peter"
+   ],
+   [
+    "McCulloch",
+    "Peter"
+   ],
+   [
+    "the DECIDE-AI expert group",
+    ""
+   ],
+   [
+    "Lee",
+    "Aaron Y."
+   ],
+   [
+    "Fraser",
+    "Alan G."
+   ],
+   [
+    "Connell",
+    "Ali"
+   ],
+   [
+    "Vira",
+    "Alykhan"
+   ],
+   [
+    "Esteva",
+    "Andre"
+   ],
+   [
+    "Althouse",
+    "Andrew D."
+   ],
+   [
+    "Beam",
+    "Andrew L."
+   ],
+   [
+    "de Hond",
+    "Anne"
+   ],
+   [
+    "Boulesteix",
+    "Anne-Laure"
+   ],
+   [
+    "Bradlow",
+    "Anthony"
+   ],
+   [
+    "Ercole",
+    "Ari"
+   ],
+   [
+    "Paez",
+    "Arsenio"
+   ],
+   [
+    "Tsanas",
+    "Athanasios"
+   ],
+   [
+    "Kirby",
+    "Barry"
+   ],
+   [
+    "Glocker",
+    "Ben"
+   ],
+   [
+    "Velardo",
+    "Carmelo"
+   ],
+   [
+    "Park",
+    "Chang Min"
+   ],
+   [
+    "Hehakaya",
+    "Charisma"
+   ],
+   [
+    "Baber",
+    "Chris"
+   ],
+   [
+    "Paton",
+    "Chris"
+   ],
+   [
+    "Johner",
+    "Christian"
+   ],
+   [
+    "Kelly",
+    "Christopher J."
+   ],
+   [
+    "Vincent",
+    "Christopher J."
+   ],
+   [
+    "Yau",
+    "Christopher"
+   ],
+   [
+    "McGenity",
+    "Clare"
+   ],
+   [
+    "Gatsonis",
+    "Constantine"
+   ],
+   [
+    "Faivre-Finn",
+    "Corinne"
+   ],
+   [
+    "Simon",
+    "Crispin"
+   ],
+   [
+    "Sent",
+    "Danielle"
+   ],
+   [
+    "Bzdok",
+    "Danilo"
+   ],
+   [
+    "Treanor",
+    "Darren"
+   ],
+   [
+    "Wong",
+    "David C."
+   ],
+   [
+    "Steiner",
+    "David F."
+   ],
+   [
+    "Higgins",
+    "David"
+   ],
+   [
+    "Benson",
+    "Dawn"
+   ],
+   [
+    "O’Regan",
+    "Declan P."
+   ],
+   [
+    "Gunasekaran",
+    "Dinesh V."
+   ],
+   [
+    "Danks",
+    "Dominic"
+   ],
+   [
+    "Neri",
+    "Emanuele"
+   ],
+   [
+    "Kyrimi",
+    "Evangelia"
+   ],
+   [
+    "Schwendicke",
+    "Falk"
+   ],
+   [
+    "Magrabi",
+    "Farah"
+   ],
+   [
+    "Ives",
+    "Frances"
+   ],
+   [
+    "Rademakers",
+    "Frank E."
+   ],
+   [
+    "Fowler",
+    "George E."
+   ],
+   [
+    "Frau",
+    "Giuseppe"
+   ],
+   [
+    "Hogg",
+    "H. D. Jeffry"
+   ],
+   [
+    "Marcus",
+    "Hani J."
+   ],
+   [
+    "Chan",
+    "Heang-Ping"
+   ],
+   [
+    "Xiang",
+    "Henry"
+   ],
+   [
+    "McIntyre",
+    "Hugh F."
+   ],
+   [
+    "Harvey",
+    "Hugh"
+   ],
+   [
+    "Kim",
+    "Hyungjin"
+   ],
+   [
+    "Habli",
+    "Ibrahim"
+   ],
+   [
+    "Fackler",
+    "James C."
+   ],
+   [
+    "Shaw",
+    "James"
+   ],
+   [
+    "Higham",
+    "Janet"
+   ],
+   [
+    "Wohlgemut",
+    "Jared M."
+   ],
+   [
+    "Chong",
+    "Jaron"
+   ],
+   [
+    "Bibault",
+    "Jean-Emmanuel"
+   ],
+   [
+    "Cohen",
+    "Jérémie F."
+   ],
+   [
+    "Kers",
+    "Jesper"
+   ],
+   [
+    "Morley",
+    "Jessica"
+   ],
+   [
+    "Krois",
+    "Joachim"
+   ],
+   [
+    "Monteiro",
+    "Joao"
+   ],
+   [
+    "Horovitz",
+    "Joel"
+   ],
+   [
+    "Fletcher",
+    "John"
+   ],
+   [
+    "Taylor",
+    "Jonathan"
+   ],
+   [
+    "Yoon",
+    "Jung Hyun"
+   ],
+   [
+    "Singh",
+    "Karandeep"
+   ],
+   [
+    "Moons",
+    "Karel G. M."
+   ],
+   [
+    "Karpathakis",
+    "Kassandra"
+   ],
+   [
+    "Catchpole",
+    "Ken"
+   ],
+   [
+    "Hood",
+    "Kerenza"
+   ],
+   [
+    "Balaskas",
+    "Konstantinos"
+   ],
+   [
+    "Kamnitsas",
+    "Konstantinos"
+   ],
+   [
+    "Militello",
+    "Laura"
+   ],
+   [
+    "Wynants",
+    "Laure"
+   ],
+   [
+    "Oakden-Rayner",
+    "Lauren"
+   ],
+   [
+    "Lovat",
+    "Laurence B."
+   ],
+   [
+    "Smits",
+    "Luc J. M."
+   ],
+   [
+    "Hinske",
+    "Ludwig C."
+   ],
+   [
+    "ElZarrad",
+    "M. Khair"
+   ],
+   [
+    "van Smeden",
+    "Maarten"
+   ],
+   [
+    "Giavina-Bianchi",
+    "Mara"
+   ],
+   [
+    "Daley",
+    "Mark"
+   ],
+   [
+    "Sendak",
+    "Mark P."
+   ],
+   [
+    "Sujan",
+    "Mark"
+   ],
+   [
+    "Rovers",
+    "Maroeska"
+   ],
+   [
+    "DeCamp",
+    "Matthew"
+   ],
+   [
+    "Woodward",
+    "Matthew"
+   ],
+   [
+    "Komorowski",
+    "Matthieu"
+   ],
+   [
+    "Marsden",
+    "Max"
+   ],
+   [
+    "Mackintosh",
+    "Maxine"
+   ],
+   [
+    "Abramoff",
+    "Michael D."
+   ],
+   [
+    "de la Hoz",
+    "Miguel Ángel Armengol"
+   ],
+   [
+    "Hambidge",
+    "Neale"
+   ],
+   [
+    "Daly",
+    "Neil"
+   ],
+   [
+    "Peek",
+    "Niels"
+   ],
+   [
+    "Redfern",
+    "Oliver"
+   ],
+   [
+    "Ahmad",
+    "Omer F."
+   ],
+   [
+    "Bossuyt",
+    "Patrick M."
+   ],
+   [
+    "Keane",
+    "Pearse A."
+   ],
+   [
+    "Ferreira",
+    "Pedro N. P."
+   ],
+   [
+    "Schnell-Inderst",
+    "Petra"
+   ],
+   [
+    "Mascagni",
+    "Pietro"
+   ],
+   [
+    "Dasgupta",
+    "Prokar"
+   ],
+   [
+    "Guan",
+    "Pujun"
+   ],
+   [
+    "Barnett",
+    "Rachel"
+   ],
+   [
+    "Kader",
+    "Rawen"
+   ],
+   [
+    "Chopra",
+    "Reena"
+   ],
+   [
+    "Mann",
+    "Ritse M."
+   ],
+   [
+    "Sarkar",
+    "Rupa"
+   ],
+   [
+    "Mäenpää",
+    "Saana M."
+   ],
+   [
+    "Finlayson",
+    "Samuel G."
+   ],
+   [
+    "Vollam",
+    "Sarah"
+   ],
+   [
+    "Vollmer",
+    "Sebastian J."
+   ],
+   [
+    "Park",
+    "Seong Ho"
+   ],
+   [
+    "Laher",
+    "Shakir"
+   ],
+   [
+    "Joshi",
+    "Shalmali"
+   ],
+   [
+    "van der Meijden",
+    "Siri L."
+   ],
+   [
+    "Shelmerdine",
+    "Susan C."
+   ],
+   [
+    "Tan",
+    "Tien-En"
+   ],
+   [
+    "Stocker",
+    "Tom J. W."
+   ],
+   [
+    "Giannini",
+    "Valentina"
+   ],
+   [
+    "Madai",
+    "Vince I."
+   ],
+   [
+    "Newcombe",
+    "Virginia"
+   ],
+   [
+    "Ng",
+    "Wei Yan"
+   ],
+   [
+    "Rogers",
+    "Wendy A."
+   ],
+   [
+    "Ogallo",
+    "William"
+   ],
+   [
+    "Park",
+    "Yoonyoung"
+   ],
+   [
+    "Perkins",
+    "Zane B."
+   ]
+  ],
+  "doi": "10.1038/s41591-022-01772-9",
+  "kind": "journal-article",
+  "online": 2022,
+  "pages": "924-933",
+  "title": "Reporting guideline for the early-stage clinical evaluation of decision support systems driven by artificial intelligence: DECIDE-AI",
+  "venue": "Nature Medicine",
+  "volume": "28",
+  "year": 2022
+ },
+ "10.1038/s41591-022-02141-2": {
+  "authors": [
+   [
+    "Mellinghoff",
+    "Ingo K."
+   ],
+   [
+    "Lu",
+    "Min"
+   ],
+   [
+    "Wen",
+    "Patrick Y."
+   ],
+   [
+    "Taylor",
+    "Jennie W."
+   ],
+   [
+    "Maher",
+    "Elizabeth A."
+   ],
+   [
+    "Arrillaga-Romany",
+    "Isabel"
+   ],
+   [
+    "Peters",
+    "Katherine B."
+   ],
+   [
+    "Ellingson",
+    "Benjamin M."
+   ],
+   [
+    "Rosenblum",
+    "Marc K."
+   ],
+   [
+    "Chun",
+    "Saewon"
+   ],
+   [
+    "Le",
+    "Kha"
+   ],
+   [
+    "Tassinari",
+    "Ania"
+   ],
+   [
+    "Choe",
+    "Sung"
+   ],
+   [
+    "Toubouti",
+    "Youssef"
+   ],
+   [
+    "Schoenfeld",
+    "Steven"
+   ],
+   [
+    "Pandya",
+    "Shuchi S."
+   ],
+   [
+    "Hassan",
+    "Islam"
+   ],
+   [
+    "Steelman",
+    "Lori"
+   ],
+   [
+    "Clarke",
+    "Jennifer L."
+   ],
+   [
+    "Cloughesy",
+    "Timothy F."
+   ]
+  ],
+  "doi": "10.1038/s41591-022-02141-2",
+  "kind": "journal-article",
+  "online": 2023,
+  "pages": "615-622",
+  "title": "Vorasidenib and ivosidenib in IDH1-mutant low-grade glioma: a randomized, perioperative phase 1 trial",
+  "venue": "Nature Medicine",
+  "volume": "29",
+  "year": 2023
+ },
+ "10.1038/s41592-023-02151-z": {
+  "authors": [
+   [
+    "Maier-Hein",
+    "Lena"
+   ],
+   [
+    "Reinke",
+    "Annika"
+   ],
+   [
+    "Godau",
+    "Patrick"
+   ],
+   [
+    "Tizabi",
+    "Minu D."
+   ],
+   [
+    "Buettner",
+    "Florian"
+   ],
+   [
+    "Christodoulou",
+    "Evangelia"
+   ],
+   [
+    "Glocker",
+    "Ben"
+   ],
+   [
+    "Isensee",
+    "Fabian"
+   ],
+   [
+    "Kleesiek",
+    "Jens"
+   ],
+   [
+    "Kozubek",
+    "Michal"
+   ],
+   [
+    "Reyes",
+    "Mauricio"
+   ],
+   [
+    "Riegler",
+    "Michael A."
+   ],
+   [
+    "Wiesenfarth",
+    "Manuel"
+   ],
+   [
+    "Kavur",
+    "A. Emre"
+   ],
+   [
+    "Sudre",
+    "Carole H."
+   ],
+   [
+    "Baumgartner",
+    "Michael"
+   ],
+   [
+    "Eisenmann",
+    "Matthias"
+   ],
+   [
+    "Heckmann-Nötzel",
+    "Doreen"
+   ],
+   [
+    "Rädsch",
+    "Tim"
+   ],
+   [
+    "Acion",
+    "Laura"
+   ],
+   [
+    "Antonelli",
+    "Michela"
+   ],
+   [
+    "Arbel",
+    "Tal"
+   ],
+   [
+    "Bakas",
+    "Spyridon"
+   ],
+   [
+    "Benis",
+    "Arriel"
+   ],
+   [
+    "Blaschko",
+    "Matthew B."
+   ],
+   [
+    "Cardoso",
+    "M. Jorge"
+   ],
+   [
+    "Cheplygina",
+    "Veronika"
+   ],
+   [
+    "Cimini",
+    "Beth A."
+   ],
+   [
+    "Collins",
+    "Gary S."
+   ],
+   [
+    "Farahani",
+    "Keyvan"
+   ],
+   [
+    "Ferrer",
+    "Luciana"
+   ],
+   [
+    "Galdran",
+    "Adrian"
+   ],
+   [
+    "van Ginneken",
+    "Bram"
+   ],
+   [
+    "Haase",
+    "Robert"
+   ],
+   [
+    "Hashimoto",
+    "Daniel A."
+   ],
+   [
+    "Hoffman",
+    "Michael M."
+   ],
+   [
+    "Huisman",
+    "Merel"
+   ],
+   [
+    "Jannin",
+    "Pierre"
+   ],
+   [
+    "Kahn",
+    "Charles E."
+   ],
+   [
+    "Kainmueller",
+    "Dagmar"
+   ],
+   [
+    "Kainz",
+    "Bernhard"
+   ],
+   [
+    "Karargyris",
+    "Alexandros"
+   ],
+   [
+    "Karthikesalingam",
+    "Alan"
+   ],
+   [
+    "Kofler",
+    "Florian"
+   ],
+   [
+    "Kopp-Schneider",
+    "Annette"
+   ],
+   [
+    "Kreshuk",
+    "Anna"
+   ],
+   [
+    "Kurc",
+    "Tahsin"
+   ],
+   [
+    "Landman",
+    "Bennett A."
+   ],
+   [
+    "Litjens",
+    "Geert"
+   ],
+   [
+    "Madani",
+    "Amin"
+   ],
+   [
+    "Maier-Hein",
+    "Klaus"
+   ],
+   [
+    "Martel",
+    "Anne L."
+   ],
+   [
+    "Mattson",
+    "Peter"
+   ],
+   [
+    "Meijering",
+    "Erik"
+   ],
+   [
+    "Menze",
+    "Bjoern"
+   ],
+   [
+    "Moons",
+    "Karel G. M."
+   ],
+   [
+    "Müller",
+    "Henning"
+   ],
+   [
+    "Nichyporuk",
+    "Brennan"
+   ],
+   [
+    "Nickel",
+    "Felix"
+   ],
+   [
+    "Petersen",
+    "Jens"
+   ],
+   [
+    "Rajpoot",
+    "Nasir"
+   ],
+   [
+    "Rieke",
+    "Nicola"
+   ],
+   [
+    "Saez-Rodriguez",
+    "Julio"
+   ],
+   [
+    "Sánchez",
+    "Clara I."
+   ],
+   [
+    "Shetty",
+    "Shravya"
+   ],
+   [
+    "van Smeden",
+    "Maarten"
+   ],
+   [
+    "Summers",
+    "Ronald M."
+   ],
+   [
+    "Taha",
+    "Abdel A."
+   ],
+   [
+    "Tiulpin",
+    "Aleksei"
+   ],
+   [
+    "Tsaftaris",
+    "Sotirios A."
+   ],
+   [
+    "Van Calster",
+    "Ben"
+   ],
+   [
+    "Varoquaux",
+    "Gaël"
+   ],
+   [
+    "Jäger",
+    "Paul F."
+   ]
+  ],
+  "doi": "10.1038/s41592-023-02151-z",
+  "kind": "journal-article",
+  "online": 2024,
+  "pages": "195-212",
+  "title": "Metrics reloaded: recommendations for image analysis validation",
+  "venue": "Nature Methods",
+  "volume": "21",
+  "year": 2024
+ },
+ "10.1038/s41597-022-01560-7": {
+  "authors": [
+   [
+    "Bakas",
+    "Spyridon"
+   ],
+   [
+    "Sako",
+    "Chiharu"
+   ],
+   [
+    "Akbari",
+    "Hamed"
+   ],
+   [
+    "Bilello",
+    "Michel"
+   ],
+   [
+    "Sotiras",
+    "Aristeidis"
+   ],
+   [
+    "Shukla",
+    "Gaurav"
+   ],
+   [
+    "Rudie",
+    "Jeffrey D."
+   ],
+   [
+    "Santamaría",
+    "Natali Flores"
+   ],
+   [
+    "Kazerooni",
+    "Anahita Fathi"
+   ],
+   [
+    "Pati",
+    "Sarthak"
+   ],
+   [
+    "Rathore",
+    "Saima"
+   ],
+   [
+    "Mamourian",
+    "Elizabeth"
+   ],
+   [
+    "Ha",
+    "Sung Min"
+   ],
+   [
+    "Parker",
+    "William"
+   ],
+   [
+    "Doshi",
+    "Jimit"
+   ],
+   [
+    "Baid",
+    "Ujjwal"
+   ],
+   [
+    "Bergman",
+    "Mark"
+   ],
+   [
+    "Binder",
+    "Zev A."
+   ],
+   [
+    "Verma",
+    "Ragini"
+   ],
+   [
+    "Lustig",
+    "Robert A."
+   ],
+   [
+    "Desai",
+    "Arati S."
+   ],
+   [
+    "Bagley",
+    "Stephen J."
+   ],
+   [
+    "Mourelatos",
+    "Zissimos"
+   ],
+   [
+    "Morrissette",
+    "Jennifer"
+   ],
+   [
+    "Watt",
+    "Christopher D."
+   ],
+   [
+    "Brem",
+    "Steven"
+   ],
+   [
+    "Wolf",
+    "Ronald L."
+   ],
+   [
+    "Melhem",
+    "Elias R."
+   ],
+   [
+    "Nasrallah",
+    "MacLean P."
+   ],
+   [
+    "Mohan",
+    "Suyash"
+   ],
+   [
+    "O’Rourke",
+    "Donald M."
+   ],
+   [
+    "Davatzikos",
+    "Christos"
+   ]
+  ],
+  "doi": "10.1038/s41597-022-01560-7",
+  "kind": "journal-article",
+  "online": 2022,
+  "pages": "453",
+  "title": "The University of Pennsylvania glioblastoma (UPenn-GBM) cohort: advanced MRI, clinical, genomics, & radiomics",
+  "venue": "Scientific Data",
+  "volume": "9",
+  "year": 2022
+ },
+ "10.1038/s41597-022-01881-7": {
+  "authors": [
+   [
+    "Suter",
+    "Yannick"
+   ],
+   [
+    "Knecht",
+    "Urspeter"
+   ],
+   [
+    "Valenzuela",
+    "Waldo"
+   ],
+   [
+    "Notter",
+    "Michelle"
+   ],
+   [
+    "Hewer",
+    "Ekkehard"
+   ],
+   [
+    "Schucht",
+    "Philippe"
+   ],
+   [
+    "Wiest",
+    "Roland"
+   ],
+   [
+    "Reyes",
+    "Mauricio"
+   ]
+  ],
+  "doi": "10.1038/s41597-022-01881-7",
+  "kind": "journal-article",
+  "online": 2022,
+  "pages": "768",
+  "title": "The LUMIERE dataset: Longitudinal Glioblastoma MRI with expert RANO evaluation",
+  "venue": "Scientific Data",
+  "volume": "9",
+  "year": 2022
+ },
+ "10.1038/s41597-025-06011-7": {
+  "authors": [
+   [
+    "Mahmoud",
+    "Esmat"
+   ],
+   [
+    "Gass",
+    "Jaime"
+   ],
+   [
+    "Dhemesh",
+    "Yaseen"
+   ],
+   [
+    "Greaser",
+    "Josh"
+   ],
+   [
+    "Pogorzelski",
+    "Karolina"
+   ],
+   [
+    "Isufi",
+    "Edvin"
+   ],
+   [
+    "Garrett",
+    "Filip"
+   ],
+   [
+    "Thacker",
+    "Jonathan"
+   ],
+   [
+    "Tahon",
+    "Nourel hoda"
+   ],
+   [
+    "Sinclair",
+    "Jason"
+   ],
+   [
+    "Layfield",
+    "Lester"
+   ],
+   [
+    "Altes",
+    "Talissa"
+   ],
+   [
+    "Nada",
+    "Ayman"
+   ]
+  ],
+  "doi": "10.1038/s41597-025-06011-7",
+  "kind": "journal-article",
+  "online": 2025,
+  "pages": "1847",
+  "title": "MU-Glioma Post: A comprehensive dataset of automated MR multi-sequence segmentation and clinical features",
+  "venue": "Scientific Data",
+  "volume": "12",
+  "year": 2025
+ },
+ "10.1038/s41598-019-46296-4": {
+  "authors": [
+   [
+    "Gaw",
+    "Nathan"
+   ],
+   [
+    "Hawkins-Daarud",
+    "Andrea"
+   ],
+   [
+    "Hu",
+    "Leland S."
+   ],
+   [
+    "Yoon",
+    "Hyunsoo"
+   ],
+   [
+    "Wang",
+    "Lujia"
+   ],
+   [
+    "Xu",
+    "Yanzhe"
+   ],
+   [
+    "Jackson",
+    "Pamela R."
+   ],
+   [
+    "Singleton",
+    "Kyle W."
+   ],
+   [
+    "Baxter",
+    "Leslie C."
+   ],
+   [
+    "Eschbacher",
+    "Jennifer"
+   ],
+   [
+    "Gonzales",
+    "Ashlyn"
+   ],
+   [
+    "Nespodzany",
+    "Ashley"
+   ],
+   [
+    "Smith",
+    "Kris"
+   ],
+   [
+    "Nakaji",
+    "Peter"
+   ],
+   [
+    "Mitchell",
+    "J. Ross"
+   ],
+   [
+    "Wu",
+    "Teresa"
+   ],
+   [
+    "Swanson",
+    "Kristin R."
+   ],
+   [
+    "Li",
+    "Jing"
+   ]
+  ],
+  "doi": "10.1038/s41598-019-46296-4",
+  "kind": "journal-article",
+  "online": 2019,
+  "pages": "10063",
+  "title": "Integration of machine learning and mechanistic models accurately predicts variation in cell density of glioblastoma using multiparametric MRI",
+  "venue": "Scientific Reports",
+  "volume": "9",
+  "year": 2019
+ },
+ "10.1038/s41598-021-83141-z": {
+  "authors": [
+   [
+    "Hu",
+    "Leland S."
+   ],
+   [
+    "Wang",
+    "Lujia"
+   ],
+   [
+    "Hawkins-Daarud",
+    "Andrea"
+   ],
+   [
+    "Eschbacher",
+    "Jennifer M."
+   ],
+   [
+    "Singleton",
+    "Kyle W."
+   ],
+   [
+    "Jackson",
+    "Pamela R."
+   ],
+   [
+    "Clark-Swanson",
+    "Kamala"
+   ],
+   [
+    "Sereduk",
+    "Christopher P."
+   ],
+   [
+    "Peng",
+    "Sen"
+   ],
+   [
+    "Wang",
+    "Panwen"
+   ],
+   [
+    "Wang",
+    "Junwen"
+   ],
+   [
+    "Baxter",
+    "Leslie C."
+   ],
+   [
+    "Smith",
+    "Kris A."
+   ],
+   [
+    "Mazza",
+    "Gina L."
+   ],
+   [
+    "Stokes",
+    "Ashley M."
+   ],
+   [
+    "Bendok",
+    "Bernard R."
+   ],
+   [
+    "Zimmerman",
+    "Richard S."
+   ],
+   [
+    "Krishna",
+    "Chandan"
+   ],
+   [
+    "Porter",
+    "Alyx B."
+   ],
+   [
+    "Mrugala",
+    "Maciej M."
+   ],
+   [
+    "Hoxworth",
+    "Joseph M."
+   ],
+   [
+    "Wu",
+    "Teresa"
+   ],
+   [
+    "Tran",
+    "Nhan L."
+   ],
+   [
+    "Swanson",
+    "Kristin R."
+   ],
+   [
+    "Li",
+    "Jing"
+   ]
+  ],
+  "doi": "10.1038/s41598-021-83141-z",
+  "kind": "journal-article",
+  "online": 2021,
+  "pages": "3932",
+  "title": "Uncertainty quantification in the radiogenomics modeling of EGFR amplification in glioblastoma",
+  "venue": "Scientific Reports",
+  "volume": "11",
+  "year": 2021
+ },
+ "10.1038/s41598-026-47185-3": {
+  "authors": [
+   [
+    "Jeong",
+    "Seong Yun"
+   ],
+   [
+    "Lee",
+    "Junhyeok"
+   ],
+   [
+    "Choi",
+    "Yunseo"
+   ],
+   [
+    "Choi",
+    "Minseo"
+   ],
+   [
+    "Yu",
+    "Hyeon Jong"
+   ],
+   [
+    "Kim",
+    "Hye Jin"
+   ],
+   [
+    "Pae",
+    "Chongwon"
+   ],
+   [
+    "Choi",
+    "Seung Hong"
+   ],
+   [
+    "Park",
+    "Sung-Hye"
+   ],
+   [
+    "Park",
+    "Chul-Kee"
+   ],
+   [
+    "Choi",
+    "Kyu Sung"
+   ]
+  ],
+  "doi": "10.1038/s41598-026-47185-3",
+  "kind": "journal-article",
+  "online": 2026,
+  "pages": "16051",
+  "title": "Tumor habitat analysis using multiparametric MRI as a noninvasive correlate of longitudinal changes in telomerase activity in recurrent IDH-wildtype glioblastoma",
+  "venue": "Scientific Reports",
+  "volume": "16",
+  "year": 2026
+ },
+ "10.1038/s41746-026-03194-0": {
+  "authors": [
+   [
+    "Zimmer",
+    "Lucas"
+   ],
+   [
+    "Weidner",
+    "Jonas"
+   ],
+   [
+    "Balcerak",
+    "Michal"
+   ],
+   [
+    "Kofler",
+    "Florian"
+   ],
+   [
+    "Krupa",
+    "Mara"
+   ],
+   [
+    "Ezhov",
+    "Ivan"
+   ],
+   [
+    "Cepeda",
+    "Santiago"
+   ],
+   [
+    "Zhang",
+    "Ray Zirui"
+   ],
+   [
+    "Lowengrub",
+    "John S."
+   ],
+   [
+    "Menze",
+    "Bjoern"
+   ],
+   [
+    "Wiestler",
+    "Benedikt"
+   ]
+  ],
+  "doi": "10.1038/s41746-026-03194-0",
+  "kind": "journal-article",
+  "online": 2026,
+  "pages": "686",
+  "title": "PREDICT-GBM: A multicenter platform advancing personalized glioblastoma radiotherapy planning",
+  "venue": "npj Digital Medicine",
+  "volume": "9",
+  "year": 2026
+ },
+ "10.1038/s42256-021-00302-5": {
+  "authors": [
+   [
+    "Lu",
+    "Lu"
+   ],
+   [
+    "Jin",
+    "Pengzhan"
+   ],
+   [
+    "Pang",
+    "Guofei"
+   ],
+   [
+    "Zhang",
+    "Zhongqiang"
+   ],
+   [
+    "Karniadakis",
+    "George Em"
+   ]
+  ],
+  "doi": "10.1038/s42256-021-00302-5",
+  "kind": "journal-article",
+  "online": 2021,
+  "pages": "218-229",
+  "title": "Learning nonlinear operators via DeepONet based on the universal approximation theorem of operators",
+  "venue": "Nature Machine Intelligence",
+  "volume": "3",
+  "year": 2021
+ },
+ "10.1038/s43856-025-00767-0": {
+  "authors": [
+   [
+    "Fathi Kazerooni",
+    "Anahita"
+   ],
+   [
+    "Akbari",
+    "Hamed"
+   ],
+   [
+    "Hu",
+    "Xiaoju"
+   ],
+   [
+    "Bommineni",
+    "Vikas"
+   ],
+   [
+    "Grigoriadis",
+    "Dimitris"
+   ],
+   [
+    "Toorens",
+    "Erik"
+   ],
+   [
+    "Sako",
+    "Chiharu"
+   ],
+   [
+    "Mamourian",
+    "Elizabeth"
+   ],
+   [
+    "Ballinger",
+    "Dominique"
+   ],
+   [
+    "Sussman",
+    "Robyn"
+   ],
+   [
+    "Singh",
+    "Ashish"
+   ],
+   [
+    "Verginadis",
+    "Ioannis I."
+   ],
+   [
+    "Dahmane",
+    "Nadia"
+   ],
+   [
+    "Koumenis",
+    "Constantinos"
+   ],
+   [
+    "Binder",
+    "Zev A."
+   ],
+   [
+    "Bagley",
+    "Stephen J."
+   ],
+   [
+    "Mohan",
+    "Suyash"
+   ],
+   [
+    "Hatzigeorgiou",
+    "Artemis"
+   ],
+   [
+    "O’Rourke",
+    "Donald M."
+   ],
+   [
+    "Ganguly",
+    "Tapan"
+   ],
+   [
+    "De",
+    "Subhajyoti"
+   ],
+   [
+    "Bakas",
+    "Spyridon"
+   ],
+   [
+    "Nasrallah",
+    "MacLean P."
+   ],
+   [
+    "Davatzikos",
+    "Christos"
+   ]
+  ],
+  "doi": "10.1038/s43856-025-00767-0",
+  "kind": "journal-article",
+  "online": 2025,
+  "pages": "55",
+  "title": "The radiogenomic and spatiogenomic landscapes of glioblastoma and their relationship to oncogenic drivers",
+  "venue": "Communications Medicine",
+  "volume": "5",
+  "year": 2025
+ },
+ "10.1038/sj.bjc.6604125": {
+  "authors": [
+   [
+    "Swanson",
+    "K R"
+   ],
+   [
+    "Rostomily",
+    "R C"
+   ],
+   [
+    "Alvord",
+    "E C"
+   ]
+  ],
+  "doi": "10.1038/sj.bjc.6604125",
+  "kind": "journal-article",
+  "online": 2007,
+  "pages": "113-119",
+  "title": "A mathematical modelling tool for predicting survival of individual patients following resection of glioblastoma: a proof of principle",
+  "venue": "British Journal of Cancer",
+  "volume": "98",
+  "year": 2008
+ },
+ "10.1046/j.1365-2184.2000.00177.x": {
+  "authors": [
+   [
+    "Swanson",
+    "K. R."
+   ],
+   [
+    "Alvord",
+    "E. C."
+   ],
+   [
+    "Murray",
+    "J. D."
+   ]
+  ],
+  "doi": "10.1046/j.1365-2184.2000.00177.x",
+  "kind": "journal-article",
+  "online": 2015,
+  "pages": "317-329",
+  "title": "A quantitative model for differential motility of gliomas in grey and white matter",
+  "venue": "Cell Proliferation",
+  "volume": "33",
+  "year": 2000
+ },
+ "10.1056/nejmoa043330": {
+  "authors": [
+   [
+    "Stupp",
+    "Roger"
+   ],
+   [
+    "Mason",
+    "Warren P."
+   ],
+   [
+    "van den Bent",
+    "Martin J."
+   ],
+   [
+    "Weller",
+    "Michael"
+   ],
+   [
+    "Fisher",
+    "Barbara"
+   ],
+   [
+    "Taphoorn",
+    "Martin J.B."
+   ],
+   [
+    "Belanger",
+    "Karl"
+   ],
+   [
+    "Brandes",
+    "Alba A."
+   ],
+   [
+    "Marosi",
+    "Christine"
+   ],
+   [
+    "Bogdahn",
+    "Ulrich"
+   ],
+   [
+    "Curschmann",
+    "Jürgen"
+   ],
+   [
+    "Janzer",
+    "Robert C."
+   ],
+   [
+    "Ludwin",
+    "Samuel K."
+   ],
+   [
+    "Gorlia",
+    "Thierry"
+   ],
+   [
+    "Allgeier",
+    "Anouk"
+   ],
+   [
+    "Lacombe",
+    "Denis"
+   ],
+   [
+    "Cairncross",
+    "J. Gregory"
+   ],
+   [
+    "Eisenhauer",
+    "Elizabeth"
+   ],
+   [
+    "Mirimanoff",
+    "René O."
+   ]
+  ],
+  "doi": "10.1056/nejmoa043330",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "987-996",
+  "title": "Radiotherapy plus Concomitant and Adjuvant Temozolomide for Glioblastoma",
+  "venue": "New England Journal of Medicine",
+  "volume": "352",
+  "year": 2005
+ },
+ "10.1056/nejmoa043331": {
+  "authors": [
+   [
+    "Hegi",
+    "Monika E."
+   ],
+   [
+    "Diserens",
+    "Annie-Claire"
+   ],
+   [
+    "Gorlia",
+    "Thierry"
+   ],
+   [
+    "Hamou",
+    "Marie-France"
+   ],
+   [
+    "de Tribolet",
+    "Nicolas"
+   ],
+   [
+    "Weller",
+    "Michael"
+   ],
+   [
+    "Kros",
+    "Johan M."
+   ],
+   [
+    "Hainfellner",
+    "Johannes A."
+   ],
+   [
+    "Mason",
+    "Warren"
+   ],
+   [
+    "Mariani",
+    "Luigi"
+   ],
+   [
+    "Bromberg",
+    "Jacoline E.C."
+   ],
+   [
+    "Hau",
+    "Peter"
+   ],
+   [
+    "Mirimanoff",
+    "René O."
+   ],
+   [
+    "Cairncross",
+    "J. Gregory"
+   ],
+   [
+    "Janzer",
+    "Robert C."
+   ],
+   [
+    "Stupp",
+    "Roger"
+   ]
+  ],
+  "doi": "10.1056/nejmoa043331",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "997-1003",
+  "title": "MGMT Gene Silencing and Benefit from Temozolomide in Glioblastoma",
+  "venue": "New England Journal of Medicine",
+  "volume": "352",
+  "year": 2005
+ },
+ "10.1073/pnas.1405839111": {
+  "authors": [
+   [
+    "Gill",
+    "Brian J."
+   ],
+   [
+    "Pisapia",
+    "David J."
+   ],
+   [
+    "Malone",
+    "Hani R."
+   ],
+   [
+    "Goldstein",
+    "Hannah"
+   ],
+   [
+    "Lei",
+    "Liang"
+   ],
+   [
+    "Sonabend",
+    "Adam"
+   ],
+   [
+    "Yun",
+    "Jonathan"
+   ],
+   [
+    "Samanamud",
+    "Jorge"
+   ],
+   [
+    "Sims",
+    "Jennifer S."
+   ],
+   [
+    "Banu",
+    "Matei"
+   ],
+   [
+    "Dovas",
+    "Athanassios"
+   ],
+   [
+    "Teich",
+    "Andrew F."
+   ],
+   [
+    "Sheth",
+    "Sameer A."
+   ],
+   [
+    "McKhann",
+    "Guy M."
+   ],
+   [
+    "Sisti",
+    "Michael B."
+   ],
+   [
+    "Bruce",
+    "Jeffrey N."
+   ],
+   [
+    "Sims",
+    "Peter A."
+   ],
+   [
+    "Canoll",
+    "Peter"
+   ]
+  ],
+  "doi": "10.1073/pnas.1405839111",
+  "kind": "journal-article",
+  "online": 2014,
+  "pages": "12550-12555",
+  "title": "MRI-localized biopsies reveal subtype-specific differences in molecular and cellular composition at the margins of glioblastoma",
+  "venue": "Proceedings of the National Academy of Sciences",
+  "volume": "111",
+  "year": 2014
+ },
+ "10.1080/17513758.2011.590610": {
+  "authors": [
+   [
+    "Pham",
+    "Kara"
+   ],
+   [
+    "Chauviere",
+    "Arnaud"
+   ],
+   [
+    "Hatzikirou",
+    "Haralambos"
+   ],
+   [
+    "Li",
+    "Xiangrong"
+   ],
+   [
+    "Byrne",
+    "Helen M."
+   ],
+   [
+    "Cristini",
+    "Vittorio"
+   ],
+   [
+    "Lowengrub",
+    "John"
+   ]
+  ],
+  "doi": "10.1080/17513758.2011.590610",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "54-71",
+  "title": "Density-dependent quiescence in glioma invasion: instability in a simple reaction–diffusion model for the migration/proliferation dichotomy",
+  "venue": "Journal of Biological Dynamics",
+  "volume": "6",
+  "year": 2012
+ },
+ "10.1088/0031-9155/55/12/001": {
+  "authors": [
+   [
+    "Rockne",
+    "R"
+   ],
+   [
+    "Rockhill",
+    "J K"
+   ],
+   [
+    "Mrugala",
+    "M"
+   ],
+   [
+    "Spence",
+    "A M"
+   ],
+   [
+    "Kalet",
+    "I"
+   ],
+   [
+    "Hendrickson",
+    "K"
+   ],
+   [
+    "Lai",
+    "A"
+   ],
+   [
+    "Cloughesy",
+    "T"
+   ],
+   [
+    "Alvord",
+    "E C"
+   ],
+   [
+    "Swanson",
+    "K R"
+   ]
+  ],
+  "doi": "10.1088/0031-9155/55/12/001",
+  "kind": "journal-article",
+  "online": 2010,
+  "pages": "3271-3285",
+  "title": "Predicting the efficacy of radiotherapy in individual glioblastoma patients in vivo: a mathematical modeling approach",
+  "venue": "Physics in Medicine and Biology",
+  "volume": "55",
+  "year": 2010
+ },
+ "10.1088/1361-6420/ab649c": {
+  "authors": [
+   [
+    "Subramanian",
+    "Shashank"
+   ],
+   [
+    "Scheufele",
+    "Klaudius"
+   ],
+   [
+    "Mehl",
+    "Miriam"
+   ],
+   [
+    "Biros",
+    "George"
+   ]
+  ],
+  "doi": "10.1088/1361-6420/ab649c",
+  "kind": "journal-article",
+  "online": 2020,
+  "pages": "045006",
+  "title": "Where did the tumor start? An inverse solver with sparse localization for tumor growth models",
+  "venue": "Inverse Problems",
+  "volume": "36",
+  "year": 2020
+ },
+ "10.1088/1361-6560/ae79ca": {
+  "authors": [
+   [
+    "Moshtaghi Kashanian",
+    "Navid"
+   ],
+   [
+    "Niroomand-Oscuii",
+    "Hanieh"
+   ],
+   [
+    "Dabiri",
+    "Shahriar"
+   ],
+   [
+    "Meghdadi",
+    "Narges"
+   ],
+   [
+    "Eslami",
+    "Masoud"
+   ],
+   [
+    "Soltani Nejad",
+    "Simin"
+   ],
+   [
+    "Eftekhar Vaghefi",
+    "Rana"
+   ],
+   [
+    "Faramarzpour",
+    "Mahsa"
+   ]
+  ],
+  "doi": "10.1088/1361-6560/ae79ca",
+  "kind": "journal-article",
+  "online": 2026,
+  "pages": "135014",
+  "title": "Integrating immunohistochemical biomarkers into patient-specific reaction–diffusion models of glioblastoma growth",
+  "venue": "Physics in Medicine & Biology",
+  "volume": "71",
+  "year": 2026
+ },
+ "10.1088/1361-6560/ae9687": {
+  "authors": [
+   [
+    "Miniere",
+    "Hugo J M"
+   ],
+   [
+    "Hormuth",
+    "David A"
+   ],
+   [
+    "Lima",
+    "Ernesto A B F"
+   ],
+   [
+    "Whitaker",
+    "T J"
+   ],
+   [
+    "Farhat",
+    "Maguy"
+   ],
+   [
+    "Panthi",
+    "Bikash"
+   ],
+   [
+    "Langshaw",
+    "Holly"
+   ],
+   [
+    "Shanker",
+    "Mihir D"
+   ],
+   [
+    "Talpur",
+    "Wasif"
+   ],
+   [
+    "Thrower",
+    "Sara"
+   ],
+   [
+    "Goldman",
+    "Jodi"
+   ],
+   [
+    "Chung",
+    "Caroline"
+   ],
+   [
+    "Yankeelov",
+    "Thomas E"
+   ]
+  ],
+  "doi": "10.1088/1361-6560/ae9687",
+  "kind": "journal-article",
+  "online": 2026,
+  "pages": "165021",
+  "title": "Towards a clinically practical computational platform for systematically adapting radiation therapy for glioma patients",
+  "venue": "Physics in Medicine & Biology",
+  "volume": "71",
+  "year": 2026
+ },
+ "10.1088/1478-3975/12/4/046006": {
+  "authors": [
+   [
+    "Hormuth II",
+    "David A"
+   ],
+   [
+    "Weis",
+    "Jared A"
+   ],
+   [
+    "Barnes",
+    "Stephanie L"
+   ],
+   [
+    "Miga",
+    "Michael I"
+   ],
+   [
+    "Rericha",
+    "Erin C"
+   ],
+   [
+    "Quaranta",
+    "Vito"
+   ],
+   [
+    "Yankeelov",
+    "Thomas E"
+   ]
+  ],
+  "doi": "10.1088/1478-3975/12/4/046006",
+  "kind": "journal-article",
+  "online": 2015,
+  "pages": "046006",
+  "title": "Predicting in vivo glioma growth with the reaction diffusion equation constrained by quantitative magnetic resonance imaging data",
+  "venue": "Physical Biology",
+  "volume": "12",
+  "year": 2015
+ },
+ "10.1093/aje/kwv254": {
+  "authors": [
+   [
+    "Hernán",
+    "Miguel A."
+   ],
+   [
+    "Robins",
+    "James M."
+   ]
+  ],
+  "doi": "10.1093/aje/kwv254",
+  "kind": "journal-article",
+  "online": 2016,
+  "pages": "758-764",
+  "title": "Using Big Data to Emulate a Target Trial When a Randomized Trial Is Not Available: Table 1.",
+  "venue": "American Journal of Epidemiology",
+  "volume": "183",
+  "year": 2016
+ },
+ "10.1093/bioinformatics/btp358": {
+  "authors": [
+   [
+    "Raue",
+    "A."
+   ],
+   [
+    "Kreutz",
+    "C."
+   ],
+   [
+    "Maiwald",
+    "T."
+   ],
+   [
+    "Bachmann",
+    "J."
+   ],
+   [
+    "Schilling",
+    "M."
+   ],
+   [
+    "Klingmüller",
+    "U."
+   ],
+   [
+    "Timmer",
+    "J."
+   ]
+  ],
+  "doi": "10.1093/bioinformatics/btp358",
+  "kind": "journal-article",
+  "online": 2009,
+  "pages": "1923-1929",
+  "title": "Structural and practical identifiability analysis of partially observed dynamical models by exploiting the profile likelihood",
+  "venue": "Bioinformatics",
+  "volume": "25",
+  "year": 2009
+ },
+ "10.1093/neuonc/noaa258": {
+  "authors": [
+   [
+    "Berzero",
+    "Giulia"
+   ],
+   [
+    "Di Stefano",
+    "Anna Luisa"
+   ],
+   [
+    "Ronchi",
+    "Susanna"
+   ],
+   [
+    "Bielle",
+    "Franck"
+   ],
+   [
+    "Villa",
+    "Chiara"
+   ],
+   [
+    "Guillerm",
+    "Erell"
+   ],
+   [
+    "Capelle",
+    "Laurent"
+   ],
+   [
+    "Mathon",
+    "Bertrand"
+   ],
+   [
+    "Laurenge",
+    "Alice"
+   ],
+   [
+    "Giry",
+    "Marine"
+   ],
+   [
+    "Schmitt",
+    "Yohann"
+   ],
+   [
+    "Marie",
+    "Yannick"
+   ],
+   [
+    "Idbaih",
+    "Ahmed"
+   ],
+   [
+    "Hoang-Xuan",
+    "Khe"
+   ],
+   [
+    "Delattre",
+    "Jean-Yves"
+   ],
+   [
+    "Mokhtari",
+    "Karima"
+   ],
+   [
+    "Sanson",
+    "Marc"
+   ]
+  ],
+  "doi": "10.1093/neuonc/noaa258",
+  "kind": "journal-article",
+  "online": 2020,
+  "pages": "955-966",
+  "title": "IDH-wildtype lower-grade diffuse gliomas: the importance of histological grade and molecular assessment for prognostic stratification",
+  "venue": "Neuro-Oncology",
+  "volume": "23",
+  "year": 2021
+ },
+ "10.1093/neuonc/noab106": {
+  "authors": [
+   [
+    "Louis",
+    "David N"
+   ],
+   [
+    "Perry",
+    "Arie"
+   ],
+   [
+    "Wesseling",
+    "Pieter"
+   ],
+   [
+    "Brat",
+    "Daniel J"
+   ],
+   [
+    "Cree",
+    "Ian A"
+   ],
+   [
+    "Figarella-Branger",
+    "Dominique"
+   ],
+   [
+    "Hawkins",
+    "Cynthia"
+   ],
+   [
+    "Ng",
+    "H K"
+   ],
+   [
+    "Pfister",
+    "Stefan M"
+   ],
+   [
+    "Reifenberger",
+    "Guido"
+   ],
+   [
+    "Soffietti",
+    "Riccardo"
+   ],
+   [
+    "von Deimling",
+    "Andreas"
+   ],
+   [
+    "Ellison",
+    "David W"
+   ]
+  ],
+  "doi": "10.1093/neuonc/noab106",
+  "kind": "journal-article",
+  "online": 2021,
+  "pages": "1231-1251",
+  "title": "The 2021 WHO Classification of Tumors of the Central Nervous System: a summary",
+  "venue": "Neuro-Oncology",
+  "volume": "23",
+  "year": 2021
+ },
+ "10.1093/neuonc/noac253": {
+  "authors": [
+   [
+    "Dean",
+    "Jamie A"
+   ],
+   [
+    "Tanguturi",
+    "Shyam K"
+   ],
+   [
+    "Cagney",
+    "Daniel"
+   ],
+   [
+    "Shin",
+    "Kee-Young"
+   ],
+   [
+    "Youssef",
+    "Gilbert"
+   ],
+   [
+    "Aizer",
+    "Ayal"
+   ],
+   [
+    "Rahman",
+    "Rifaquat"
+   ],
+   [
+    "Hammoudeh",
+    "Lubna"
+   ],
+   [
+    "Reardon",
+    "David"
+   ],
+   [
+    "Lee",
+    "Eudocia"
+   ],
+   [
+    "Dietrich",
+    "Jorg"
+   ],
+   [
+    "Tamura",
+    "Kaoru"
+   ],
+   [
+    "Aoyagi",
+    "Masaru"
+   ],
+   [
+    "Wickersham",
+    "Lacey"
+   ],
+   [
+    "Wen",
+    "Patrick Y"
+   ],
+   [
+    "Catalano",
+    "Paul"
+   ],
+   [
+    "Haas-Kogan",
+    "Daphne"
+   ],
+   [
+    "Alexander",
+    "Brian M"
+   ],
+   [
+    "Michor",
+    "Franziska"
+   ]
+  ],
+  "doi": "10.1093/neuonc/noac253",
+  "kind": "journal-article",
+  "online": 2022,
+  "pages": "1100-1112",
+  "title": "Phase I study of a novel glioblastoma radiation therapy schedule exploiting cell-state plasticity",
+  "venue": "Neuro-Oncology",
+  "volume": "25",
+  "year": 2023
+ },
+ "10.1093/neuonc/noad119": {
+  "authors": [
+   [
+    "Laprie",
+    "Anne"
+   ],
+   [
+    "Noel",
+    "Georges"
+   ],
+   [
+    "Chaltiel",
+    "Leonor"
+   ],
+   [
+    "Truc",
+    "Gilles"
+   ],
+   [
+    "Sunyach",
+    "Marie-Pierre"
+   ],
+   [
+    "Charissoux",
+    "Marie"
+   ],
+   [
+    "Magne",
+    "Nicolas"
+   ],
+   [
+    "Auberdiac",
+    "Pierre"
+   ],
+   [
+    "Biau",
+    "Julian"
+   ],
+   [
+    "Ken",
+    "Soléakhéna"
+   ],
+   [
+    "Tensaouti",
+    "Fatima"
+   ],
+   [
+    "Khalifa",
+    "Jonathan"
+   ],
+   [
+    "Sidibe",
+    "Ingrid"
+   ],
+   [
+    "Roux",
+    "Franck-Emmanuel"
+   ],
+   [
+    "Vieillevigne",
+    "Laure"
+   ],
+   [
+    "Catalaa",
+    "Isabelle"
+   ],
+   [
+    "Boetto",
+    "Sergio"
+   ],
+   [
+    "Uro-Coste",
+    "Emmanuelle"
+   ],
+   [
+    "Supiot",
+    "Stéphane"
+   ],
+   [
+    "Bernier",
+    "Valérie"
+   ],
+   [
+    "Filleron",
+    "Thomas"
+   ],
+   [
+    "Mounier",
+    "Muriel"
+   ],
+   [
+    "Poublanc",
+    "Muriel"
+   ],
+   [
+    "Olivier",
+    "Pascale"
+   ],
+   [
+    "Delord",
+    "Jean-Pierre"
+   ],
+   [
+    "Cohen-Jonathan-Moyal",
+    "Elizabeth"
+   ]
+  ],
+  "doi": "10.1093/neuonc/noad119",
+  "kind": "journal-article",
+  "online": 2023,
+  "pages": "153-163",
+  "title": "Randomized phase III trial of metabolic imaging-guided dose escalation of radio-chemotherapy in patients with newly diagnosed glioblastoma (SPECTRO GLIO trial)",
+  "venue": "Neuro-Oncology",
+  "volume": "26",
+  "year": 2024
+ },
+ "10.1093/neuonc/noag088": {
+  "authors": [
+   [
+    "Cepeda",
+    "Santiago"
+   ],
+   [
+    "Hernando-Pérez",
+    "Elena"
+   ],
+   [
+    "Pérez-Riesgo",
+    "Enrique"
+   ],
+   [
+    "Rodríguez-Valle",
+    "Isabel"
+   ],
+   [
+    "Esteban-Sinovas",
+    "Olga"
+   ],
+   [
+    "Arrese",
+    "Ignacio"
+   ],
+   [
+    "Lucero-Salaverry",
+    "María Miguel"
+   ],
+   [
+    "Zamora",
+    "Tomás"
+   ],
+   [
+    "Torres-Nieto",
+    "María Ángeles"
+   ],
+   [
+    "Luppino",
+    "Luigi  Tommaso"
+   ],
+   [
+    "Kuttner",
+    "Samuel"
+   ],
+   [
+    "Wodzinski",
+    "Marek"
+   ],
+   [
+    "Escudero",
+    "Trinidad"
+   ],
+   [
+    "Garzón",
+    "Jesús"
+   ],
+   [
+    "Romero-Oraá",
+    "Roberto"
+   ],
+   [
+    "Hornero",
+    "Roberto"
+   ],
+   [
+    "Núñez",
+    "Lucía"
+   ],
+   [
+    "Villalobos",
+    "Carlos"
+   ],
+   [
+    "Sarabia",
+    "Rosario"
+   ]
+  ],
+  "doi": "10.1093/neuonc/noag088",
+  "kind": "journal-article",
+  "online": 2026,
+  "pages": "1999-2013",
+  "title": "Prospective biopsy-controlled validation of an AI model for predicting glioblastoma infiltration: Results from the SupraGlio trial",
+  "venue": "Neuro-Oncology",
+  "volume": "28",
+  "year": 2026
+ },
+ "10.1093/neuonc/noag329": {
+  "authors": [
+   [
+    "Curtin",
+    "Lee"
+   ],
+   [
+    "Bond",
+    "Kamila M"
+   ],
+   [
+    "Jackson",
+    "Pamela R"
+   ],
+   [
+    "Hawkins-Daarud",
+    "Andrea"
+   ],
+   [
+    "Velez",
+    "Sebastian"
+   ],
+   [
+    "Shakir",
+    "Neha"
+   ],
+   [
+    "Urcuyo",
+    "Javier C"
+   ],
+   [
+    "De Leon",
+    "Gustavo"
+   ],
+   [
+    "Singleton",
+    "Kyle W"
+   ],
+   [
+    "Langworthy",
+    "Jazlynn M"
+   ],
+   [
+    "Clark-Swanson",
+    "Kamala R"
+   ],
+   [
+    "Lassiter-Morris",
+    "Yvette"
+   ],
+   [
+    "Paulson",
+    "Lisa"
+   ],
+   [
+    "Sereduk",
+    "Christopher"
+   ],
+   [
+    "Krishna",
+    "Chandan"
+   ],
+   [
+    "Zimmerman",
+    "Richard S"
+   ],
+   [
+    "Patra",
+    "Devi Prasad"
+   ],
+   [
+    "Bendok",
+    "Bernard R"
+   ],
+   [
+    "Smith",
+    "Kris"
+   ],
+   [
+    "Nakaji",
+    "Peter"
+   ],
+   [
+    "Donev",
+    "Kliment"
+   ],
+   [
+    "Baxter",
+    "Leslie"
+   ],
+   [
+    "Tran",
+    "Nhan L"
+   ],
+   [
+    "Hu",
+    "Leland S"
+   ],
+   [
+    "Plaisier",
+    "Christopher"
+   ],
+   [
+    "Mrugala",
+    "Maciej M"
+   ],
+   [
+    "Anderson",
+    "Alexander R A"
+   ],
+   [
+    "Grinband",
+    "Jack"
+   ],
+   [
+    "Al-Dalahmah",
+    "Osama"
+   ],
+   [
+    "Rubin",
+    "Joshua B"
+   ],
+   [
+    "Canoll",
+    "Peter"
+   ],
+   [
+    "Swanson",
+    "Kristin R"
+   ]
+  ],
+  "doi": "10.1093/neuonc/noag329",
+  "kind": "journal-article",
+  "online": 2026,
+  "pages": "noag329",
+  "title": "Mapping multiregional image-localized biopsies to MRI habitats reveals biologically significant glioma tissue states and patterns of cellular subpopulations",
+  "venue": "Neuro-Oncology",
+  "volume": "",
+  "year": 2026
+ },
+ "10.1093/neuonc/nou027": {
+  "authors": [
+   [
+    "Baldock",
+    "Anne L."
+   ],
+   [
+    "Yagle",
+    "Kevin"
+   ],
+   [
+    "Born",
+    "Donald E."
+   ],
+   [
+    "Ahn",
+    "Sunyoung"
+   ],
+   [
+    "Trister",
+    "Andrew D."
+   ],
+   [
+    "Neal",
+    "Maxwell"
+   ],
+   [
+    "Johnston",
+    "Sandra K."
+   ],
+   [
+    "Bridge",
+    "Carly A."
+   ],
+   [
+    "Basanta",
+    "David"
+   ],
+   [
+    "Scott",
+    "Jacob"
+   ],
+   [
+    "Malone",
+    "Hani"
+   ],
+   [
+    "Sonabend",
+    "Adam M."
+   ],
+   [
+    "Canoll",
+    "Peter"
+   ],
+   [
+    "Mrugala",
+    "Maciej M."
+   ],
+   [
+    "Rockhill",
+    "Jason K."
+   ],
+   [
+    "Rockne",
+    "Russell C."
+   ],
+   [
+    "Swanson",
+    "Kristin R."
+   ]
+  ],
+  "doi": "10.1093/neuonc/nou027",
+  "kind": "journal-article",
+  "online": 2014,
+  "pages": "779-786",
+  "title": "Invasion and proliferation kinetics in enhancing gliomas predict IDH1 mutation status",
+  "venue": "Neuro-Oncology",
+  "volume": "16",
+  "year": 2014
+ },
+ "10.1093/neuonc/nov095": {
+  "authors": [],
+  "doi": "10.1093/neuonc/nov095",
+  "kind": "journal-article",
+  "online": 2015,
+  "pages": "",
+  "title": "Consensus recommendations for a standardized Brain Tumor Imaging Protocol in clinical trials",
+  "venue": "Neuro-Oncology",
+  "volume": "",
+  "year": 2015
+ },
+ "10.1093/neuonc/now135": {
+  "authors": [
+   [
+    "Hu",
+    "Leland S."
+   ],
+   [
+    "Ning",
+    "Shuluo"
+   ],
+   [
+    "Eschbacher",
+    "Jennifer M."
+   ],
+   [
+    "Baxter",
+    "Leslie C."
+   ],
+   [
+    "Gaw",
+    "Nathan"
+   ],
+   [
+    "Ranjbar",
+    "Sara"
+   ],
+   [
+    "Plasencia",
+    "Jonathan"
+   ],
+   [
+    "Dueck",
+    "Amylou C."
+   ],
+   [
+    "Peng",
+    "Sen"
+   ],
+   [
+    "Smith",
+    "Kris A."
+   ],
+   [
+    "Nakaji",
+    "Peter"
+   ],
+   [
+    "Karis",
+    "John P."
+   ],
+   [
+    "Quarles",
+    "C. Chad"
+   ],
+   [
+    "Wu",
+    "Teresa"
+   ],
+   [
+    "Loftus",
+    "Joseph C."
+   ],
+   [
+    "Jenkins",
+    "Robert B."
+   ],
+   [
+    "Sicotte",
+    "Hugues"
+   ],
+   [
+    "Kollmeyer",
+    "Thomas M."
+   ],
+   [
+    "O'Neill",
+    "Brian P."
+   ],
+   [
+    "Elmquist",
+    "William"
+   ],
+   [
+    "Hoxworth",
+    "Joseph M."
+   ],
+   [
+    "Frakes",
+    "David"
+   ],
+   [
+    "Sarkaria",
+    "Jann"
+   ],
+   [
+    "Swanson",
+    "Kristin R."
+   ],
+   [
+    "Tran",
+    "Nhan L."
+   ],
+   [
+    "Li",
+    "Jing"
+   ],
+   [
+    "Mitchell",
+    "J. Ross"
+   ]
+  ],
+  "doi": "10.1093/neuonc/now135",
+  "kind": "journal-article",
+  "online": 2016,
+  "pages": "128-137",
+  "title": "Radiogenomics to characterize regional genetic heterogeneity in glioblastoma",
+  "venue": "Neuro-Oncology",
+  "volume": "19",
+  "year": 2017
+ },
+ "10.1093/neuonc/noz124": {
+  "authors": [
+   [
+    "Appay",
+    "Romain"
+   ],
+   [
+    "Dehais",
+    "Caroline"
+   ],
+   [
+    "Maurage",
+    "Claude-Alain"
+   ],
+   [
+    "Alentorn",
+    "Agusti"
+   ],
+   [
+    "Carpentier",
+    "Catherine"
+   ],
+   [
+    "Colin",
+    "Carole"
+   ],
+   [
+    "Ducray",
+    "François"
+   ],
+   [
+    "Escande",
+    "Fabienne"
+   ],
+   [
+    "Idbaih",
+    "Ahmed"
+   ],
+   [
+    "Kamoun",
+    "Aurélie"
+   ],
+   [
+    "Marie",
+    "Yannick"
+   ],
+   [
+    "Mokhtari",
+    "Karima"
+   ],
+   [
+    "Tabouret",
+    "Emeline"
+   ],
+   [
+    "Trabelsi",
+    "Nesrine"
+   ],
+   [
+    "Uro-Coste",
+    "Emmanuelle"
+   ],
+   [
+    "Delattre",
+    "Jean-Yves"
+   ],
+   [
+    "Figarella-Branger",
+    "Dominique"
+   ],
+   [
+    "POLA Network",
+    ""
+   ]
+  ],
+  "doi": "10.1093/neuonc/noz124",
+  "kind": "journal-article",
+  "online": 2019,
+  "pages": "noz124",
+  "title": "CDKN2A homozygous deletion is a strong adverse prognosis factor in diffuse malignant IDH-mutant gliomas",
+  "venue": "Neuro-Oncology",
+  "volume": "",
+  "year": 2019
+ },
+ "10.1093/noajnl/vdac179": {
+  "authors": [
+   [
+    "Ocaña-Tienda",
+    "Beatriz"
+   ],
+   [
+    "Pérez-Beteta",
+    "Julián"
+   ],
+   [
+    "Molina-García",
+    "David"
+   ],
+   [
+    "Asenjo",
+    "Beatriz"
+   ],
+   [
+    "Ortiz de Mendivil",
+    "Ana"
+   ],
+   [
+    "Albillo",
+    "David"
+   ],
+   [
+    "Pérez-Romasanta",
+    "Luís A"
+   ],
+   [
+    "González del Portillo",
+    "Elisabeth"
+   ],
+   [
+    "Llorente",
+    "Manuel"
+   ],
+   [
+    "Carballo",
+    "Natalia"
+   ],
+   [
+    "Arana",
+    "Estanislao"
+   ],
+   [
+    "Pérez-García",
+    "Víctor M"
+   ]
+  ],
+  "doi": "10.1093/noajnl/vdac179",
+  "kind": "journal-article",
+  "online": 2022,
+  "pages": "vdac179",
+  "title": "Growth dynamics of brain metastases differentiate radiation necrosis from recurrence",
+  "venue": "Neuro-Oncology Advances",
+  "volume": "5",
+  "year": 2023
+ },
+ "10.1093/noajnl/vdad171": {
+  "authors": [
+   [
+    "Metz",
+    "Marie-Christin"
+   ],
+   [
+    "Ezhov",
+    "Ivan"
+   ],
+   [
+    "Peeken",
+    "Jan C"
+   ],
+   [
+    "Buchner",
+    "Josef A"
+   ],
+   [
+    "Lipkova",
+    "Jana"
+   ],
+   [
+    "Kofler",
+    "Florian"
+   ],
+   [
+    "Waldmannstetter",
+    "Diana"
+   ],
+   [
+    "Delbridge",
+    "Claire"
+   ],
+   [
+    "Diehl",
+    "Christian"
+   ],
+   [
+    "Bernhardt",
+    "Denise"
+   ],
+   [
+    "Schmidt-Graf",
+    "Friederike"
+   ],
+   [
+    "Gempt",
+    "Jens"
+   ],
+   [
+    "Combs",
+    "Stephanie E"
+   ],
+   [
+    "Zimmer",
+    "Claus"
+   ],
+   [
+    "Menze",
+    "Bjoern"
+   ],
+   [
+    "Wiestler",
+    "Benedikt"
+   ]
+  ],
+  "doi": "10.1093/noajnl/vdad171",
+  "kind": "journal-article",
+  "online": 2023,
+  "pages": "vdad171",
+  "title": "Toward image-based personalization of glioblastoma therapy: A clinical and biological validation study of a novel, deep learning-driven tumor growth model",
+  "venue": "Neuro-Oncology Advances",
+  "volume": "6",
+  "year": 2024
+ },
+ "10.1093/noajnl/vdag106": {
+  "authors": [
+   [
+    "Limon",
+    "Dror"
+   ],
+   [
+    "Bokstein",
+    "Felix"
+   ],
+   [
+    "Blumenthal",
+    "Deborah T"
+   ],
+   [
+    "Ram",
+    "Zvi"
+   ],
+   [
+    "Grossman",
+    "Rachel"
+   ]
+  ],
+  "doi": "10.1093/noajnl/vdag106",
+  "kind": "journal-article",
+  "online": 2026,
+  "pages": "vdag106",
+  "title": "Prospective randomized trial of tumor-treating fields with chemoradiation in newly diagnosed glioblastoma",
+  "venue": "Neuro-Oncology Advances",
+  "volume": "8",
+  "year": 2026
+ },
+ "10.1093/noajnl/vdag178": {
+  "authors": [
+   [
+    "Belbadaoui",
+    "Taha"
+   ],
+   [
+    "Forester",
+    "Andrew"
+   ],
+   [
+    "Khalvati",
+    "Farzad"
+   ],
+   [
+    "Gagnon",
+    "Louis"
+   ]
+  ],
+  "doi": "10.1093/noajnl/vdag178",
+  "kind": "journal-article",
+  "online": 2026,
+  "pages": "vdag178",
+  "title": "Integrating chemotherapy, radiotherapy, and O6-methylguanine-DNA methyltransferase (MGMT) status with deep-learning cellular tumor volumetry sharpens prediction of glioblastoma recurrence on postoperative MRI",
+  "venue": "Neuro-Oncology Advances",
+  "volume": "8",
+  "year": 2026
+ },
+ "10.1098/rsif.2014.1174": {
+  "authors": [
+   [
+    "Rockne",
+    "Russell C."
+   ],
+   [
+    "Trister",
+    "Andrew D."
+   ],
+   [
+    "Jacobs",
+    "Joshua"
+   ],
+   [
+    "Hawkins-Daarud",
+    "Andrea J."
+   ],
+   [
+    "Neal",
+    "Maxwell L."
+   ],
+   [
+    "Hendrickson",
+    "Kristi"
+   ],
+   [
+    "Mrugala",
+    "Maciej M."
+   ],
+   [
+    "Rockhill",
+    "Jason K."
+   ],
+   [
+    "Kinahan",
+    "Paul"
+   ],
+   [
+    "Krohn",
+    "Kenneth A."
+   ],
+   [
+    "Swanson",
+    "Kristin R."
+   ]
+  ],
+  "doi": "10.1098/rsif.2014.1174",
+  "kind": "journal-article",
+  "online": 2015,
+  "pages": "20141174",
+  "title": "A patient-specific computational model of hypoxia-modulated radiation resistance in glioblastoma using 18 F-FMISO-PET",
+  "venue": "Journal of The Royal Society Interface",
+  "volume": "12",
+  "year": 2015
+ },
+ "10.1098/rsif.2019.0722": {
+  "authors": [
+   [
+    "Sorribes",
+    "Inmaculada C."
+   ],
+   [
+    "Handelman",
+    "Samuel K."
+   ],
+   [
+    "Jain",
+    "Harsh V."
+   ]
+  ],
+  "doi": "10.1098/rsif.2019.0722",
+  "kind": "journal-article",
+  "online": 2020,
+  "pages": "20190722",
+  "title": "Mitigating temozolomide resistance in glioblastoma via DNA damage-repair inhibition",
+  "venue": "Journal of The Royal Society Interface",
+  "volume": "17",
+  "year": 2020
+ },
+ "10.1098/rsos.221444": {
+  "authors": [
+   [
+    "Jørgensen",
+    "Andreas Christ Sølvsten"
+   ],
+   [
+    "Hill",
+    "Ciaran Scott"
+   ],
+   [
+    "Sturrock",
+    "Marc"
+   ],
+   [
+    "Tang",
+    "Wenhao"
+   ],
+   [
+    "Karamched",
+    "Saketh R."
+   ],
+   [
+    "Gorup",
+    "Dunja"
+   ],
+   [
+    "Lythgoe",
+    "Mark F."
+   ],
+   [
+    "Parrinello",
+    "Simona"
+   ],
+   [
+    "Marguerat",
+    "Samuel"
+   ],
+   [
+    "Shahrezaei",
+    "Vahid"
+   ]
+  ],
+  "doi": "10.1098/rsos.221444",
+  "kind": "journal-article",
+  "online": 2023,
+  "pages": "221444",
+  "title": "Data-driven spatio-temporal modelling of glioblastoma",
+  "venue": "Royal Society Open Science",
+  "volume": "10",
+  "year": 2023
+ },
+ "10.1098/rsta.2024.0212": {
+  "authors": [
+   [
+    "Hiremath",
+    "Khushi C."
+   ],
+   [
+    "Atakishi",
+    "Kenan"
+   ],
+   [
+    "Lima",
+    "Ernesto A. B. F."
+   ],
+   [
+    "Farhat",
+    "Maguy"
+   ],
+   [
+    "Panthi",
+    "Bikash"
+   ],
+   [
+    "Langshaw",
+    "Holly"
+   ],
+   [
+    "Shanker",
+    "Mihir D."
+   ],
+   [
+    "Talpur",
+    "Wasif"
+   ],
+   [
+    "Thrower",
+    "Sara"
+   ],
+   [
+    "Goldman",
+    "Jodi"
+   ],
+   [
+    "Chung",
+    "Caroline"
+   ],
+   [
+    "Yankeelov",
+    "Thomas E."
+   ],
+   [
+    "Hormuth II",
+    "David A."
+   ]
+  ],
+  "doi": "10.1098/rsta.2024.0212",
+  "kind": "journal-article",
+  "online": 2025,
+  "pages": "20240212",
+  "title": "Identifiability and model selection frameworks for models of high-grade glioma response to chemoradiation",
+  "venue": "Philosophical Transactions of the Royal Society A: Mathematical, Physical and Engineering Sciences",
+  "volume": "383",
+  "year": 2025
+ },
+ "10.1109/tmi.2005.857217": {
+  "authors": [
+   [
+    "Clatz",
+    "O."
+   ],
+   [
+    "Sermesant",
+    "M."
+   ],
+   [
+    "Bondiau",
+    "P.-Y."
+   ],
+   [
+    "Delingette",
+    "H."
+   ],
+   [
+    "Warfield",
+    "S.K."
+   ],
+   [
+    "Malandain",
+    "G."
+   ],
+   [
+    "Ayache",
+    "N."
+   ]
+  ],
+  "doi": "10.1109/tmi.2005.857217",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "1334-1346",
+  "title": "Realistic simulation of the 3-D growth of brain tumors in MR images coupling diffusion with biomechanical deformation",
+  "venue": "IEEE Transactions on Medical Imaging",
+  "volume": "24",
+  "year": 2005
+ },
+ "10.1109/tmi.2009.2026413": {
+  "authors": [
+   [
+    "Konukoglu",
+    "E."
+   ],
+   [
+    "Clatz",
+    "O."
+   ],
+   [
+    "Menze",
+    "B.H."
+   ],
+   [
+    "Stieltjes",
+    "B."
+   ],
+   [
+    "Weber",
+    "M.-A."
+   ],
+   [
+    "Mandonnet",
+    "E."
+   ],
+   [
+    "Delingette",
+    "H."
+   ],
+   [
+    "Ayache",
+    "N."
+   ]
+  ],
+  "doi": "10.1109/tmi.2009.2026413",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "77-95",
+  "title": "Image Guided Personalization of Reaction-Diffusion Type Tumor Growth Models Using Modified Anisotropic Eikonal Equations",
+  "venue": "IEEE Transactions on Medical Imaging",
+  "volume": "29",
+  "year": 2010
+ },
+ "10.1109/tmi.2014.2377694": {
+  "authors": [
+   [
+    "Menze",
+    "Bjoern H."
+   ],
+   [
+    "Jakab",
+    "Andras"
+   ],
+   [
+    "Bauer",
+    "Stefan"
+   ],
+   [
+    "Kalpathy-Cramer",
+    "Jayashree"
+   ],
+   [
+    "Farahani",
+    "Keyvan"
+   ],
+   [
+    "Kirby",
+    "Justin"
+   ],
+   [
+    "Burren",
+    "Yuliya"
+   ],
+   [
+    "Porz",
+    "Nicole"
+   ],
+   [
+    "Slotboom",
+    "Johannes"
+   ],
+   [
+    "Wiest",
+    "Roland"
+   ],
+   [
+    "Lanczi",
+    "Levente"
+   ],
+   [
+    "Gerstner",
+    "Elizabeth"
+   ],
+   [
+    "Weber",
+    "Marc-Andre"
+   ],
+   [
+    "Arbel",
+    "Tal"
+   ],
+   [
+    "Avants",
+    "Brian B."
+   ],
+   [
+    "Ayache",
+    "Nicholas"
+   ],
+   [
+    "Buendia",
+    "Patricia"
+   ],
+   [
+    "Collins",
+    "D. Louis"
+   ],
+   [
+    "Cordier",
+    "Nicolas"
+   ],
+   [
+    "Corso",
+    "Jason J."
+   ],
+   [
+    "Criminisi",
+    "Antonio"
+   ],
+   [
+    "Das",
+    "Tilak"
+   ],
+   [
+    "Delingette",
+    "Herve"
+   ],
+   [
+    "Demiralp",
+    "Cagatay"
+   ],
+   [
+    "Durst",
+    "Christopher R."
+   ],
+   [
+    "Dojat",
+    "Michel"
+   ],
+   [
+    "Doyle",
+    "Senan"
+   ],
+   [
+    "Festa",
+    "Joana"
+   ],
+   [
+    "Forbes",
+    "Florence"
+   ],
+   [
+    "Geremia",
+    "Ezequiel"
+   ],
+   [
+    "Glocker",
+    "Ben"
+   ],
+   [
+    "Golland",
+    "Polina"
+   ],
+   [
+    "Guo",
+    "Xiaotao"
+   ],
+   [
+    "Hamamci",
+    "Andac"
+   ],
+   [
+    "Iftekharuddin",
+    "Khan M."
+   ],
+   [
+    "Jena",
+    "Raj"
+   ],
+   [
+    "John",
+    "Nigel M."
+   ],
+   [
+    "Konukoglu",
+    "Ender"
+   ],
+   [
+    "Lashkari",
+    "Danial"
+   ],
+   [
+    "Mariz",
+    "Jose Antonio"
+   ],
+   [
+    "Meier",
+    "Raphael"
+   ],
+   [
+    "Pereira",
+    "Sergio"
+   ],
+   [
+    "Precup",
+    "Doina"
+   ],
+   [
+    "Price",
+    "Stephen J."
+   ],
+   [
+    "Raviv",
+    "Tammy Riklin"
+   ],
+   [
+    "Reza",
+    "Syed M. S."
+   ],
+   [
+    "Ryan",
+    "Michael"
+   ],
+   [
+    "Sarikaya",
+    "Duygu"
+   ],
+   [
+    "Schwartz",
+    "Lawrence"
+   ],
+   [
+    "Shin",
+    "Hoo-Chang"
+   ],
+   [
+    "Shotton",
+    "Jamie"
+   ],
+   [
+    "Silva",
+    "Carlos A."
+   ],
+   [
+    "Sousa",
+    "Nuno"
+   ],
+   [
+    "Subbanna",
+    "Nagesh K."
+   ],
+   [
+    "Szekely",
+    "Gabor"
+   ],
+   [
+    "Taylor",
+    "Thomas J."
+   ],
+   [
+    "Thomas",
+    "Owen M."
+   ],
+   [
+    "Tustison",
+    "Nicholas J."
+   ],
+   [
+    "Unal",
+    "Gozde"
+   ],
+   [
+    "Vasseur",
+    "Flor"
+   ],
+   [
+    "Wintermark",
+    "Max"
+   ],
+   [
+    "Ye",
+    "Dong Hye"
+   ],
+   [
+    "Zhao",
+    "Liang"
+   ],
+   [
+    "Zhao",
+    "Binsheng"
+   ],
+   [
+    "Zikic",
+    "Darko"
+   ],
+   [
+    "Prastawa",
+    "Marcel"
+   ],
+   [
+    "Reyes",
+    "Mauricio"
+   ],
+   [
+    "Van Leemput",
+    "Koen"
+   ]
+  ],
+  "doi": "10.1109/tmi.2014.2377694",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "1993-2024",
+  "title": "The Multimodal Brain Tumor Image Segmentation Benchmark (BRATS)",
+  "venue": "IEEE Transactions on Medical Imaging",
+  "volume": "34",
+  "year": 2015
+ },
+ "10.1109/tmi.2016.2561098": {
+  "authors": [
+   [
+    "Le",
+    "Matthieu"
+   ],
+   [
+    "Delingette",
+    "Herve"
+   ],
+   [
+    "Kalpathy-Cramer",
+    "Jayashree"
+   ],
+   [
+    "Gerstner",
+    "Elizabeth R."
+   ],
+   [
+    "Batchelor",
+    "Tracy"
+   ],
+   [
+    "Unkelbach",
+    "Jan"
+   ],
+   [
+    "Ayache",
+    "Nicholas"
+   ]
+  ],
+  "doi": "10.1109/tmi.2016.2561098",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "2329-2339",
+  "title": "MRI Based Bayesian Personalization of a Tumor Growth Model",
+  "venue": "IEEE Transactions on Medical Imaging",
+  "volume": "35",
+  "year": 2016
+ },
+ "10.1109/tmi.2016.2626443": {
+  "authors": [
+   [
+    "Le",
+    "Matthieu"
+   ],
+   [
+    "Delingette",
+    "Herve"
+   ],
+   [
+    "Kalpathy-Cramer",
+    "Jayashree"
+   ],
+   [
+    "Gerstner",
+    "Elizabeth R."
+   ],
+   [
+    "Batchelor",
+    "Tracy"
+   ],
+   [
+    "Unkelbach",
+    "Jan"
+   ],
+   [
+    "Ayache",
+    "Nicholas"
+   ]
+  ],
+  "doi": "10.1109/tmi.2016.2626443",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "815-825",
+  "title": "Personalized Radiotherapy Planning Based on a Computational Tumor Growth Model",
+  "venue": "IEEE Transactions on Medical Imaging",
+  "volume": "36",
+  "year": 2017
+ },
+ "10.1109/tmi.2019.2902044": {
+  "authors": [
+   [
+    "Lipkova",
+    "Jana"
+   ],
+   [
+    "Angelikopoulos",
+    "Panagiotis"
+   ],
+   [
+    "Wu",
+    "Stephen"
+   ],
+   [
+    "Alberts",
+    "Esther"
+   ],
+   [
+    "Wiestler",
+    "Benedikt"
+   ],
+   [
+    "Diehl",
+    "Christian"
+   ],
+   [
+    "Preibisch",
+    "Christine"
+   ],
+   [
+    "Pyka",
+    "Thomas"
+   ],
+   [
+    "Combs",
+    "Stephanie E."
+   ],
+   [
+    "Hadjidoukas",
+    "Panagiotis"
+   ],
+   [
+    "Van Leemput",
+    "Koen"
+   ],
+   [
+    "Koumoutsakos",
+    "Petros"
+   ],
+   [
+    "Lowengrub",
+    "John"
+   ],
+   [
+    "Menze",
+    "Bjoern"
+   ]
+  ],
+  "doi": "10.1109/tmi.2019.2902044",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "1875-1884",
+  "title": "Personalized Radiotherapy Design for Glioblastoma: Integrating Mathematical Tumor Models, Multimodal Scans, and Bayesian Inference",
+  "venue": "IEEE Transactions on Medical Imaging",
+  "volume": "38",
+  "year": 2019
+ },
+ "10.1109/tmi.2021.3136582": {
+  "authors": [
+   [
+    "Ezhov",
+    "Ivan"
+   ],
+   [
+    "Mot",
+    "Tudor"
+   ],
+   [
+    "Shit",
+    "Suprosanna"
+   ],
+   [
+    "Lipkova",
+    "Jana"
+   ],
+   [
+    "Paetzold",
+    "Johannes C."
+   ],
+   [
+    "Kofler",
+    "Florian"
+   ],
+   [
+    "Pellegrini",
+    "Chantal"
+   ],
+   [
+    "Kollovieh",
+    "Marcel"
+   ],
+   [
+    "Navarro",
+    "Fernando"
+   ],
+   [
+    "Li",
+    "Hongwei"
+   ],
+   [
+    "Metz",
+    "Marie"
+   ],
+   [
+    "Wiestler",
+    "Benedikt"
+   ],
+   [
+    "Menze",
+    "Bjoern"
+   ]
+  ],
+  "doi": "10.1109/tmi.2021.3136582",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "1269-1278",
+  "title": "Geometry-Aware Neural Solver for Fast Bayesian Calibration of Brain Tumor Models",
+  "venue": "IEEE Transactions on Medical Imaging",
+  "volume": "41",
+  "year": 2022
+ },
+ "10.1109/tmi.2022.3221913": {
+  "authors": [
+   [
+    "Subramanian",
+    "Shashank"
+   ],
+   [
+    "Ghafouri",
+    "Ali"
+   ],
+   [
+    "Scheufele",
+    "Klaudius Matthias"
+   ],
+   [
+    "Himthani",
+    "Naveen"
+   ],
+   [
+    "Davatzikos",
+    "Christos"
+   ],
+   [
+    "Biros",
+    "George"
+   ]
+  ],
+  "doi": "10.1109/tmi.2022.3221913",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "982-995",
+  "title": "Ensemble Inversion for Brain Tumor Growth Models With Mass Effect",
+  "venue": "IEEE Transactions on Medical Imaging",
+  "volume": "42",
+  "year": 2023
+ },
+ "10.1109/tmi.2023.3298637": {
+  "authors": [
+   [
+    "van Garderen",
+    "Karin A."
+   ],
+   [
+    "van der Voort",
+    "Sebastian R."
+   ],
+   [
+    "Wijnenga",
+    "Maarten M. J."
+   ],
+   [
+    "Incekara",
+    "Fatih"
+   ],
+   [
+    "Alafandi",
+    "Ahmad"
+   ],
+   [
+    "Kapsas",
+    "Georgios"
+   ],
+   [
+    "Gahrmann",
+    "Renske"
+   ],
+   [
+    "Schouten",
+    "Joost W."
+   ],
+   [
+    "Dubbink",
+    "Hendrikus J."
+   ],
+   [
+    "Vincent",
+    "Arnaud J. P. E."
+   ],
+   [
+    "van den Bent",
+    "Martin"
+   ],
+   [
+    "French",
+    "Pim J."
+   ],
+   [
+    "Smits",
+    "Marion"
+   ],
+   [
+    "Klein",
+    "Stefan"
+   ]
+  ],
+  "doi": "10.1109/tmi.2023.3298637",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "253-263",
+  "title": "Evaluating the Predictive Value of Glioma Growth Models for Low-Grade Glioma After Tumor Resection",
+  "venue": "IEEE Transactions on Medical Imaging",
+  "volume": "43",
+  "year": 2024
+ },
+ "10.1109/tmi.2024.3494022": {
+  "authors": [
+   [
+    "Weidner",
+    "Jonas"
+   ],
+   [
+    "Ezhov",
+    "Ivan"
+   ],
+   [
+    "Balcerak",
+    "Michal"
+   ],
+   [
+    "Metz",
+    "Marie-Christin"
+   ],
+   [
+    "Litvinov",
+    "Sergey"
+   ],
+   [
+    "Kaltenbach",
+    "Sebastian"
+   ],
+   [
+    "Feiner",
+    "Leonhard"
+   ],
+   [
+    "Lux",
+    "Laurin"
+   ],
+   [
+    "Kofler",
+    "Florian"
+   ],
+   [
+    "Lipkova",
+    "Jana"
+   ],
+   [
+    "Latz",
+    "Jonas"
+   ],
+   [
+    "Rueckert",
+    "Daniel"
+   ],
+   [
+    "Menze",
+    "Bjoern"
+   ],
+   [
+    "Wiestler",
+    "Benedikt"
+   ]
+  ],
+  "doi": "10.1109/tmi.2024.3494022",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "1297-1307",
+  "title": "A Learnable Prior Improves Inverse Tumor Growth Modeling",
+  "venue": "IEEE Transactions on Medical Imaging",
+  "volume": "44",
+  "year": 2025
+ },
+ "10.1109/tmi.2025.3533038": {
+  "authors": [
+   [
+    "Liu",
+    "Qinghui"
+   ],
+   [
+    "Fuster-Garcia",
+    "Elies"
+   ],
+   [
+    "Thokle Hovden",
+    "Ivar"
+   ],
+   [
+    "MacIntosh",
+    "Bradley J."
+   ],
+   [
+    "Grødem",
+    "Edvard O. S."
+   ],
+   [
+    "Brandal",
+    "Petter"
+   ],
+   [
+    "Lopez-Mateu",
+    "Carles"
+   ],
+   [
+    "Sederevičius",
+    "Donatas"
+   ],
+   [
+    "Skogen",
+    "Karoline"
+   ],
+   [
+    "Schellhorn",
+    "Till"
+   ],
+   [
+    "Bjørnerud",
+    "Atle"
+   ],
+   [
+    "Eeg Emblem",
+    "Kyrre"
+   ]
+  ],
+  "doi": "10.1109/tmi.2025.3533038",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "2449-2462",
+  "title": "Treatment-Aware Diffusion Probabilistic Model for Longitudinal MRI Generation and Diffuse Glioma Growth Prediction",
+  "venue": "IEEE Transactions on Medical Imaging",
+  "volume": "44",
+  "year": 2025
+ },
+ "10.1111/1467-9868.00294": {
+  "authors": [
+   [
+    "Kennedy",
+    "Marc C."
+   ],
+   [
+    "O'Hagan",
+    "Anthony"
+   ]
+  ],
+  "doi": "10.1111/1467-9868.00294",
+  "kind": "journal-article",
+  "online": 2002,
+  "pages": "425-464",
+  "title": "Bayesian Calibration of Computer Models",
+  "venue": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+  "volume": "63",
+  "year": 2001
+ },
+ "10.1126/science.aaf2666": {
+  "authors": [
+   [
+    "Puchalski",
+    "Ralph B."
+   ],
+   [
+    "Shah",
+    "Nameeta"
+   ],
+   [
+    "Miller",
+    "Jeremy"
+   ],
+   [
+    "Dalley",
+    "Rachel"
+   ],
+   [
+    "Nomura",
+    "Steve R."
+   ],
+   [
+    "Yoon",
+    "Jae-Guen"
+   ],
+   [
+    "Smith",
+    "Kimberly A."
+   ],
+   [
+    "Lankerovich",
+    "Michael"
+   ],
+   [
+    "Bertagnolli",
+    "Darren"
+   ],
+   [
+    "Bickley",
+    "Kris"
+   ],
+   [
+    "Boe",
+    "Andrew F."
+   ],
+   [
+    "Brouner",
+    "Krissy"
+   ],
+   [
+    "Butler",
+    "Stephanie"
+   ],
+   [
+    "Caldejon",
+    "Shiella"
+   ],
+   [
+    "Chapin",
+    "Mike"
+   ],
+   [
+    "Datta",
+    "Suvro"
+   ],
+   [
+    "Dee",
+    "Nick"
+   ],
+   [
+    "Desta",
+    "Tsega"
+   ],
+   [
+    "Dolbeare",
+    "Tim"
+   ],
+   [
+    "Dotson",
+    "Nadezhda"
+   ],
+   [
+    "Ebbert",
+    "Amanda"
+   ],
+   [
+    "Feng",
+    "David"
+   ],
+   [
+    "Feng",
+    "Xu"
+   ],
+   [
+    "Fisher",
+    "Michael"
+   ],
+   [
+    "Gee",
+    "Garrett"
+   ],
+   [
+    "Goldy",
+    "Jeff"
+   ],
+   [
+    "Gourley",
+    "Lindsey"
+   ],
+   [
+    "Gregor",
+    "Benjamin W."
+   ],
+   [
+    "Gu",
+    "Guangyu"
+   ],
+   [
+    "Hejazinia",
+    "Nika"
+   ],
+   [
+    "Hohmann",
+    "John"
+   ],
+   [
+    "Hothi",
+    "Parvinder"
+   ],
+   [
+    "Howard",
+    "Robert"
+   ],
+   [
+    "Joines",
+    "Kevin"
+   ],
+   [
+    "Kriedberg",
+    "Ali"
+   ],
+   [
+    "Kuan",
+    "Leonard"
+   ],
+   [
+    "Lau",
+    "Chris"
+   ],
+   [
+    "Lee",
+    "Felix"
+   ],
+   [
+    "Lee",
+    "Hwahyung"
+   ],
+   [
+    "Lemon",
+    "Tracy"
+   ],
+   [
+    "Long",
+    "Fuhui"
+   ],
+   [
+    "Mastan",
+    "Naveed"
+   ],
+   [
+    "Mott",
+    "Erika"
+   ],
+   [
+    "Murthy",
+    "Chantal"
+   ],
+   [
+    "Ngo",
+    "Kiet"
+   ],
+   [
+    "Olson",
+    "Eric"
+   ],
+   [
+    "Reding",
+    "Melissa"
+   ],
+   [
+    "Riley",
+    "Zack"
+   ],
+   [
+    "Rosen",
+    "David"
+   ],
+   [
+    "Sandman",
+    "David"
+   ],
+   [
+    "Shapovalova",
+    "Nadiya"
+   ],
+   [
+    "Slaughterbeck",
+    "Clifford R."
+   ],
+   [
+    "Sodt",
+    "Andrew"
+   ],
+   [
+    "Stockdale",
+    "Graham"
+   ],
+   [
+    "Szafer",
+    "Aaron"
+   ],
+   [
+    "Wakeman",
+    "Wayne"
+   ],
+   [
+    "Wohnoutka",
+    "Paul E."
+   ],
+   [
+    "White",
+    "Steven J."
+   ],
+   [
+    "Marsh",
+    "Don"
+   ],
+   [
+    "Rostomily",
+    "Robert C."
+   ],
+   [
+    "Ng",
+    "Lydia"
+   ],
+   [
+    "Dang",
+    "Chinh"
+   ],
+   [
+    "Jones",
+    "Allan"
+   ],
+   [
+    "Keogh",
+    "Bart"
+   ],
+   [
+    "Gittleman",
+    "Haley R."
+   ],
+   [
+    "Barnholtz-Sloan",
+    "Jill S."
+   ],
+   [
+    "Cimino",
+    "Patrick J."
+   ],
+   [
+    "Uppin",
+    "Megha S."
+   ],
+   [
+    "Keene",
+    "C. Dirk"
+   ],
+   [
+    "Farrokhi",
+    "Farrokh R."
+   ],
+   [
+    "Lathia",
+    "Justin D."
+   ],
+   [
+    "Berens",
+    "Michael E."
+   ],
+   [
+    "Iavarone",
+    "Antonio"
+   ],
+   [
+    "Bernard",
+    "Amy"
+   ],
+   [
+    "Lein",
+    "Ed"
+   ],
+   [
+    "Phillips",
+    "John W."
+   ],
+   [
+    "Rostad",
+    "Steven W."
+   ],
+   [
+    "Cobbs",
+    "Charles"
+   ],
+   [
+    "Hawrylycz",
+    "Michael J."
+   ],
+   [
+    "Foltz",
+    "Greg D."
+   ]
+  ],
+  "doi": "10.1126/science.aaf2666",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "660-663",
+  "title": "An anatomic transcriptional atlas of human glioblastoma",
+  "venue": "Science",
+  "volume": "360",
+  "year": 2018
+ },
+ "10.1136/bmj-2023-078378": {
+  "authors": [
+   [
+    "Collins",
+    "Gary S"
+   ],
+   [
+    "Moons",
+    "Karel G M"
+   ],
+   [
+    "Dhiman",
+    "Paula"
+   ],
+   [
+    "Riley",
+    "Richard D"
+   ],
+   [
+    "Beam",
+    "Andrew L"
+   ],
+   [
+    "Van Calster",
+    "Ben"
+   ],
+   [
+    "Ghassemi",
+    "Marzyeh"
+   ],
+   [
+    "Liu",
+    "Xiaoxuan"
+   ],
+   [
+    "Reitsma",
+    "Johannes B"
+   ],
+   [
+    "van Smeden",
+    "Maarten"
+   ],
+   [
+    "Boulesteix",
+    "Anne-Laure"
+   ],
+   [
+    "Camaradou",
+    "Jennifer Catherine"
+   ],
+   [
+    "Celi",
+    "Leo Anthony"
+   ],
+   [
+    "Denaxas",
+    "Spiros"
+   ],
+   [
+    "Denniston",
+    "Alastair K"
+   ],
+   [
+    "Glocker",
+    "Ben"
+   ],
+   [
+    "Golub",
+    "Robert M"
+   ],
+   [
+    "Harvey",
+    "Hugh"
+   ],
+   [
+    "Heinze",
+    "Georg"
+   ],
+   [
+    "Hoffman",
+    "Michael M"
+   ],
+   [
+    "Kengne",
+    "André Pascal"
+   ],
+   [
+    "Lam",
+    "Emily"
+   ],
+   [
+    "Lee",
+    "Naomi"
+   ],
+   [
+    "Loder",
+    "Elizabeth W"
+   ],
+   [
+    "Maier-Hein",
+    "Lena"
+   ],
+   [
+    "Mateen",
+    "Bilal A"
+   ],
+   [
+    "McCradden",
+    "Melissa D"
+   ],
+   [
+    "Oakden-Rayner",
+    "Lauren"
+   ],
+   [
+    "Ordish",
+    "Johan"
+   ],
+   [
+    "Parnell",
+    "Richard"
+   ],
+   [
+    "Rose",
+    "Sherri"
+   ],
+   [
+    "Singh",
+    "Karandeep"
+   ],
+   [
+    "Wynants",
+    "Laure"
+   ],
+   [
+    "Logullo",
+    "Patricia"
+   ]
+  ],
+  "doi": "10.1136/bmj-2023-078378",
+  "kind": "journal-article",
+  "online": 2024,
+  "pages": "e078378",
+  "title": "TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods",
+  "venue": "BMJ",
+  "volume": "385",
+  "year": 2024
+ },
+ "10.1136/bmj-2024-081554": {
+  "authors": [
+   [
+    "Lekadir",
+    "Karim"
+   ],
+   [
+    "Frangi",
+    "Alejandro F"
+   ],
+   [
+    "Porras",
+    "Antonio R"
+   ],
+   [
+    "Glocker",
+    "Ben"
+   ],
+   [
+    "Cintas",
+    "Celia"
+   ],
+   [
+    "Langlotz",
+    "Curtis P"
+   ],
+   [
+    "Weicken",
+    "Eva"
+   ],
+   [
+    "Asselbergs",
+    "Folkert W"
+   ],
+   [
+    "Prior",
+    "Fred"
+   ],
+   [
+    "Collins",
+    "Gary S"
+   ],
+   [
+    "Kaissis",
+    "Georgios"
+   ],
+   [
+    "Tsakou",
+    "Gianna"
+   ],
+   [
+    "Buvat",
+    "Irène"
+   ],
+   [
+    "Kalpathy-Cramer",
+    "Jayashree"
+   ],
+   [
+    "Mongan",
+    "John"
+   ],
+   [
+    "Schnabel",
+    "Julia A"
+   ],
+   [
+    "Kushibar",
+    "Kaisar"
+   ],
+   [
+    "Riklund",
+    "Katrine"
+   ],
+   [
+    "Marias",
+    "Kostas"
+   ],
+   [
+    "Amugongo",
+    "Lameck M"
+   ],
+   [
+    "Fromont",
+    "Lauren A"
+   ],
+   [
+    "Maier-Hein",
+    "Lena"
+   ],
+   [
+    "Cerdá-Alberich",
+    "Leonor"
+   ],
+   [
+    "Martí-Bonmatí",
+    "Luis"
+   ],
+   [
+    "Cardoso",
+    "M Jorge"
+   ],
+   [
+    "Bobowicz",
+    "Maciej"
+   ],
+   [
+    "Shabani",
+    "Mahsa"
+   ],
+   [
+    "Tsiknakis",
+    "Manolis"
+   ],
+   [
+    "Zuluaga",
+    "Maria A"
+   ],
+   [
+    "Fritzsche",
+    "Marie-Christine"
+   ],
+   [
+    "Camacho",
+    "Marina"
+   ],
+   [
+    "Linguraru",
+    "Marius George"
+   ],
+   [
+    "Wenzel",
+    "Markus"
+   ],
+   [
+    "De Bruijne",
+    "Marleen"
+   ],
+   [
+    "Tolsgaard",
+    "Martin G"
+   ],
+   [
+    "Goisauf",
+    "Melanie"
+   ],
+   [
+    "Cano Abadía",
+    "Mónica"
+   ],
+   [
+    "Papanikolaou",
+    "Nikolaos"
+   ],
+   [
+    "Lazrak",
+    "Noussair"
+   ],
+   [
+    "Pujol",
+    "Oriol"
+   ],
+   [
+    "Osuala",
+    "Richard"
+   ],
+   [
+    "Napel",
+    "Sandy"
+   ],
+   [
+    "Colantonio",
+    "Sara"
+   ],
+   [
+    "Joshi",
+    "Smriti"
+   ],
+   [
+    "Klein",
+    "Stefan"
+   ],
+   [
+    "Aussó",
+    "Susanna"
+   ],
+   [
+    "Rogers",
+    "Wendy A"
+   ],
+   [
+    "Salahuddin",
+    "Zohaib"
+   ],
+   [
+    "Starmans",
+    "Martijn P A"
+   ]
+  ],
+  "doi": "10.1136/bmj-2024-081554",
+  "kind": "journal-article",
+  "online": 2025,
+  "pages": "e081554",
+  "title": "FUTURE-AI: international consensus guideline for trustworthy and deployable artificial intelligence in healthcare",
+  "venue": "BMJ",
+  "volume": "388",
+  "year": 2025
+ },
+ "10.1137/19m1275280": {
+  "authors": [
+   [
+    "Scheufele",
+    "Klaudius"
+   ],
+   [
+    "Subramanian",
+    "Shashank"
+   ],
+   [
+    "Mang",
+    "Andreas"
+   ],
+   [
+    "Biros",
+    "George"
+   ],
+   [
+    "Mehl",
+    "Miriam"
+   ]
+  ],
+  "doi": "10.1137/19m1275280",
+  "kind": "journal-article",
+  "online": 2020,
+  "pages": "B549-B580",
+  "title": "Image-Driven Biophysical Tumor Growth Model Calibration",
+  "venue": "SIAM Journal on Scientific Computing",
+  "volume": "42",
+  "year": 2020
+ },
+ "10.1146/annurev-bioeng-062117-121105": {
+  "authors": [
+   [
+    "Mang",
+    "Andreas"
+   ],
+   [
+    "Bakas",
+    "Spyridon"
+   ],
+   [
+    "Subramanian",
+    "Shashank"
+   ],
+   [
+    "Davatzikos",
+    "Christos"
+   ],
+   [
+    "Biros",
+    "George"
+   ]
+  ],
+  "doi": "10.1146/annurev-bioeng-062117-121105",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "309-341",
+  "title": "Integrated Biophysical Modeling and Image Analysis: Application to Neuro-Oncology",
+  "venue": "Annual Review of Biomedical Engineering",
+  "volume": "22",
+  "year": 2020
+ },
+ "10.1148/radiol.2018171051": {
+  "authors": [
+   [
+    "Pérez-Beteta",
+    "Julián"
+   ],
+   [
+    "Molina-García",
+    "David"
+   ],
+   [
+    "Ortiz-Alhambra",
+    "José A."
+   ],
+   [
+    "Fernández-Romero",
+    "Antonio"
+   ],
+   [
+    "Luque",
+    "Belén"
+   ],
+   [
+    "Arregui",
+    "Elena"
+   ],
+   [
+    "Calvo",
+    "Manuel"
+   ],
+   [
+    "Borrás",
+    "José M."
+   ],
+   [
+    "Meléndez",
+    "Bárbara"
+   ],
+   [
+    "Rodríguez de Lope",
+    "Ángel"
+   ],
+   [
+    "Moreno de la Presa",
+    "Raquel"
+   ],
+   [
+    "Iglesias Bayo",
+    "Lidia"
+   ],
+   [
+    "Barcia",
+    "Juan A."
+   ],
+   [
+    "Martino",
+    "Juan"
+   ],
+   [
+    "Velásquez",
+    "Carlos"
+   ],
+   [
+    "Asenjo",
+    "Beatriz"
+   ],
+   [
+    "Benavides",
+    "Manuel"
+   ],
+   [
+    "Herruzo",
+    "Ismael"
+   ],
+   [
+    "Revert",
+    "Antonio"
+   ],
+   [
+    "Arana",
+    "Estanislao"
+   ],
+   [
+    "Pérez-García",
+    "Víctor M."
+   ]
+  ],
+  "doi": "10.1148/radiol.2018171051",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "218-225",
+  "title": "Tumor Surface Regularity at MR Imaging Predicts Survival and Response to Surgery in Patients with Glioblastoma",
+  "venue": "Radiology",
+  "volume": "288",
+  "year": 2018
+ },
+ "10.1148/ryai.220058": {
+  "authors": [
+   [
+    "Calabrese",
+    "Evan"
+   ],
+   [
+    "Villanueva-Meyer",
+    "Javier E."
+   ],
+   [
+    "Rudie",
+    "Jeffrey D."
+   ],
+   [
+    "Rauschecker",
+    "Andreas M."
+   ],
+   [
+    "Baid",
+    "Ujjwal"
+   ],
+   [
+    "Bakas",
+    "Spyridon"
+   ],
+   [
+    "Cha",
+    "Soonmee"
+   ],
+   [
+    "Mongan",
+    "John T."
+   ],
+   [
+    "Hess",
+    "Christopher P."
+   ]
+  ],
+  "doi": "10.1148/ryai.220058",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "e220058",
+  "title": "The University of California San Francisco Preoperative Diffuse Glioma MRI Dataset",
+  "venue": "Radiology: Artificial Intelligence",
+  "volume": "4",
+  "year": 2022
+ },
+ "10.1148/ryai.230182": {
+  "authors": [
+   [
+    "Fields",
+    "Brandon K. K."
+   ],
+   [
+    "Calabrese",
+    "Evan"
+   ],
+   [
+    "Mongan",
+    "John"
+   ],
+   [
+    "Cha",
+    "Soonmee"
+   ],
+   [
+    "Hess",
+    "Christopher P."
+   ],
+   [
+    "Sugrue",
+    "Leo P."
+   ],
+   [
+    "Chang",
+    "Susan M."
+   ],
+   [
+    "Luks",
+    "Tracy L."
+   ],
+   [
+    "Villanueva-Meyer",
+    "Javier E."
+   ],
+   [
+    "Rauschecker",
+    "Andreas M."
+   ],
+   [
+    "Rudie",
+    "Jeffrey D."
+   ]
+  ],
+  "doi": "10.1148/ryai.230182",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "e230182",
+  "title": "The University of California San Francisco Adult Longitudinal Post-Treatment Diffuse Glioma MRI Dataset",
+  "venue": "Radiology: Artificial Intelligence",
+  "volume": "6",
+  "year": 2024
+ },
+ "10.1148/ryai.240300": {
+  "authors": [
+   [
+    "Tejani",
+    "Ali S."
+   ],
+   [
+    "Klontzas",
+    "Michail E."
+   ],
+   [
+    "Gatti",
+    "Anthony A."
+   ],
+   [
+    "Mongan",
+    "John T."
+   ],
+   [
+    "Moy",
+    "Linda"
+   ],
+   [
+    "Park",
+    "Seong Ho"
+   ],
+   [
+    "Kahn",
+    "Charles E."
+   ],
+   [
+    "for the CLAIM 2024 Update Panel",
+    ""
+   ],
+   [
+    "Abbara",
+    "Sunhy"
+   ],
+   [
+    "Afat",
+    "Saif"
+   ],
+   [
+    "Anazodo",
+    "Udunna C."
+   ],
+   [
+    "Andreychenko",
+    "Anna"
+   ],
+   [
+    "Asselbergs",
+    "Folkert W."
+   ],
+   [
+    "Badano",
+    "Aldo"
+   ],
+   [
+    "Baessler",
+    "Bettina"
+   ],
+   [
+    "Bold",
+    "Bayarbaatar"
+   ],
+   [
+    "Bisdas",
+    "Sotirios"
+   ],
+   [
+    "Brismar",
+    "Torkel B."
+   ],
+   [
+    "Cacciamani",
+    "Giovanni E."
+   ],
+   [
+    "Carrino",
+    "John A."
+   ],
+   [
+    "Chapiro",
+    "Julius"
+   ],
+   [
+    "Chiang",
+    "Michael F."
+   ],
+   [
+    "Cook",
+    "Tessa S."
+   ],
+   [
+    "Cuocolo",
+    "Renato"
+   ],
+   [
+    "Damilakis",
+    "John"
+   ],
+   [
+    "Daneshjou",
+    "Roxana"
+   ],
+   [
+    "De Cecco",
+    "Carlo N."
+   ],
+   [
+    "Elhalawani",
+    "Hesham"
+   ],
+   [
+    "Elizondo-Riojas",
+    "Guillermo"
+   ],
+   [
+    "Fedorov",
+    "Andrey"
+   ],
+   [
+    "Fine",
+    "Benjamin"
+   ],
+   [
+    "Flanders",
+    "Adam E."
+   ],
+   [
+    "Wawira Gichoya",
+    "Judy"
+   ],
+   [
+    "Giger",
+    "Maryellen L."
+   ],
+   [
+    "Halabi",
+    "Safwan S."
+   ],
+   [
+    "Haller",
+    "Sven"
+   ],
+   [
+    "Hsu",
+    "William"
+   ],
+   [
+    "Juluru",
+    "Krishna"
+   ],
+   [
+    "Kalpathy-Cramer",
+    "Jayashree"
+   ],
+   [
+    "Karantanas",
+    "Apostolos H."
+   ],
+   [
+    "Kitamura",
+    "Felipe C."
+   ],
+   [
+    "Kocak",
+    "Burak"
+   ],
+   [
+    "Koh",
+    "Dow-Mu"
+   ],
+   [
+    "Kotter",
+    "Elmar"
+   ],
+   [
+    "Krupinski",
+    "Elizabeth A."
+   ],
+   [
+    "Langlotz",
+    "Curtis P."
+   ],
+   [
+    "Lee",
+    "Cecilia S."
+   ],
+   [
+    "Maas",
+    "Mario"
+   ],
+   [
+    "Madabhushi",
+    "Anant"
+   ],
+   [
+    "Maier-Hein",
+    "Lena"
+   ],
+   [
+    "Marias",
+    "Kostas"
+   ],
+   [
+    "Martí-Bonmatí",
+    "Luis"
+   ],
+   [
+    "Naidoo",
+    "Jaishree"
+   ],
+   [
+    "Neri",
+    "Emanuele"
+   ],
+   [
+    "Ochs",
+    "Robert"
+   ],
+   [
+    "Papanikolaou",
+    "Nikolaos"
+   ],
+   [
+    "Papathomas",
+    "Thomas"
+   ],
+   [
+    "Pinker-Domenig",
+    "Katja"
+   ],
+   [
+    "Pinto dos Santos",
+    "Daniel"
+   ],
+   [
+    "Prior",
+    "Fred"
+   ],
+   [
+    "Protonotarios",
+    "Alexandros"
+   ],
+   [
+    "Reyes",
+    "Mauricio"
+   ],
+   [
+    "Rotemberg",
+    "Veronica"
+   ],
+   [
+    "Rudie",
+    "Jeffrey D."
+   ],
+   [
+    "Salinas-Miranda",
+    "Emmanuel"
+   ],
+   [
+    "Sardanelli",
+    "Francesco"
+   ],
+   [
+    "Schweitzer",
+    "Mark E."
+   ],
+   [
+    "Sconfienza",
+    "Luca Maria"
+   ],
+   [
+    "Sebro",
+    "Ronnie"
+   ],
+   [
+    "Sharma",
+    "Prateek"
+   ],
+   [
+    "Tang",
+    "An"
+   ],
+   [
+    "Tzortzakakis",
+    "Antonios"
+   ],
+   [
+    "van der Laak",
+    "Jeroen"
+   ],
+   [
+    "van Ooijen",
+    "Peter M. A."
+   ],
+   [
+    "Venugopal",
+    "Vasantha K."
+   ],
+   [
+    "Visser",
+    "Jacob J."
+   ],
+   [
+    "Wood",
+    "Bradford J."
+   ],
+   [
+    "Wu",
+    "Carol C."
+   ],
+   [
+    "Zaharchuk",
+    "Greg"
+   ],
+   [
+    "Zins",
+    "Marc"
+   ]
+  ],
+  "doi": "10.1148/ryai.240300",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "e240300",
+  "title": "Checklist for Artificial Intelligence in Medical Imaging (CLAIM): 2024 Update",
+  "venue": "Radiology: Artificial Intelligence",
+  "volume": "6",
+  "year": 2024
+ },
+ "10.1148/rycan.250567": {
+  "authors": [
+   [
+    "Singh",
+    "Annie"
+   ],
+   [
+    "Qureshy",
+    "Fatima Ahmad"
+   ],
+   [
+    "Kurtz",
+    "Angelica"
+   ],
+   [
+    "Bhattacharya",
+    "Moinak"
+   ],
+   [
+    "Prasanna",
+    "Prateek"
+   ],
+   [
+    "Singh",
+    "Gagandeep"
+   ]
+  ],
+  "doi": "10.1148/rycan.250567",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "e250567",
+  "title": "Digital Twins in Neuro-Oncology: A Systematic Review of Current Implementations, Technical Strategies, and Clinical Applications",
+  "venue": "Radiology: Imaging Cancer",
+  "volume": "8",
+  "year": 2026
+ },
+ "10.1158/1078-0432.ccr-12-0084": {
+  "authors": [
+   [
+    "Ribba",
+    "Benjamin"
+   ],
+   [
+    "Kaloshi",
+    "Gentian"
+   ],
+   [
+    "Peyre",
+    "Mathieu"
+   ],
+   [
+    "Ricard",
+    "Damien"
+   ],
+   [
+    "Calvez",
+    "Vincent"
+   ],
+   [
+    "Tod",
+    "Michel"
+   ],
+   [
+    "Čajavec-Bernard",
+    "Branka"
+   ],
+   [
+    "Idbaih",
+    "Ahmed"
+   ],
+   [
+    "Psimaras",
+    "Dimitri"
+   ],
+   [
+    "Dainese",
+    "Linda"
+   ],
+   [
+    "Pallud",
+    "Johan"
+   ],
+   [
+    "Cartalat-Carel",
+    "Stéphanie"
+   ],
+   [
+    "Delattre",
+    "Jean-Yves"
+   ],
+   [
+    "Honnorat",
+    "Jérôme"
+   ],
+   [
+    "Grenier",
+    "Emmanuel"
+   ],
+   [
+    "Ducray",
+    "François"
+   ]
+  ],
+  "doi": "10.1158/1078-0432.ccr-12-0084",
+  "kind": "journal-article",
+  "online": 2012,
+  "pages": "5071-5080",
+  "title": "A Tumor Growth Inhibition Model for Low-Grade Glioma Treated with Chemotherapy or Radiotherapy",
+  "venue": "Clinical Cancer Research",
+  "volume": "18",
+  "year": 2012
+ },
+ "10.1158/1078-0432.ccr-15-0656": {
+  "authors": [
+   [
+    "Andronesi",
+    "Ovidiu C."
+   ],
+   [
+    "Loebel",
+    "Franziska"
+   ],
+   [
+    "Bogner",
+    "Wolfgang"
+   ],
+   [
+    "Marjańska",
+    "Małgorzata"
+   ],
+   [
+    "Vander Heiden",
+    "Matthew G."
+   ],
+   [
+    "Iafrate",
+    "A. John"
+   ],
+   [
+    "Dietrich",
+    "Jorg"
+   ],
+   [
+    "Batchelor",
+    "Tracy T."
+   ],
+   [
+    "Gerstner",
+    "Elizabeth R."
+   ],
+   [
+    "Kaelin",
+    "William G."
+   ],
+   [
+    "Chi",
+    "Andrew S."
+   ],
+   [
+    "Rosen",
+    "Bruce R."
+   ],
+   [
+    "Cahill",
+    "Daniel P."
+   ]
+  ],
+  "doi": "10.1158/1078-0432.ccr-15-0656",
+  "kind": "journal-article",
+  "online": 2016,
+  "pages": "1632-1641",
+  "title": "Treatment Response Assessment in IDH-Mutant Glioma Patients by Noninvasive 3D Functional Spectroscopic Mapping of 2-Hydroxyglutarate",
+  "venue": "Clinical Cancer Research",
+  "volume": "22",
+  "year": 2016
+ },
+ "10.1177/0272989x06295361": {
+  "authors": [
+   [
+    "Vickers",
+    "Andrew J."
+   ],
+   [
+    "Elkin",
+    "Elena B."
+   ]
+  ],
+  "doi": "10.1177/0272989x06295361",
+  "kind": "journal-article",
+  "online": 2006,
+  "pages": "565-574",
+  "title": "Decision Curve Analysis: A Novel Method for Evaluating Prediction Models",
+  "venue": "Medical Decision Making",
+  "volume": "26",
+  "year": 2006
+ },
+ "10.1177/1971400916678225": {
+  "authors": [
+   [
+    "Demerath",
+    "Theo"
+   ],
+   [
+    "Simon-Gabriel",
+    "Carl Philipp"
+   ],
+   [
+    "Kellner",
+    "Elias"
+   ],
+   [
+    "Schwarzwald",
+    "Ralf"
+   ],
+   [
+    "Lange",
+    "Thomas"
+   ],
+   [
+    "Heiland",
+    "Dieter Henrik"
+   ],
+   [
+    "Reinacher",
+    "Peter"
+   ],
+   [
+    "Staszewski",
+    "Ori"
+   ],
+   [
+    "Mast",
+    "Hansjörg"
+   ],
+   [
+    "Kiselev",
+    "Valerij G"
+   ],
+   [
+    "Egger",
+    "Karl"
+   ],
+   [
+    "Urbach",
+    "Horst"
+   ],
+   [
+    "Weyerbrock",
+    "Astrid"
+   ],
+   [
+    "Mader",
+    "Irina"
+   ]
+  ],
+  "doi": "10.1177/1971400916678225",
+  "kind": "journal-article",
+  "online": 2016,
+  "pages": "36-47",
+  "title": "Mesoscopic imaging of glioblastomas: Are diffusion, perfusion and spectroscopic measures influenced by the radiogenetic phenotype?",
+  "venue": "The Neuroradiology Journal",
+  "volume": "30",
+  "year": 2017
+ },
+ "10.1186/s12885-018-4281-1": {
+  "authors": [
+   [
+    "Böttcher",
+    "Marvin A."
+   ],
+   [
+    "Held-Feindt",
+    "Janka"
+   ],
+   [
+    "Synowitz",
+    "Michael"
+   ],
+   [
+    "Lucius",
+    "Ralph"
+   ],
+   [
+    "Traulsen",
+    "Arne"
+   ],
+   [
+    "Hattermann",
+    "Kirsten"
+   ]
+  ],
+  "doi": "10.1186/s12885-018-4281-1",
+  "kind": "journal-article",
+  "online": 2018,
+  "pages": "376",
+  "title": "Modeling treatment-dependent glioma growth including a dormant tumor cell subpopulation",
+  "venue": "BMC Cancer",
+  "volume": "18",
+  "year": 2018
+ },
+ "10.1186/s12885-025-14557-3": {
+  "authors": [
+   [
+    "Miniere",
+    "Hugo J. M."
+   ],
+   [
+    "Hormuth",
+    "David A."
+   ],
+   [
+    "Lima",
+    "Ernesto A. B. F."
+   ],
+   [
+    "Farhat",
+    "Maguy"
+   ],
+   [
+    "Panthi",
+    "Bikash"
+   ],
+   [
+    "Langshaw",
+    "Holly"
+   ],
+   [
+    "Shanker",
+    "Mihir D."
+   ],
+   [
+    "Talpur",
+    "Wasif"
+   ],
+   [
+    "Thrower",
+    "Sara"
+   ],
+   [
+    "Goldman",
+    "Jodi"
+   ],
+   [
+    "Ty",
+    "Sophia"
+   ],
+   [
+    "Chung",
+    "Caroline"
+   ],
+   [
+    "Yankeelov",
+    "Thomas E."
+   ]
+  ],
+  "doi": "10.1186/s12885-025-14557-3",
+  "kind": "journal-article",
+  "online": 2025,
+  "pages": "1239",
+  "title": "A data assimilation framework for predicting the spatiotemporal response of high-grade gliomas to chemoradiation",
+  "venue": "BMC Cancer",
+  "volume": "25",
+  "year": 2025
+ },
+ "10.1186/s12911-026-03520-2": {
+  "authors": [
+   [
+    "Kapteyn",
+    "Michael G."
+   ],
+   [
+    "Chaudhuri",
+    "Anirban"
+   ],
+   [
+    "Lima",
+    "Ernesto A. B. F."
+   ],
+   [
+    "Pash",
+    "Graham"
+   ],
+   [
+    "Bravo",
+    "Rafael"
+   ],
+   [
+    "Willcox",
+    "Karen E."
+   ],
+   [
+    "Yankeelov",
+    "Thomas E."
+   ],
+   [
+    "Hormuth II",
+    "David A."
+   ]
+  ],
+  "doi": "10.1186/s12911-026-03520-2",
+  "kind": "journal-article",
+  "online": 2026,
+  "pages": "237",
+  "title": "TumorTwin: a Python framework for patient-specific digital twins in oncology",
+  "venue": "BMC Medical Informatics and Decision Making",
+  "volume": "26",
+  "year": 2026
+ },
+ "10.1186/s12916-026-04911-y": {
+  "authors": [
+   [
+    "Laslo",
+    "Daria"
+   ],
+   [
+    "Wolleb",
+    "Julia"
+   ],
+   [
+    "Monzon",
+    "Maria"
+   ],
+   [
+    "Kottke",
+    "Raimund"
+   ],
+   [
+    "Sirin",
+    "Selma"
+   ],
+   [
+    "Müller",
+    "Timothy"
+   ],
+   [
+    "Suhami",
+    "Dror"
+   ],
+   [
+    "Vogt",
+    "Franziska"
+   ],
+   [
+    "Bhatia",
+    "Aashim"
+   ],
+   [
+    "Gandhi",
+    "Deep B."
+   ],
+   [
+    "Kazerooni",
+    "Anahita Fathi"
+   ],
+   [
+    "Familiar",
+    "Ariana M."
+   ],
+   [
+    "Nguyen",
+    "Thien"
+   ],
+   [
+    "Jiang",
+    "Zhifan"
+   ],
+   [
+    "Parida",
+    "Abhijeet"
+   ],
+   [
+    "Gerber",
+    "Nicolas U."
+   ],
+   [
+    "Stücklin",
+    "Ana Guerreiro"
+   ],
+   [
+    "Nabavizadeh",
+    "Ali"
+   ],
+   [
+    "Nazarian",
+    "Javad"
+   ],
+   [
+    "Linguraru",
+    "Marius George"
+   ],
+   [
+    "Rauschecker",
+    "Andreas M."
+   ],
+   [
+    "Müller",
+    "Sabine"
+   ],
+   [
+    "Jutzeler",
+    "Catherine"
+   ],
+   [
+    "Brüningk",
+    "Sarah"
+   ]
+  ],
+  "doi": "10.1186/s12916-026-04911-y",
+  "kind": "journal-article",
+  "online": 2026,
+  "pages": "389",
+  "title": "Generative AI for spatial tumor growth on MRI: a proof-of-principle study in pediatric diffuse midline glioma",
+  "venue": "BMC Medicine",
+  "volume": "24",
+  "year": 2026
+ },
+ "10.1186/s12916-026-05141-y": {
+  "authors": [
+   [
+    "Li",
+    "Wang"
+   ],
+   [
+    "Sun",
+    "Xiaohu"
+   ],
+   [
+    "Pei",
+    "Sining"
+   ]
+  ],
+  "doi": "10.1186/s12916-026-05141-y",
+  "kind": "journal-article",
+  "online": 2026,
+  "pages": "436",
+  "title": "Biological domain shift and statistical nesting concerns in generative AI-based spatial tumor growth prediction for pediatric diffuse midline glioma",
+  "venue": "BMC Medicine",
+  "volume": "24",
+  "year": 2026
+ },
+ "10.1186/s13014-019-1446-2": {
+  "authors": [
+   [
+    "Hormuth",
+    "David A."
+   ],
+   [
+    "Jarrett",
+    "Angela M."
+   ],
+   [
+    "Yankeelov",
+    "Thomas E."
+   ]
+  ],
+  "doi": "10.1186/s13014-019-1446-2",
+  "kind": "journal-article",
+  "online": 2020,
+  "pages": "4",
+  "title": "Forecasting tumor and vasculature response dynamics to radiation therapy via image based mathematical modeling",
+  "venue": "Radiation Oncology",
+  "volume": "15",
+  "year": 2020
+ },
+ "10.1198/016214506000001437": {
+  "authors": [
+   [
+    "Gneiting",
+    "Tilmann"
+   ],
+   [
+    "Raftery",
+    "Adrian E"
+   ]
+  ],
+  "doi": "10.1198/016214506000001437",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "359-378",
+  "title": "Strictly Proper Scoring Rules, Prediction, and Estimation",
+  "venue": "Journal of the American Statistical Association",
+  "volume": "102",
+  "year": 2007
+ },
+ "10.1200/cci-25-00336": {
+  "authors": [
+   [
+    "Ty",
+    "Sophia"
+   ],
+   [
+    "Kowalski",
+    "Jeanne"
+   ],
+   [
+    "Panthi",
+    "Bikash"
+   ],
+   [
+    "Farhat",
+    "Maguy"
+   ],
+   [
+    "Langshaw",
+    "Holly"
+   ],
+   [
+    "Shanker",
+    "Mihir D."
+   ],
+   [
+    "Talpur",
+    "Wasif"
+   ],
+   [
+    "Thrower",
+    "Sara"
+   ],
+   [
+    "Goldman",
+    "Jodi"
+   ],
+   [
+    "Custer",
+    "Calliope"
+   ],
+   [
+    "Yankeelov",
+    "Thomas E."
+   ],
+   [
+    "Chung",
+    "Caroline"
+   ],
+   [
+    "Hormuth",
+    "David A."
+   ]
+  ],
+  "doi": "10.1200/cci-25-00336",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "e2500336",
+  "title": "Patient-Specific Computational Framework to Spatiotemporally Forecast Treatment Response and Identify Biologically Informed Radiotherapy Targets in High-Grade Glioma",
+  "venue": "JCO Clinical Cancer Informatics",
+  "volume": "10",
+  "year": 2026
+ },
+ "10.1200/cci.18.00066": {
+  "authors": [
+   [
+    "Hawkins-Daarud",
+    "Andrea"
+   ],
+   [
+    "Johnston",
+    "Sandra K."
+   ],
+   [
+    "Swanson",
+    "Kristin R."
+   ]
+  ],
+  "doi": "10.1200/cci.18.00066",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "1-8",
+  "title": "Quantifying Uncertainty and Robustness in a Biomathematical Model–Based Patient-Specific Response Metric for Glioblastoma",
+  "venue": "JCO Clinical Cancer Informatics",
+  "volume": "",
+  "year": 2019
+ },
+ "10.1200/jco.2012.43.2674": {
+  "authors": [
+   [
+    "Cairncross",
+    "Gregory"
+   ],
+   [
+    "Wang",
+    "Meihua"
+   ],
+   [
+    "Shaw",
+    "Edward"
+   ],
+   [
+    "Jenkins",
+    "Robert"
+   ],
+   [
+    "Brachman",
+    "David"
+   ],
+   [
+    "Buckner",
+    "Jan"
+   ],
+   [
+    "Fink",
+    "Karen"
+   ],
+   [
+    "Souhami",
+    "Luis"
+   ],
+   [
+    "Laperriere",
+    "Normand"
+   ],
+   [
+    "Curran",
+    "Walter"
+   ],
+   [
+    "Mehta",
+    "Minesh"
+   ]
+  ],
+  "doi": "10.1200/jco.2012.43.2674",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "337-343",
+  "title": "Phase III Trial of Chemoradiotherapy for Anaplastic Oligodendroglioma: Long-Term Results of RTOG 9402",
+  "venue": "Journal of Clinical Oncology",
+  "volume": "31",
+  "year": 2013
+ },
+ "10.1200/jco.2013.49.6968": {
+  "authors": [
+   [
+    "Gilbert",
+    "Mark R."
+   ],
+   [
+    "Wang",
+    "Meihua"
+   ],
+   [
+    "Aldape",
+    "Kenneth D."
+   ],
+   [
+    "Stupp",
+    "Roger"
+   ],
+   [
+    "Hegi",
+    "Monika E."
+   ],
+   [
+    "Jaeckle",
+    "Kurt A."
+   ],
+   [
+    "Armstrong",
+    "Terri S."
+   ],
+   [
+    "Wefel",
+    "Jeffrey S."
+   ],
+   [
+    "Won",
+    "Minhee"
+   ],
+   [
+    "Blumenthal",
+    "Deborah T."
+   ],
+   [
+    "Mahajan",
+    "Anita"
+   ],
+   [
+    "Schultz",
+    "Christopher J."
+   ],
+   [
+    "Erridge",
+    "Sara"
+   ],
+   [
+    "Baumert",
+    "Brigitta"
+   ],
+   [
+    "Hopkins",
+    "Kristen I."
+   ],
+   [
+    "Tzuk-Shina",
+    "Tzahala"
+   ],
+   [
+    "Brown",
+    "Paul D."
+   ],
+   [
+    "Chakravarti",
+    "Arnab"
+   ],
+   [
+    "Curran",
+    "Walter J."
+   ],
+   [
+    "Mehta",
+    "Minesh P."
+   ]
+  ],
+  "doi": "10.1200/jco.2013.49.6968",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "4085-4091",
+  "title": "Dose-Dense Temozolomide for Newly Diagnosed Glioblastoma: A Randomized Phase III Clinical Trial",
+  "venue": "Journal of Clinical Oncology",
+  "volume": "31",
+  "year": 2013
+ },
+ "10.1200/jco.23.01059": {
+  "authors": [
+   [
+    "Wen",
+    "Patrick Y."
+   ],
+   [
+    "van den Bent",
+    "Martin"
+   ],
+   [
+    "Youssef",
+    "Gilbert"
+   ],
+   [
+    "Cloughesy",
+    "Timothy F."
+   ],
+   [
+    "Ellingson",
+    "Benjamin M."
+   ],
+   [
+    "Weller",
+    "Michael"
+   ],
+   [
+    "Galanis",
+    "Evanthia"
+   ],
+   [
+    "Barboriak",
+    "Daniel P."
+   ],
+   [
+    "de Groot",
+    "John"
+   ],
+   [
+    "Gilbert",
+    "Mark R."
+   ],
+   [
+    "Huang",
+    "Raymond"
+   ],
+   [
+    "Lassman",
+    "Andrew B."
+   ],
+   [
+    "Mehta",
+    "Minesh"
+   ],
+   [
+    "Molinaro",
+    "Annette M."
+   ],
+   [
+    "Preusser",
+    "Matthias"
+   ],
+   [
+    "Rahman",
+    "Rifaquat"
+   ],
+   [
+    "Shankar",
+    "Lalitha K."
+   ],
+   [
+    "Stupp",
+    "Roger"
+   ],
+   [
+    "Villanueva-Meyer",
+    "Javier E."
+   ],
+   [
+    "Wick",
+    "Wolfgang"
+   ],
+   [
+    "Macdonald",
+    "David R."
+   ],
+   [
+    "Reardon",
+    "David A."
+   ],
+   [
+    "Vogelbaum",
+    "Michael A."
+   ],
+   [
+    "Chang",
+    "Susan M."
+   ]
+  ],
+  "doi": "10.1200/jco.23.01059",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "5187-5199",
+  "title": "RANO 2.0: Update to the Response Assessment in Neuro-Oncology Criteria for High- and Low-Grade Gliomas in Adults",
+  "venue": "Journal of Clinical Oncology",
+  "volume": "41",
+  "year": 2023
+ },
+ "10.1371/journal.pcbi.1002355": {
+  "authors": [
+   [
+    "Wu",
+    "Yu"
+   ],
+   [
+    "Lu",
+    "Yao"
+   ],
+   [
+    "Chen",
+    "Weiqiang"
+   ],
+   [
+    "Fu",
+    "Jianping"
+   ],
+   [
+    "Fan",
+    "Rong"
+   ]
+  ],
+  "doi": "10.1371/journal.pcbi.1002355",
+  "kind": "journal-article",
+  "online": 2012,
+  "pages": "e1002355",
+  "title": "In silico Experimentation of Glioma Microenvironment Development and Anti-tumor Therapy",
+  "venue": "PLoS Computational Biology",
+  "volume": "8",
+  "year": 2012
+ },
+ "10.1371/journal.pcbi.1011002": {
+  "authors": [
+   [
+    "Plaszczynski",
+    "Stéphane"
+   ],
+   [
+    "Grammaticos",
+    "Basile"
+   ],
+   [
+    "Pallud",
+    "Johan"
+   ],
+   [
+    "Campagne",
+    "Jean-Eric"
+   ],
+   [
+    "Badoual",
+    "Mathilde"
+   ]
+  ],
+  "doi": "10.1371/journal.pcbi.1011002",
+  "kind": "journal-article",
+  "online": 2023,
+  "pages": "e1011002",
+  "title": "Predicting regrowth of low-grade gliomas after radiotherapy",
+  "venue": "PLOS Computational Biology",
+  "volume": "19",
+  "year": 2023
+ },
+ "10.1371/journal.pone.0051951": {
+  "authors": [
+   [
+    "Neal",
+    "Maxwell Lewis"
+   ],
+   [
+    "Trister",
+    "Andrew D."
+   ],
+   [
+    "Cloke",
+    "Tyler"
+   ],
+   [
+    "Sodt",
+    "Rita"
+   ],
+   [
+    "Ahn",
+    "Sunyoung"
+   ],
+   [
+    "Baldock",
+    "Anne L."
+   ],
+   [
+    "Bridge",
+    "Carly A."
+   ],
+   [
+    "Lai",
+    "Albert"
+   ],
+   [
+    "Cloughesy",
+    "Timothy F."
+   ],
+   [
+    "Mrugala",
+    "Maciej M."
+   ],
+   [
+    "Rockhill",
+    "Jason K."
+   ],
+   [
+    "Rockne",
+    "Russell C."
+   ],
+   [
+    "Swanson",
+    "Kristin R."
+   ]
+  ],
+  "doi": "10.1371/journal.pone.0051951",
+  "kind": "journal-article",
+  "online": 2013,
+  "pages": "e51951",
+  "title": "Discriminating Survival Outcomes in Patients with Glioblastoma Using a Simulation-Based, Patient-Specific Response Metric",
+  "venue": "PLoS ONE",
+  "volume": "8",
+  "year": 2013
+ },
+ "10.1371/journal.pone.0099057": {
+  "authors": [
+   [
+    "Baldock",
+    "Anne L."
+   ],
+   [
+    "Ahn",
+    "Sunyoung"
+   ],
+   [
+    "Rockne",
+    "Russell"
+   ],
+   [
+    "Johnston",
+    "Sandra"
+   ],
+   [
+    "Neal",
+    "Maxwell"
+   ],
+   [
+    "Corwin",
+    "David"
+   ],
+   [
+    "Clark-Swanson",
+    "Kamala"
+   ],
+   [
+    "Sterin",
+    "Greg"
+   ],
+   [
+    "Trister",
+    "Andrew D."
+   ],
+   [
+    "Malone",
+    "Hani"
+   ],
+   [
+    "Ebiana",
+    "Victoria"
+   ],
+   [
+    "Sonabend",
+    "Adam M."
+   ],
+   [
+    "Mrugala",
+    "Maciej"
+   ],
+   [
+    "Rockhill",
+    "Jason K."
+   ],
+   [
+    "Silbergeld",
+    "Daniel L."
+   ],
+   [
+    "Lai",
+    "Albert"
+   ],
+   [
+    "Cloughesy",
+    "Timothy"
+   ],
+   [
+    "McKhann",
+    "Guy M."
+   ],
+   [
+    "Bruce",
+    "Jeffrey N."
+   ],
+   [
+    "Rostomily",
+    "Robert C."
+   ],
+   [
+    "Canoll",
+    "Peter"
+   ],
+   [
+    "Swanson",
+    "Kristin R."
+   ]
+  ],
+  "doi": "10.1371/journal.pone.0099057",
+  "kind": "journal-article",
+  "online": 2014,
+  "pages": "e99057",
+  "title": "Patient-Specific Metrics of Invasiveness Reveal Significant Prognostic Benefit of Resection in a Predictable Subset of Gliomas",
+  "venue": "PLoS ONE",
+  "volume": "9",
+  "year": 2014
+ },
+ "10.1371/journal.pone.0141506": {
+  "authors": [
+   [
+    "Hu",
+    "Leland S."
+   ],
+   [
+    "Ning",
+    "Shuluo"
+   ],
+   [
+    "Eschbacher",
+    "Jennifer M."
+   ],
+   [
+    "Gaw",
+    "Nathan"
+   ],
+   [
+    "Dueck",
+    "Amylou C."
+   ],
+   [
+    "Smith",
+    "Kris A."
+   ],
+   [
+    "Nakaji",
+    "Peter"
+   ],
+   [
+    "Plasencia",
+    "Jonathan"
+   ],
+   [
+    "Ranjbar",
+    "Sara"
+   ],
+   [
+    "Price",
+    "Stephen J."
+   ],
+   [
+    "Tran",
+    "Nhan"
+   ],
+   [
+    "Loftus",
+    "Joseph"
+   ],
+   [
+    "Jenkins",
+    "Robert"
+   ],
+   [
+    "O’Neill",
+    "Brian P."
+   ],
+   [
+    "Elmquist",
+    "William"
+   ],
+   [
+    "Baxter",
+    "Leslie C."
+   ],
+   [
+    "Gao",
+    "Fei"
+   ],
+   [
+    "Frakes",
+    "David"
+   ],
+   [
+    "Karis",
+    "John P."
+   ],
+   [
+    "Zwart",
+    "Christine"
+   ],
+   [
+    "Swanson",
+    "Kristin R."
+   ],
+   [
+    "Sarkaria",
+    "Jann"
+   ],
+   [
+    "Wu",
+    "Teresa"
+   ],
+   [
+    "Mitchell",
+    "J. Ross"
+   ],
+   [
+    "Li",
+    "Jing"
+   ]
+  ],
+  "doi": "10.1371/journal.pone.0141506",
+  "kind": "journal-article",
+  "online": 2015,
+  "pages": "e0141506",
+  "title": "Multi-Parametric MRI and Texture Analysis to Visualize Spatial Histologic Heterogeneity and Tumor Extent in Glioblastoma",
+  "venue": "PLOS ONE",
+  "volume": "10",
+  "year": 2015
+ },
+ "10.15252/msb.202010105": {
+  "authors": [
+   [
+    "Larsson",
+    "Ida"
+   ],
+   [
+    "Dalmo",
+    "Erika"
+   ],
+   [
+    "Elgendy",
+    "Ramy"
+   ],
+   [
+    "Niklasson",
+    "Mia"
+   ],
+   [
+    "Doroszko",
+    "Milena"
+   ],
+   [
+    "Segerman",
+    "Anna"
+   ],
+   [
+    "Jörnsten",
+    "Rebecka"
+   ],
+   [
+    "Westermark",
+    "Bengt"
+   ],
+   [
+    "Nelander",
+    "Sven"
+   ]
+  ],
+  "doi": "10.15252/msb.202010105",
+  "kind": "journal-article",
+  "online": 2021,
+  "pages": "MSB202010105",
+  "title": "Modeling glioblastoma heterogeneity as a dynamic network of cell states",
+  "venue": "Molecular Systems Biology",
+  "volume": "17",
+  "year": 2021
+ },
+ "10.17226/26894": {
+  "authors": [
+   [
+    "Committee on Foundational Research Gaps and Future Directions for Digital Twins",
+    ""
+   ],
+   [
+    "Board on Mathematical Sciences and Analytics",
+    ""
+   ],
+   [
+    "Committee on Applied and Theoretical Statistics",
+    ""
+   ],
+   [
+    "Computer Science and Telecommunications Board",
+    ""
+   ],
+   [
+    "Board on Life Sciences",
+    ""
+   ],
+   [
+    "Board on Atmospheric Sciences and Climate",
+    ""
+   ],
+   [
+    "Division on Engineering and Physical Sciences",
+    ""
+   ],
+   [
+    "Division on Earth and Life Studies",
+    ""
+   ],
+   [
+    "National Academy of Engineering",
+    ""
+   ],
+   [
+    "National Academies of Sciences, Engineering, and Medicine",
+    ""
+   ]
+  ],
+  "doi": "10.17226/26894",
+  "kind": "edited-book",
+  "online": null,
+  "pages": "",
+  "title": "Foundational Research Gaps and Future Directions for Digital Twins",
+  "venue": "National Academies Press",
+  "volume": "",
+  "year": 2024
+ },
+ "10.3174/ajnr.a5112": {
+  "authors": [
+   [
+    "Chang",
+    "P.D."
+   ],
+   [
+    "Malone",
+    "H.R."
+   ],
+   [
+    "Bowden",
+    "S.G."
+   ],
+   [
+    "Chow",
+    "D.S."
+   ],
+   [
+    "Gill",
+    "B.J.A."
+   ],
+   [
+    "Ung",
+    "T.H."
+   ],
+   [
+    "Samanamud",
+    "J."
+   ],
+   [
+    "Englander",
+    "Z.K."
+   ],
+   [
+    "Sonabend",
+    "A.M."
+   ],
+   [
+    "Sheth",
+    "S.A."
+   ],
+   [
+    "McKhann",
+    "G.M."
+   ],
+   [
+    "Sisti",
+    "M.B."
+   ],
+   [
+    "Schwartz",
+    "L.H."
+   ],
+   [
+    "Lignelli",
+    "A."
+   ],
+   [
+    "Grinband",
+    "J."
+   ],
+   [
+    "Bruce",
+    "J.N."
+   ],
+   [
+    "Canoll",
+    "P."
+   ]
+  ],
+  "doi": "10.3174/ajnr.a5112",
+  "kind": "journal-article",
+  "online": 2017,
+  "pages": "890-898",
+  "title": "A Multiparametric Model for Mapping Cellularity in Glioblastoma Using Radiographically Localized Biopsies",
+  "venue": "American Journal of Neuroradiology",
+  "volume": "38",
+  "year": 2017
+ },
+ "10.3389/fonc.2025.1647144": {
+  "authors": [
+   [
+    "Kostelich",
+    "Eric J."
+   ],
+   [
+    "Xu",
+    "Yuan"
+   ],
+   [
+    "Calderón-Valero",
+    "Carlos"
+   ],
+   [
+    "Harris",
+    "Duane C."
+   ],
+   [
+    "Alcantar-Garibay",
+    "Oscar"
+   ],
+   [
+    "Gomez-Castro",
+    "Gerardo"
+   ],
+   [
+    "On",
+    "Thomas J."
+   ],
+   [
+    "Dortch",
+    "Richard D."
+   ],
+   [
+    "Kuang",
+    "Yang"
+   ],
+   [
+    "Preul",
+    "Mark C."
+   ]
+  ],
+  "doi": "10.3389/fonc.2025.1647144",
+  "kind": "journal-article",
+  "online": 2025,
+  "pages": "1647144",
+  "title": "Mathematical modeling for glioblastoma treatment: scenario generation and validation for clinical patient counseling",
+  "venue": "Frontiers in Oncology",
+  "volume": "15",
+  "year": 2025
+ },
+ "10.3389/fonc.2026.1967874": {
+  "authors": [
+   [
+    "Cheng",
+    "Wenyuan"
+   ]
+  ],
+  "doi": "10.3389/fonc.2026.1967874",
+  "kind": "journal-article",
+  "online": 2026,
+  "pages": "1967874",
+  "title": "Clinically credible MRI radiogenomics in adult-type diffuse gliomas: intended use, transportability, and claim-conditioned evidence",
+  "venue": "Frontiers in Oncology",
+  "volume": "16",
+  "year": 2026
+ },
+ "10.3389/frai.2023.1222612": {
+  "authors": [
+   [
+    "Chaudhuri",
+    "Anirban"
+   ],
+   [
+    "Pash",
+    "Graham"
+   ],
+   [
+    "Hormuth",
+    "David A."
+   ],
+   [
+    "Lorenzo",
+    "Guillermo"
+   ],
+   [
+    "Kapteyn",
+    "Michael"
+   ],
+   [
+    "Wu",
+    "Chengyue"
+   ],
+   [
+    "Lima",
+    "Ernesto A. B. F."
+   ],
+   [
+    "Yankeelov",
+    "Thomas E."
+   ],
+   [
+    "Willcox",
+    "Karen"
+   ]
+  ],
+  "doi": "10.3389/frai.2023.1222612",
+  "kind": "journal-article",
+  "online": 2023,
+  "pages": "1222612",
+  "title": "Predictive digital twin for optimizing patient-specific radiotherapy regimens under uncertainty in high-grade gliomas",
+  "venue": "Frontiers in Artificial Intelligence",
+  "volume": "6",
+  "year": 2023
+ },
+ "10.3390/cancers13081765": {
+  "authors": [
+   [
+    "Hormuth",
+    "David A."
+   ],
+   [
+    "Jarrett",
+    "Angela M."
+   ],
+   [
+    "Davis",
+    "Tessa"
+   ],
+   [
+    "Yankeelov",
+    "Thomas E."
+   ]
+  ],
+  "doi": "10.3390/cancers13081765",
+  "kind": "journal-article",
+  "online": 2021,
+  "pages": "1765",
+  "title": "Towards an Image-Informed Mathematical Model of In Vivo Response to Fractionated Radiation Therapy",
+  "venue": "Cancers",
+  "volume": "13",
+  "year": 2021
+ },
+ "10.3390/cancers14102530": {
+  "authors": [
+   [
+    "Martens",
+    "Corentin"
+   ],
+   [
+    "Rovai",
+    "Antonin"
+   ],
+   [
+    "Bonatto",
+    "Daniele"
+   ],
+   [
+    "Metens",
+    "Thierry"
+   ],
+   [
+    "Debeir",
+    "Olivier"
+   ],
+   [
+    "Decaestecker",
+    "Christine"
+   ],
+   [
+    "Goldman",
+    "Serge"
+   ],
+   [
+    "Van Simaeys",
+    "Gaetan"
+   ]
+  ],
+  "doi": "10.3390/cancers14102530",
+  "kind": "journal-article",
+  "online": 2022,
+  "pages": "2530",
+  "title": "Deep Learning for Reaction-Diffusion Glioma Growth Modeling: Towards a Fully Personalized Model?",
+  "venue": "Cancers",
+  "volume": "14",
+  "year": 2022
+ },
+ "10.3390/cancers14194827": {
+  "authors": [
+   [
+    "Kim",
+    "Byung-Hoon"
+   ],
+   [
+    "Lee",
+    "Hyeonhoon"
+   ],
+   [
+    "Choi",
+    "Kyu Sung"
+   ],
+   [
+    "Nam",
+    "Ju Gang"
+   ],
+   [
+    "Park",
+    "Chul-Kee"
+   ],
+   [
+    "Park",
+    "Sung-Hye"
+   ],
+   [
+    "Chung",
+    "Jin Wook"
+   ],
+   [
+    "Choi",
+    "Seung Hong"
+   ]
+  ],
+  "doi": "10.3390/cancers14194827",
+  "kind": "journal-article",
+  "online": 2022,
+  "pages": "4827",
+  "title": "Validation of MRI-Based Models to Predict MGMT Promoter Methylation in Gliomas: BraTS 2021 Radiogenomics Challenge",
+  "venue": "Cancers",
+  "volume": "14",
+  "year": 2022
+ },
+ "10.3390/cancers17203361": {
+  "authors": [
+   [
+    "LaMonica",
+    "Megan F."
+   ],
+   [
+    "Yankeelov",
+    "Thomas E."
+   ],
+   [
+    "Hormuth",
+    "David A."
+   ]
+  ],
+  "doi": "10.3390/cancers17203361",
+  "kind": "journal-article",
+  "online": 2025,
+  "pages": "3361",
+  "title": "Investigating the Limits of Predictability of Magnetic Resonance Imaging-Based Mathematical Models of Tumor Growth",
+  "venue": "Cancers",
+  "volume": "17",
+  "year": 2025
+ },
+ "10.3390/jcm9072019": {
+  "authors": [
+   [
+    "Glazar",
+    "Daniel J."
+   ],
+   [
+    "Grass",
+    "G. Daniel"
+   ],
+   [
+    "Arrington",
+    "John A."
+   ],
+   [
+    "Forsyth",
+    "Peter A."
+   ],
+   [
+    "Raghunand",
+    "Natarajan"
+   ],
+   [
+    "Yu",
+    "Hsiang-Hsuan Michael"
+   ],
+   [
+    "Sahebjam",
+    "Solmaz"
+   ],
+   [
+    "Enderling",
+    "Heiko"
+   ]
+  ],
+  "doi": "10.3390/jcm9072019",
+  "kind": "journal-article",
+  "online": 2020,
+  "pages": "2019",
+  "title": "Tumor Volume Dynamics as an Early Biomarker for Patient-Specific Evolution of Resistance and Progression in Recurrent High-Grade Glioma",
+  "venue": "Journal of Clinical Medicine",
+  "volume": "9",
+  "year": 2020
+ },
+ "10.3390/tomography7040055": {
+  "authors": [
+   [
+    "Martens",
+    "Corentin"
+   ],
+   [
+    "Lebrun",
+    "Laetitia"
+   ],
+   [
+    "Decaestecker",
+    "Christine"
+   ],
+   [
+    "Vandamme",
+    "Thomas"
+   ],
+   [
+    "Van Eycke",
+    "Yves-Rémi"
+   ],
+   [
+    "Rovai",
+    "Antonin"
+   ],
+   [
+    "Metens",
+    "Thierry"
+   ],
+   [
+    "Debeir",
+    "Olivier"
+   ],
+   [
+    "Goldman",
+    "Serge"
+   ],
+   [
+    "Salmon",
+    "Isabelle"
+   ],
+   [
+    "Van Simaeys",
+    "Gaetan"
+   ]
+  ],
+  "doi": "10.3390/tomography7040055",
+  "kind": "journal-article",
+  "online": 2021,
+  "pages": "650-674",
+  "title": "Initial Condition Assessment for Reaction-Diffusion Glioma Growth Models: A Translational MRI-Histology (In)Validation Study",
+  "venue": "Tomography",
+  "volume": "7",
+  "year": 2021
+ },
+ "10.3892/or.2016.4878": {
+  "authors": [
+   [
+    "Hathout",
+    "Leith"
+   ],
+   [
+    "Patel",
+    "Vishal"
+   ]
+  ],
+  "doi": "10.3892/or.2016.4878",
+  "kind": "journal-article",
+  "online": 2016,
+  "pages": "696-704",
+  "title": "Estimating subthreshold tumor on MRI using a 3D-DTI growth model for GBM: An adjunct to radiation therapy planning",
+  "venue": "Oncology Reports",
+  "volume": "36",
+  "year": 2016
+ },
+ "10.3934/mbe.2019265": {
+  "authors": [
+   [
+    "Han",
+    "Lifeng"
+   ],
+   [
+    "1 School of Mathematical and Statistical Sciences, Arizona State University, Tempe, AZ 85287, USA",
+    ""
+   ],
+   [
+    "Eikenberry",
+    "Steffen"
+   ],
+   [
+    "He",
+    "Changhan"
+   ],
+   [
+    "Johnson",
+    "Lauren"
+   ],
+   [
+    "C. Preul",
+    "Mark"
+   ],
+   [
+    "J. Kostelich",
+    "Eric"
+   ],
+   [
+    "Kuang",
+    "Yang"
+   ],
+   [
+    "2 Department of Neurosurgery, Barrow Neurological Institute, St. Josephs Hospital and Medical Center, Phoenix, AZ 85013, USA",
+    ""
+   ]
+  ],
+  "doi": "10.3934/mbe.2019265",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "5307-5323",
+  "title": "Patient-specific parameter estimates of glioblastoma multiforme growth dynamics from a model with explicit birth and death rates",
+  "venue": "Mathematical Biosciences and Engineering",
+  "volume": "16",
+  "year": 2019
+ },
+ "10.3934/mbe.2020267": {
+  "authors": [
+   [
+    "Morris",
+    "Bethan"
+   ],
+   [
+    "1 School of Mathematical Sciences, University of Nottingham, Nottingham, NG7 2RD, UK",
+    ""
+   ],
+   [
+    "Curtin",
+    "Lee"
+   ],
+   [
+    "Hawkins-Daarud",
+    "Andrea"
+   ],
+   [
+    "E. Hubbard",
+    "Matthew"
+   ],
+   [
+    "Rahman",
+    "Ruman"
+   ],
+   [
+    "J. Smith",
+    "Stuart"
+   ],
+   [
+    "Auer",
+    "Dorothee"
+   ],
+   [
+    "L. Tran",
+    "Nhan"
+   ],
+   [
+    "S. Hu",
+    "Leland"
+   ],
+   [
+    "M. Eschbacher",
+    "Jennifer"
+   ],
+   [
+    "A. Smith",
+    "Kris"
+   ],
+   [
+    "Stokes",
+    "Ashley"
+   ],
+   [
+    "R. Swanson",
+    "Kristin"
+   ],
+   [
+    "R. Owen",
+    "Markus"
+   ],
+   [
+    "2 Mathematical NeuroOncology Lab, Mayo Clinic, Phoenix, Arizona, 85054, USA",
+    ""
+   ],
+   [
+    "3 School of Medicine and Health Sciences, University of Nottingham, Nottingham, NG7 2UH, UK",
+    ""
+   ],
+   [
+    "4 Department of Cancer Biology, Mayo Clinic, Phoenix, Arizona 85054, USA",
+    ""
+   ],
+   [
+    "5 Department of Radiology, Mayo Clinic, Phoenix, Arizona 85054, USA",
+    ""
+   ],
+   [
+    "6 Department of Pathology, Barrow Neurological Institute - St. Joseph’s Hospital and Medical Center, Phoenix, Arizona 85013, USA",
+    ""
+   ],
+   [
+    "7 Department of Neurosurgery, Barrow Neurological Institute - St. Joseph’s Hospital and Medical Center, Phoenix, Arizona 85013, USA",
+    ""
+   ],
+   [
+    "8 Department of Imaging Research, Barrow Neurological Institute - St. Joseph’s Hospital and Medical Center, Phoenix, Arizona 85013, USA",
+    ""
+   ],
+   [
+    "9 Department of Neurosurgery, Mayo Clinic, Phoenix, Arizona 85054, USA",
+    ""
+   ]
+  ],
+  "doi": "10.3934/mbe.2020267",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "4905-4941",
+  "title": "Identifying the spatial and temporal dynamics of molecularly-distinct glioblastoma sub-populations",
+  "venue": "Mathematical Biosciences and Engineering",
+  "volume": "17",
+  "year": 2020
+ },
+ "10.3934/mbe.2022256": {
+  "authors": [
+   [
+    "Harris",
+    "Duane C."
+   ],
+   [
+    "Mignucci-Jiménez",
+    "Giancarlo"
+   ],
+   [
+    "Xu",
+    "Yuan"
+   ],
+   [
+    "Eikenberry",
+    "Steffen E."
+   ],
+   [
+    "Quarles",
+    "C. Chad"
+   ],
+   [
+    "Preul",
+    "Mark C."
+   ],
+   [
+    "Kuang",
+    "Yang"
+   ],
+   [
+    "Kostelich",
+    "Eric J."
+   ]
+  ],
+  "doi": "10.3934/mbe.2022256",
+  "kind": "journal-article",
+  "online": null,
+  "pages": "5446-5481",
+  "title": "Tracking glioblastoma progression after initial resection with minimal reaction-diffusion models",
+  "venue": "Mathematical Biosciences and Engineering",
+  "volume": "19",
+  "year": 2022
+ },
+ "10.64898/2026.09.10.26362768": {
+  "authors": [
+   [
+    "Schlicke",
+    "Pirmin"
+   ],
+   [
+    "Ercan",
+    "Caner"
+   ],
+   [
+    "Ranjbar",
+    "Sara"
+   ],
+   [
+    "Seldomridge",
+    "Ashlee N."
+   ],
+   [
+    "Aggarwal",
+    "Sadhna"
+   ],
+   [
+    "Mehta",
+    "Adwait"
+   ],
+   [
+    "Sainz",
+    "Tania P."
+   ],
+   [
+    "Zahid",
+    "Mohammad U."
+   ],
+   [
+    "Fang",
+    "Penny"
+   ],
+   [
+    "Hofmann",
+    "Veronika A."
+   ],
+   [
+    "Pasetto",
+    "Stefano"
+   ],
+   [
+    "Cisneros Napravnik",
+    "Tatiana"
+   ],
+   [
+    "Puebla-Osorio",
+    "Nahum"
+   ],
+   [
+    "Kuttler",
+    "Christina"
+   ],
+   [
+    "Klopp",
+    "Ann"
+   ],
+   [
+    "Colbert",
+    "Lauren"
+   ],
+   [
+    "Holder",
+    "Ashley M."
+   ],
+   [
+    "Weiser",
+    "Roi"
+   ],
+   [
+    "Lin",
+    "Steven H."
+   ],
+   [
+    "Torres-Cabala",
+    "Carlos A."
+   ],
+   [
+    "Vega",
+    "Francisco"
+   ],
+   [
+    "Yuan",
+    "Yinyin"
+   ],
+   [
+    "Enderling",
+    "Heiko"
+   ]
+  ],
+  "doi": "10.64898/2026.09.10.26362768",
+  "kind": "posted-content",
+  "online": null,
+  "pages": "",
+  "title": "Effective tumor kinetics inferred from single routine H&E biopsies enable counterfactual virtual radiotherapy trials",
+  "venue": "openRxiv",
+  "volume": "",
+  "year": 2026
+ }
+}

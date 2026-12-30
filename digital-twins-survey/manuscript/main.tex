@@ -1,0 +1,56 @@
+\documentclass[preprint,11pt,authoryear]{elsarticle}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,graphicx,booktabs,tabularx,array,ragged2e}
+\usepackage{newtxtext,newtxmath,microtype}
+\usepackage[a4paper,margin=23mm,top=23mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage{xcolor,caption,fancyhdr,xurl}
+\definecolor{ink}{HTML}{12304A}
+\definecolor{link}{HTML}{006B70}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,pdfauthor={Research manuscript},pdftitle={From Medical Images to Predictive Digital Twins of Brain Tumors}]{hyperref}
+\journal{Medical Image Analysis}
+\biboptions{round,sort}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection.}{.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{link}}{\thesubsection.}{.5em}{}
+\captionsetup{font=small,labelfont={bf,color=ink},justification=raggedright,singlelinecheck=false}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.2em}
+\setlength{\bibsep}{3.5pt}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcommand{\art}[4]{\begin{figure}[tbp]\centering\includegraphics[width=#1\linewidth]{../figures/#2.pdf}\caption{#3 Created with AI-assisted code.}\label{#4}\end{figure}}
+\input{counts}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Predictive digital twins of brain tumors}
+\fancyhead[R]{\small\sffamily\color{link}Critical review\quad/\quad 30 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Research draft\quad\textbullet\quad Medical Image Analysis}
+\fancyfoot[R]{\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\topfraction}{.88}\renewcommand{\bottomfraction}{.75}
+\renewcommand{\textfraction}{.10}
+\begin{document}
+\hypersetup{linkcolor=link,citecolor=link,urlcolor=link}
+\begin{frontmatter}
+\title{From Medical Images to Predictive Digital Twins of Brain Tumors: Mathematical Models, Radiogenomics, and Treatment Planning}
+\author{Research draft for \emph{Medical Image Analysis} \enspace$\vert$\enspace 30 December 2026}
+\begin{abstract}
+A model can reproduce a brain tumor on today's magnetic resonance image and still misjudge how far it will extend at the next visit. We examine which patient observations resolve this ambiguity and what additional evidence would support changing treatment. This critical survey synthesizes \nIncluded{} sources on adult diffuse gliomas and selected comparisons, linking image formation, mechanistic and learned dynamics, molecular measurements and sequential inference. We classify personalization, molecular integration and evaluation design separately. In a multicenter glioblastoma benchmark, the best reported mean coverage of enhancing recurrence improved by 2.03 percentage points over a volume-matched geometric margin. The comparison measured localization under care already given. Spatial biopsies offer complementary tests of infiltration, while evidence that adding molecular measurements improves externally tested longitudinal forecasts remains limited. Three reproducible synthetic experiments expose distinct sources of error. An exact time-rescaling symmetry permits identical initial fields with different futures. Observation thresholds change forecasts even under fixed dynamics. In 2,048 simulated trajectories, adding an informative independent proxy to two radius measurements reduced mean absolute percentage error in 56-day volume from 13.90\% to 10.08\%. A biased proxy reversed the advantage. We propose six benchmark tasks and a modular architecture that preserves forecasts before updating and separates anatomical accuracy, predictive value and the consequences of changing care. For treatment planning, the decisive test is whether the information changes a feasible choice and improves a patient-relevant outcome.
+\end{abstract}
+\begin{keyword}
+Brain tumor \sep Digital twin \sep Glioma \sep Radiogenomics \sep Inverse problems \sep Magnetic resonance imaging \sep Treatment planning
+\end{keyword}
+\end{frontmatter}
+\input{sections/opening}
+\input{sections/imaging}
+\input{sections/models}
+\input{sections/molecular}
+\input{sections/inverse}
+\input{sections/treatment}
+\input{sections/datasets}
+\input{sections/experiments}
+\input{sections/discussion}
+\clearpage
+\begingroup\small
+\bibliographystyle{elsarticle-harv}
+\bibliography{references}
+\endgroup
+\end{document}

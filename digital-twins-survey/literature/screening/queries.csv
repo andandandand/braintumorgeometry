@@ -1,0 +1,11 @@
+index,group,query,hits,sampled,warnings
+PubMed,twins,"((glioma[tiab] OR glioblastoma[tiab] OR brain tumor*[tiab] OR brain tumour*[tiab] OR neuro-oncology[tiab]) AND (""digital twin*""[tiab] OR ""virtual patient*""[tiab])) AND (""1000/01/01""[dp] : ""2026/12/30""[dp])",45,30,
+PubMed,growth,"((glioma[tiab] OR glioblastoma[tiab]) AND (""tumor growth""[tiab] OR ""tumour growth""[tiab]) AND (""reaction diffusion""[tiab] OR ""mathematical model*""[tiab] OR mechanistic[tiab])) AND (""1000/01/01""[dp] : ""2026/12/30""[dp])",356,30,
+PubMed,inverse,"((glioma[tiab] OR glioblastoma[tiab]) AND (inverse problem*[tiab] OR parameter estimation[tiab] OR identifiability[tiab] OR Bayesian calibration[tiab]) AND (imaging[tiab] OR MRI[tiab])) AND (""1000/01/01""[dp] : ""2026/12/30""[dp])",42,30,
+PubMed,molecular,"((glioma[tiab] OR glioblastoma[tiab]) AND (radiogenomic*[tiab] OR ""image localized""[tiab] OR ""image guided biops*""[tiab]) AND (infiltration[tiab] OR proliferation[tiab] OR recurrence[tiab] OR spatial[tiab])) AND (""1000/01/01""[dp] : ""2026/12/30""[dp])",81,30,
+PubMed,therapy,"((glioma[tiab] OR glioblastoma[tiab]) AND (""radiotherapy planning""[tiab] OR ""radiation therapy planning""[tiab] OR ""treatment response""[tiab]) AND (""mathematical model*""[tiab] OR ""biophysical model*""[tiab] OR ""patient-specific""[tiab])) AND (""1000/01/01""[dp] : ""2026/12/30""[dp])",47,30,
+PubMed,forecast,"((glioma[tiab] OR glioblastoma[tiab]) AND (longitudinal[tiab] OR serial[tiab]) AND (MRI[tiab] OR imaging[tiab]) AND (forecast*[tiab] OR ""growth prediction""[tiab] OR ""growth model*""[tiab])) AND (""1000/01/01""[dp] : ""2026/12/30""[dp])",16,16,
+OpenAlex,model,"{""search"": ""glioma personalized growth model MRI treatment planning"", ""filter"": ""to_publication_date:2026-12-30""}",7397,25,
+OpenAlex,twin,"{""search"": ""glioblastoma digital twin radiogenomics"", ""filter"": ""to_publication_date:2026-12-30""}",141,25,
+OpenAlex,forward,"{""filter"": ""cites:W7135183259,to_publication_date:2026-12-30""}",9,9,
+OpenAlex,backward,"{""filter"": ""cited_by:W7135183259,to_publication_date:2026-12-30""}",43,25,

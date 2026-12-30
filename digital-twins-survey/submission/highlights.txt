@@ -1,0 +1,4 @@
+- One tumor image can fit different growth rates and lead to divergent forecasts.
+- Segmentation thresholds change forecasts even when model parameters stay fixed.
+- A biased synthetic molecular measurement can worsen a two-scan forecast.
+- Forecast accuracy alone cannot establish the benefit of changing treatment.
