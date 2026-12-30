@@ -140,7 +140,7 @@ def save_json(path, data):
 
 
 def main(*, arms=ARMS, calibrator=calibrate, loss_fn=objective, extra_sources=(),
-         loss_factory=None):
+         loss_factory=None, extra_config=None):
     """Run matched comparisons, sharing the Dice + boundary warm-up."""
     torch.backends.cudnn.benchmark=False
     torch.backends.cudnn.deterministic=True
@@ -154,7 +154,8 @@ def main(*, arms=ARMS, calibrator=calibrate, loss_fn=objective, extra_sources=()
               ramp=RAMP,calibration_batches=CAL,gradient_ratio=.1,spacing_mm=1,patch=64,
               levels=LEVELS,threshold=.5,seed_start=17,manifest_hash=manifest,
               gpu=torch.cuda.get_device_name(),pytorch=str(torch.__version__),cuda=torch.version.cuda,
-              source={str(f):hashlib.sha256(f.read_bytes()).hexdigest() for f in files}))
+              source={str(f):hashlib.sha256(f.read_bytes()).hexdigest() for f in files},
+              **(extra_config or {})))
     print("Verified 100 source files. Starting 5 folds on",torch.cuda.get_device_name(),flush=True)
     for fold,(train,hold) in enumerate(folds(),1):
         seed=16+fold

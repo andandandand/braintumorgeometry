@@ -1,4 +1,4 @@
-"""Plot the split versus combined aggregate summary. Run with INPUT_JSON OUT_PNG."""
+"""Plot the split versus combined aggregate summary. Run with INPUT_JSON OUT_PNG [--weak]."""
 import argparse
 import json
 from pathlib import Path
@@ -21,7 +21,7 @@ METRICS = (
 )
 
 
-def draw(summary):
+def draw(summary, *, weak=False):
     """Plot only arm means, paired effects, intervals and aggregate win counts."""
     fig = Figure(figsize=(12, 8), facecolor="white")
     FigureCanvasAgg(fig)
@@ -35,9 +35,16 @@ def draw(summary):
                               color=color, lw=width, **kw))
 
     n = int(summary["n"])
-    label(.025, .945, "Adding local curvature to surface splits", 21, bold=True, align="left")
-    label(.025, .892, f"BraTS 2023   /   {n} development patients   /   Five paired folds   /   1 mm MRI"
-          "       Both models use Dice and signed boundary distance.", 11, MUTED, align="left")
+    if weak:
+        title = "Surface splits alone versus splits with weaker curvature"
+        subtitle = (f"BraTS 2023  /  {n} development patients  /  5 folds  /  1 mm MRI"
+                    "     At calibration, the median curvature gradient norm was one-quarter of the split norm.")
+    else:
+        title = "Adding local curvature to surface splits"
+        subtitle = (f"BraTS 2023   /   {n} development patients   /   Five paired folds   /   1 mm MRI"
+                    "       Both models use Dice and signed boundary distance.")
+    label(.025, .945, title, 21, bold=True, align="left")
+    label(.025, .892, subtitle, 10 if weak else 11, MUTED, align="left")
     line(.025, .854, .975, .854, INK, 1.2)
     label(.025, .81, "Metric", bold=True, align="left")
     for x, name, color in ((.260, "Splits", INK), (.367, "Combined", TEAL)):
@@ -90,9 +97,16 @@ def draw(summary):
     return fig
 
 
-if __name__ == "__main__":
+def main(argv=None):
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("summary", type=Path)
     cli.add_argument("output", type=Path)
-    args = cli.parse_args()
-    draw(json.loads(args.summary.read_text())).savefig(args.output, dpi=200, format="png")
+    cli.add_argument("--weak", action="store_true",
+                     help="Label the run with one-quarter curvature-to-split gradient calibration.")
+    args = cli.parse_args(argv)
+    fig = draw(json.loads(args.summary.read_text()), weak=args.weak)
+    fig.savefig(args.output, dpi=200, format="png")
+
+
+if __name__ == "__main__":
+    main()

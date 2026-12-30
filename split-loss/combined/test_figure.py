@@ -50,3 +50,28 @@ def test_inconsistent_win_count_cannot_be_published(summary):
     summary["combined_minus_split"]["local_error"].update(wins=19, n=18)
     with pytest.raises(ValueError):
         draw(summary)
+
+
+def test_weak_plot_identifies_calibration_and_preserves_means_intervals_and_wins(summary):
+    from combined.figure import draw
+    original = [t.get_text() for t in draw(summary).texts]
+    fig = draw(summary, weak=True)
+    weak = [t.get_text() for t in fig.texts]
+    fig.canvas.draw()
+    assert all(t.get_window_extent().x1 < fig.bbox.x1 * .98 for t in fig.texts[:2])
+    assert "Adding local curvature to surface splits" in original
+    assert "weaker" in weak[0].lower()
+    assert "one-quarter" in weak[1] and "gradient norm" in weak[1] and "calibration" in weak[1]
+    assert weak[2:] == original[2:]
+
+
+def test_weak_flag_after_paths_renders_distinct_chart(summary, tmp_path):
+    import json
+    from combined.figure import main
+    source = tmp_path / "summary.json"
+    source.write_text(json.dumps(summary))
+    default, weak = tmp_path / "default.png", tmp_path / "weak.png"
+    main([str(source), str(default)])
+    main([str(source), str(weak), "--weak"])
+    assert weak.read_bytes().startswith(b"\x89PNG")
+    assert weak.read_bytes() != default.read_bytes()

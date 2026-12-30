@@ -72,3 +72,63 @@ def test_combined_provenance_and_prior_protocol(tmp_path):
                 np.savez(folder / f"pred_{i:02d}.npz", mask=mask)
     assert verify.compare_prior(tmp_path, prior, cfg, study=STUDY) == {
         "masks": 20, "exact_matches": 19, "changed_voxels": 1}
+
+
+def test_replay_rejects_mislabelled_curvature_fractions(tmp_path):
+    from combined import verify as combined
+
+    root, prior = tmp_path / "run", tmp_path / "prior"
+    root.mkdir()
+    for fraction in (None, 1., .25, .75):
+        cfg = {} if fraction is None else dict(curvature_fraction=fraction)
+        (root / "config.json").write_text(json.dumps(cfg))
+        if fraction in (None, 1.):
+            assert combined.preflight(root, prior, weak=False) == STUDY
+        else:
+            with pytest.raises(ValueError, match="fraction"):
+                combined.preflight(root, prior, weak=False)
+        with pytest.raises(ValueError, match="prior" if fraction == .25 else "fraction"):
+            combined.preflight(root, prior, weak=True)
+
+
+def test_weak_requires_original_balanced_protocol_and_identical_controls(tmp_path):
+    from combined import verify as combined
+
+    root, prior = tmp_path / "weak", tmp_path / "balanced"
+    cfg = dict(arms=["split", "combined"], steps=512, warm=64, ramp=48, calibration_batches=32,
+               gradient_ratio=.1, spacing_mm=1, patch=64, levels=5, threshold=.5, seed_start=17,
+               manifest_hash="expected", folds=[list(pair) for pair in folds()])
+    mask = np.zeros((2, 3, 4), dtype=bool)
+    for path in (root, prior):
+        for k, (_, hold) in enumerate(folds(), 1):
+            folder = path / f"f{k}_split"
+            folder.mkdir(parents=True)
+            for i in hold:
+                np.save(path / f"target_{i:02d}.npy", mask)
+                np.savez(folder / f"pred_{i:02d}.npz", mask=mask)
+    (root / "config.json").write_text(json.dumps({**cfg, "curvature_fraction": .25}))
+
+    def check():
+        return combined.preflight(root, prior, weak=True, native=mask.shape)
+
+    for change in (dict(curvature_fraction=.25), dict(curvature_fraction=True),
+                   dict(arms=["split", "curvature", "roughness"]), dict(steps=64),
+                   dict(manifest_hash="wrong"), dict(folds=cfg["folds"][::-1])):
+        (prior / "config.json").write_text(json.dumps({**cfg, **change}))
+        with pytest.raises(ValueError):
+            check()
+    (prior / "config.json").write_text(json.dumps(cfg))
+    assert check().prior_arms == ("split", "combined")
+    (prior / "config.json").write_text(json.dumps({**cfg, "curvature_fraction": 1.}))
+    assert check().prior_arms == ("split", "combined")
+
+    changed = mask.copy()
+    changed[1, 2, 3] = True
+    np.save(prior / "target_19.npy", changed)
+    with pytest.raises(ValueError, match="reference"):
+        check()
+    np.save(prior / "target_19.npy", mask)
+    last = folds()[-1][1][-1]
+    np.savez(prior / "f5_split" / f"pred_{last:02d}.npz", mask=changed)
+    with pytest.raises(ValueError, match="split"):
+        check()

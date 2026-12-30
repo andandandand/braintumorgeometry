@@ -53,3 +53,27 @@ def test_combination_adds_both_geometry_gradients_and_only_one_baseline():
     assert torch.isfinite(grad).all()
     with pytest.raises(ValueError):
         objective(z,y,d,"other",.25,ratio=1.)
+
+
+def test_quarter_strength_matches_calibration_and_optimization():
+    from combined.train import fold_loss
+
+    s = torch.tensor([[2., 0.]]).repeat(4, 1)
+    c = torch.tensor([[0., 8.]]).repeat(4, 1)
+    b = torch.full((4,), 6.)
+    weights, med = calibrated_weights(b, s, c, fraction=.25)
+    assert med["combined"] == pytest.approx(math.sqrt(4.25))
+    assert weights["split"] == pytest.approx(.3)
+    assert weights["combined"] * med["combined"] == pytest.approx(.6)
+    loss = fold_loss(med, fraction=.25)
+    assert loss.keywords["ratio"] == pytest.approx(.0625)
+    assert loss.keywords["ratio"] * med["curvature"] / med["split"] == pytest.approx(.25)
+    # Opposing equal-strength gradients cancel at 1.0, but not at 0.25.
+    _, med = calibrated_weights(b, s, -4*s, fraction=.25)
+    assert med["combined"] == pytest.approx(1.5)
+    assert fold_loss(med).keywords["ratio"] == pytest.approx(.25)
+    for invalid in [0., -1., float("nan"), float("inf")]:
+        with pytest.raises(ValueError):
+            calibrated_weights(b, s, c, fraction=invalid)
+        with pytest.raises(ValueError):
+            fold_loss(med, fraction=invalid)

@@ -1,0 +1,7 @@
+# Do local splits benefit from a smaller curvature term?
+
+Use one preselected relative gradient strength, 0.25, in the [combined-loss protocol](../../../split-loss/combined/README.md). Previously the two terms had equal median logit-gradient norms after scaling. This time scale the curvature term to one quarter of the split norm, then recalibrate the sum to the same 10% of the shared gradient norm as the split control. Use the same 32 training batches in each fold for calibration. Do not select weights or checkpoints using held-out scores.
+
+Retrain both arms on the same five development folds of 20 BraTS patients. Share the 64-step Dice and boundary warm-up, AdamW state and crop stream in each fold. Keep the 48-step ramp, final step 512, native 1 mm spacing, four MRI channels and 0.5 threshold. Use all tumor labels as one target and keep every predicted component. Check the original two-arm study manifest, protocol, every reference and every split prediction. Replay all 40 predictions from MRI only.
+
+Compare whole-tumor Dice and the independent 4 and 8 mm local occupancy error first. Report surface Dice, HD95, curvature error, roughness error and detached false-positive volume as secondary measures. Use paired means, medians, win counts and descriptive 95% case bootstrap intervals (10,000 resamples, seed 2027). Check sensitivity to omitting each fold. Use the previous balanced combination for context. Repeated use of these development patients and a single seed per fold limit generalization. Keep all measurements private.

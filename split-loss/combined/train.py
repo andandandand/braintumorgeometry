@@ -1,4 +1,5 @@
 """Match the initial gradient strength of split and split-plus-curvature losses."""
+import argparse
 from functools import partial
 import math
 
@@ -23,7 +24,13 @@ def objective(z, y, d, arm, weight, *, ratio, levels=pilot.LEVELS):
     return dice + boundary + weight * geom, geom
 
 
-def calibrated_weights(base_norms, splits, curvatures):
+def _ratio(s, c, fraction):
+    if not 0 < fraction < math.inf:
+        raise ValueError("Expected a finite positive curvature fraction")
+    return fraction * float(s) / float(c)
+
+
+def calibrated_weights(base_norms, splits, curvatures, *, fraction=1.):
     """Each row is one matched calibration batch, never a held-out patient."""
     if splits.shape != curvatures.shape or base_norms.shape != (len(splits),):
         raise ValueError("Unpaired calibration gradients")
@@ -39,7 +46,7 @@ def calibrated_weights(base_norms, splits, curvatures):
     b = median(base_norms)
     s = median(torch.stack([g.norm() for g in splits]))
     c = median(torch.stack([g.norm() for g in curvatures]))
-    ratio = float(s) / float(c)
+    ratio = _ratio(s, c, fraction)
     joint = median(torch.stack([(gs + ratio * gc).norm()
                                 for gs, gc in zip(splits, curvatures)]))
     weights = dict(split=float(.1 * b / s), combined=float(.1 * b / joint))
@@ -47,7 +54,7 @@ def calibrated_weights(base_norms, splits, curvatures):
     return weights, medians
 
 
-def calibrate(net, stream, seed):
+def calibrate(net, stream, seed, *, fraction=1.):
     net.eval()
     base, splits, curvatures = [], [], []
     for i in range(pilot.CAL):
@@ -60,13 +67,20 @@ def calibrate(net, stream, seed):
         for name, gradients in (("split", splits), ("curvature", curvatures)):
             loss = geometry(z.sigmoid(), y, name)
             gradients.append(torch.autograd.grad(loss, z)[0])
-    return calibrated_weights(torch.stack(base), torch.stack(splits), torch.stack(curvatures))
+    return calibrated_weights(torch.stack(base), torch.stack(splits), torch.stack(curvatures),
+                              fraction=fraction)
 
 
-def fold_loss(medians):
-    return partial(objective, ratio=medians["split"] / medians["curvature"])
+def fold_loss(medians, *, fraction=1.):
+    return partial(objective, ratio=_ratio(medians["split"], medians["curvature"], fraction))
 
 
 if __name__ == "__main__":
-    pilot.main(arms=ARMS, calibrator=calibrate, loss_factory=fold_loss,
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--weak", action="store_true",
+                        help="Set the initial curvature gradient to 1/4 of the split gradient")
+    fraction = .25 if parser.parse_args().weak else 1.
+    pilot.main(arms=ARMS, calibrator=partial(calibrate, fraction=fraction),
+               loss_factory=partial(fold_loss, fraction=fraction),
+               extra_config={"curvature_fraction": fraction},
                extra_sources=("shape_study/train.py", "shape_study/losses.py", "combined/train.py"))
