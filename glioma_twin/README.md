@@ -4,7 +4,9 @@
 
 This experiment asks how a local switch between migration and proliferation changes a simulated glioma. It places one **real BraTS 2023 training annotation** in a **generated T1 brain**, solves the models on the same 3D grid and renders aligned axial cutaways with [Omniverse RTX](https://github.com/NVIDIA-Omniverse/ovrtx). The brain and lesion come from different sources. The resulting composite has no patient-specific timeline or clinical interpretation.
 
-## What the camera shows
+For the complete brain with adjustable transparency, see [Complete 3D surfaces in Omniverse](#complete-3d-surfaces-in-omniverse).
+
+## Original cutaway camera
 
 Select `/World/Camera` in an OpenUSD viewer with a 16∶9 viewport. Inspect time codes **0, 7, 14, 28 and 56**. The scene holds each snapshot until the next sample. The simulation uses days, with seven USD time codes per second. The optional silent video holds each of the five observations for two seconds to make it easy to compare them.
 
@@ -152,6 +154,23 @@ The [driver](run_anatomy.sh) copies source into a fresh private directory and re
 5. In Omniverse open `cross/anatomy.usda` and select `/World/Camera`. On `/World` change the `brain`, `case` and `cutoff` variants. The master validates all 200 selections over days 0, 7, 14, 28 and 56. Relocate it together with all `B*/C*/omniverse/` folders. The [RTX renderer](anatomy_render.py) displays the first paired draw. The [media exporter](anatomy_media.py) checks view captions, writes both endpoint images per cell and encodes both time courses for C01 on every host.
 
 The crossed bootstrap resamples whole brain and lesion labels independently, preserving all paired draws within cells. Intervals describe sensitivity to the selected levels. Permuting brain labels within lesions tests a common host effect on signed differences, with Holm correction across the four cutoffs. The two exploratory binary tests evaluate alignment of counts across lesions and agreement across seeds for a given lesion and host. The latter permutes entire brain rows independently per draw to retain the dependence among lesions. Neither test establishes a causal effect of anatomy. The lesion-by-brain remainder includes finite-seed variation. The reference anatomy was used during selection, so the analysis also reports a B02–B10 subset. All outputs, including geometry, media and measurements, remain private.
+
+### Complete 3D surfaces in Omniverse
+
+The [mesh extractor](volume_meshes.py) and [OpenUSD exporter](volume_usd.py) turn the first paired run into complete 3D surfaces. Set `JOB` to the private study directory that contains `cross/`. Use an environment with NumPy, SciPy, scikit-image and the OpenUSD Python bindings (`pxr`). Choose a new mesh directory for each extraction. Keep the packets, renders and stages private because they retain the source lesion geometry.
+
+```bash
+umask 077
+python glioma_twin/volume_meshes.py "$JOB/cross" "$JOB/volume-meshes" --workers 4
+python glioma_twin/volume_usd.py "$JOB/volume-meshes" "$JOB/glioma-grid.usdc"
+python glioma_twin/volume_usd.py "$JOB/volume-meshes" "$JOB/glioma-playback.usdc" --cases C01 --playback
+```
+
+Open a stage and select `/World/Camera`. On `/World`, choose `brain`, `lesion`, `model` and `cutoff`. Rotate the view to see where the tumor lies. Change `brainOpacity` from `glass18` to `faint08`, `strong35`, `solid` or `hidden`. Toggle `brats` (source annotation), `dayZero` (thresholded initial condition) and `tumor` (current model surface) independently.
+
+The grid shows day 56 for every pairing. Playback holds the observed surfaces at days 0, 7, 14, 28 and 56 for C01 on every brain. To include every lesion in playback, add `--playback` to extraction and omit `--cases C01` from the last command. For a small first test, pass `--brains B01 --cases C01` to both extraction and export.
+
+The translucent shell approximates the outer surface of a generated T1 image. The extractor thresholds the smoothed image at 0.43, keeps the largest connected component and fills holes. This display geometry has no clinical segmentation validation. The exporter checks endpoint volumes by counting qualifying voxels in the original density grids before smoothing or quantizing the display meshes.
 
 ## Model choices and controls
 
