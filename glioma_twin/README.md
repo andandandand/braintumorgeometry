@@ -172,6 +172,21 @@ The grid shows day 56 for every pairing. Playback holds the observed surfaces at
 
 The translucent shell approximates the outer surface of a generated T1 image. The extractor thresholds the smoothed image at 0.43, keeps the largest connected component and fills holes. This display geometry has no clinical segmentation validation. The exporter checks endpoint volumes by counting qualifying voxels in the original density grids before smoothing or quantizing the display meshes.
 
+### Compare the two models voxel by voxel
+
+The study combines two sources. [NV-Generate-MR-Brain](https://huggingface.co/nvidia/NV-Generate-MR-Brain) generated the synthetic T1 volumes. Patient MRI annotations in the [BraTS 2023 Adult Glioma training set](https://www.synapse.org/Synapse:syn51156910) supplied lesion shapes and tissue labels. The model assigned the starting densities. Each of the ten lesions occupied a fixed location across the ten synthetic brains. These 100 placements reuse the ten lesions.
+
+Use [voxel_overlap.py](voxel_overlap.py) to compare the local and regional models on day 56 of the first paired run. Run this with NumPy in an authorized private study directory. The output preserves lesion geometry and must stay private.
+
+```bash
+umask 077
+python glioma_twin/voxel_overlap.py "$JOB/cross/B01/C01" > "$JOB/overlap.json"
+```
+
+At each cutoff, 0.20 and 0.30, a model counts the full 1 mm³ voxel if its normalized density meets or exceeds the cutoff. The extractor sets bit 0 for local and bit 1 for regional. Labels 1, 2 and 3 mean local only, regional only and both. It omits voxels below the cutoff in both models. It verifies the complete mask after decoding, each model’s volume and the number of voxels where the models disagree.
+
+For each cutoff, subtract the regional-only count from the local-only count. Shared voxels cancel. Divide the difference by 1,000 for mL. A negative difference at 0.20 followed by a positive one at 0.30 shows a reversal for this pair of simulations. The study-wide count instead uses the paired means over eight runs per placement.
+
 ## Model choices and controls
 
 1. [Preparation](prepare.py) resamples the generated intensity volume to a 1 mm RAS grid. The seeded search takes the first fitting, connected 12–55 mL training annotation with all three labels. It checks the source digest, reorients axes and uses a whole-voxel translation with exact containment. No lesion scaling, clipping or MRI intensity transplantation occurs. Placement follows the approximate relative site and does not establish anatomical correspondence. This selects for moderate, contiguous lesions.
