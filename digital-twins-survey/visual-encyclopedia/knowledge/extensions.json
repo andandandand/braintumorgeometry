@@ -1,0 +1,752 @@
+[
+  {
+    "id": "study-design-code",
+    "term": "Evaluation design code",
+    "domain": 14,
+    "tier": 1,
+    "aliases": [
+      "E0–E6",
+      "E0",
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E5",
+      "E6",
+      "Evidence design"
+    ],
+    "definition": "The survey’s shorthand for the kind of study behind a particular finding.",
+    "detail": "E0 denotes theory, E1 numerical simulation, E2 preclinical evaluation, E3 retrospective human analysis, E4 external or temporal testing, E5 prospective observation and E6 an intervention. NA means the survey left the design unassigned.",
+    "example": "PREDICT-GBM tested spatial recurrence forecasts on held-out data (E4). The randomized SPECTRO GLIO trial tested an intervention (E6).",
+    "limit": "The code describes one selected claim. A trial can have a negative result, and a prospective acquisition can be analyzed retrospectively.",
+    "refs": [
+      "sLikelihood",
+      "sIdent",
+      "compPredict",
+      "molSupra",
+      "compSpectro"
+    ],
+    "section": 3,
+    "related": [
+      "benchmark-suite",
+      "validated-forecast",
+      "policy-evaluation",
+      "prospective-study"
+    ],
+    "visual": "trial",
+    "question": "What does an E6 code establish?",
+    "wrong": "The model improved care",
+    "answer": "Investigators tested an intervention",
+    "why": "An interventional design can report benefit, harm or no detectable effect. The code alone also says nothing about personalization."
+  },
+  {
+    "id": "point-spread-function",
+    "term": "Point spread function",
+    "domain": 3,
+    "tier": 2,
+    "aliases": [
+      "PSF",
+      "Spatial averaging kernel",
+      "Image blur"
+    ],
+    "definition": "The image of an ideal point under a specified imaging system.",
+    "detail": "If the response is locally constant across space, convolving a latent signal with this kernel approximates the spread of signal into neighboring locations. Sampling and reconstruction add further effects.",
+    "example": "Blurring a narrow bright rim before applying a fixed cutoff can make part of the rim disappear. The underlying tissue can remain unchanged.",
+    "limit": "A Gaussian blur is a convenient approximation. The effective response can depend on position, acquisition direction and reconstruction.",
+    "refs": [
+      "rBTIP",
+      "sLimits"
+    ],
+    "section": 4,
+    "related": [
+      "partial-volume",
+      "spatial-resolution",
+      "observation-operator",
+      "threshold"
+    ],
+    "visual": "field",
+    "math": "Y(r) = ∫ K(r − x) h(x) dx + ε(r)"
+  },
+  {
+    "id": "jacobian-determinant",
+    "term": "Jacobian determinant of a deformation",
+    "domain": 6,
+    "tier": 2,
+    "aliases": [
+      "Local volume ratio",
+      "Deformation Jacobian",
+      "det ∇φ"
+    ],
+    "definition": "The signed factor by which a smooth coordinate map changes a small area in two dimensions or a small volume in three.",
+    "detail": "The derivative contains local stretches and changes of direction. Its determinant is one for a rigid rotation, zero at a singularity and negative when the map reverses orientation.",
+    "example": "A two-dimensional map that stretches one axis by 20% and preserves the other has a local area ratio of 1.2. The inverse map has ratio 1/1.2 at the corresponding point.",
+    "limit": "A positive determinant at sampled grid points cannot by itself prove global invertibility or anatomical correspondence.",
+    "refs": [
+      "compClatz",
+      "compSibia",
+      "sAdjoint"
+    ],
+    "section": 4,
+    "related": [
+      "deformable-registration",
+      "mass-effect-model",
+      "topology"
+    ],
+    "visual": "registration",
+    "math": "J(r) = det ∇φ(r)",
+    "question": "A deformation expands both planar axes by a factor of two. How does local area change?",
+    "wrong": "It doubles",
+    "answer": "It quadruples",
+    "why": "The area ratio is the product of the two stretches."
+  },
+  {
+    "id": "multiatlas-inversion",
+    "term": "Multiatlas inversion",
+    "domain": 9,
+    "tier": 2,
+    "aliases": [
+      "Ensemble inversion",
+      "Premorbid anatomy estimation",
+      "Multiatlas calibration"
+    ],
+    "definition": "Repeated fitting of a growth model on several candidate anatomies to assess uncertainty about the brain before a tumor appeared.",
+    "detail": "Each template supplies a different starting geometry. Fitting the same observed lesion on each one produces a range of deformation fields, source locations and growth parameters.",
+    "example": "Two plausible healthy templates place a nearby ventricle at different distances from the lesion. Comparing their forecasts shows how that uncertainty affects predicted spread.",
+    "limit": "Similar results across a narrow template library can understate anatomical uncertainty. Withheld landmarks offer a separate check on the deformation.",
+    "refs": [
+      "sAtlas",
+      "compMass"
+    ],
+    "section": 5,
+    "related": [
+      "atlas",
+      "mass-effect-model",
+      "inverse-problem",
+      "sensitivity-analysis"
+    ],
+    "visual": "registration"
+  },
+  {
+    "id": "physics-residual",
+    "term": "Governing equation residual",
+    "domain": 8,
+    "tier": 3,
+    "aliases": [
+      "PDE residual",
+      "Physics residual",
+      "Soft physics constraint"
+    ],
+    "definition": "The mismatch left when an estimated field is substituted into the evolution equation.",
+    "detail": "For a reaction–diffusion model, subtract modeled transport and local growth from the estimated time derivative. A soft constraint penalizes this residual and allows some mismatch during image fitting.",
+    "example": "A large residual near a resection cavity can prompt checks of the tissue mask, boundary conditions and postoperative alignment before a biological explanation is proposed.",
+    "limit": "A small residual says little about an incorrect growth law. Its magnitude also depends on units, discretization and the scale of the field.",
+    "refs": [
+      "compGliODIL",
+      "compPINN"
+    ],
+    "section": 5,
+    "related": [
+      "gliodil",
+      "physics-informed-network",
+      "discretization",
+      "model-discrepancy"
+    ],
+    "visual": "grid",
+    "math": "R = ∂ₜc − ∇·(D∇c) − ρc(1−c)"
+  },
+  {
+    "id": "sampling-kernel",
+    "term": "Biopsy sampling kernel",
+    "domain": 5,
+    "tier": 2,
+    "aliases": [
+      "Specimen support",
+      "Biopsy observation operator",
+      "Localization kernel"
+    ],
+    "definition": "A spatial weighting function describing which tissue locations may contribute to a specimen measurement.",
+    "detail": "The kernel can combine the specimen footprint with uncertainty in its registered location. Integrating a local concentration against normalized weights gives the predicted specimen average.",
+    "example": "A sample near the enhancing edge may contain contributions from both sides. Widening the assumed localization uncertainty can change the expected assay value.",
+    "limit": "Spatial averaging alone leaves cell composition and differences in RNA yield unresolved. Those can change a bulk signal even within a fixed footprint.",
+    "refs": [
+      "molGill",
+      "molHuOmics",
+      "molSupra"
+    ],
+    "section": 6,
+    "related": [
+      "spatial-biopsy",
+      "tumor-purity",
+      "brain-shift",
+      "observation-operator"
+    ],
+    "visual": "biopsy",
+    "math": "âⱼ = ∫ Kⱼ(x) m(x) dx,   ∫ Kⱼ(x) dx = 1",
+    "question": "Why vary the kernel width when evaluating a regional map?",
+    "wrong": "To increase the number of independent patients",
+    "answer": "To test sensitivity to location uncertainty",
+    "why": "Changing the spatial weights can alter the predicted measurement for the same specimen."
+  },
+  {
+    "id": "lineage-tracing",
+    "term": "Lineage tracing",
+    "domain": 2,
+    "tier": 2,
+    "aliases": [
+      "Cellular barcoding",
+      "Clonal tracking"
+    ],
+    "definition": "Following marked cells and their descendants to learn how a population changes over time.",
+    "detail": "A heritable label links descendants to a common ancestor. Repeated state measurements within a labeled lineage help distinguish a change of state from expansion of a different lineage.",
+    "example": "If one barcode later appears in several transcriptional states, descendants of that lineage can contribute to more than one state under the experimental conditions.",
+    "limit": "Label loss, uneven sampling and selective growth affect the observed frequencies. Transition rates measured in culture need a separate check in human tissue.",
+    "refs": [
+      "molStates",
+      "molTransitions"
+    ],
+    "section": 6,
+    "related": [
+      "clone",
+      "cell-state",
+      "plasticity",
+      "clonal-selection"
+    ],
+    "visual": "evolution"
+  },
+  {
+    "id": "hierarchical-model",
+    "term": "Hierarchical population model",
+    "domain": 10,
+    "tier": 2,
+    "aliases": [
+      "Partial pooling",
+      "Multilevel model",
+      "Population-informed prior",
+      "Center effect"
+    ],
+    "definition": "A model that connects individual parameters through a shared population distribution.",
+    "detail": "Partial pooling lets patient observations and information from comparable patients both influence an estimate. A center-level term can represent systematic variation between institutions. Noisy individual measurements generally receive less weight.",
+    "example": "A growth-rate prior can depend on an assay and retain residual variation among people with the same result. A second dated scan may then shift the estimate for one individual.",
+    "limit": "The proposed hierarchy needs independent testing. A center effect may reflect a different assay protocol, case mix or both.",
+    "refs": [
+      "molMazzocco",
+      "compAssim"
+    ],
+    "section": 6,
+    "related": [
+      "prior",
+      "molecular-conditioning",
+      "parameter-estimation",
+      "distribution-shift"
+    ],
+    "visual": "distribution",
+    "math": "log(rᵢ/r₀) = βᵀzᵢ + b(siteᵢ) + εᵢ",
+    "question": "What usually happens when individual data become less precise under partial pooling?",
+    "wrong": "The population distribution stops mattering",
+    "answer": "The individual estimate moves toward its group estimate",
+    "why": "Lower precision gives the individual likelihood less influence relative to the shared distribution."
+  },
+  {
+    "id": "cross-fitting",
+    "term": "Cross-fitting",
+    "domain": 11,
+    "tier": 2,
+    "aliases": [
+      "Out-of-fold prediction",
+      "Cross-fitted feature"
+    ],
+    "definition": "Constructing a feature for each training case with a model fitted without that case.",
+    "detail": "Partition the training patients. Fit the first-stage model on all but one fold and predict the excluded fold. Repeat until each training patient has an out-of-fold feature for the second-stage model.",
+    "example": "A downstream forecast can use an MRI-derived estimate of IDH status generated without seeing that person’s tissue label. A separate test cohort evaluates the complete procedure.",
+    "limit": "Cross-fitting cannot turn an image-derived feature into an independent tissue observation. Training and preprocessing must also respect patient boundaries.",
+    "refs": [
+      "rClinical",
+      "rTripod",
+      "molIDH"
+    ],
+    "section": 6,
+    "related": [
+      "cross-validation",
+      "patient-split",
+      "molecular-surrogate",
+      "double-counting"
+    ],
+    "visual": "comparison",
+    "question": "Which model should generate a training patient’s out-of-fold molecular estimate?",
+    "wrong": "One fitted to all visits from that patient",
+    "answer": "One trained with that patient held out",
+    "why": "If another visit enters training, information specific to that person can leak into the feature."
+  },
+  {
+    "id": "multimodal-posterior",
+    "term": "Multimodal posterior",
+    "domain": 10,
+    "tier": 3,
+    "aliases": [
+      "Posterior modes",
+      "Separated posterior peaks"
+    ],
+    "definition": "A posterior distribution with two or more distinct local peaks.",
+    "detail": "Different source locations, rates or visibility thresholds may each explain the same image. Forecasts should preserve the probability associated with each plausible explanation.",
+    "example": "A left-sided and a right-sided source can each fit a broad lesion. Their coordinate average may place the inferred source in a cavity where neither fit began.",
+    "limit": "An optimizer that returns one solution can miss another peak. A grid or sampling method that never explores the second region can give a misleadingly narrow interval.",
+    "refs": [
+      "sBayes",
+      "sLikelihood"
+    ],
+    "section": 7,
+    "related": [
+      "posterior",
+      "likelihood-ridge",
+      "parameter-recovery"
+    ],
+    "visual": "distribution"
+  },
+  {
+    "id": "innovation",
+    "term": "Forecast innovation",
+    "domain": 12,
+    "tier": 2,
+    "aliases": [
+      "One-step residual",
+      "Measurement innovation",
+      "Prediction residual"
+    ],
+    "definition": "The difference between a new observation and its prediction before the observation is used to update the state.",
+    "detail": "Compute the discrepancy in the units of the measurement. Its expected variation combines uncertainty in the predicted signal with uncertainty from the measurement process.",
+    "example": "A model predicts an observed radius of 18 mm. The next measurement is 20 mm, giving an innovation of +2 mm. The correction to the latent radius may be smaller.",
+    "limit": "An unexpected scan can reflect registration, an acquisition change or a missed intervention. The residual alone cannot identify its cause.",
+    "refs": [
+      "rEvensen",
+      "compAssim"
+    ],
+    "section": 8,
+    "related": [
+      "filtering",
+      "observation-operator",
+      "ensemble-kalman-filter",
+      "data-assimilation"
+    ],
+    "visual": "curve",
+    "math": "νₖ = yₖ − E[yₖ | data through k−1]",
+    "question": "Which prediction should be subtracted from the new observation?",
+    "wrong": "The fitted value after updating",
+    "answer": "The value archived before the update",
+    "why": "Using the update would let the measurement reduce the discrepancy used to assess its own prediction."
+  },
+  {
+    "id": "persistence-forecast",
+    "term": "Persistence forecast",
+    "domain": 12,
+    "tier": 1,
+    "aliases": [
+      "Last observation carried forward",
+      "No-change comparator"
+    ],
+    "definition": "A reference prediction that carries the latest observed value or mask unchanged to the future evaluation time.",
+    "detail": "This simple comparator tests how much a model gains from representing change. A second comparator can extrapolate recent velocity when two dated measurements are available.",
+    "example": "For a 12 mL lesion at the forecast origin, persistence predicts 12 mL at six weeks. A growth model should be judged against the same six-week observation.",
+    "limit": "Stable disease over a short interval can favor persistence. For spatial comparisons, the reference and the forecast require the same coordinate system.",
+    "refs": [
+      "compGeneration",
+      "sTrack",
+      "rMetrics"
+    ],
+    "section": 8,
+    "related": [
+      "forecast-horizon",
+      "temporal-holdout",
+      "paired-comparison"
+    ],
+    "visual": "timeline"
+  },
+  {
+    "id": "conditional-forecast",
+    "term": "Forecast conditional on future size",
+    "domain": 12,
+    "tier": 2,
+    "aliases": [
+      "Size-conditioned prediction",
+      "Oracle conditioning",
+      "Known future volume"
+    ],
+    "definition": "A spatial prediction made with the eventual lesion size supplied as an input.",
+    "detail": "Fixing the future size isolates where growth might occur. To test a dated forecast, the size must also be predicted from information available at the earlier decision.",
+    "example": "A generator can place a specified amount of new disease around a baseline lesion. Its overlap at that size does not reveal whether the lesion would reach that size in six weeks.",
+    "limit": "Future volume can be a valid experimental condition. Treating it as known in routine use would give the model access to information unavailable at the forecast origin.",
+    "refs": [
+      "compDMG",
+      "compLGG"
+    ],
+    "section": 9,
+    "related": [
+      "validated-forecast",
+      "forecast-origin",
+      "temporal-holdout",
+      "recurrence-coverage"
+    ],
+    "visual": "contours",
+    "question": "A model receives the actual follow-up volume. What can be evaluated directly?",
+    "wrong": "How long it took to reach that volume",
+    "answer": "Where it places the lesion at that volume",
+    "why": "The supplied size removes the need to estimate the magnitude of change."
+  },
+  {
+    "id": "robust-planning",
+    "term": "Planning under uncertainty",
+    "domain": 13,
+    "tier": 3,
+    "aliases": [
+      "Robust planning",
+      "Risk-sensitive optimization",
+      "Scenario analysis"
+    ],
+    "definition": "Comparing feasible plans across plausible states, model parameters and treatment responses.",
+    "detail": "Expected-loss methods average outcomes over scenarios. Risk-sensitive objectives give extra weight to adverse outcomes. Evaluate tumor coverage and normal-tissue exposure on the same anatomical realization for each comparison.",
+    "example": "A proposed boost performs well at the most likely boundary but exceeds a nearby structure’s exposure constraint for several plausible displacements. The team can inspect which scenario caused the violation.",
+    "limit": "A favorable simulated ranking depends on the alternatives considered, the response law and the chosen trade-off. Hard exposure limits remain constraints.",
+    "refs": [
+      "compIMRT",
+      "compRisk",
+      "compAdjoint"
+    ],
+    "section": 9,
+    "related": [
+      "organs-at-risk",
+      "target-volume",
+      "policy-evaluation",
+      "sensitivity-analysis"
+    ],
+    "visual": "dose"
+  },
+  {
+    "id": "concordance-correlation",
+    "term": "Concordance correlation coefficient",
+    "domain": 10,
+    "tier": 3,
+    "aliases": [
+      "Lin’s concordance correlation coefficient",
+      "CCC",
+      "Concordance correlation"
+    ],
+    "definition": "A measure of agreement between two quantitative measurements relative to the line of equality.",
+    "detail": "It combines linear association with the difference in means and scales. With positive variance, exact agreement gives one. A systematic offset lowers the coefficient even if the two series are perfectly correlated.",
+    "example": "A model that consistently overestimates tumor burden by 5 mL can preserve the ordering of every scan while missing the identity line.",
+    "limit": "Agreement depends on the range of values in the sample. Comparing coefficients across studies with different follow-up times or case mixes can be misleading.",
+    "refs": [
+      "compAssim",
+      "rMetrics"
+    ],
+    "section": 9,
+    "related": [
+      "predictive-calibration",
+      "rmse",
+      "forecast-horizon"
+    ],
+    "visual": "curve",
+    "math": "ρc = 2 Cov(X,Y) / [Var(X) + Var(Y) + (E[X] − E[Y])²]"
+  },
+  {
+    "id": "estimand",
+    "term": "Estimand",
+    "domain": 14,
+    "tier": 2,
+    "aliases": [
+      "Target quantity",
+      "Incremental value",
+      "Patient-weighted effect"
+    ],
+    "definition": "The specific quantity a study aims to estimate in a defined population.",
+    "detail": "Specify who is eligible, what is compared, the outcome, the time horizon and how repeated observations are weighted. A computational formula applied to the available data is an estimator for that target.",
+    "example": "In the survey benchmark, average the change in loss across eligible visits for each person, then average those patient means. A person with eight visits gets the same weight as a person with one.",
+    "limit": "Averaging all visits together gives frequent attenders more influence. People without an eligible follow-up require a separate discussion of missingness.",
+    "refs": [
+      "rMetrics",
+      "rTarget",
+      "rTripod"
+    ],
+    "section": 11,
+    "related": [
+      "statistical-unit",
+      "paired-comparison",
+      "forecast-horizon",
+      "clinical-endpoint"
+    ],
+    "visual": "comparison",
+    "question": "One patient has eight eligible visits and another has one. How can they contribute equally?",
+    "wrong": "Pool all nine errors before averaging",
+    "answer": "Average within each person first",
+    "why": "The second average gives each patient one contribution regardless of visit count."
+  },
+  {
+    "id": "proper-scoring-rule",
+    "term": "Proper scoring rule",
+    "domain": 10,
+    "tier": 3,
+    "aliases": [
+      "Strictly proper score",
+      "Probabilistic scoring rule",
+      "Distributional loss"
+    ],
+    "definition": "A way to score a probability forecast for which reporting the true distribution optimizes the expected score.",
+    "detail": "Under a loss convention, the expected loss is smallest for the true distribution. A strictly proper loss makes that optimum unique within the allowed class of distributions.",
+    "example": "Two models give the same median future volume but different spreads. A continuous ranked probability score can distinguish those forecasts over repeated observations.",
+    "limit": "One realized score cannot prove that a forecast is calibrated. The chosen rule must suit the outcome, and uncertainty estimates must respect repeated visits.",
+    "refs": [
+      "rScore",
+      "rMetrics"
+    ],
+    "section": 11,
+    "related": [
+      "brier-score",
+      "crps",
+      "posterior-predictive",
+      "predictive-calibration"
+    ],
+    "visual": "distribution",
+    "math": "E[Y ∼ Q] L(Q,Y) ≤ E[Y ∼ Q] L(P,Y)"
+  },
+  {
+    "id": "ablation-study",
+    "term": "Ablation study",
+    "domain": 11,
+    "tier": 1,
+    "aliases": [
+      "Component removal",
+      "Incremental prediction test",
+      "Ablation analysis"
+    ],
+    "definition": "A controlled comparison that changes one model component or information source to measure its contribution.",
+    "detail": "Keep the eligible patients, forecast origin, target, training procedure and other available inputs aligned. Refit each version when removing a component changes how its parameters should be learned.",
+    "example": "Compare a model using imaging and treatment history with the same model plus a measured molecular result. Use the same people and the same withheld visit in both fits.",
+    "limit": "Adding a marker and two treatment variables together estimates the value of the bundle. That contrast cannot isolate the marker.",
+    "refs": [
+      "molGaw",
+      "molBelbadaoui",
+      "rMetrics"
+    ],
+    "section": 11,
+    "related": [
+      "paired-comparison",
+      "molecular-conditioning",
+      "model-discrepancy",
+      "negative-control"
+    ],
+    "visual": "comparison",
+    "question": "A combined model needs a tissue assay available in only half the cohort. What is the first paired comparison?",
+    "wrong": "Each model on every available case of its own",
+    "answer": "Both models on the same assay-linked cases",
+    "why": "A common set of cases isolates differences in prediction from differences in who was included."
+  },
+  {
+    "id": "numerical-quadrature",
+    "term": "Numerical quadrature",
+    "domain": 8,
+    "tier": 2,
+    "aliases": [
+      "Grid integration",
+      "Quadrature rule",
+      "Integration support"
+    ],
+    "definition": "Approximating an integral with a weighted sum of function values at selected points.",
+    "detail": "For a posterior mean, evaluate the likelihood times the prior at the grid points and normalize the integration weights. Test the spacing of the grid and the extent of its support separately.",
+    "example": "The survey’s proxy experiment increased the grid from 501 to 1,001 points within the same bounds. Across the reference arms, mean absolute volume percentage error changed by less than 0.019 percentage points.",
+    "limit": "Fine spacing cannot recover probability mass excluded by narrow bounds. Broad priors and separated modes make this check particularly important.",
+    "refs": [
+      "sLikelihood",
+      "compLipkova"
+    ],
+    "section": 12,
+    "related": [
+      "posterior",
+      "grid-refinement",
+      "prior",
+      "numerical-verification"
+    ],
+    "visual": "grid",
+    "math": "∫ f(x) dx ≈ Σⱼ wⱼ f(xⱼ)",
+    "question": "What does refining the grid at fixed bounds leave unresolved?",
+    "wrong": "The number of points used",
+    "answer": "The contribution from outside the integration range",
+    "why": "A finer grid still integrates over exactly the same interval."
+  },
+  {
+    "id": "mape",
+    "term": "Mean absolute percentage error",
+    "domain": 10,
+    "tier": 2,
+    "aliases": [
+      "MAPE",
+      "Absolute percentage error",
+      "Relative volume error"
+    ],
+    "definition": "The mean absolute difference between prediction and reference, expressed as a percentage of the reference magnitude.",
+    "detail": "Compute the relative error for each eligible case before averaging. A decrease from 13.90% to 10.08% corresponds to a difference of 3.82 percentage points.",
+    "example": "Predicting 12 mL for a 10 mL reference gives 20% error. The same 2 mL discrepancy against a 40 mL reference gives 5%.",
+    "limit": "Zero references make the ratio undefined. Very small lesions can dominate an average, so report absolute errors and the treatment of empty cases.",
+    "refs": [
+      "rMetrics",
+      "compMeningioma"
+    ],
+    "section": 12,
+    "related": [
+      "absolute-error",
+      "rmse",
+      "paired-comparison",
+      "interval-coverage"
+    ],
+    "visual": "curve",
+    "math": "MAPE = (100/n) Σᵢ |ŷᵢ − yᵢ| / |yᵢ|"
+  },
+  {
+    "id": "negative-control",
+    "term": "Negative control in simulation",
+    "domain": 10,
+    "tier": 2,
+    "aliases": [
+      "Reversed-link control",
+      "Misspecified link",
+      "Falsification check"
+    ],
+    "definition": "A deliberately altered condition used to check whether an evaluation can expose a known failure.",
+    "detail": "The survey feeds the same synthetic assay to two fits. One fit uses the generating association with growth. The other assumes the opposite association while retaining the same nominal measurement precision.",
+    "example": "In arms C and E the mean log-speed interval width is 0.527 in both fits. Coverage of the generating log-speed multiplier falls from 90.1% to 31.9% under the reversed link.",
+    "limit": "A successful control shows that the test can detect that particular failure. It does not show that an actual assay has the assumed relationship with growth.",
+    "refs": [
+      "sIdent",
+      "sNoise",
+      "rClinical"
+    ],
+    "section": 12,
+    "related": [
+      "ablation-study",
+      "predictive-calibration",
+      "molecular-conditioning",
+      "interval-coverage"
+    ],
+    "visual": "comparison",
+    "question": "The reversed link gives narrow intervals. Which check exposes the error?",
+    "wrong": "Average interval width alone",
+    "answer": "Coverage of the known simulated truth",
+    "why": "A wrong link can leave the computed precision unchanged while moving the estimate away from the truth."
+  },
+  {
+    "id": "target-trial",
+    "term": "Target trial emulation",
+    "domain": 14,
+    "tier": 2,
+    "aliases": [
+      "Hypothetical randomized trial",
+      "Trial emulation",
+      "Time zero"
+    ],
+    "definition": "Designing an analysis of observational records around an explicit trial that would answer the intended treatment question.",
+    "detail": "Define eligibility, treatment strategies, assignment, the common starting time, follow-up, outcomes and the causal contrast before analyzing records. Then state how the observed data approximate each part of the protocol.",
+    "example": "For a comparison of two postoperative planning policies, establish eligibility and the start of follow-up when either policy could first be selected. A later recurrence must stay outside the baseline information.",
+    "limit": "Writing a trial protocol cannot remove unmeasured differences that influenced treatment choice. Important constraints may never have been recorded.",
+    "refs": [
+      "rTarget",
+      "compInvasionSurg"
+    ],
+    "section": 13,
+    "related": [
+      "randomized-trial",
+      "confounding",
+      "counterfactual",
+      "positivity"
+    ],
+    "visual": "trial",
+    "question": "Why align eligibility, assignment and the start of follow-up?",
+    "wrong": "To count more pre-treatment observations as outcomes",
+    "answer": "To avoid giving one group guaranteed event-free time",
+    "why": "A group defined by a later event has already had to survive until that event."
+  },
+  {
+    "id": "positivity",
+    "term": "Positivity of treatment assignment",
+    "domain": 14,
+    "tier": 3,
+    "aliases": [
+      "Treatment overlap",
+      "Common support",
+      "Causal positivity"
+    ],
+    "definition": "The requirement that each strategy being compared has a nonzero chance of being observed for the relevant patient histories.",
+    "detail": "For a sequential strategy, check support at each decision point using the information available then. Rare actions can produce unstable inverse-probability weights even when their probability is technically positive.",
+    "example": "If no patient with a target near a critical structure received a particular boost, those records cannot directly establish its effect for that group.",
+    "limit": "An extrapolating simulator can still produce a number in an unsupported region. That number depends on assumptions beyond the observed treatment contrast.",
+    "refs": [
+      "rTarget"
+    ],
+    "section": 13,
+    "related": [
+      "confounding",
+      "target-trial",
+      "off-policy-evaluation",
+      "selection-bias"
+    ],
+    "visual": "trial",
+    "math": "P(A = a | H = h) > 0 for each strategy under study"
+  },
+  {
+    "id": "off-policy-evaluation",
+    "term": "Off-policy evaluation",
+    "domain": 14,
+    "tier": 3,
+    "aliases": [
+      "Policy value estimation",
+      "Inverse probability weighting",
+      "Treatment policy support"
+    ],
+    "definition": "Estimating the consequences of following a candidate decision rule using data generated under another rule.",
+    "detail": "One approach weights observed trajectories according to how often the candidate policy would choose the actions actually taken relative to how often those actions occurred under recorded care.",
+    "example": "A team can ask how often a proposed scan-guided adaptation was taken in comparable clinical histories, then identify the decisions for which it has no observed comparison.",
+    "limit": "In observational data, causal interpretation requires consistency, support and adequate control of confounding at every decision. Errors in action probabilities compound over a long sequence.",
+    "refs": [
+      "rTarget",
+      "compQ",
+      "compRisk"
+    ],
+    "section": 13,
+    "related": [
+      "policy-evaluation",
+      "positivity",
+      "counterfactual",
+      "reinforcement-learning"
+    ],
+    "visual": "timeline"
+  },
+  {
+    "id": "silent-evaluation",
+    "term": "Prospective silent evaluation",
+    "domain": 14,
+    "tier": 2,
+    "aliases": [
+      "Shadow evaluation",
+      "Silent deployment",
+      "Parallel planning",
+      "Silent trial"
+    ],
+    "definition": "Running a model prospectively alongside care while keeping its outputs from influencing the clinical decision.",
+    "detail": "Archive predictions and candidate actions before the outcome is known. Record lateness, missing inputs, infeasible actions and disagreement with the actual plan. Prespecify how discrepancies will be reviewed.",
+    "example": "A model generates a candidate target while the usual team independently prepares an adaptive plan. Investigators compare both plans against the same constraints after the decision.",
+    "limit": "This design can measure feasibility and prospective accuracy. Because the proposed action was withheld, it cannot establish a patient benefit from following that action.",
+    "refs": [
+      "rDecide",
+      "sFuture",
+      "compUnited"
+    ],
+    "section": 14,
+    "related": [
+      "prospective-study",
+      "policy-evaluation",
+      "abstention",
+      "clinical-utility"
+    ],
+    "visual": "timeline",
+    "question": "What can a silent evaluation measure directly?",
+    "wrong": "Survival under the unchosen policy",
+    "answer": "Whether a candidate plan was available on time",
+    "why": "Feasibility is observable even when no clinician acts on the candidate output."
+  }
+]

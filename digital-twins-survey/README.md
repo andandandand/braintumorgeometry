@@ -4,6 +4,8 @@
 
 [Read the paper](manuscript/main.pdf) · [Browse the evidence supplement](manuscript/supplementary.pdf) · [View the graphical abstract](figures/graphical-abstract.pdf) · [Review the submission checklist](submission/readiness.md)
 
+[Explore the English visual encyclopedia](visual-encyclopedia/README.md) · [Download the standalone 3D glossary](https://raw.githubusercontent.com/andandandand/braintumorgeometry/codex/digital-twins-survey/digital-twins-survey/visual-encyclopedia/index.html)
+
 ## What is the strongest claim a study can support?
 
 An accurate map of recurrence under the treatment a patient received leaves a clinical question open. Would using the map to change that treatment improve outcomes? The survey examines the evidence for each step from estimating infiltration to choosing between plans. Its main application is adult diffuse glioma, especially glioblastoma. Comparisons with meningioma, pediatric diffuse midline glioma and brain metastasis identify assumptions that may fail in other diseases.

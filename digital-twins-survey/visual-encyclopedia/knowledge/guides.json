@@ -1,0 +1,467 @@
+{
+  "pairs": [
+    [
+      "adc",
+      "diffusivity",
+      "ADC quantifies apparent water mobility. A growth model assigns a dispersal rate to tumor cells. Estimating one from the other requires a tested mapping."
+    ],
+    [
+      "radiomics",
+      "radiogenomics",
+      "Radiomics measures image properties. Radiogenomics investigates their relation to molecular variation. Predicting a grade from texture alone does not demonstrate a genomic link."
+    ],
+    [
+      "edema",
+      "infiltration",
+      "Extracellular water and infiltrating cells can occupy the same tissue. A FLAIR boundary can move without an equivalent change in cell distribution."
+    ],
+    [
+      "progression",
+      "pseudoprogression",
+      "Similar early enlargement can follow growth or treatment. The later trajectory, timing and adjudication affect the interpretation."
+    ],
+    [
+      "necrosis",
+      "radiation-necrosis",
+      "Dead tissue can occur within a growing tumor. Attributing tissue injury to radiation adds a causal and temporal claim."
+    ],
+    [
+      "structural-identifiability",
+      "practical-identifiability",
+      "Perfect data still leave a structural ambiguity. For a practical ambiguity, more precise or better-timed observations can distinguish alternatives."
+    ],
+    [
+      "aleatoric-uncertainty",
+      "epistemic-uncertainty",
+      "Repeat measurements can vary even with a known model. Limited knowledge of that model adds uncertainty of a different kind."
+    ],
+    [
+      "anatomical-twin",
+      "validated-forecast",
+      "A baseline anatomy describes a present state. A forecast needs an explicitly withheld later observation."
+    ],
+    [
+      "predictive-calibration",
+      "external-validation",
+      "A calibration test compares predicted probabilities with observed frequencies. An external test asks if performance carries to an independent setting."
+    ],
+    [
+      "prognostic-marker",
+      "predictive-marker",
+      "A difference in outcome risk need not imply a difference in treatment effect. The second claim requires a treatment comparison."
+    ],
+    [
+      "personalized-simulator",
+      "updated-twin",
+      "A fitted simulator can run repeatedly from the same scan. Updating requires incorporating new information about the individual."
+    ],
+    [
+      "recurrence-coverage",
+      "clinical-utility",
+      "A contour can cover more eventual recurrence at the same volume. Changing a plan can also expose normal tissue and change which recurrence occurs."
+    ],
+    [
+      "biopsy",
+      "molecular-surrogate",
+      "A biopsy samples a limited region directly. A surrogate infers a property from a signal that may already be in the model."
+    ],
+    [
+      "dwi",
+      "dti",
+      "Diffusion-weighted imaging sensitizes the signal to water movement. A tensor fit needs multiple directions to summarize directional dependence."
+    ],
+    [
+      "t1ce",
+      "flair",
+      "Contrast enhancement and incomplete fluid suppression reflect different physical processes. Neither image directly counts tumor cells."
+    ],
+    [
+      "mask",
+      "cell-density",
+      "A binary label records a decision. A density field can represent changes invisible at the chosen cutoff."
+    ],
+    [
+      "tumor-core",
+      "whole-tumor",
+      "The whole-tumor convention includes surrounding abnormality beyond the core. Always state which region supplies a score."
+    ],
+    [
+      "dice",
+      "hausdorff",
+      "Large overlap can coexist with a distant missed focus. The maximum separation is particularly sensitive to one remote point."
+    ],
+    [
+      "dice",
+      "jaccard-index",
+      "For two nonempty masks, Dice equals twice Jaccard divided by one plus Jaccard. They rank the same single-case overlaps."
+    ],
+    [
+      "euclidean-distance",
+      "geodesic-distance",
+      "A straight line can cross a cavity. A path restricted to tissue must follow a permitted route around it."
+    ],
+    [
+      "curvature",
+      "sphericity",
+      "Curvature can change from point to point. One sphericity value summarizes an entire object and cannot locate a protrusion."
+    ],
+    [
+      "growth-rate",
+      "diffusivity",
+      "Local multiplication raises density in place. Dispersal changes spatial distribution and, with reflecting boundaries, conserves total mass in the absence of reactions."
+    ],
+    [
+      "logistic-growth",
+      "gompertz-growth",
+      "Both laws slow toward a limiting size. Their size-dependent fractional growth rates differ, particularly far below that limit."
+    ],
+    [
+      "finite-difference",
+      "finite-volume",
+      "One approximates derivatives at samples. The other balances fluxes over cells. Some simple uniform-grid formulas coincide."
+    ],
+    [
+      "forward-problem",
+      "inverse-problem",
+      "A forward calculation generates observations from assumed parameters. The inverse task can have several parameter sets consistent with those observations."
+    ],
+    [
+      "prior",
+      "posterior",
+      "The prior expresses uncertainty before a specified measurement. The posterior incorporates that measurement and depends on its likelihood."
+    ],
+    [
+      "credible-interval",
+      "confidence-interval",
+      "One assigns posterior probability conditional on data and assumptions. The other describes long-run coverage of an interval construction."
+    ],
+    [
+      "parameter-estimation",
+      "predictive-calibration",
+      "Fitting a growth parameter to scans does not show whether a predicted 90% interval contains future outcomes 90% of the time."
+    ],
+    [
+      "training-set",
+      "test-set",
+      "Training observations inform the fitted model. The test set estimates performance after development choices have been fixed."
+    ],
+    [
+      "filtering",
+      "smoothing",
+      "Filtering uses observations up to the estimate time. Smoothing may use information that arrived afterward."
+    ],
+    [
+      "forecast-origin",
+      "forecast-horizon",
+      "The origin fixes the information available. The horizon measures the interval between that origin and the forecast target."
+    ],
+    [
+      "overall-survival",
+      "progression-free-survival",
+      "Death defines the first endpoint. Progression or death can end the second, so scan frequency and adjudication can affect it."
+    ],
+    [
+      "randomized-trial",
+      "historical-control",
+      "Random assignment creates a contemporaneous comparison. Matching historical patients can leave unmeasured differences between treatment eras."
+    ],
+    [
+      "molecular-annotation",
+      "molecular-conditioning",
+      "Annotation explains a fitted quantity afterward. Conditioning changes a prior, rate or response with an available measurement."
+    ],
+    [
+      "resection-cavity",
+      "residual-disease",
+      "The surgical space records removed tissue. Residual cells may lie around or distant from it."
+    ],
+    [
+      "data-assimilation",
+      "counterfactual",
+      "Updating revises a patient estimate using observed data. Comparing hypothetical interventions requires additional causal assumptions."
+    ],
+    [
+      "idh",
+      "mgmt",
+      "An IDH alteration and MGMT promoter methylation describe different molecular mechanisms. Their roles in classification, prognosis and therapy also differ."
+    ],
+    [
+      "clinical-target",
+      "planning-target",
+      "The clinical volume accounts for possible microscopic disease. The planning expansion addresses delivery and positioning uncertainty."
+    ],
+    [
+      "surrogate-model",
+      "molecular-surrogate",
+      "A computational surrogate emulates another calculation. An imaging surrogate estimates a biological quantity that would otherwise require an assay."
+    ]
+  ],
+  "paths": [
+    {
+      "title": "Brain tumors for computer scientists",
+      "goal": "Learn what tissue a scan can show and what remains hidden.",
+      "ids": [
+        "brain-parenchyma",
+        "white-matter",
+        "glioma",
+        "glioblastoma",
+        "infiltration",
+        "edema",
+        "necrosis",
+        "enhancement",
+        "pseudoprogression",
+        "recurrence"
+      ],
+      "lab": 3
+    },
+    {
+      "title": "Computational modeling for clinicians",
+      "goal": "Connect a familiar measurement to a parameter, a forecast and an uncertainty interval.",
+      "ids": [
+        "mri",
+        "segmentation",
+        "cell-density",
+        "proliferation",
+        "growth-rate",
+        "fisher-kpp",
+        "identifiability",
+        "posterior",
+        "validated-forecast"
+      ],
+      "lab": 1
+    },
+    {
+      "title": "From MRI to tumor geometry",
+      "goal": "Trace an image voxel into physical space, a segmented shape and a comparison between surfaces.",
+      "ids": [
+        "voxel",
+        "coordinate-frame",
+        "voxel-spacing",
+        "registration",
+        "mask",
+        "tumor-core",
+        "isosurface",
+        "surface-mesh",
+        "curvature",
+        "dice",
+        "hausdorff"
+      ],
+      "lab": 4
+    },
+    {
+      "title": "Mathematics of tumor growth",
+      "goal": "Follow a conservation law from local flux to emergent front speed and its numerical approximation.",
+      "ids": [
+        "cell-density",
+        "cell-flux",
+        "diffusivity",
+        "anisotropy",
+        "logistic-growth",
+        "reaction-diffusion",
+        "no-flux-boundary",
+        "traveling-wave",
+        "front-speed",
+        "finite-volume",
+        "stability-condition"
+      ],
+      "lab": 2
+    },
+    {
+      "title": "From genotype to spatial phenotype",
+      "goal": "Ask when a tissue sample can constrain what a spatial model predicts.",
+      "ids": [
+        "idh",
+        "mgmt",
+        "gene-expression",
+        "heterogeneity",
+        "biopsy",
+        "tumor-purity",
+        "spatial-transcriptomics",
+        "radiogenomics",
+        "molecular-surrogate",
+        "molecular-conditioning"
+      ],
+      "lab": 9
+    },
+    {
+      "title": "Build a patient-specific digital twin",
+      "goal": "Separate initialization, identification and successive forecasts in a patient timeline.",
+      "ids": [
+        "digital-twin",
+        "anatomical-twin",
+        "latent-state",
+        "observation-operator",
+        "inverse-problem",
+        "prior",
+        "likelihood",
+        "posterior",
+        "data-assimilation",
+        "forecast-origin",
+        "updated-twin"
+      ],
+      "lab": 12
+    },
+    {
+      "title": "Simulate treatment and compare plans",
+      "goal": "Distinguish a spatial target from a delivered plan and a claim of patient benefit.",
+      "ids": [
+        "resection",
+        "residual-disease",
+        "radiotherapy",
+        "fractionation",
+        "radiosensitivity",
+        "linear-quadratic",
+        "target-volume",
+        "organs-at-risk",
+        "recurrence-coverage",
+        "clinical-utility"
+      ],
+      "lab": 11
+    },
+    {
+      "title": "Validate a digital twin",
+      "goal": "Design a fair comparison and decide which evidence a clinical claim requires.",
+      "ids": [
+        "patient-split",
+        "data-leakage",
+        "temporal-holdout",
+        "paired-comparison",
+        "confidence-interval",
+        "interval-coverage",
+        "predictive-calibration",
+        "external-validation",
+        "counterfactual",
+        "randomized-trial",
+        "policy-evaluation"
+      ],
+      "lab": 6
+    }
+  ],
+  "cross": [
+    [
+      "adc",
+      "measured by",
+      "dwi"
+    ],
+    [
+      "diffusivity",
+      "parameter of",
+      "fisher-kpp"
+    ],
+    [
+      "growth-rate",
+      "parameter of",
+      "logistic-growth"
+    ],
+    [
+      "dti",
+      "informs",
+      "diffusion-tensor"
+    ],
+    [
+      "posterior",
+      "updated by",
+      "data-assimilation"
+    ],
+    [
+      "segmentation",
+      "evaluated by",
+      "dice"
+    ],
+    [
+      "anatomical-twin",
+      "initialized from",
+      "mri"
+    ],
+    [
+      "tissue-assay",
+      "can constrain",
+      "molecular-conditioning"
+    ],
+    [
+      "molecular-conditioning",
+      "can inform",
+      "growth-rate"
+    ],
+    [
+      "cell-density",
+      "observed through",
+      "observation-operator"
+    ],
+    [
+      "target-volume",
+      "evaluated by",
+      "recurrence-coverage"
+    ],
+    [
+      "front-speed",
+      "estimated from",
+      "volumetry"
+    ],
+    [
+      "digital-twin",
+      "applied to",
+      "adaptive-rt"
+    ],
+    [
+      "glioblastoma",
+      "investigated with",
+      "radiogenomics"
+    ],
+    [
+      "digital-twin",
+      "evaluated with",
+      "benchmark-suite"
+    ],
+    [
+      "tumor-core",
+      "input to",
+      "geometric-dilation"
+    ],
+    [
+      "hypoxia",
+      "can modify",
+      "radiosensitivity"
+    ],
+    [
+      "brats",
+      "supports",
+      "segmentation"
+    ],
+    [
+      "mgmt",
+      "assayed in",
+      "biopsy"
+    ],
+    [
+      "clinical-utility",
+      "tested by",
+      "policy-evaluation"
+    ],
+    [
+      "brain-shift",
+      "affects",
+      "registration"
+    ],
+    [
+      "anisotropy",
+      "informed by",
+      "fiber-tract"
+    ],
+    [
+      "biopsy",
+      "sample for",
+      "gene-expression"
+    ],
+    [
+      "fisher-kpp",
+      "discretized by",
+      "finite-volume"
+    ],
+    [
+      "dose-boost",
+      "targets",
+      "target-volume"
+    ]
+  ]
+}

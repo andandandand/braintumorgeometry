@@ -1,0 +1,227 @@
+[
+  {
+    "id": "adc",
+    "question": "As the scan weighting increases, which curve has the larger apparent water diffusivity?",
+    "answer": "The one that falls faster",
+    "wrong": "The one that remains higher",
+    "why": "A larger ADC makes the negative exponent more negative.",
+    "visual": true,
+    "position": 50
+  },
+  {
+    "id": "spatial-biopsy",
+    "question": "Which cells contribute to a localized measurement?",
+    "answer": "Cells inside the sampling sphere",
+    "wrong": "All cells in the tissue block",
+    "why": "A spatial sample measures a restricted neighborhood.",
+    "visual": true,
+    "position": 50
+  },
+  {
+    "id": "gray-matter",
+    "question": "What does the lavender surface trace?",
+    "answer": "A boundary derived from a gray matter probability map",
+    "wrong": "An exact count of neurons",
+    "why": "The surface follows a selected level in the reference tissue map. Thresholding and smoothing affect its shape.",
+    "visual": true,
+    "position": 50
+  },
+  {
+    "id": "white-matter",
+    "question": "What does the pale gold surface outline?",
+    "answer": "A region classified as white matter",
+    "wrong": "Measured cell migration speed",
+    "why": "Tissue classification cannot itself determine cell kinetics.",
+    "visual": true,
+    "position": 50
+  },
+  {
+    "id": "ventricles",
+    "question": "What does the blue overlay estimate?",
+    "answer": "Central fluid spaces",
+    "wrong": "Enhancing tumor",
+    "why": "The mask uses low structural intensity near the center of the template.",
+    "visual": true,
+    "position": 50
+  },
+  {
+    "id": "methylation",
+    "question": "What do the orange spheres on the double helix represent?",
+    "answer": "Marked chemical sites",
+    "wrong": "Additional chromosomes",
+    "why": "Methylation modifies DNA at particular positions.",
+    "visual": true,
+    "position": 50
+  },
+  {
+    "id": "amplification",
+    "question": "What is increased in the orange group?",
+    "answer": "Copies of a locus",
+    "wrong": "Length of each copy",
+    "why": "The repeated structures stand for copies of the same region.",
+    "visual": true,
+    "position": 50
+  },
+  {
+    "id": "codeletion",
+    "question": "What feature differs in the two groups?",
+    "answer": "Copy number",
+    "wrong": "Promoter signal",
+    "why": "A locus-level copy change is only part of what an arm-level assay must establish.",
+    "visual": true,
+    "position": 30
+  },
+  {
+    "id": "registration",
+    "question": "What does bending of a grid line indicate?",
+    "answer": "Spatial displacement",
+    "wrong": "Increased intensity at a fixed point",
+    "why": "A warp changes where coordinates map.",
+    "visual": true,
+    "position": 50
+  },
+  {
+    "id": "finite-element",
+    "question": "Which elements form the illustrated surface?",
+    "answer": "Triangles",
+    "wrong": "Independent point samples",
+    "why": "Adjacent nodes bound triangular elements on this surface. A three-dimensional volume mesh can instead use tetrahedra.",
+    "visual": true,
+    "position": 50
+  },
+  {
+    "id": "finite-volume",
+    "question": "What does the orange block in the grid represent?",
+    "answer": "A control volume in a partition",
+    "wrong": "A measurement time",
+    "why": "Mass can be balanced across its faces.",
+    "visual": true,
+    "position": 50
+  },
+  {
+    "id": "anisotropy",
+    "question": "Which field has a preferred direction?",
+    "answer": "The elongated field",
+    "wrong": "The spherical field",
+    "why": "The ellipsoidal surfaces show greater spread along one axis.",
+    "visual": true,
+    "position": 50
+  },
+  {
+    "id": "traveling-wave",
+    "question": "Which curve shows the latest front?",
+    "answer": "The orange profile",
+    "wrong": "The gray profile",
+    "why": "The orange front has advanced farthest along the spatial axis.",
+    "visual": true,
+    "position": 50
+  },
+  {
+    "id": "credible-interval",
+    "question": "Which curve represents the updated distribution?",
+    "answer": "The teal curve",
+    "wrong": "The gray curve",
+    "why": "The posterior incorporates the likelihood. The prior is drawn in gray.",
+    "visual": true,
+    "position": 50
+  },
+  {
+    "id": "biopsy",
+    "question": "Will the local cell fraction have to match the global fraction?",
+    "answer": "No, location changes the sample",
+    "wrong": "Yes, any spherical sample is representative",
+    "why": "The two cell types have different spatial distributions.",
+    "visual": true,
+    "position": 50
+  },
+  {
+    "id": "censoring",
+    "question": "Does the orange mark cause a drop in survival?",
+    "answer": "No, it ends an observation",
+    "wrong": "Yes, it is a confirmed event",
+    "why": "The orange cross marks a censored observation. Only events contribute drops to the survival curve.",
+    "visual": true,
+    "position": 50
+  },
+  {
+    "id": "linear-quadratic",
+    "question": "What stays constant along the teal reference curve?",
+    "answer": "Dose per fraction",
+    "wrong": "Cumulative dose",
+    "why": "Its fraction size is fixed at two gray while total dose changes.",
+    "visual": true,
+    "position": 50
+  },
+  {
+    "id": "threshold",
+    "question": "Why does raising the cutoff make the visible orange core smaller?",
+    "answer": "Fewer locations pass the threshold",
+    "wrong": "The tumor has necessarily regressed",
+    "why": "Only the cutoff changes. The underlying concentration field stays fixed.",
+    "visual": true,
+    "position": 85
+  },
+  {
+    "id": "forecast-origin",
+    "question": "Which visits must stay hidden at the marked origin?",
+    "answer": "The translucent visits beyond the decision plane",
+    "wrong": "The solid observations at or before that plane",
+    "why": "Later visits are future information for this forecast.",
+    "visual": true,
+    "position": 50
+  },
+  {
+    "id": "patient-split",
+    "question": "Which group represents repeated visits of one patient?",
+    "answer": "A vertical column",
+    "wrong": "A horizontal row",
+    "why": "All three visits in the same column travel together.",
+    "visual": true,
+    "position": 50
+  },
+  {
+    "id": "u-net",
+    "question": "What do the purple links that bypass intermediate stages represent?",
+    "answer": "Skip connections",
+    "wrong": "A second patient cohort",
+    "why": "The lines link information at corresponding spatial scales.",
+    "visual": true,
+    "position": 50
+  },
+  {
+    "id": "growth-rate",
+    "question": "What changes between the two curves?",
+    "answer": "The rate of approach to saturation",
+    "wrong": "The maximum capacity",
+    "why": "Both growth curves share a normalized upper limit.",
+    "visual": true,
+    "position": 85
+  },
+  {
+    "id": "hypoxia",
+    "question": "Where are the purple markers located?",
+    "answer": "Outside the vascular space",
+    "wrong": "In the vascular lumen",
+    "why": "They illustrate escape into tissue. Leakage alone does not measure oxygen.",
+    "visual": true,
+    "position": 50
+  },
+  {
+    "id": "brain-shift",
+    "question": "Where does the illustrated displacement diminish?",
+    "answer": "Far from the orange focus",
+    "wrong": "Only inside the focus",
+    "why": "The example field attenuates with distance.",
+    "visual": true,
+    "position": 50
+  },
+  {
+    "id": "predictive-calibration",
+    "question": "Which line would represent perfect calibration?",
+    "answer": "The teal diagonal",
+    "wrong": "A horizontal line at 50 percent",
+    "why": "Equality of observed and predicted frequencies gives the diagonal.",
+    "visual": true,
+    "position": 85
+  }
+]

@@ -1,0 +1,450 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NeuroAtlas knowledge records",
+  "description": "The root validates one term array. Supporting files use plates, guides, equations, teaching, visualQuestions and sources under $defs. The Python audit also checks identifiers and relationships across files.",
+  "type": "array",
+  "minItems": 1,
+  "uniqueItems": true,
+  "items": {
+    "$ref": "#/$defs/term"
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "term": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "term",
+        "domain",
+        "tier",
+        "aliases",
+        "definition",
+        "detail",
+        "example",
+        "limit",
+        "refs",
+        "section",
+        "related",
+        "visual"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "term": {
+          "$ref": "#/$defs/text"
+        },
+        "domain": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 15
+        },
+        "tier": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "aliases": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "definition": {
+          "$ref": "#/$defs/text"
+        },
+        "detail": {
+          "$ref": "#/$defs/text"
+        },
+        "example": {
+          "$ref": "#/$defs/text"
+        },
+        "limit": {
+          "$ref": "#/$defs/text"
+        },
+        "refs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+          }
+        },
+        "section": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        },
+        "related": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "visual": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "enum": [
+            "anatomy",
+            "biopsy",
+            "cells",
+            "comparison",
+            "contour",
+            "contours",
+            "curve",
+            "dataset",
+            "distribution",
+            "dose",
+            "evolution",
+            "field",
+            "genes",
+            "geometry",
+            "grid",
+            "map",
+            "mesh",
+            "mri",
+            "network",
+            "registration",
+            "signal",
+            "survival",
+            "timeline",
+            "tissue",
+            "tract",
+            "trial",
+            "vessels",
+            "wave"
+          ]
+        },
+        "question": {
+          "$ref": "#/$defs/text"
+        },
+        "wrong": {
+          "$ref": "#/$defs/text"
+        },
+        "answer": {
+          "$ref": "#/$defs/text"
+        },
+        "why": {
+          "$ref": "#/$defs/text"
+        },
+        "math": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "dependentRequired": {
+        "question": [
+          "wrong",
+          "answer",
+          "why"
+        ],
+        "wrong": [
+          "question",
+          "answer",
+          "why"
+        ],
+        "answer": [
+          "question",
+          "wrong",
+          "why"
+        ],
+        "why": [
+          "question",
+          "wrong",
+          "answer"
+        ]
+      }
+    },
+    "plates": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 4,
+        "maxItems": 4,
+        "items": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "guides": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pairs",
+        "cross",
+        "paths"
+      ],
+      "properties": {
+        "pairs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        },
+        "cross": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        },
+        "paths": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "title",
+              "goal",
+              "ids",
+              "lab"
+            ],
+            "properties": {
+              "title": {
+                "$ref": "#/$defs/text"
+              },
+              "goal": {
+                "$ref": "#/$defs/text"
+              },
+              "ids": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "#/$defs/id"
+                }
+              },
+              "lab": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 12
+              }
+            }
+          }
+        }
+      }
+    },
+    "teaching": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "lab",
+          "id",
+          "question",
+          "wrong",
+          "answer",
+          "why"
+        ],
+        "properties": {
+          "lab": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          },
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "question": {
+            "$ref": "#/$defs/text"
+          },
+          "wrong": {
+            "$ref": "#/$defs/text"
+          },
+          "answer": {
+            "$ref": "#/$defs/text"
+          },
+          "why": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      }
+    },
+    "visualQuestions": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "question",
+          "wrong",
+          "answer",
+          "why",
+          "visual",
+          "position"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "question": {
+            "$ref": "#/$defs/text"
+          },
+          "wrong": {
+            "$ref": "#/$defs/text"
+          },
+          "answer": {
+            "$ref": "#/$defs/text"
+          },
+          "why": {
+            "$ref": "#/$defs/text"
+          },
+          "visual": {
+            "type": "boolean",
+            "const": true
+          },
+          "position": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "url",
+          "topics",
+          "why"
+        ],
+        "properties": {
+          "title": {
+            "$ref": "#/$defs/text"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://[^\\s]+$"
+          },
+          "topics": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "why": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      }
+    },
+    "equations": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "latex",
+          "symbols",
+          "steps",
+          "limit",
+          "lab",
+          "exercise",
+          "answer",
+          "wrong",
+          "why"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "title": {
+            "$ref": "#/$defs/text"
+          },
+          "latex": {
+            "$ref": "#/$defs/text"
+          },
+          "symbols": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          },
+          "steps": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "limit": {
+            "$ref": "#/$defs/text"
+          },
+          "lab": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          },
+          "exercise": {
+            "$ref": "#/$defs/text"
+          },
+          "answer": {
+            "$ref": "#/$defs/text"
+          },
+          "wrong": {
+            "$ref": "#/$defs/text"
+          },
+          "why": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      }
+    }
+  }
+}

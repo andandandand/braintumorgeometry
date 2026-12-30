@@ -1,0 +1,215 @@
+[
+  {
+    "title": "Brain Basics · Know Your Brain",
+    "url": "https://www.ninds.nih.gov/health-information/public-education/brain-basics/brain-basics-know-your-brain",
+    "topics": [
+      "brain-parenchyma",
+      "cortex",
+      "brainstem",
+      "gray-matter",
+      "white-matter"
+    ],
+    "why": "The US National Institute of Neurological Disorders and Stroke introduces brain structures and the functions they support."
+  },
+  {
+    "title": "EANO guidelines on the diagnosis and treatment of diffuse gliomas of adulthood",
+    "url": "https://doi.org/10.1038/s41571-020-00447-z",
+    "topics": [
+      "diffuse-glioma",
+      "astrocytoma",
+      "oligodendroglioma",
+      "glioblastoma"
+    ],
+    "why": "This dated European guideline gives clinical context for diagnostic workup and treatment sequences in adult glioma cohorts."
+  },
+  {
+    "title": "EANS-EANO guidelines on the extent of resection in gliomas",
+    "url": "https://academic.oup.com/neuro-oncology/article/28/1/38/8256732",
+    "topics": [
+      "resection",
+      "gross-total-resection",
+      "residual-disease",
+      "eloquent-tissue"
+    ],
+    "why": "The joint guideline explains how surgical extent, imaging definitions and neurological function enter an evaluation of resection."
+  },
+  {
+    "title": "IDH1 and IDH2 mutations in gliomas",
+    "url": "https://doi.org/10.1056/NEJMoa0808710",
+    "topics": [
+      "idh",
+      "mutation",
+      "diffuse-glioma"
+    ],
+    "why": "This sequencing study documents the distribution of IDH alterations across historically defined glioma groups."
+  },
+  {
+    "title": "Cancer-associated IDH1 mutations produce 2-hydroxyglutarate",
+    "url": "https://doi.org/10.1038/nature08617",
+    "topics": [
+      "idh",
+      "two-hg",
+      "target-engagement"
+    ],
+    "why": "The biochemical experiments explain why a mutant enzyme creates a measurable metabolite and why its concentration can change."
+  },
+  {
+    "title": "Inactivation of the DNA-repair gene MGMT and the clinical response of gliomas to alkylating agents",
+    "url": "https://doi.org/10.1056/NEJM200011093431901",
+    "topics": [
+      "mgmt",
+      "dna-repair",
+      "methylation"
+    ],
+    "why": "This early study examined promoter methylation in gliomas treated with carmustine. It provides historical context for later temozolomide trials."
+  },
+  {
+    "title": "Magnetic Resonance Imaging (MRI) · NIBIB fact sheet",
+    "url": "https://www.nibib.nih.gov/sites/default/files/2022-05/Fact-Sheet-Magnetic-Resonance-Imaging-MRI.pdf",
+    "topics": [
+      "mri",
+      "contrast-agent",
+      "t1",
+      "t2"
+    ],
+    "why": "This illustrated introduction from the US National Institute of Biomedical Imaging and Bioengineering explains how a magnetic resonance scanner obtains tissue signals."
+  },
+  {
+    "title": "MR diffusion tensor spectroscopy and imaging",
+    "url": "https://doi.org/10.1016/S0006-3495(94)80775-1",
+    "topics": [
+      "dti",
+      "diffusion-tensor",
+      "anisotropy",
+      "fiber-tract"
+    ],
+    "why": "The original tensor formulation connects directional measurements of water diffusion to a mathematical representation of tissue orientation."
+  },
+  {
+    "title": "Consensus recommendations for a dynamic susceptibility contrast MRI protocol for use in high-grade gliomas",
+    "url": "https://doi.org/10.1093/neuonc/noaa141",
+    "topics": [
+      "dsc",
+      "rcbv",
+      "perfusion-mri",
+      "imaging-protocol"
+    ],
+    "why": "The authors explain how acquisition settings and contrast leakage affect estimates of cerebral blood volume."
+  },
+  {
+    "title": "Estimating kinetic parameters from dynamic contrast-enhanced T1-weighted MRI of a diffusable tracer · Standardized quantities and symbols",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/10508281/",
+    "topics": [
+      "dce",
+      "permeability",
+      "perfusion"
+    ],
+    "why": "This technical reference defines transfer constants and explains how vascular delivery and permeability affect their interpretation."
+  },
+  {
+    "title": "PET-based response assessment criteria for diffuse gliomas (PET RANO 1.0) · A report of the RANO group",
+    "url": "https://doi.org/10.1016/S1470-2045(23)00525-9",
+    "topics": [
+      "pet",
+      "amino-acid-pet",
+      "rano",
+      "progression"
+    ],
+    "why": "The group defines response measurements for amino acid PET and explains the role of tracer-specific imaging."
+  },
+  {
+    "title": "The Image Biomarker Standardization Initiative · Standardized quantitative radiomics for high-throughput image-based phenotyping",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32154773/",
+    "topics": [
+      "radiomics",
+      "texture",
+      "shape-feature",
+      "feature-extraction"
+    ],
+    "why": "The initiative supplies common feature definitions and reference values for comparing radiomics software implementations."
+  },
+  {
+    "title": "Measures of the amount of ecologic association between species",
+    "url": "https://doi.org/10.2307/1932409",
+    "topics": [
+      "dice",
+      "jaccard-index",
+      "segmentation"
+    ],
+    "why": "Dice introduced a coefficient for association between sets. Its overlap formula now appears in image segmentation evaluation."
+  },
+  {
+    "title": "U-Net · Convolutional networks for biomedical image segmentation",
+    "url": "https://doi.org/10.1007/978-3-319-24574-4_28",
+    "topics": [
+      "u-net",
+      "segmentation",
+      "convolutional-network"
+    ],
+    "why": "The original architecture combines information from coarse and fine spatial scales to localize image boundaries."
+  },
+  {
+    "title": "The wave of advance of advantageous genes",
+    "url": "https://doi.org/10.1111/j.1469-1809.1937.tb02153.x",
+    "topics": [
+      "fisher-kpp",
+      "reaction-diffusion",
+      "traveling-wave",
+      "front-speed"
+    ],
+    "why": "Fisher’s population model is a historical source for the link between local growth, spatial dispersal and propagating fronts."
+  },
+  {
+    "title": "A new approach to linear filtering and prediction problems",
+    "url": "https://doi.org/10.1115/1.3662552",
+    "topics": [
+      "filtering",
+      "data-assimilation",
+      "state-space-model"
+    ],
+    "why": "Kalman’s paper develops a recursive state estimate and its uncertainty, the basis for the scalar update used in the teaching lab."
+  },
+  {
+    "title": "The linear-quadratic formula and progress in fractionated radiotherapy",
+    "url": "https://doi.org/10.1259/0007-1285-62-740-679",
+    "topics": [
+      "linear-quadratic",
+      "fractionation",
+      "radiosensitivity"
+    ],
+    "why": "Fowler explains how dose per fraction enters the modeled biological effect of a radiation schedule."
+  },
+  {
+    "title": "ESTRO-EANO guideline on target delineation and radiotherapy details for glioblastoma",
+    "url": "https://doi.org/10.1016/j.radonc.2023.109663",
+    "topics": [
+      "target-volume",
+      "clinical-target",
+      "planning-target",
+      "margin",
+      "organs-at-risk"
+    ],
+    "why": "The planning guideline distinguishes visible disease, microscopic extension, delivery uncertainty and the anatomical limits of geometric expansion."
+  },
+  {
+    "title": "Nonparametric estimation from incomplete observations",
+    "url": "https://doi.org/10.1080/01621459.1958.10501452",
+    "topics": [
+      "censoring",
+      "overall-survival",
+      "progression-free-survival"
+    ],
+    "why": "Kaplan and Meier describe how a survival curve can use follow-up information from people whose event times remain unknown."
+  },
+  {
+    "title": "Understanding prognostic versus predictive biomarkers · FDA–NIH BEST Resource",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK402284/",
+    "topics": [
+      "prognostic-marker",
+      "predictive-marker",
+      "interaction",
+      "imaging-biomarker"
+    ],
+    "why": "The FDA–NIH working group illustrates how outcome risk and differential treatment response answer different scientific questions."
+  }
+]

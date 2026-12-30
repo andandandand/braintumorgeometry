@@ -1,0 +1,6 @@
+index.html -diff linguist-generated=true
+assets/*.min.js -diff linguist-vendored=true
+assets/*.zlib -text -diff
+assets/*.woff2 -text -diff
+tools/katex.cjs -diff linguist-vendored=true
+licenses/*.txt whitespace=-blank-at-eol

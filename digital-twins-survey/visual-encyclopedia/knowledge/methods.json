@@ -1,0 +1,4186 @@
+[
+  {
+    "id": "coordinate-frame",
+    "term": "Physical coordinate frame",
+    "domain": 6,
+    "tier": 1,
+    "aliases": [
+      "World coordinates"
+    ],
+    "definition": "A convention for locating each image sample in physical space.",
+    "detail": "An image transform specifies the origin, orientation and spacing of the array. Registration adds a mapping between examinations or subjects.",
+    "example": "A biopsy at a known scanner position must be mapped into the planning MRI before looking up predicted density.",
+    "limit": "Matching array dimensions do not guarantee that the same index lies on the same anatomical side.",
+    "refs": [
+      "compSibia",
+      "rRHUH"
+    ],
+    "section": 4,
+    "related": [
+      "voxel-spacing",
+      "anatomical-domain"
+    ],
+    "visual": "grid",
+    "question": "Two scans both have 256 by 256 pixels. What establishes alignment?",
+    "wrong": "The shared matrix size",
+    "answer": "Physical transforms and anatomical checks",
+    "why": "The fields of view can differ in origin, spacing or orientation."
+  },
+  {
+    "id": "voxel-spacing",
+    "term": "Voxel spacing",
+    "domain": 6,
+    "tier": 1,
+    "aliases": [
+      "Sampling interval"
+    ],
+    "definition": "The physical distance between the centers of adjacent image samples along each axis.",
+    "detail": "A voxel’s nominal volume is the product of the three spacings on an orthogonal grid. Through-plane spacing may differ from slice thickness.",
+    "example": "A step along the third axis of a 1 by 1 by 5 mm grid spans five times the distance of an in-plane step.",
+    "limit": "Resampling onto a finer grid cannot recreate structures lost during acquisition.",
+    "refs": [
+      "rBTIP",
+      "rMetrics"
+    ],
+    "section": 4,
+    "related": [
+      "coordinate-frame",
+      "discretization"
+    ],
+    "visual": "grid",
+    "math": "V = Δx Δy Δz",
+    "question": "What volume does one 1 by 1 by 5 mm grid cell represent?",
+    "wrong": "1 mm³",
+    "answer": "5 mm³",
+    "why": "The calculation uses the physical spacing along all three axes."
+  },
+  {
+    "id": "anatomical-domain",
+    "term": "Anatomical domain",
+    "domain": 6,
+    "tier": 1,
+    "aliases": [
+      "Computational domain",
+      "Ω"
+    ],
+    "definition": "The region of space in which a model allows a physical process to occur.",
+    "detail": "Tissue labels define interior regions and interfaces. At each outer or internal boundary the model must specify how cells or forces interact with it.",
+    "example": "A ventricular cavity can be excluded from a cell-transport domain while adjacent white matter remains traversable.",
+    "limit": "Changing a boundary condition on a fixed domain and removing tissue from that domain are different interventions.",
+    "refs": [
+      "compClatz",
+      "sBoundary"
+    ],
+    "section": 4,
+    "related": [
+      "no-flux-boundary",
+      "topology"
+    ],
+    "visual": "geometry"
+  },
+  {
+    "id": "surface-mesh",
+    "term": "Surface mesh",
+    "domain": 6,
+    "tier": 2,
+    "aliases": [
+      "Triangulated surface"
+    ],
+    "definition": "A connected set of faces approximating a three-dimensional boundary.",
+    "detail": "Vertices carry physical positions. Face connectivity determines local neighborhoods, normals and the area of each patch.",
+    "example": "A triangulated enhancing rim allows surface area to be measured in square millimeters after coordinates are transformed.",
+    "limit": "A smooth display mesh can erase small protrusions that matter to an edge comparison.",
+    "refs": [
+      "compFEM",
+      "compClatz"
+    ],
+    "section": 5,
+    "related": [
+      "surface-area",
+      "finite-element"
+    ],
+    "visual": "mesh"
+  },
+  {
+    "id": "centroid",
+    "term": "Centroid",
+    "domain": 6,
+    "tier": 1,
+    "aliases": [
+      "Center of mass"
+    ],
+    "definition": "The mean position of a region, optionally weighted by a quantity such as cell density.",
+    "detail": "Uniform weights describe a geometric center. Density weights move the center toward more densely populated tissue.",
+    "example": "Two distant foci can place their combined centroid in an uninvolved strip of brain between them.",
+    "limit": "A short distance between tumor and recurrence centroids can hide a missed satellite.",
+    "refs": [
+      "compPredict",
+      "rSurface"
+    ],
+    "section": 4,
+    "related": [
+      "connected-component",
+      "coordinate-frame"
+    ],
+    "visual": "geometry",
+    "math": "r̄ = Σᵢ wᵢrᵢ / Σᵢ wᵢ"
+  },
+  {
+    "id": "isosurface",
+    "term": "Isosurface",
+    "domain": 6,
+    "tier": 1,
+    "aliases": [
+      "Isodensity surface"
+    ],
+    "definition": "A surface joining positions where a scalar field has the same value.",
+    "detail": "For a normalized tumor field, the surface at a chosen cell fraction separates locations above and below that cutoff wherever the field crosses it.",
+    "example": "A simulator can draw the 0.5 surface and a wider 0.1 surface around the same cell distribution.",
+    "limit": "A visible FLAIR boundary cannot be assumed to correspond to a fixed cell fraction across patients.",
+    "refs": [
+      "compHistology",
+      "compLipkova"
+    ],
+    "section": 4,
+    "related": [
+      "level-set",
+      "cell-density"
+    ],
+    "visual": "contour",
+    "math": "c(r,t) = τ",
+    "question": "The cutoff falls while the density field stays fixed. What can enlarge?",
+    "wrong": "The population of viable cells",
+    "answer": "The displayed region",
+    "why": "Thresholding changes which locations are displayed, leaving the underlying state unchanged."
+  },
+  {
+    "id": "signed-distance",
+    "term": "Signed distance field",
+    "domain": 6,
+    "tier": 2,
+    "aliases": [
+      "SDF"
+    ],
+    "definition": "A field giving the nearest distance to a boundary with opposite signs on its two sides.",
+    "detail": "In the survey experiment, distance is positive inside the mask. A sigmoid converts distance into a smooth estimate of the initial cell fraction.",
+    "example": "With a width of 1.6 mm, the reconstructed cell fraction is 0.5 exactly on the contour.",
+    "limit": "A binary outline cannot reveal the original transition width. Choosing one is a modeling assumption.",
+    "refs": [
+      "rMetrics",
+      "sContour"
+    ],
+    "section": 12,
+    "related": [
+      "level-set",
+      "boundary-displacement"
+    ],
+    "visual": "contour",
+    "math": "c = 1 / (1 + exp(−s / 1.6 mm))"
+  },
+  {
+    "id": "euclidean-distance",
+    "term": "Euclidean distance",
+    "domain": 6,
+    "tier": 2,
+    "aliases": [
+      "Straight-line distance"
+    ],
+    "definition": "The length of a straight segment between two points in physical coordinates.",
+    "detail": "For orthogonal image axes, scale each index difference by its spacing before computing the norm.",
+    "example": "A 3 mm lateral and 4 mm anterior offset gives a 5 mm straight-line separation.",
+    "limit": "The segment may cross a cavity that viable cells cannot traverse.",
+    "refs": [
+      "compPredict",
+      "sBoundary"
+    ],
+    "section": 4,
+    "related": [
+      "geodesic-distance",
+      "centroid"
+    ],
+    "visual": "geometry",
+    "math": "d = √(Δx² + Δy² + Δz²)"
+  },
+  {
+    "id": "geodesic-distance",
+    "term": "Geodesic distance",
+    "domain": 6,
+    "tier": 2,
+    "aliases": [
+      "Shortest admissible path"
+    ],
+    "definition": "The shortest path length measured within an allowed region or under a specified metric.",
+    "detail": "A tissue-weighted metric can assign a greater cost to movement across fibers than along them. An excluded region forces a detour.",
+    "example": "Two points across a ventricle may be close in straight-line distance but far apart along brain tissue.",
+    "limit": "A chosen cost map represents an assumption about movement. Shortest paths alone cannot estimate cell abundance.",
+    "refs": [
+      "compHistology",
+      "rKon"
+    ],
+    "section": 4,
+    "related": [
+      "euclidean-distance",
+      "anatomical-domain"
+    ],
+    "visual": "geometry",
+    "question": "Which distance can account for an excluded ventricular cavity?",
+    "wrong": "The straight-line distance between centroids",
+    "answer": "A path distance confined to brain tissue",
+    "why": "The admissible route must remain in the modeled domain."
+  },
+  {
+    "id": "level-set",
+    "term": "Level set",
+    "domain": 6,
+    "tier": 2,
+    "aliases": [
+      "Implicit interface"
+    ],
+    "definition": "The collection of points where a function equals a chosen constant.",
+    "detail": "A moving interface can be represented implicitly by a field whose zero set traces the boundary. The representation can accommodate splitting or merging.",
+    "example": "Subtracting 0.5 from the cell field makes its half-density surface the zero level set.",
+    "limit": "Knowing the zero set does not uniquely determine the values of the function away from it.",
+    "refs": [
+      "rKon",
+      "compHistology"
+    ],
+    "section": 4,
+    "related": [
+      "signed-distance",
+      "isosurface"
+    ],
+    "visual": "contour",
+    "math": "Γ(t) = {r ∶ ϕ(r,t) = 0}"
+  },
+  {
+    "id": "surface-normal",
+    "term": "Surface normal",
+    "domain": 6,
+    "tier": 2,
+    "aliases": [
+      "Unit normal",
+      "ν"
+    ],
+    "definition": "A unit vector perpendicular to a smooth boundary at one point.",
+    "detail": "The component of cell flux parallel to the normal measures passage through that boundary. Tangential motion can continue when this component vanishes.",
+    "example": "On the wall of an excluded cavity, the outward normal of the tissue points into the cavity.",
+    "limit": "A sharp corner may need separate face normals. Averaging them changes the numerical boundary test.",
+    "refs": [
+      "compSwanson",
+      "compClatz"
+    ],
+    "section": 7,
+    "related": [
+      "no-flux-boundary",
+      "cell-flux"
+    ],
+    "visual": "geometry",
+    "math": "Jₙ = J · ν"
+  },
+  {
+    "id": "curvature",
+    "term": "Mean curvature",
+    "domain": 6,
+    "tier": 3,
+    "aliases": [
+      "Local bending"
+    ],
+    "definition": "The average of the two principal curvatures of a smooth surface.",
+    "detail": "With a fixed orientation and sign convention, curvature describes bending around a point. It changes with spatial scale and smoothing.",
+    "example": "On a sphere of radius 10 mm the magnitude of mean curvature is 0.1 per mm.",
+    "limit": "Jagged voxel boundaries can create large numerical curvature without a corresponding biological outgrowth.",
+    "refs": [
+      "rSurface",
+      "rMen"
+    ],
+    "section": 4,
+    "related": [
+      "surface-normal",
+      "sphericity"
+    ],
+    "visual": "contour",
+    "math": "H = (κ₁ + κ₂) / 2"
+  },
+  {
+    "id": "surface-area",
+    "term": "Surface area",
+    "domain": 6,
+    "tier": 1,
+    "aliases": [
+      "Boundary area"
+    ],
+    "definition": "The physical area of the interface separating a three-dimensional region from its surroundings.",
+    "detail": "On a mesh it is estimated by summing triangle areas. The result depends on whether internal cavity surfaces count and on how roughness is represented.",
+    "example": "Folding a margin can increase its area while leaving the enclosed volume almost unchanged.",
+    "limit": "Equal surface areas do not imply equal proximity to eloquent tissue.",
+    "refs": [
+      "rSurface",
+      "rMen"
+    ],
+    "section": 4,
+    "related": [
+      "surface-mesh",
+      "sphericity"
+    ],
+    "visual": "mesh",
+    "math": "A = Σᵢ Aᵢ"
+  },
+  {
+    "id": "compactness",
+    "term": "Compactness",
+    "domain": 6,
+    "tier": 2,
+    "aliases": [
+      "Isoperimetric quotient"
+    ],
+    "definition": "A family of measures relating enclosed volume to the amount of surface surrounding it.",
+    "detail": "One dimensionless three-dimensional convention equals one for a sphere and decreases with excess area at fixed volume. It is the cube of the sphericity convention used here.",
+    "example": "Two lobes joined by a thin bridge tend to be less compact than a sphere of equal volume.",
+    "limit": "Comparing published compactness values requires the exact formula. Some definitions use its reciprocal.",
+    "refs": [
+      "rSurface",
+      "rMen"
+    ],
+    "section": 4,
+    "related": [
+      "sphericity",
+      "surface-area"
+    ],
+    "visual": "geometry",
+    "math": "C = 36πV² / A³"
+  },
+  {
+    "id": "sphericity",
+    "term": "Sphericity",
+    "domain": 6,
+    "tier": 2,
+    "aliases": [
+      "Surface regularity ratio"
+    ],
+    "definition": "The area of a sphere with the lesion’s volume divided by the measured lesion area.",
+    "detail": "For an ideal closed surface the sphere achieves one. Measuring area and volume at different resolutions can distort this ratio.",
+    "example": "A lesion with twice its equal-volume sphere’s surface area has sphericity 0.5.",
+    "limit": "Rotation leaves the ideal ratio unchanged even if the longest protrusion now points toward a different tract.",
+    "refs": [
+      "rSurface",
+      "rMen"
+    ],
+    "section": 4,
+    "related": [
+      "compactness",
+      "boundary-displacement"
+    ],
+    "visual": "geometry",
+    "math": "Ψ = π^(1/3) (6V)^(2/3) / A"
+  },
+  {
+    "id": "box-counting-dimension",
+    "term": "Box-counting dimension",
+    "domain": 6,
+    "tier": 3,
+    "aliases": [
+      "Minkowski–Bouligand dimension"
+    ],
+    "definition": "A measure of how the number of grid boxes touching an object changes with box size.",
+    "detail": "A finite image supports a slope estimate over chosen scales. One must specify whether boxes intersect the boundary or the entire filled lesion.",
+    "example": "For a smooth surface in three dimensions, halving box width should roughly quadruple the occupied box count at suitable scales.",
+    "limit": "A fitted slope over a few voxel sizes cannot establish fractal behavior at microscopic scales.",
+    "refs": [
+      "rMen",
+      "rSurface"
+    ],
+    "section": 4,
+    "related": [
+      "surface-area",
+      "grid-refinement"
+    ],
+    "visual": "grid",
+    "math": "D ≈ Δ log N(ε) / Δ log(1/ε)"
+  },
+  {
+    "id": "connected-component",
+    "term": "Connected component",
+    "domain": 6,
+    "tier": 1,
+    "aliases": [
+      "Contiguous focus"
+    ],
+    "definition": "A maximal set of foreground samples linked by an allowed sequence of neighboring samples.",
+    "detail": "Counting components in three dimensions depends on whether only faces, or also edges and corners, define adjacency.",
+    "example": "Two bright voxels touching only at a corner form two foci under six-neighbor connectivity and one under 26-neighbor connectivity.",
+    "limit": "A high whole-lesion overlap can hide a missed small component.",
+    "refs": [
+      "rMetrics",
+      "compPredict"
+    ],
+    "section": 4,
+    "related": [
+      "topology",
+      "centroid"
+    ],
+    "visual": "geometry",
+    "question": "What can change the number of detected foci without changing any voxel label?",
+    "wrong": "The color used to paint the foreground",
+    "answer": "The connectivity convention",
+    "why": "Corner contact counts as connected under some three-dimensional rules."
+  },
+  {
+    "id": "topology",
+    "term": "Topology",
+    "domain": 6,
+    "tier": 2,
+    "aliases": [
+      "Connectivity and holes"
+    ],
+    "definition": "Properties of a shape that persist through continuous deformation with a continuous inverse.",
+    "detail": "Components, tunnels and enclosed cavities summarize information that volume alone omits. Excision can create or remove these features.",
+    "example": "A preoperative solid region and the shell around a postoperative cavity need different descriptions of their interiors.",
+    "limit": "An invertible deformation cannot turn removed tissue into a valid anatomical correspondence.",
+    "refs": [
+      "compSibia",
+      "compClatz"
+    ],
+    "section": 4,
+    "related": [
+      "connected-component",
+      "anatomical-domain"
+    ],
+    "visual": "geometry"
+  },
+  {
+    "id": "geometric-dilation",
+    "term": "Geometric dilation",
+    "domain": 6,
+    "tier": 1,
+    "aliases": [
+      "Isotropic expansion"
+    ],
+    "definition": "Expansion of a region by adding points within a specified distance of it.",
+    "detail": "A fixed-radius dilation in physical coordinates supplies a reproducible spatial comparator. Clipping to brain tissue and using a tissue-constrained path are different operations.",
+    "example": "PREDICT-GBM matched model targets to the volume of a 15 mm expansion within the brain mask.",
+    "limit": "A geometric expansion on preoperative images leaves dose delivery, the surgical cavity and organ constraints unresolved.",
+    "refs": [
+      "compPredict",
+      "compGliODIL"
+    ],
+    "section": 11,
+    "related": [
+      "geodesic-distance",
+      "isosurface"
+    ],
+    "visual": "contour"
+  },
+  {
+    "id": "boundary-displacement",
+    "term": "Boundary displacement",
+    "domain": 6,
+    "tier": 2,
+    "aliases": [
+      "Normal displacement"
+    ],
+    "definition": "The signed change in a boundary’s position along a chosen local direction.",
+    "detail": "At a smooth signal crossing, changing the threshold moves the contour approximately in proportion to the change divided by the local gradient magnitude.",
+    "example": "The same threshold perturbation moves a diffuse margin farther than a sharp rim when both signals are locally linear.",
+    "limit": "Near a flat plateau or where a focus splits, a unique local displacement may cease to exist.",
+    "refs": [
+      "sBoundary",
+      "rSurface"
+    ],
+    "section": 4,
+    "related": [
+      "signed-distance",
+      "surface-normal"
+    ],
+    "visual": "contour",
+    "math": "δs ≈ δτ / ‖∇signal‖"
+  },
+  {
+    "id": "cell-density",
+    "term": "Normalized tumor cell density",
+    "domain": 7,
+    "tier": 1,
+    "aliases": [
+      "Cell fraction",
+      "c(r,t)"
+    ],
+    "definition": "The local abundance of tumor cells expressed relative to a chosen reference density.",
+    "detail": "In the survey’s simplest model, zero means no modeled cells and one means the local carrying capacity. Integrating a fraction over volume gives a volume-equivalent burden until a physical density scale is supplied.",
+    "example": "Two regions with the same visible area can contain different amounts of low-density infiltration outside their contours.",
+    "limit": "An MRI intensity of 0.5 does not imply a modeled cell fraction of 0.5.",
+    "refs": [
+      "compSwanson",
+      "compHistology"
+    ],
+    "section": 5,
+    "related": [
+      "carrying-capacity",
+      "observation-operator"
+    ],
+    "visual": "field",
+    "math": "c = local cell density / reference density"
+  },
+  {
+    "id": "growth-rate",
+    "term": "Net proliferation rate",
+    "domain": 7,
+    "tier": 1,
+    "aliases": [
+      "Reaction rate",
+      "ρ"
+    ],
+    "definition": "A rate parameter describing local net population growth per unit time.",
+    "detail": "At low density, a logistic population grows approximately exponentially. Its net rate reflects the balance of production and loss under the assumed model.",
+    "example": "At ρ = 0.05 per day the low-density doubling time is about 13.9 days in a closed, untreated compartment.",
+    "limit": "A fraction of cells staining positive for a proliferation marker carries no time unit and needs calibration before use as a rate.",
+    "refs": [
+      "compSwanson",
+      "sBirth"
+    ],
+    "section": 5,
+    "related": [
+      "logistic-growth",
+      "front-speed"
+    ],
+    "visual": "curve",
+    "math": "t₂ ≈ ln(2) / ρ",
+    "question": "What unit belongs to a net proliferation rate?",
+    "wrong": "Millimeters per day",
+    "answer": "Inverse days",
+    "why": "The reaction term scales the local abundance per unit time. Front speed has distance per time."
+  },
+  {
+    "id": "diffusivity",
+    "term": "Cell dispersal coefficient",
+    "domain": 7,
+    "tier": 1,
+    "aliases": [
+      "Tumor diffusivity",
+      "D"
+    ],
+    "definition": "A parameter controlling how quickly spatial differences in the modeled cell density spread out.",
+    "detail": "For homogeneous isotropic diffusion, each Cartesian coordinate of a point-source distribution gains variance proportional to elapsed time. The coefficient has units of area per time.",
+    "example": "The synthetic anatomy uses diffusivities of 0.055 and 0.20 square millimeters per day in different regions.",
+    "limit": "Water mobility measured by MRI is a separate quantity. Using it to predict cell movement requires a mapping.",
+    "refs": [
+      "compSwanson",
+      "sFiber"
+    ],
+    "section": 5,
+    "related": [
+      "diffusion-tensor",
+      "invasion-length"
+    ],
+    "visual": "field",
+    "math": "Var(Xᵢ) = 2Dt for free diffusion from a point"
+  },
+  {
+    "id": "diffusion-tensor",
+    "term": "Cell dispersal tensor",
+    "domain": 7,
+    "tier": 2,
+    "aliases": [
+      "Transport tensor",
+      "D(r)"
+    ],
+    "definition": "A matrix describing how strongly cell density spreads along different directions at a location.",
+    "detail": "A symmetric positive definite tensor has orthogonal principal axes and positive directional diffusivities. The flux can point obliquely to the density gradient.",
+    "example": "An eigenvector aligned with a fiber tract can carry a larger eigenvalue than the transverse directions.",
+    "limit": "A tensor estimated from water diffusion can guide orientation without providing the absolute rate of tumor migration.",
+    "refs": [
+      "compLGG",
+      "sNoise"
+    ],
+    "section": 5,
+    "related": [
+      "anisotropy",
+      "cell-flux"
+    ],
+    "visual": "field",
+    "math": "J = −D∇c"
+  },
+  {
+    "id": "anisotropy",
+    "term": "Anisotropic migration",
+    "domain": 7,
+    "tier": 1,
+    "aliases": [
+      "Anisotropy"
+    ],
+    "definition": "Movement whose effective rate depends on direction at the same location.",
+    "detail": "An anisotropic model can favor spread along fibers. A spatially heterogeneous isotropic model can instead change speed between locations while treating all directions equally at each location.",
+    "example": "A homogeneous tensor can turn a point source into an elongated cloud even without variation in tissue type.",
+    "limit": "Irregular shape alone cannot distinguish directional migration from anatomical barriers.",
+    "refs": [
+      "compLGG",
+      "sFiber"
+    ],
+    "section": 5,
+    "related": [
+      "diffusion-tensor",
+      "diffusivity"
+    ],
+    "visual": "field",
+    "question": "White matter has a larger scalar D than gray matter. What follows?",
+    "wrong": "Directional preference within each tissue",
+    "answer": "Spatial heterogeneity",
+    "why": "A scalar changes magnitude between tissues but gives equal local weight to every direction."
+  },
+  {
+    "id": "cell-flux",
+    "term": "Cell flux",
+    "domain": 7,
+    "tier": 2,
+    "aliases": [
+      "J"
+    ],
+    "definition": "The directed amount of modeled cell population crossing a unit area per unit time.",
+    "detail": "For diffusive movement, a concentration difference drives flux toward lower density. Its divergence determines the local change due to movement.",
+    "example": "Regions separated by an internal mesh face exchange equal and opposite amounts in a conservative scheme.",
+    "limit": "A cell population can grow locally with zero net influx because proliferation contributes separately.",
+    "refs": [
+      "compSwanson",
+      "compFEM"
+    ],
+    "section": 5,
+    "related": [
+      "no-flux-boundary",
+      "flux-conservation"
+    ],
+    "visual": "field",
+    "math": "∂ₜc = −∇·J + reaction"
+  },
+  {
+    "id": "reaction-diffusion",
+    "term": "Reaction–diffusion model",
+    "domain": 7,
+    "tier": 1,
+    "aliases": [
+      "RD model"
+    ],
+    "definition": "A mathematical description of how a quantity changes through local processes and spatial spread.",
+    "detail": "In glioma models, the reaction may represent proliferation, death or treatment response. Diffusion transports cells between locations. Only the reaction changes total abundance in a closed domain without boundary flux.",
+    "example": "Turning off proliferation allows a concentrated seed to spread and flatten while retaining its integrated burden.",
+    "limit": "A growing visible outline need not mean that the total number of viable cells has increased.",
+    "refs": [
+      "compSwanson",
+      "compRockne",
+      "sOverview"
+    ],
+    "section": 5,
+    "related": [
+      "fisher-kpp",
+      "cell-flux"
+    ],
+    "visual": "field",
+    "math": "∂ₜc = ∇·(D∇c) + f(c)",
+    "question": "Which term can increase total modeled burden in a closed domain?",
+    "wrong": "Diffusive redistribution alone",
+    "answer": "A positive local reaction",
+    "why": "Internal transport cancels when summed over the entire domain."
+  },
+  {
+    "id": "fisher-kpp",
+    "term": "Fisher–Kolmogorov equation",
+    "domain": 7,
+    "tier": 1,
+    "aliases": [
+      "Fisher–KPP",
+      "FKPP"
+    ],
+    "definition": "A reaction–diffusion equation combining random dispersal with growth that slows near a limiting density.",
+    "detail": "The classical scalar form has constant coefficients. Brain models often vary dispersal across tissues and impose boundaries. Closed-form planar results then require careful interpretation.",
+    "example": "A Gaussian seed in the survey grows around two internal cavities while remaining inside an ellipsoidal domain.",
+    "limit": "Agreement with a single scan cannot determine both the elapsed growth time and the absolute kinetic scale.",
+    "refs": [
+      "expWave",
+      "compGliODIL"
+    ],
+    "section": 7,
+    "related": [
+      "logistic-growth",
+      "time-scaling"
+    ],
+    "visual": "wave",
+    "math": "∂ₜc = ∇·(D∇c) + ρc(1−c)"
+  },
+  {
+    "id": "carrying-capacity",
+    "term": "Carrying capacity",
+    "domain": 7,
+    "tier": 1,
+    "aliases": [
+      "Saturation density",
+      "K"
+    ],
+    "definition": "The population density at which a model’s local net growth becomes zero because of crowding.",
+    "detail": "Dividing absolute density by a spatially constant capacity gives a dimensionless fraction. Other models let the capacity depend on vascular supply or tissue.",
+    "example": "A normalized site at c = 1 has zero logistic growth even though neighboring sites can still receive cells from it.",
+    "limit": "Saturation in a growth law does not mean all cells have stopped dividing.",
+    "refs": [
+      "compSwanson",
+      "compSwitch"
+    ],
+    "section": 5,
+    "related": [
+      "cell-density",
+      "logistic-growth"
+    ],
+    "visual": "curve",
+    "math": "f(n) = ρn(1−n/K)"
+  },
+  {
+    "id": "logistic-growth",
+    "term": "Logistic growth",
+    "domain": 7,
+    "tier": 2,
+    "aliases": [
+      "Logistic reaction"
+    ],
+    "definition": "A growth law in which the net rate per cell falls linearly as the population approaches capacity.",
+    "detail": "In a closed compartment the absolute growth rate peaks at half capacity. A spatial model also exchanges cells with neighbors.",
+    "example": "At normalized densities 0.2 and 0.8 the logistic source has the same value, 0.16ρ.",
+    "limit": "The density with the highest total production differs from the density with the highest per-cell rate.",
+    "refs": [
+      "expWave",
+      "compSwitch"
+    ],
+    "section": 5,
+    "related": [
+      "gompertz-growth",
+      "carrying-capacity"
+    ],
+    "visual": "curve",
+    "math": "dc/dt = ρc(1−c)"
+  },
+  {
+    "id": "gompertz-growth",
+    "term": "Gompertz growth",
+    "domain": 7,
+    "tier": 2,
+    "aliases": [
+      "Gompertzian growth"
+    ],
+    "definition": "A saturating growth curve whose per-capita rate decreases with the logarithm of population size.",
+    "detail": "The inflection point occurs at K divided by Euler’s number for the usual growth law. This differs from the midpoint of logistic growth.",
+    "example": "A three-dimensional cellular automaton reproduced a Gompertz-like aggregate curve using local cell rules.",
+    "limit": "Fitting the curve does not uniquely identify which cellular rules generated it.",
+    "refs": [
+      "compKansal",
+      "compClatz"
+    ],
+    "section": 5,
+    "related": [
+      "logistic-growth",
+      "cellular-automaton"
+    ],
+    "visual": "curve",
+    "math": "dN/dt = rN ln(K/N)"
+  },
+  {
+    "id": "proliferation-invasion",
+    "term": "Proliferation–invasion model",
+    "domain": 7,
+    "tier": 1,
+    "aliases": [
+      "PI model"
+    ],
+    "definition": "A glioma model that separates local net growth from the spatial dispersal of tumor cells.",
+    "detail": "Its simplest form uses a dispersal coefficient and a net proliferation rate. Their ratio describes a characteristic spatial scale while their product contributes to speed.",
+    "example": "Two tumors can share a similar normalized invasion profile but traverse it on different time scales.",
+    "limit": "The ratio alone cannot supply an absolute date for progression. Some studies report its reciprocal, so check the direction of the ratio.",
+    "refs": [
+      "compSwanson",
+      "compInvasionSurg"
+    ],
+    "section": 5,
+    "related": [
+      "invasion-length",
+      "growth-rate"
+    ],
+    "visual": "field",
+    "math": "D/ρ has units of length squared"
+  },
+  {
+    "id": "traveling-wave",
+    "term": "Traveling wave",
+    "domain": 7,
+    "tier": 2,
+    "aliases": [
+      "Propagating front"
+    ],
+    "definition": "A spatial profile that moves at a fixed speed without changing shape.",
+    "detail": "On a homogeneous line, substituting a coordinate that moves with the front converts the evolution equation into an ordinary differential equation. A special exact Fisher wave provides a solver test.",
+    "example": "The survey advances the analytic profile for 20 days and checks the numerical field against the translated solution.",
+    "limit": "A finite, heterogeneous brain with cavities generally distorts the moving profile.",
+    "refs": [
+      "expWave",
+      "sBirth"
+    ],
+    "section": 12,
+    "related": [
+      "front-speed",
+      "fisher-kpp"
+    ],
+    "visual": "wave",
+    "math": "c(s,t) = C(s−vt)"
+  },
+  {
+    "id": "invasion-length",
+    "term": "Characteristic invasion length",
+    "domain": 7,
+    "tier": 2,
+    "aliases": [
+      "Infiltration length"
+    ],
+    "definition": "A length scale comparing dispersal with local proliferation in the scalar growth model.",
+    "detail": "Larger dispersal relative to proliferation broadens the modeled transition to low-density tissue. Its numerical relationship to a visible width depends on the profile and threshold.",
+    "example": "With D = 0.20 mm²/day and ρ = 0.05/day, this length is 2 mm. Doubling both rates leaves it unchanged.",
+    "limit": "The characteristic length is neither a maximum travel distance nor a prescribed treatment margin.",
+    "refs": [
+      "sFiber",
+      "compInvasionSurg"
+    ],
+    "section": 7,
+    "related": [
+      "front-speed",
+      "time-scaling"
+    ],
+    "visual": "wave",
+    "math": "ℓ = √(D/ρ)",
+    "question": "If D and ρ both double, what happens to the characteristic invasion length?",
+    "wrong": "It doubles",
+    "answer": "It stays constant",
+    "why": "The ratio D/ρ is unchanged."
+  },
+  {
+    "id": "front-speed",
+    "term": "Invasion front speed",
+    "domain": 7,
+    "tier": 2,
+    "aliases": [
+      "Wave speed"
+    ],
+    "definition": "The rate at which a specified part of a moving density profile advances.",
+    "detail": "The minimal planar speed for homogeneous Fisher–KPP dynamics is 2√(Dρ). The survey’s exact wave travels at a distinct speed, 5√(Dρ/6).",
+    "example": "Doubling both parameters doubles either speed while leaving the characteristic length unchanged.",
+    "limit": "A measured local contour displacement near a ventricle need not equal a planar wave speed.",
+    "refs": [
+      "expWave",
+      "sBirth"
+    ],
+    "section": 7,
+    "related": [
+      "invasion-length",
+      "traveling-wave"
+    ],
+    "visual": "wave",
+    "math": "vₘᵢₙ = 2√(Dρ)"
+  },
+  {
+    "id": "no-flux-boundary",
+    "term": "No-flux boundary",
+    "domain": 7,
+    "tier": 1,
+    "aliases": [
+      "Reflecting boundary"
+    ],
+    "definition": "A boundary through which the modeled population has no net passage.",
+    "detail": "The normal component of the flux vanishes. For tensor-valued dispersal this constrains the flux direction, which can differ from the direction of the gradient.",
+    "example": "A synthetic tumor can grow alongside a cavity while sending no cells through its wall.",
+    "limit": "A reflecting wall can sustain a nonzero density. A boundary fixed at zero density imposes a different condition.",
+    "refs": [
+      "compLipkova",
+      "sBoundary"
+    ],
+    "section": 7,
+    "related": [
+      "surface-normal",
+      "cell-flux"
+    ],
+    "visual": "geometry",
+    "math": "ν · D∇c = 0",
+    "question": "What does a reflecting boundary set to zero?",
+    "wrong": "Local cell density",
+    "answer": "Normal cell flux",
+    "why": "Cells may occupy tissue right up to a boundary they cannot cross."
+  },
+  {
+    "id": "advection",
+    "term": "Advection",
+    "domain": 7,
+    "tier": 2,
+    "aliases": [
+      "Transport by a velocity field"
+    ],
+    "definition": "Movement of a modeled quantity along a bulk velocity field.",
+    "detail": "For a conserved density the transport term includes the divergence of velocity times density. Local compression can therefore concentrate material.",
+    "example": "Expanding tissue may displace a cell population outward even when its random dispersal coefficient is small.",
+    "limit": "Treating every displaced voxel as evidence of cell migration can overestimate invasion.",
+    "refs": [
+      "compLMI",
+      "sAtlas"
+    ],
+    "section": 5,
+    "related": [
+      "mass-effect-model",
+      "cell-flux"
+    ],
+    "visual": "field",
+    "math": "∂ₜc + ∇·(cu) = 0 for pure conservative advection"
+  },
+  {
+    "id": "mass-effect-model",
+    "term": "Biomechanical growth model",
+    "domain": 7,
+    "tier": 2,
+    "aliases": [
+      "Mechanically coupled model"
+    ],
+    "definition": "A simulator that predicts tissue displacement or stress as a tumor expands.",
+    "detail": "An elastic formulation links deformation to force balance and tissue properties. With no premorbid image, candidate healthy anatomies can be compared during calibration.",
+    "example": "A predicted shift of a preserved ventricle gives a check outside the fitted enhancing lesion.",
+    "limit": "Aligning two scans geometrically does not establish that the inferred forces or stiffnesses are correct.",
+    "refs": [
+      "compClatz",
+      "compMass",
+      "sPoro"
+    ],
+    "section": 5,
+    "related": [
+      "advection",
+      "anatomical-domain"
+    ],
+    "visual": "mesh"
+  },
+  {
+    "id": "compartment-model",
+    "term": "Compartment model",
+    "domain": 7,
+    "tier": 1,
+    "aliases": [
+      "Compartmental dynamics"
+    ],
+    "definition": "A model that tracks totals in separate groups and specifies flows between them.",
+    "detail": "Compartment sizes can change through growth, death, transitions and treatment. An observation equation connects the group totals to measured diameter or volume.",
+    "example": "Proliferating and quiescent populations can produce a delayed decrease in measured diameter after treatment ends.",
+    "limit": "Serial diameters alone may fit several different combinations of transfer and death rates.",
+    "refs": [
+      "compRibba",
+      "sDormant"
+    ],
+    "section": 5,
+    "related": [
+      "multispecies-model",
+      "go-or-grow"
+    ],
+    "visual": "curve"
+  },
+  {
+    "id": "go-or-grow",
+    "term": "Go-or-grow hypothesis",
+    "domain": 7,
+    "tier": 2,
+    "aliases": [
+      "Migration–proliferation dichotomy"
+    ],
+    "definition": "The hypothesis that glioma cells alternate between states favoring migration and proliferation.",
+    "detail": "In a two-state model, switching terms remove cells from one state and add the same amount to the other. The total changes indirectly as the states move or divide.",
+    "example": "A cell switching from migration to proliferation can change tomorrow’s growth pattern while leaving today’s total unchanged.",
+    "limit": "An MRI estimate of the sum cannot directly reveal the two switching rates.",
+    "refs": [
+      "compSwitch",
+      "compTektonidis"
+    ],
+    "section": 5,
+    "related": [
+      "compartment-model",
+      "cell-density"
+    ],
+    "visual": "field",
+    "math": "c = m + p",
+    "question": "What is the immediate change in total density caused by switching alone?",
+    "wrong": "An increase proportional to the switching rate",
+    "answer": "Zero",
+    "why": "Every departing cell enters the other compartment."
+  },
+  {
+    "id": "cellular-automaton",
+    "term": "Cellular automaton",
+    "domain": 7,
+    "tier": 1,
+    "aliases": [
+      "CA"
+    ],
+    "definition": "A model that updates local states at discrete sites according to neighborhood rules.",
+    "detail": "A site can represent a cell, a group of cells or a tissue patch. Lattice geometry and update order can influence the resulting growth pattern.",
+    "example": "Quiescent interior sites and proliferating edge sites can yield a slowing aggregate growth curve.",
+    "limit": "One lattice update has no biological duration until its relation to physical time is specified.",
+    "refs": [
+      "compKansal",
+      "compTektonidis"
+    ],
+    "section": 5,
+    "related": [
+      "agent-based-model",
+      "hybrid-model"
+    ],
+    "visual": "grid"
+  },
+  {
+    "id": "agent-based-model",
+    "term": "Agent-based model",
+    "domain": 7,
+    "tier": 2,
+    "aliases": [
+      "ABM"
+    ],
+    "definition": "A simulation that follows individual entities and their interactions with one another and the local environment.",
+    "detail": "Agents can have persistent identities, positions and histories. Off-lattice implementations allow positions between grid points.",
+    "example": "Changing the locations of macrophage agents around a virtual biopsy can alter simulated regrowth.",
+    "limit": "Large agent counts improve sampling of a chosen rule set but do not validate the rules against an individual tumor.",
+    "refs": [
+      "sMicro",
+      "sSite"
+    ],
+    "section": 5,
+    "related": [
+      "cellular-automaton",
+      "hybrid-model"
+    ],
+    "visual": "field"
+  },
+  {
+    "id": "hybrid-model",
+    "term": "Hybrid cell–continuum model",
+    "domain": 7,
+    "tier": 2,
+    "aliases": [
+      "Discrete–continuum coupling"
+    ],
+    "definition": "A model combining individual or lattice-based cell behavior with continuously varying tissue fields.",
+    "detail": "Coupling specifies what each representation produces and consumes. Distinct modules must agree on amounts, spatial units and update times.",
+    "example": "A vascular network supplies a local signal field, and a cellular automaton changes cell behavior in response.",
+    "limit": "Counting the same cell divisions in a reaction term and a cell update doubles that contribution.",
+    "refs": [
+      "compGevertz",
+      "sMicro"
+    ],
+    "section": 5,
+    "related": [
+      "cellular-automaton",
+      "multispecies-model"
+    ],
+    "visual": "field"
+  },
+  {
+    "id": "multispecies-model",
+    "term": "Multispecies tumor model",
+    "domain": 7,
+    "tier": 2,
+    "aliases": [
+      "Multiple-population PDE"
+    ],
+    "definition": "A spatial model that gives distinct biological populations their own evolving fields.",
+    "detail": "Proliferative, infiltrative and necrotic compartments can have different transport, source and transition terms. Observations often mix these fields.",
+    "example": "A tumor with a necrotic center and viable rim may require distinct fields to predict how each changes during therapy.",
+    "limit": "Adding hidden populations expands the inverse problem even when the number of observable image channels stays fixed.",
+    "refs": [
+      "rMS",
+      "sRegular"
+    ],
+    "section": 5,
+    "related": [
+      "compartment-model",
+      "go-or-grow"
+    ],
+    "visual": "field"
+  },
+  {
+    "id": "eikonal-equation",
+    "term": "Eikonal equation",
+    "domain": 7,
+    "tier": 3,
+    "aliases": [
+      "Arrival-time equation"
+    ],
+    "definition": "An equation describing when a moving front first reaches each position.",
+    "detail": "For positive isotropic speed, the magnitude of the arrival-time gradient is the reciprocal of local speed. Direction-dependent spread requires a modified form.",
+    "example": "One study used serial glioma contours to estimate front propagation and withheld the final scan in two cases.",
+    "limit": "A first-arrival map omits the cell-density profile behind the front and cannot describe every retreat or reappearance.",
+    "refs": [
+      "rKon"
+    ],
+    "section": 4,
+    "related": [
+      "geodesic-distance",
+      "front-speed"
+    ],
+    "visual": "wave",
+    "math": "F(r) ‖∇T(r)‖ = 1"
+  },
+  {
+    "id": "discretization",
+    "term": "Discretization",
+    "domain": 8,
+    "tier": 1,
+    "aliases": [
+      "Space and time discretization"
+    ],
+    "definition": "The conversion of continuous equations into a finite set of values and update rules that a computer can evaluate.",
+    "detail": "The spatial grid or mesh sets which features can be represented. The time step sets how finely the evolving state is sampled and advanced.",
+    "example": "The synthetic tumor calculation represents each 2 mm grid cell by a density and updates it every quarter day in the slower simulation.",
+    "limit": "An output shown at many display frames per second can still come from a coarse numerical solution.",
+    "refs": [
+      "compFEM",
+      "compGliODIL"
+    ],
+    "section": 5,
+    "related": [
+      "grid-refinement",
+      "finite-volume"
+    ],
+    "visual": "grid"
+  },
+  {
+    "id": "finite-difference",
+    "term": "Finite difference",
+    "domain": 8,
+    "tier": 1,
+    "aliases": [
+      "Difference stencil"
+    ],
+    "definition": "An approximation to a derivative using differences between nearby values.",
+    "detail": "A centered first derivative uses samples on opposite sides of a location. Its error decreases quadratically with spacing for a sufficiently smooth function away from boundaries.",
+    "example": "Perturb a growth parameter above and below its fitted value to check a computed gradient of the loss.",
+    "limit": "An arbitrarily small step can amplify roundoff or measurement noise.",
+    "refs": [
+      "compGliODIL",
+      "sAdjoint"
+    ],
+    "section": 5,
+    "related": [
+      "finite-volume",
+      "adjoint-method"
+    ],
+    "visual": "grid",
+    "math": "f′(x) ≈ [f(x+h)−f(x−h)] / (2h)"
+  },
+  {
+    "id": "finite-volume",
+    "term": "Finite-volume method",
+    "domain": 8,
+    "tier": 1,
+    "aliases": [
+      "FVM"
+    ],
+    "definition": "A method that updates the amount in each spatial cell from fluxes through its faces and sources inside it.",
+    "detail": "Sharing a face flux between adjacent cells makes internal transport cancel exactly in the discrete balance, up to rounding.",
+    "example": "At a white–gray matter interface, the population leaving one volume enters the other through their shared face.",
+    "limit": "A conservative solver can still place the advancing edge incorrectly on a coarse grid.",
+    "refs": [
+      "compFEM",
+      "compSwanson"
+    ],
+    "section": 12,
+    "related": [
+      "flux-conservation",
+      "harmonic-mean"
+    ],
+    "visual": "grid",
+    "question": "What should two neighboring control volumes share?",
+    "wrong": "Two independently chosen outgoing fluxes",
+    "answer": "One face flux with opposite signs",
+    "why": "The amount leaving one cell must enter its neighbor unless a source or sink is specified at the interface."
+  },
+  {
+    "id": "finite-element",
+    "term": "Finite-element method",
+    "domain": 8,
+    "tier": 2,
+    "aliases": [
+      "FEM"
+    ],
+    "definition": "A method that represents a field with local basis functions over a mesh and tests the governing equations in integral form.",
+    "detail": "The weak formulation can reduce derivative requirements on the approximate solution. Mesh geometry helps represent irregular tissue boundaries.",
+    "example": "A mesh of tetrahedra can carry displacement variables for a deforming brain near a mass.",
+    "limit": "Mapping an MRI onto a mesh and projecting predictions back to the scan can introduce additional errors.",
+    "refs": [
+      "compClatz",
+      "compFEM"
+    ],
+    "section": 5,
+    "related": [
+      "surface-mesh",
+      "adaptive-mesh"
+    ],
+    "visual": "mesh"
+  },
+  {
+    "id": "forward-euler",
+    "term": "Forward Euler method",
+    "domain": 8,
+    "tier": 2,
+    "aliases": [
+      "Explicit Euler"
+    ],
+    "definition": "A time update that takes the current slope as constant over the next short interval.",
+    "detail": "The method evaluates the right-hand side at the known state. For a smooth evolution its global error is generally first order in the step size.",
+    "example": "The faster synthetic history used a 0.125-day step so that twice the kinetic rates gave the same per-step changes.",
+    "limit": "An inexpensive explicit update can require many steps when diffusion or reaction is rapid.",
+    "refs": [
+      "expWave",
+      "compFEM"
+    ],
+    "section": 12,
+    "related": [
+      "stability-condition",
+      "implicit-step"
+    ],
+    "visual": "curve",
+    "math": "cⁿ⁺¹ = cⁿ + Δt f(cⁿ)"
+  },
+  {
+    "id": "implicit-step",
+    "term": "Implicit time step",
+    "domain": 8,
+    "tier": 2,
+    "aliases": [
+      "Backward Euler"
+    ],
+    "definition": "A time update that depends on the unknown state at the end of the step.",
+    "detail": "Backward Euler requires a linear or nonlinear solve. A semi-implicit scheme can treat diffusion implicitly and other terms explicitly.",
+    "example": "A solver can reduce a restrictive diffusion step limit by solving for neighboring densities together.",
+    "limit": "A numerically stable large step can still blur a front or miss a short treatment event.",
+    "refs": [
+      "compFEM"
+    ],
+    "section": 5,
+    "related": [
+      "forward-euler",
+      "stability-condition"
+    ],
+    "visual": "grid",
+    "math": "cⁿ⁺¹ = cⁿ + Δt f(cⁿ⁺¹)"
+  },
+  {
+    "id": "stability-condition",
+    "term": "Stability condition",
+    "domain": 8,
+    "tier": 2,
+    "aliases": [
+      "Time-step restriction"
+    ],
+    "definition": "A constraint on numerical settings that keeps a chosen update from amplifying errors uncontrollably.",
+    "detail": "For the survey’s explicit scalar scheme the displayed sufficient bound also keeps normalized densities between zero and one. Here d counts spatial dimensions and h is grid spacing.",
+    "example": "When diffusion dominates, halving h calls for roughly one quarter of the previous time step.",
+    "limit": "This bound is specific to the stated discretization. It is not a universal stability test for every tumor solver.",
+    "refs": [
+      "compFEM",
+      "expWave"
+    ],
+    "section": 12,
+    "related": [
+      "forward-euler",
+      "grid-refinement"
+    ],
+    "visual": "grid",
+    "math": "Δt (2dDₘₐₓ/h² + ρ) ≤ 1",
+    "question": "For diffusion-dominated explicit updates, what is the approximate step after halving grid spacing?",
+    "wrong": "One half of the previous step",
+    "answer": "One quarter of the previous step",
+    "why": "The diffusion contribution scales with the inverse square of the spacing."
+  },
+  {
+    "id": "grid-refinement",
+    "term": "Grid refinement",
+    "domain": 8,
+    "tier": 1,
+    "aliases": [
+      "Mesh refinement study"
+    ],
+    "definition": "Repeating a calculation with finer spatial sampling to test the dependence of a result on resolution.",
+    "detail": "Keep the physical anatomy, coefficients and endpoint fixed. Adjust the time step to separate spatial and temporal error or document how they change together.",
+    "example": "The wave test halves the spatial spacing and quarters the time step at each refinement.",
+    "limit": "Changing the physical width of a tumor seed together with voxel size confounds the comparison.",
+    "refs": [
+      "expWave",
+      "compFEM"
+    ],
+    "section": 12,
+    "related": [
+      "convergence-order",
+      "numerical-verification"
+    ],
+    "visual": "grid"
+  },
+  {
+    "id": "convergence-order",
+    "term": "Observed convergence order",
+    "domain": 8,
+    "tier": 3,
+    "aliases": [
+      "Order of accuracy"
+    ],
+    "definition": "The estimated exponent linking numerical error to grid spacing in a range where the leading error term dominates.",
+    "detail": "If halving spacing divides the error by four, the observed order is two. A known exact solution makes this comparison direct.",
+    "example": "The smooth traveling-wave test in the survey gave observed orders of 1.99 to 2.00 under joint space and time refinement.",
+    "limit": "The result does not guarantee second-order behavior at a voxelized cavity or a discontinuous tissue interface.",
+    "refs": [
+      "expWave",
+      "compFEM"
+    ],
+    "section": 12,
+    "related": [
+      "grid-refinement",
+      "truncation-error"
+    ],
+    "visual": "curve",
+    "math": "p ≈ log₂(Eₕ / Eₕ⁄₂)",
+    "question": "Error falls from 0.004 to 0.001 when spacing halves. What is the observed order?",
+    "wrong": "Four",
+    "answer": "Two",
+    "why": "A fourfold reduction equals two raised to the second power."
+  },
+  {
+    "id": "truncation-error",
+    "term": "Truncation error",
+    "domain": 8,
+    "tier": 2,
+    "aliases": [
+      "Local discretization error"
+    ],
+    "definition": "The residual introduced when an exact smooth solution is inserted into a discrete approximation.",
+    "detail": "A finite difference drops higher-order Taylor terms. The effect of those local errors on a full trajectory depends on the stability and number of updates.",
+    "example": "The survey’s matched histories differ slightly at a common physical time step because the two rate scales incur different discretization errors.",
+    "limit": "Reducing discretization error cannot compensate for a missing biological mechanism.",
+    "refs": [
+      "expWave",
+      "compFEM"
+    ],
+    "section": 12,
+    "related": [
+      "convergence-order",
+      "discretization"
+    ],
+    "visual": "curve"
+  },
+  {
+    "id": "flux-conservation",
+    "term": "Discrete flux conservation",
+    "domain": 8,
+    "tier": 2,
+    "aliases": [
+      "Mass balance"
+    ],
+    "definition": "The requirement that changes in total amount equal boundary exchange plus modeled internal sources and losses.",
+    "detail": "When summing across the grid, internal face terms should cancel. Weight each density by its physical cell volume.",
+    "example": "Turn off proliferation and treatment in a sealed synthetic brain. The integrated density should stay constant as the seed spreads.",
+    "limit": "The volume above an imaging cutoff can change during this test even when total amount is conserved.",
+    "refs": [
+      "compSwanson",
+      "compFEM"
+    ],
+    "section": 12,
+    "related": [
+      "finite-volume",
+      "no-flux-boundary"
+    ],
+    "visual": "grid",
+    "math": "M = Σᵢ cᵢVᵢ",
+    "question": "Which quantity stays constant for pure diffusion in a sealed domain?",
+    "wrong": "Volume above a fixed threshold",
+    "answer": "Integrated cell density",
+    "why": "Transport preserves the total while smoothing the profile across the cutoff."
+  },
+  {
+    "id": "harmonic-mean",
+    "term": "Harmonic interface mean",
+    "domain": 8,
+    "tier": 3,
+    "aliases": [
+      "Harmonic averaging"
+    ],
+    "definition": "An effective coefficient that combines adjacent transport resistances in series.",
+    "detail": "For scalar diffusivities on equal halves of a face-normal path, continuity of steady flux yields the harmonic mean. The smaller diffusivity limits exchange.",
+    "example": "Adjacent values of 0.055 and 0.20 mm²/day give approximately 0.0863 mm²/day at their shared face.",
+    "limit": "Unequal path lengths or nonaligned anisotropic tensors require a more specific interface treatment.",
+    "refs": [
+      "compSwanson",
+      "sBoundary"
+    ],
+    "section": 12,
+    "related": [
+      "finite-volume",
+      "diffusivity"
+    ],
+    "visual": "grid",
+    "math": "Dₑ = 2D₁D₂ / (D₁ + D₂)"
+  },
+  {
+    "id": "adaptive-mesh",
+    "term": "Adaptive mesh refinement",
+    "domain": 8,
+    "tier": 2,
+    "aliases": [
+      "AMR"
+    ],
+    "definition": "Redistribution of numerical resolution toward regions where the solution requires more detail.",
+    "detail": "An error estimate or a gradient indicator marks cells for refinement. Coarsening other regions can control the computational cost.",
+    "example": "A thin invasive front may need smaller elements than surrounding tissue with almost constant density.",
+    "limit": "Refining only the visible core can leave a low-density margin poorly resolved.",
+    "refs": [
+      "compFEM",
+      "compLipkova"
+    ],
+    "section": 5,
+    "related": [
+      "finite-element",
+      "grid-refinement"
+    ],
+    "visual": "mesh"
+  },
+  {
+    "id": "adjoint-method",
+    "term": "Adjoint method",
+    "domain": 8,
+    "tier": 3,
+    "aliases": [
+      "Adjoint gradient"
+    ],
+    "definition": "A way to compute how a scalar objective changes with many model parameters by solving a companion sensitivity problem.",
+    "detail": "A forward trajectory defines the state. The adjoint propagates the effect of output errors back through that trajectory to build a parameter gradient.",
+    "example": "One can estimate how changing a dose map at many spatial locations affects the modeled burden at treatment completion.",
+    "limit": "A fast gradient still needs a directional finite-difference check. It cannot certify a globally optimal plan.",
+    "refs": [
+      "sAdjoint",
+      "compAdjoint"
+    ],
+    "section": 5,
+    "related": [
+      "finite-difference",
+      "inverse-problem"
+    ],
+    "visual": "grid"
+  },
+  {
+    "id": "numerical-verification",
+    "term": "Numerical verification",
+    "domain": 8,
+    "tier": 1,
+    "aliases": [
+      "Solver verification"
+    ],
+    "definition": "Checking whether a program solves the stated equations to the expected accuracy.",
+    "detail": "Compare with an analytical solution, conservation identity or independently refined solution under controlled conditions. Biological validation needs observations outside this numerical test.",
+    "example": "The survey’s one-dimensional wave error falls from 0.000401 to 0.00000630 across three refinements.",
+    "limit": "A correct implementation can still make poor predictions in a living tumor.",
+    "refs": [
+      "expWave",
+      "sC6"
+    ],
+    "section": 12,
+    "related": [
+      "model-discrepancy",
+      "grid-refinement"
+    ],
+    "visual": "wave",
+    "question": "A solver reproduces the exact Fisher wave. What does this support?",
+    "wrong": "Accuracy of patient treatment recommendations",
+    "answer": "Numerical accuracy in that test case",
+    "why": "Solving the equation correctly leaves open whether the equation describes a patient."
+  },
+  {
+    "id": "reduced-order-model",
+    "term": "Reduced-order model",
+    "domain": 8,
+    "tier": 2,
+    "aliases": [
+      "ROM",
+      "Proper orthogonal decomposition",
+      "POD"
+    ],
+    "definition": "An approximation that represents high-dimensional dynamics with fewer evolving variables.",
+    "detail": "Proper orthogonal decomposition builds spatial modes from example trajectories. A small set of coefficients can then describe many similar fields.",
+    "example": "A library of tumor simulations on individual brain geometries can supply reduced variables for rapid parameter estimation.",
+    "limit": "Modes that capture most global variation can still omit a small, clinically consequential focus.",
+    "refs": [
+      "sReduce",
+      "compNeural"
+    ],
+    "section": 5,
+    "related": [
+      "surrogate-model",
+      "neural-operator"
+    ],
+    "visual": "field"
+  },
+  {
+    "id": "forward-problem",
+    "term": "Forward problem",
+    "domain": 9,
+    "tier": 1,
+    "aliases": [
+      "Forward simulation"
+    ],
+    "definition": "Computing the consequences of a specified starting state, parameter set and intervention history.",
+    "detail": "A forward solver propagates the latent state. A separate observation rule may then convert that state into an image for comparison.",
+    "example": "Given a seed, tissue map and two rate coefficients, simulate the density 40 days later and draw a half-density contour.",
+    "limit": "A well-defined forward calculation can have several equally plausible inverse explanations.",
+    "refs": [
+      "compNeural",
+      "compSwanson"
+    ],
+    "section": 5,
+    "related": [
+      "inverse-problem",
+      "initial-condition"
+    ],
+    "visual": "field",
+    "question": "Which input does a forward growth calculation take as given?",
+    "wrong": "The true future scan it is meant to predict",
+    "answer": "A specified starting state",
+    "why": "The state and rates determine the simulated trajectory. The later observation is reserved for testing it."
+  },
+  {
+    "id": "inverse-problem",
+    "term": "Inverse problem",
+    "domain": 9,
+    "tier": 1,
+    "aliases": [
+      "Model inversion"
+    ],
+    "definition": "Using observed consequences to infer hidden causes, states or parameters.",
+    "detail": "An inverse procedure compares predicted observations with actual ones while enforcing assumptions about anatomy, plausible rates and measurement noise.",
+    "example": "A preoperative MRI can constrain candidate seed locations and tissue dispersal patterns that could have produced its contours.",
+    "limit": "A unique output returned by an algorithm need not be the only explanation consistent with the data.",
+    "refs": [
+      "compSparse",
+      "compLipkova",
+      "sIntegrated"
+    ],
+    "section": 7,
+    "related": [
+      "forward-problem",
+      "identifiability"
+    ],
+    "visual": "field"
+  },
+  {
+    "id": "parameter-estimation",
+    "term": "Parameter estimation",
+    "domain": 9,
+    "tier": 1,
+    "aliases": [
+      "Model fitting",
+      "Parameter calibration"
+    ],
+    "definition": "Choosing numerical values for model coefficients using observed measurements.",
+    "detail": "Fitting may return one optimum or a distribution over possibilities. Population parameters and patient-specific parameters should be distinguished.",
+    "example": "An algorithm can estimate an effective radiosensitivity from changes in an individual’s MRI during therapy.",
+    "limit": "Fitting a response coefficient and checking whether predicted probabilities match observed frequencies are different uses of the word calibration.",
+    "refs": [
+      "compRockne",
+      "compPINN"
+    ],
+    "section": 7,
+    "related": [
+      "inverse-problem",
+      "predictive-calibration"
+    ],
+    "visual": "curve"
+  },
+  {
+    "id": "initial-condition",
+    "term": "Initial condition",
+    "domain": 9,
+    "tier": 1,
+    "aliases": [
+      "Initial state",
+      "c₀"
+    ],
+    "definition": "The field or vector from which the evolution equation starts.",
+    "detail": "A simulation may begin with a hypothetical microscopic seed or with a reconstructed density at a clinical scan. These choices give elapsed time different meanings.",
+    "example": "Starting from a smoothed binary mask discards information about low-density infiltration outside its original outline.",
+    "limit": "The initial state is often inferred and can remain uncertain even when the visible mask is reproducible.",
+    "refs": [
+      "compHistology",
+      "compSparse"
+    ],
+    "section": 7,
+    "related": [
+      "seed-location",
+      "signed-distance"
+    ],
+    "visual": "field",
+    "math": "c(r,0) = c₀(r)"
+  },
+  {
+    "id": "seed-location",
+    "term": "Tumor seed location",
+    "domain": 9,
+    "tier": 2,
+    "aliases": [
+      "Initiation site"
+    ],
+    "definition": "A modeled location at which an early tumor population is initialized.",
+    "detail": "The inverse problem may estimate one seed or a sparse combination of several source regions. Tissue-dependent transport can displace the apparent center over time.",
+    "example": "A source near a white matter tract can produce an elongated lesion whose present centroid lies away from the source.",
+    "limit": "Localizing a seed in a simulation does not establish where the first malignant cell arose in a patient.",
+    "refs": [
+      "compSparse",
+      "sJoint"
+    ],
+    "section": 7,
+    "related": [
+      "initial-condition",
+      "sparsity"
+    ],
+    "visual": "field"
+  },
+  {
+    "id": "identifiability",
+    "term": "Identifiability",
+    "domain": 9,
+    "tier": 1,
+    "aliases": [
+      "Parameter identifiability"
+    ],
+    "definition": "Whether the chosen observations can distinguish the model quantities one seeks to estimate.",
+    "detail": "A combination of parameters may be identifiable even when its individual factors are not. The answer depends on the measurement process, available times and allowed model family.",
+    "example": "A diffuse margin can constrain a characteristic invasion length while leaving absolute growth speed ambiguous.",
+    "limit": "Low fitting error measures agreement with observed data. It cannot establish that the inferred rates are unique.",
+    "refs": [
+      "rRaue",
+      "sIdent"
+    ],
+    "section": 7,
+    "related": [
+      "structural-identifiability",
+      "practical-identifiability"
+    ],
+    "visual": "curve",
+    "question": "Several rate pairs fit exactly. Which conclusion remains possible?",
+    "wrong": "Each rate must be separately identifiable",
+    "answer": "A combination of rates is identifiable",
+    "why": "The observations may constrain a ratio while leaving a common multiplier free."
+  },
+  {
+    "id": "structural-identifiability",
+    "term": "Structural identifiability",
+    "domain": 9,
+    "tier": 2,
+    "aliases": [
+      "Structural ambiguity"
+    ],
+    "definition": "Whether distinct parameter choices can give exactly the same ideal observations under the specified design.",
+    "detail": "If an exact symmetry preserves all available measurements, removing noise or increasing optimizer precision cannot resolve that symmetry.",
+    "example": "For an autonomous model with unknown age, scaling both growth rates and inversely scaling age preserves the entire baseline field.",
+    "limit": "A different observation design, such as a second dated scan, may remove an ambiguity that persists in a single snapshot.",
+    "refs": [
+      "rRaue",
+      "compPINN"
+    ],
+    "section": 7,
+    "related": [
+      "time-scaling",
+      "identifiability"
+    ],
+    "visual": "curve"
+  },
+  {
+    "id": "practical-identifiability",
+    "term": "Practical identifiability",
+    "domain": 9,
+    "tier": 2,
+    "aliases": [
+      "Weak parameter constraint"
+    ],
+    "definition": "How precisely parameters can be distinguished given the actual sampling schedule and measurement quality.",
+    "detail": "Even a theoretically unique solution can have a wide range of near-equivalent alternatives when the signal is small relative to uncertainty.",
+    "example": "Two scans a day apart may reveal too little change to distinguish two slow growth rates given boundary variability.",
+    "limit": "Increasing the number of near-duplicate observations need not be as useful as changing their timing.",
+    "refs": [
+      "rRaue",
+      "sNoise"
+    ],
+    "section": 7,
+    "related": [
+      "profile-likelihood",
+      "sensitivity-analysis"
+    ],
+    "visual": "curve",
+    "question": "Two ideal forecasts differ by 0.1 mm while boundary uncertainty is 2 mm. What is the immediate problem?",
+    "wrong": "Proof of an exact model symmetry",
+    "answer": "Practical identifiability",
+    "why": "The ideal predictions differ. Available measurement precision may obscure that difference."
+  },
+  {
+    "id": "time-scaling",
+    "term": "Time-scaling symmetry",
+    "domain": 9,
+    "tier": 1,
+    "aliases": [
+      "Growth-clock ambiguity"
+    ],
+    "definition": "A change of kinetic scale and elapsed time that preserves the present tumor field.",
+    "detail": "For a fixed domain, seed and autonomous reaction–diffusion law, multiplying dispersal and proliferation by a positive factor a and dividing age by a gives the same state today.",
+    "example": "In the synthetic experiment, 60 ordinary days and 30 days at twice the rates both gave 5.992 mL. After 40 further days the volumes were 19.840 and 51.504 mL.",
+    "limit": "A known intervention at a fixed calendar time can break this symmetry. It cannot be assumed for every treatment model.",
+    "refs": [
+      "compLMI",
+      "compPINN"
+    ],
+    "section": 7,
+    "related": [
+      "invasion-length",
+      "front-speed"
+    ],
+    "visual": "wave",
+    "math": "(D, ρ, T) → (aD, aρ, T/a)",
+    "question": "Both rates double. Which age keeps the same untreated baseline under this symmetry?",
+    "wrong": "Twice the original age",
+    "answer": "Half the original age",
+    "why": "The accelerated process reaches each state in half the time."
+  },
+  {
+    "id": "regularization",
+    "term": "Regularization",
+    "domain": 9,
+    "tier": 1,
+    "aliases": [
+      "Penalty term"
+    ],
+    "definition": "An additional preference or constraint used to stabilize estimation when several solutions fit the data.",
+    "detail": "A penalty can discourage rough parameter maps, implausible magnitudes or too many source locations. Its weight controls how much observation fit is traded for that preference.",
+    "example": "Penalizing widely distributed seed fields can concentrate an inferred origin in a small set of regions.",
+    "limit": "A stronger penalty can produce a cleaner map even when the data provide no stronger evidence for it.",
+    "refs": [
+      "compSparse",
+      "sRegular"
+    ],
+    "section": 7,
+    "related": [
+      "sparsity",
+      "prior"
+    ],
+    "visual": "curve",
+    "math": "Objective = data mismatch + λ × penalty"
+  },
+  {
+    "id": "sparsity",
+    "term": "Sparse source prior",
+    "domain": 9,
+    "tier": 2,
+    "aliases": [
+      "Sparsity constraint"
+    ],
+    "definition": "The assumption that only a small number of candidate locations or coefficients are active.",
+    "detail": "Representing the initial density as a sum of localized basis functions turns source selection into choosing a small subset of nonzero weights.",
+    "example": "A two-seed reconstruction can be compared with a smooth distributed source that fits the same observed lesion.",
+    "limit": "Forcing one origin in multifocal disease may shift the inferred dispersal rate to explain the remaining foci.",
+    "refs": [
+      "compSparse",
+      "sJoint"
+    ],
+    "section": 7,
+    "related": [
+      "regularization",
+      "seed-location"
+    ],
+    "visual": "field"
+  },
+  {
+    "id": "profile-likelihood",
+    "term": "Profile likelihood",
+    "domain": 9,
+    "tier": 3,
+    "aliases": [
+      "Likelihood profiling"
+    ],
+    "definition": "A curve showing the best achievable likelihood at each fixed value of a parameter of interest.",
+    "detail": "At every chosen value, refit all remaining free parameters. This allows compensating changes that a one-at-a-time perturbation would suppress.",
+    "example": "Fix a candidate tumor age, refit the seed and kinetic rates, then compare the fitted future volumes across ages.",
+    "limit": "A one-dimensional slice with all other parameters fixed may exaggerate the apparent precision.",
+    "refs": [
+      "rRaue",
+      "sBayes"
+    ],
+    "section": 7,
+    "related": [
+      "likelihood-ridge",
+      "practical-identifiability"
+    ],
+    "visual": "curve",
+    "math": "Lₚ(θ) = max over nuisance parameters η of L(θ,η)",
+    "question": "What happens to nuisance parameters at each profile point?",
+    "wrong": "They stay fixed at the global fit",
+    "answer": "They are reoptimized",
+    "why": "Profiling allows other parameters to compensate for the value being tested."
+  },
+  {
+    "id": "likelihood-ridge",
+    "term": "Likelihood ridge",
+    "domain": 9,
+    "tier": 2,
+    "aliases": [
+      "Parameter trade-off"
+    ],
+    "definition": "An extended region of parameter space in which different combinations give similarly strong agreement with the data.",
+    "detail": "A narrow direction across the ridge may constrain a parameter combination tightly while a long direction remains weakly constrained.",
+    "example": "A family of increasing dispersal and proliferation rates paired with decreasing ages can follow such a ridge.",
+    "limit": "A small standard error computed with the companion rate fixed may miss the joint ambiguity.",
+    "refs": [
+      "rRaue",
+      "sBayes"
+    ],
+    "section": 7,
+    "related": [
+      "profile-likelihood",
+      "time-scaling"
+    ],
+    "visual": "curve"
+  },
+  {
+    "id": "model-discrepancy",
+    "term": "Model discrepancy",
+    "domain": 9,
+    "tier": 2,
+    "aliases": [
+      "Structural model error"
+    ],
+    "definition": "A systematic difference between the modeled process and the real process that persists under plausible parameter choices.",
+    "detail": "A discrepancy term can describe omitted behavior, but a flexible term competes with the parameters when both explain the same residuals.",
+    "example": "A simulator that reproduces synthetic data yet fails on experimental glioma may lack a relevant biological mechanism.",
+    "limit": "Tightening solver tolerances addresses numerical error. It cannot introduce an absent mechanism.",
+    "refs": [
+      "rKO",
+      "sC6",
+      "sSelect"
+    ],
+    "section": 7,
+    "related": [
+      "numerical-verification",
+      "observation-operator"
+    ],
+    "visual": "curve"
+  },
+  {
+    "id": "sensitivity-analysis",
+    "term": "Sensitivity analysis",
+    "domain": 9,
+    "tier": 1,
+    "aliases": [
+      "Input perturbation study"
+    ],
+    "definition": "A test of how much a result changes when specified inputs or assumptions vary.",
+    "detail": "Vary individual factors for local effects or sample them jointly to expose interactions. Choose the output that matters to the intended decision.",
+    "example": "Perturb the initial contour, registration and response coefficient, then count how often the preferred radiation target changes.",
+    "limit": "An influential parameter may be difficult to estimate. Sensitivity alone cannot establish identifiability.",
+    "refs": [
+      "sNoise",
+      "sFiber"
+    ],
+    "section": 7,
+    "related": [
+      "model-discrepancy",
+      "parameter-recovery"
+    ],
+    "visual": "curve"
+  },
+  {
+    "id": "parameter-recovery",
+    "term": "Parameter recovery experiment",
+    "domain": 9,
+    "tier": 2,
+    "aliases": [
+      "Synthetic inversion test"
+    ],
+    "definition": "A controlled test of whether an estimator retrieves known values used to generate observations.",
+    "detail": "Generate independent virtual cases, apply realistic measurement noise and compare estimates with the generating values, including joint coverage where possible.",
+    "example": "A high-grade glioma simulation study tested both kinetic recovery and selection of the correct generating response mechanism.",
+    "limit": "Using the same generator for fitting and testing can hide failures caused by biology outside the candidate family.",
+    "refs": [
+      "sIdent",
+      "sNoise"
+    ],
+    "section": 11,
+    "related": [
+      "parameter-estimation",
+      "structural-identifiability"
+    ],
+    "visual": "field"
+  },
+  {
+    "id": "prior",
+    "term": "Prior distribution",
+    "domain": 10,
+    "tier": 1,
+    "aliases": [
+      "Prior"
+    ],
+    "definition": "A distribution representing plausible values before the current observation is used.",
+    "detail": "It may summarize earlier patients, previous visits or explicit biological constraints. When the current data weakly constrain a rate, the prior can determine much of its forecast.",
+    "example": "In the synthetic single-radius comparison, changing the prior alone changed mean absolute volume percentage error from 46.89% to 23.96%.",
+    "limit": "A population prior learned using the test patient’s future records leaks information into the prediction.",
+    "refs": [
+      "compLipkova",
+      "sRobust"
+    ],
+    "section": 7,
+    "related": [
+      "likelihood",
+      "posterior"
+    ],
+    "visual": "distribution"
+  },
+  {
+    "id": "likelihood",
+    "term": "Likelihood",
+    "domain": 10,
+    "tier": 1,
+    "aliases": [
+      "Observation likelihood"
+    ],
+    "definition": "A function measuring how well each candidate state or parameter explains the observations under a measurement model.",
+    "detail": "The observed data stay fixed as the candidate parameters change. A noise model determines how heavily a boundary mismatch is penalized.",
+    "example": "A 2 mm residual is less surprising under broad segmentation variability than under a measurement model claiming submillimeter precision.",
+    "limit": "A likelihood is a function of candidate parameters and need not integrate to one over them.",
+    "refs": [
+      "rKO",
+      "sLikelihood"
+    ],
+    "section": 7,
+    "related": [
+      "prior",
+      "bayes-rule"
+    ],
+    "visual": "curve",
+    "math": "L(θ) = p(y given θ)"
+  },
+  {
+    "id": "posterior",
+    "term": "Posterior distribution",
+    "domain": 10,
+    "tier": 1,
+    "aliases": [
+      "Posterior"
+    ],
+    "definition": "The distribution over unknown quantities after incorporating the available evidence.",
+    "detail": "It combines prior assumptions with the observation likelihood. Several separated peaks can correspond to distinct plausible tumor histories.",
+    "example": "A Bayesian inversion can retain two possible seed locations, each consistent with the visible lesion.",
+    "limit": "The average of two plausible locations may lie in tissue where neither fitted source is plausible.",
+    "refs": [
+      "compLipkova",
+      "sBayes"
+    ],
+    "section": 7,
+    "related": [
+      "prior",
+      "posterior-predictive"
+    ],
+    "visual": "distribution",
+    "math": "p(θ given y) ∝ p(y given θ) p(θ)",
+    "question": "What can a multimodal posterior preserve that a single fitted point discards?",
+    "wrong": "Only the most likely source",
+    "answer": "Several distinct explanations for the same scan",
+    "why": "Separate peaks can represent incompatible but well-supported histories."
+  },
+  {
+    "id": "bayes-rule",
+    "term": "Bayes’ rule",
+    "domain": 10,
+    "tier": 2,
+    "aliases": [
+      "Bayesian updating"
+    ],
+    "definition": "The rule for revising a distribution with new observations according to their conditional probabilities.",
+    "detail": "Each prior possibility receives a weight proportional to the likelihood of the observation under that possibility. Normalization restores a probability distribution.",
+    "example": "A later scan showing rapid growth gives more weight to faster trajectories if the observation model regards that change as reliable.",
+    "limit": "Multiplying likelihoods as though related measurements were independent can make the posterior too narrow.",
+    "refs": [
+      "rKO",
+      "rEvensen"
+    ],
+    "section": 8,
+    "related": [
+      "posterior",
+      "data-assimilation"
+    ],
+    "visual": "distribution",
+    "math": "Posterior odds = prior odds × likelihood ratio"
+  },
+  {
+    "id": "posterior-predictive",
+    "term": "Posterior predictive distribution",
+    "domain": 10,
+    "tier": 2,
+    "aliases": [
+      "Predictive distribution"
+    ],
+    "definition": "The distribution of a future outcome after averaging over uncertainty in the current state and parameters.",
+    "detail": "For each plausible state, propagate the model forward and include observation variability if predicting a measured scan. A latent radius and a measured radius need separate distributions.",
+    "example": "Sampling feasible rate pairs produces a range of day-56 volumes even when the baseline is tightly fitted.",
+    "limit": "A trajectory from the mean parameter vector may differ from the mean trajectory of a nonlinear model.",
+    "refs": [
+      "compRisk",
+      "sBayes"
+    ],
+    "section": 8,
+    "related": [
+      "posterior",
+      "forecast-horizon"
+    ],
+    "visual": "distribution"
+  },
+  {
+    "id": "credible-interval",
+    "term": "Credible interval",
+    "domain": 10,
+    "tier": 1,
+    "aliases": [
+      "Bayesian interval"
+    ],
+    "definition": "An interval containing a specified amount of posterior probability for a quantity under the assumed model.",
+    "detail": "A central 90% interval spans posterior quantiles 5% through 95%. It describes uncertainty conditional on the observations, model and prior.",
+    "example": "For an inferred radiosensitivity, a central interval can be wide even when the fitted tumor volume is accurate.",
+    "limit": "A 90% posterior interval can miss the truth much more often than 10% when the assumed observation link is wrong.",
+    "refs": [
+      "compLipkova",
+      "sBayes"
+    ],
+    "section": 7,
+    "related": [
+      "confidence-interval",
+      "interval-coverage"
+    ],
+    "visual": "distribution"
+  },
+  {
+    "id": "confidence-interval",
+    "term": "Confidence interval",
+    "domain": 10,
+    "tier": 1,
+    "aliases": [
+      "CI"
+    ],
+    "definition": "A range calculated by a procedure designed to capture a fixed target at a stated rate across repeated samples.",
+    "detail": "A 95% confidence procedure aims to include the true estimand in 95% of repeated applications under its assumptions. The independent sampling unit matters.",
+    "example": "A patient-level interval for a mean coverage difference reflects the precision of that cohort comparison.",
+    "limit": "It does not describe the range of benefit expected for 95% of individual patients.",
+    "refs": [
+      "compPredict",
+      "rTripod"
+    ],
+    "section": 11,
+    "related": [
+      "credible-interval",
+      "bootstrap"
+    ],
+    "visual": "distribution",
+    "question": "A confidence interval describes the mean improvement. What else is needed for an individual prediction?",
+    "wrong": "Only a larger sample mean",
+    "answer": "A predictive distribution for the individual",
+    "why": "Between-patient variability can remain substantial even when the mean is estimated precisely."
+  },
+  {
+    "id": "interval-coverage",
+    "term": "Empirical interval coverage",
+    "domain": 10,
+    "tier": 1,
+    "aliases": [
+      "Coverage probability"
+    ],
+    "definition": "The fraction of evaluated cases in which an interval contains its corresponding reference value.",
+    "detail": "Compare coverage with the intended probability and report interval width, horizon and the quantity covered. A wide interval can achieve high coverage while offering little precision.",
+    "example": "Reversing the synthetic assay link left mean interval width at 0.527 yet reduced coverage of the log rate multiplier from 90.1% to 31.9%.",
+    "limit": "Coverage of a rate parameter and spatial coverage of a recurrence measure different things.",
+    "refs": [
+      "sRobust",
+      "rScore"
+    ],
+    "section": 12,
+    "related": [
+      "credible-interval",
+      "predictive-calibration"
+    ],
+    "visual": "distribution",
+    "math": "Coverage = number inside interval / number evaluated",
+    "question": "Two systems have equal interval widths. Are their uncertainties equally reliable?",
+    "wrong": "Equal widths imply equal reliability",
+    "answer": "Coverage still needs testing",
+    "why": "An interval can be narrow around a systematically wrong value."
+  },
+  {
+    "id": "predictive-calibration",
+    "term": "Predictive calibration",
+    "domain": 10,
+    "tier": 1,
+    "aliases": [
+      "Probability calibration"
+    ],
+    "definition": "Agreement between predicted probabilities and observed frequencies in comparable cases.",
+    "detail": "If patients assigned a 30% progression risk experience progression about 30% of the time by the stated horizon, that group is calibrated. Repeat across risk groups and sites.",
+    "example": "A scanner change can leave patient rankings intact while shifting most estimated probabilities upward.",
+    "limit": "High discrimination does not guarantee reliable absolute risk estimates.",
+    "refs": [
+      "rTripod",
+      "rScore"
+    ],
+    "section": 11,
+    "related": [
+      "interval-coverage",
+      "brier-score"
+    ],
+    "visual": "curve"
+  },
+  {
+    "id": "aleatoric-uncertainty",
+    "term": "Aleatoric uncertainty",
+    "domain": 10,
+    "tier": 2,
+    "aliases": [
+      "Conditional variability"
+    ],
+    "definition": "Variation that remains in outcomes or measurements after conditioning on the information available to the model.",
+    "detail": "A repeated acquisition can vary because of noise and patient motion even when the underlying tissue is unchanged. The distinction depends on which variables are observed.",
+    "example": "In the synthetic comparison, independent radius measurement noise had a standard deviation of 0.5 mm.",
+    "limit": "More training cases can help estimate noise accurately without removing the noise from a new observation.",
+    "refs": [
+      "molHuUQ",
+      "sNoise"
+    ],
+    "section": 8,
+    "related": [
+      "epistemic-uncertainty",
+      "observation-operator"
+    ],
+    "visual": "distribution"
+  },
+  {
+    "id": "epistemic-uncertainty",
+    "term": "Epistemic uncertainty",
+    "domain": 10,
+    "tier": 2,
+    "aliases": [
+      "Uncertainty from limited knowledge"
+    ],
+    "definition": "Uncertainty arising from incomplete knowledge of a state, parameter or model structure.",
+    "detail": "Additional evidence can reduce it when that evidence distinguishes competing explanations. A given posterior may omit uncertainty about the model family itself.",
+    "example": "A second dated scan can distinguish fast and slow histories that agree at baseline.",
+    "limit": "An ensemble of models sharing the same incorrect tissue assumption can agree confidently and still be wrong.",
+    "refs": [
+      "rKO",
+      "sRobust"
+    ],
+    "section": 7,
+    "related": [
+      "aleatoric-uncertainty",
+      "model-discrepancy"
+    ],
+    "visual": "distribution"
+  },
+  {
+    "id": "monte-carlo",
+    "term": "Monte Carlo simulation",
+    "domain": 10,
+    "tier": 2,
+    "aliases": [
+      "Monte Carlo sampling"
+    ],
+    "definition": "Approximating a quantity by repeated random draws from a specified distribution.",
+    "detail": "For independent draws with finite variance, the standard error of a sample mean decreases with the inverse square root of the number of draws.",
+    "example": "With 2,048 independent binary coverage indicators, the largest possible standard error of the estimated fraction is about 1.11 percentage points.",
+    "limit": "Increasing the number of draws reduces sampling error around the modeled result. It cannot remove a biased model.",
+    "refs": [
+      "compRisk",
+      "sRobust"
+    ],
+    "section": 12,
+    "related": [
+      "bootstrap",
+      "posterior-predictive"
+    ],
+    "visual": "distribution",
+    "math": "SE(mean) = σ / √N",
+    "question": "How many independent draws are needed to halve Monte Carlo standard error?",
+    "wrong": "Twice as many",
+    "answer": "Four times as many",
+    "why": "The standard error decreases with the square root of the sample size."
+  },
+  {
+    "id": "bootstrap",
+    "term": "Bootstrap interval",
+    "domain": 10,
+    "tier": 2,
+    "aliases": [
+      "Resampling with replacement"
+    ],
+    "definition": "An uncertainty estimate constructed by repeatedly resampling observed units and recomputing a statistic.",
+    "detail": "For paired forecasts, take each person’s entire set of predictions and outcomes into a resample together. Percentiles of the resulting estimates give one type of interval.",
+    "example": "The synthetic assay analysis used 2,000 resamples of complete cases for a paired error difference.",
+    "limit": "Resampling individual voxels as independent patients can produce implausibly precise intervals.",
+    "refs": [
+      "rMetrics",
+      "rTripod"
+    ],
+    "section": 11,
+    "related": [
+      "paired-comparison",
+      "statistical-unit"
+    ],
+    "visual": "distribution"
+  },
+  {
+    "id": "statistical-unit",
+    "term": "Independent sampling unit",
+    "domain": 10,
+    "tier": 1,
+    "aliases": [
+      "Unit of analysis",
+      "Statistical unit"
+    ],
+    "definition": "The entity treated as an independent replicate for the estimate being reported.",
+    "detail": "Observations can be nested within patients, and patients within centers. A spatial metric may be computed over voxels but uncertainty may require patient-level resampling.",
+    "example": "The SupraGlio infiltration study sampled 58 biopsies from 27 people. Its biopsy count cannot be read as 58 independent patients.",
+    "limit": "Dense sampling within one patient does not establish transfer to new patients.",
+    "refs": [
+      "sNesting",
+      "rMetrics"
+    ],
+    "section": 11,
+    "related": [
+      "paired-comparison",
+      "cohort-overlap"
+    ],
+    "visual": "grid",
+    "question": "A study has 100 slices from each of 20 people. How many independent patients does it contain?",
+    "wrong": "2,000",
+    "answer": "20",
+    "why": "Slices within a person share anatomy, disease and acquisition conditions."
+  },
+  {
+    "id": "paired-comparison",
+    "term": "Paired comparison",
+    "domain": 10,
+    "tier": 1,
+    "aliases": [
+      "Matched evaluation"
+    ],
+    "definition": "A comparison of predictions made for the same eligible cases under a shared evaluation protocol.",
+    "detail": "Compute a difference for each matched prediction, average across origins within each person, then give patients equal weight at a given horizon.",
+    "example": "Compare MRI-only and assay-augmented forecasts in the same patients who have an assay result available in time.",
+    "limit": "Pairing removes differences in the test roster but cannot remove selection into that roster.",
+    "refs": [
+      "rMetrics",
+      "compPredict"
+    ],
+    "section": 11,
+    "related": [
+      "bootstrap",
+      "statistical-unit"
+    ],
+    "visual": "curve",
+    "math": "For a loss, improvement = loss of baseline − loss of candidate"
+  },
+  {
+    "id": "selection-bias",
+    "term": "Selection bias",
+    "domain": 10,
+    "tier": 2,
+    "aliases": [
+      "Selective inclusion"
+    ],
+    "definition": "Systematic distortion caused by how people or observations enter the analyzed sample.",
+    "detail": "Conditioning inclusion on an event influenced by disease and care can change observed associations and prevent transport to all eligible patients.",
+    "example": "A dataset requiring recurrence imaging can test where a known recurrence appeared but cannot estimate recurrence frequency among all treated patients.",
+    "limit": "A larger sample selected under the same restriction can preserve the same bias.",
+    "refs": [
+      "rTarget",
+      "rRHUH"
+    ],
+    "section": 11,
+    "related": [
+      "informative-missingness",
+      "confounding"
+    ],
+    "visual": "grid"
+  },
+  {
+    "id": "confounding",
+    "term": "Confounding",
+    "domain": 10,
+    "tier": 2,
+    "aliases": [
+      "Confounding by indication"
+    ],
+    "definition": "Distortion of a treatment comparison when the factors influencing treatment choice also influence outcomes.",
+    "detail": "For causal interpretation, account for common causes of treatment and outcome at the appropriate decision time. Repeated decisions can create time-varying confounding.",
+    "example": "An accessible tumor may be easier to resect extensively and carry a different prognosis even before the operation.",
+    "limit": "Matching on measured age and diagnosis cannot ensure that unmeasured differences in operability have disappeared.",
+    "refs": [
+      "rTarget",
+      "compInvasionSurg"
+    ],
+    "section": 13,
+    "related": [
+      "selection-bias",
+      "counterfactual"
+    ],
+    "visual": "timeline"
+  },
+  {
+    "id": "informative-missingness",
+    "term": "Informative missingness",
+    "domain": 10,
+    "tier": 2,
+    "aliases": [
+      "Informative visit timing"
+    ],
+    "definition": "An absence or timing of data that carries information about disease or care relevant to the outcome.",
+    "detail": "Patients can return early because of symptoms or lose follow-up because of declining health. Forecast evaluation should describe who remains observable at each horizon.",
+    "example": "If rapidly deteriorating patients miss a late MRI, the observed long-horizon error may disproportionately reflect stable disease.",
+    "limit": "Treating every absent scan as evidence of stable disease assigns an outcome that was never observed.",
+    "refs": [
+      "sInterval",
+      "rMU"
+    ],
+    "section": 10,
+    "related": [
+      "selection-bias",
+      "forecast-origin"
+    ],
+    "visual": "timeline"
+  },
+  {
+    "id": "jaccard-index",
+    "term": "Jaccard index",
+    "domain": 10,
+    "tier": 1,
+    "aliases": [
+      "Intersection over union",
+      "IoU"
+    ],
+    "definition": "The size of the shared region divided by the size of the region covered by either mask.",
+    "detail": "For nonempty unions it ranges from zero to one. The Jaccard index and Dice are monotonic transformations for a single pair, though averaging can change rankings.",
+    "example": "If two masks each contain 100 voxels and share 80, their union contains 120 and the Jaccard index is two thirds.",
+    "limit": "The metric gives no distance to a missed focus. Define how to handle two empty masks before scoring.",
+    "refs": [
+      "rMetrics",
+      "rBRATS"
+    ],
+    "section": 11,
+    "related": [
+      "connected-component",
+      "geometric-dilation"
+    ],
+    "visual": "contour",
+    "math": "J = intersection / union = Dice / (2 − Dice)",
+    "question": "Masks of size 100 share 80 voxels. What is their union size?",
+    "wrong": "200 voxels",
+    "answer": "120 voxels",
+    "why": "Adding both sizes counts the intersection twice, so subtract the shared 80 once."
+  },
+  {
+    "id": "absolute-error",
+    "term": "Mean absolute error",
+    "domain": 10,
+    "tier": 1,
+    "aliases": [
+      "MAE",
+      "Absolute error"
+    ],
+    "definition": "The average magnitude of the difference between predictions and corresponding observations.",
+    "detail": "Taking absolute values prevents overestimates from canceling underestimates. The result retains the measurement unit. Percentage errors additionally divide by the reference magnitude.",
+    "example": "Volume errors of −2 mL and +4 mL yield a mean absolute error of 3 mL.",
+    "limit": "Percentage error can become unstable near zero burden. State how empty lesions and small denominators are handled.",
+    "refs": [
+      "rMetrics",
+      "sLimits"
+    ],
+    "section": 11,
+    "related": [
+      "rmse",
+      "paired-comparison"
+    ],
+    "visual": "curve",
+    "math": "MAE = mean of absolute differences"
+  },
+  {
+    "id": "rmse",
+    "term": "Root mean square error",
+    "domain": 10,
+    "tier": 2,
+    "aliases": [
+      "RMSE"
+    ],
+    "definition": "The square root of the average squared difference between corresponding values.",
+    "detail": "Squaring gives large errors greater influence. The final square root restores the original unit. A field comparison should specify the evaluation region.",
+    "example": "The survey uses RMSE between a numerical wave and its analytical solution at the same physical time.",
+    "limit": "A large region of normal background can dilute localized front errors in a whole-domain average.",
+    "refs": [
+      "expWave",
+      "rMetrics"
+    ],
+    "section": 12,
+    "related": [
+      "absolute-error",
+      "numerical-verification"
+    ],
+    "visual": "curve",
+    "math": "RMSE = √mean[(prediction − reference)²]"
+  },
+  {
+    "id": "brier-score",
+    "term": "Brier score",
+    "domain": 10,
+    "tier": 2,
+    "aliases": [
+      "Squared probability loss"
+    ],
+    "definition": "The average squared difference between a predicted event probability and the observed binary outcome.",
+    "detail": "Lower values are better. Compare probabilities at the same horizon and account for incomplete follow-up when the event status is unknown.",
+    "example": "A voxel assigned probability 0.8 incurs loss 0.04 when involved and 0.64 when uninvolved.",
+    "limit": "A low score in a brain dominated by unaffected tissue can coexist with poor detection at the invasive margin.",
+    "refs": [
+      "rScore",
+      "rMetrics"
+    ],
+    "section": 11,
+    "related": [
+      "predictive-calibration",
+      "crps"
+    ],
+    "visual": "curve",
+    "math": "BS = mean[(p−y)²]",
+    "question": "A predicted progression probability is 0.8 and no progression occurs. What is the loss?",
+    "wrong": "0.04",
+    "answer": "0.64",
+    "why": "The observed outcome is zero, so the error is 0.8 before squaring."
+  },
+  {
+    "id": "crps",
+    "term": "Continuous ranked probability score",
+    "domain": 10,
+    "tier": 3,
+    "aliases": [
+      "CRPS"
+    ],
+    "definition": "A score for a full continuous forecast distribution evaluated against a realized value.",
+    "detail": "Integrate the squared difference between the forecast cumulative distribution and the step function at the observed outcome. Lower scores reward useful concentration and accurate location.",
+    "example": "For a future volume distribution measured in milliliters, the score is also in milliliters. A point forecast reduces to absolute error.",
+    "limit": "A good volume distribution can still place the lesion in the wrong anatomical region.",
+    "refs": [
+      "rScore",
+      "rMetrics"
+    ],
+    "section": 11,
+    "related": [
+      "brier-score",
+      "posterior-predictive"
+    ],
+    "visual": "distribution",
+    "math": "CRPS = ∫ [F(u) − 1{y ≤ u}]² du"
+  },
+  {
+    "id": "roc-auc",
+    "term": "Area under the ROC curve",
+    "domain": 10,
+    "tier": 1,
+    "aliases": [
+      "ROC AUC",
+      "AUROC"
+    ],
+    "definition": "A measure of how well a score ranks positive cases above negative cases across decision thresholds.",
+    "detail": "For a randomly chosen positive and negative pair, it is the chance that the positive has the higher score, with half credit for ties.",
+    "example": "The prospective GlioMap biopsy study reported an AUC of 0.84 for histologically confirmed infiltration.",
+    "limit": "An AUC of 0.84 does not mean 84% accuracy at a chosen threshold or 84% probability for an individual biopsy.",
+    "refs": [
+      "molSupra",
+      "compADC"
+    ],
+    "section": 11,
+    "related": [
+      "average-precision",
+      "predictive-calibration"
+    ],
+    "visual": "curve"
+  },
+  {
+    "id": "average-precision",
+    "term": "Average precision",
+    "domain": 10,
+    "tier": 2,
+    "aliases": [
+      "AP",
+      "Precision–recall ranking"
+    ],
+    "definition": "A summary of precision as progressively more true positives are retrieved from a ranked list.",
+    "detail": "In a common implementation, each increase in recall weights precision at that threshold. The prevalence of positive locations influences the baseline.",
+    "example": "A 14-patient postoperative study used average precision to rank recurrence sites without selecting a final tumor volume first.",
+    "limit": "Changing the evaluation region can change the positive fraction and the score even when voxel rankings stay fixed.",
+    "refs": [
+      "compLGG",
+      "rMetrics"
+    ],
+    "section": 11,
+    "related": [
+      "roc-auc",
+      "statistical-unit"
+    ],
+    "visual": "curve",
+    "math": "AP = Σₖ (recallₖ − recallₖ₋₁) precisionₖ"
+  },
+  {
+    "id": "machine-learning",
+    "term": "Machine learning",
+    "domain": 11,
+    "tier": 1,
+    "aliases": [
+      "ML"
+    ],
+    "definition": "Methods that estimate a prediction rule or representation from examples.",
+    "detail": "The training target determines what a model learns to approximate. A network trained on numerical solutions learns a simulator’s behavior, while one trained on later images learns patterns in observed care.",
+    "example": "A network can learn to predict where glioblastoma will recur from registered image pairs, or to estimate the cell density produced by a growth equation.",
+    "limit": "Using patient images as inputs does not by itself establish that the predictions track changes in an individual over time.",
+    "refs": [
+      "compPredict",
+      "compNeural"
+    ],
+    "section": 5,
+    "related": [
+      "supervised-learning",
+      "surrogate-model"
+    ],
+    "visual": "network"
+  },
+  {
+    "id": "supervised-learning",
+    "term": "Supervised learning",
+    "domain": 11,
+    "tier": 1,
+    "aliases": [
+      "Labeled training"
+    ],
+    "definition": "Learning a mapping from inputs to known target values by minimizing errors on paired examples.",
+    "detail": "Targets can come from measurements, expert annotation or synthetic simulations. Each target source determines the interpretation and possible biases of the trained model.",
+    "example": "Simulated MRI contours paired with known cell fields can teach a network to reconstruct the generator’s hidden state.",
+    "limit": "A model trained on synthetic cell density still requires a separate biological test before its output can be interpreted as measured infiltration.",
+    "refs": [
+      "compPredict",
+      "sContour"
+    ],
+    "section": 5,
+    "related": [
+      "training-set",
+      "machine-learning"
+    ],
+    "visual": "network"
+  },
+  {
+    "id": "training-set",
+    "term": "Training set",
+    "domain": 11,
+    "tier": 1,
+    "aliases": [
+      "Development examples"
+    ],
+    "definition": "The examples used to fit a predictive model or learn its preprocessing parameters.",
+    "detail": "Data-driven normalization, feature selection and learned segmenters can all use information during development. Their training provenance belongs in the split record.",
+    "example": "If earlier scans from a test patient trained the segmentation network, the downstream evaluation may share information even with a newly trained forecast model.",
+    "limit": "Keeping only the final classifier separate from test data is insufficient when other stages were fitted on those data.",
+    "refs": [
+      "rClaim",
+      "sNesting"
+    ],
+    "section": 10,
+    "related": [
+      "validation-set",
+      "test-set"
+    ],
+    "visual": "grid"
+  },
+  {
+    "id": "validation-set",
+    "term": "Validation set",
+    "domain": 11,
+    "tier": 1,
+    "aliases": [
+      "Tuning set"
+    ],
+    "definition": "A development subset used to choose architectures, settings, thresholds or stopping points.",
+    "detail": "Repeated comparison of candidate models adapts the chosen method to this subset even when its records never contribute to gradient updates.",
+    "example": "Select the weight on a physics penalty using patients in the validation set, then lock it before testing elsewhere.",
+    "limit": "In this usage a validation set supports selection. Independent clinical validation requires a separate evaluation.",
+    "refs": [
+      "rClaim",
+      "rTripod"
+    ],
+    "section": 10,
+    "related": [
+      "training-set",
+      "test-set"
+    ],
+    "visual": "grid"
+  },
+  {
+    "id": "test-set",
+    "term": "Test set",
+    "domain": 11,
+    "tier": 1,
+    "aliases": [
+      "Held-out evaluation set"
+    ],
+    "definition": "The data reserved to evaluate a locked analysis after development choices have been made.",
+    "detail": "An independent test protects the estimate from feedback during model selection. Every learned preprocessing step must respect the same separation.",
+    "example": "A hospital held out during development can test transfer if its participants were also absent from pretraining data.",
+    "limit": "Choosing a threshold after reviewing the test errors turns the affected results into development evidence.",
+    "refs": [
+      "rClaim",
+      "rTripod"
+    ],
+    "section": 10,
+    "related": [
+      "data-leakage",
+      "validation-set"
+    ],
+    "visual": "grid",
+    "question": "A team selects its best model using the final test cohort. What is now needed for an independent estimate?",
+    "wrong": "A second score on that same cohort",
+    "answer": "A fresh held-out evaluation",
+    "why": "The test outcomes have already influenced which model is reported."
+  },
+  {
+    "id": "cross-validation",
+    "term": "Cross-validation",
+    "domain": 11,
+    "tier": 1,
+    "aliases": [
+      "CV",
+      "Leave-one-out validation"
+    ],
+    "definition": "Repeated training and evaluation in which distinct subsets take turns as held-out cases.",
+    "detail": "For patient-level assessment, all visits and specimens from a person stay in one fold. Any model selection should occur within the training portion of each evaluation.",
+    "example": "In the 21-patient assimilation study, parameters for a held-out participant could be estimated from the other 20 complete courses.",
+    "limit": "Resampling patients from a single institution cannot establish generalization to a different clinical setting.",
+    "refs": [
+      "compRockne",
+      "compAssim"
+    ],
+    "section": 11,
+    "related": [
+      "training-set",
+      "data-leakage"
+    ],
+    "visual": "grid"
+  },
+  {
+    "id": "data-leakage",
+    "term": "Data leakage",
+    "domain": 11,
+    "tier": 1,
+    "aliases": [
+      "Information leakage",
+      "Temporal leakage"
+    ],
+    "definition": "Use of information in training or prediction that would be unavailable under the intended evaluation or deployment conditions.",
+    "detail": "Leakage can enter through duplicated patients, preprocessing, future treatment records or annotations generated with knowledge of later outcomes.",
+    "example": "A biopsy collected on Monday but reported on Friday cannot supply its result to a prediction archived on Wednesday.",
+    "limit": "Removing future image files alone leaves other routes for future information to enter.",
+    "refs": [
+      "sNesting",
+      "rClaim"
+    ],
+    "section": 10,
+    "related": [
+      "cohort-overlap",
+      "forecast-origin"
+    ],
+    "visual": "timeline",
+    "question": "An earlier specimen is sequenced after the forecast date. Can its result enter that forecast?",
+    "wrong": "Yes, from the specimen collection date",
+    "answer": "Only after the result becomes available",
+    "why": "The decision depends on information the team could actually access at the time."
+  },
+  {
+    "id": "distribution-shift",
+    "term": "Distribution shift",
+    "domain": 11,
+    "tier": 1,
+    "aliases": [
+      "Domain shift",
+      "Data drift"
+    ],
+    "definition": "A change in the population, measurement process or relationship between predictors and outcomes across settings or time.",
+    "detail": "Scanner upgrades alter the image distribution. Changing treatment policy can also alter subsequent recurrence patterns for the same baseline appearance.",
+    "example": "After a contrast protocol changes, compare site-specific residuals and interval coverage in comparable cases before and after the change.",
+    "limit": "Declining performance need not indicate a biological change in the tumors.",
+    "refs": [
+      "sNesting",
+      "sFuture"
+    ],
+    "section": 14,
+    "related": [
+      "domain-generalization",
+      "predictive-calibration"
+    ],
+    "visual": "distribution"
+  },
+  {
+    "id": "domain-generalization",
+    "term": "Domain generalization",
+    "domain": 11,
+    "tier": 2,
+    "aliases": [
+      "Cross-site generalization"
+    ],
+    "definition": "The ability of a model developed in one set of environments to retain useful performance in unseen ones.",
+    "detail": "To study a new institution, hold that institution out of the full development path. Distinguish testing without adaptation from testing after site-specific recalibration.",
+    "example": "A model developed on one center’s follow-up images can be evaluated on independently sourced scans from a second hospital at the same horizon.",
+    "limit": "A random patient split across a pooled set of centers provides little evidence about performance at an unseen center.",
+    "refs": [
+      "rClaim",
+      "sNesting"
+    ],
+    "section": 10,
+    "related": [
+      "distribution-shift",
+      "test-set"
+    ],
+    "visual": "network"
+  },
+  {
+    "id": "overfitting",
+    "term": "Overfitting",
+    "domain": 11,
+    "tier": 1,
+    "aliases": [
+      "Excess fit to development data"
+    ],
+    "definition": "Learning patterns peculiar to development examples that fail to persist in new cases.",
+    "detail": "High-dimensional inputs, small independent cohorts and repeated model selection create opportunities to fit noise or center-specific shortcuts.",
+    "example": "A model can exploit scanner differences associated with molecular status in a development cohort and lose that association elsewhere.",
+    "limit": "Low training loss is compatible with overfitting. Compare with locked performance on independent people.",
+    "refs": [
+      "rTripod",
+      "molKim"
+    ],
+    "section": 14,
+    "related": [
+      "validation-set",
+      "regularization"
+    ],
+    "visual": "curve"
+  },
+  {
+    "id": "inductive-bias",
+    "term": "Inductive bias",
+    "domain": 11,
+    "tier": 2,
+    "aliases": [
+      "Learning assumptions"
+    ],
+    "definition": "The preferences that make some solutions easier for a learning system to find or favor over others.",
+    "detail": "Architecture, training examples and loss penalties each impose assumptions about which patterns should transfer beyond the development sample.",
+    "example": "Penalizing departures from a diffusion law favors smooth invasion patterns even where no tissue reference is available.",
+    "limit": "A useful preference in untreated growth can bias predictions across a postoperative cavity.",
+    "refs": [
+      "compPINN",
+      "compPrior"
+    ],
+    "section": 5,
+    "related": [
+      "regularization",
+      "physics-informed-network"
+    ],
+    "visual": "network"
+  },
+  {
+    "id": "convolutional-network",
+    "term": "Convolutional neural network",
+    "domain": 11,
+    "tier": 1,
+    "aliases": [
+      "CNN",
+      "Convolution"
+    ],
+    "definition": "A network that learns local filters and applies the same filter weights at many image positions.",
+    "detail": "Stacked layers combine nearby signals into larger spatial patterns. The physical area visible to a filter depends on voxel spacing and network depth.",
+    "example": "A 3 by 3 by 3 filter on thick-slice MRI spans more physical distance through slices than across pixels.",
+    "limit": "Local filters do not automatically encode long-range fiber connections or physical distances.",
+    "refs": [
+      "sContour",
+      "compPredict"
+    ],
+    "section": 5,
+    "related": [
+      "u-net",
+      "representation-learning"
+    ],
+    "visual": "network"
+  },
+  {
+    "id": "u-net",
+    "term": "U-Net",
+    "domain": 11,
+    "tier": 1,
+    "aliases": [
+      "Encoder–decoder with skip connections"
+    ],
+    "definition": "A neural network architecture for producing spatial predictions at image resolution.",
+    "detail": "An encoder aggregates context at coarser scales. A decoder combines that context with higher-resolution features passed through skip connections to recover spatial detail.",
+    "example": "In PREDICT-GBM, a U-Net reached mean enhancing-recurrence coverage of 79.37% at matched target volume versus 77.34% for a geometric expansion.",
+    "limit": "The result concerns spatial coverage of a later image. It cannot establish the survival effect of redistributing dose.",
+    "refs": [
+      "compPredict"
+    ],
+    "section": 5,
+    "related": [
+      "convolutional-network",
+      "predict-gbm"
+    ],
+    "visual": "network",
+    "question": "What do the skip connections contribute to a segmentation decoder?",
+    "wrong": "Additional future patient scans",
+    "answer": "Higher-resolution features from the encoder",
+    "why": "They transfer spatial detail between layers operating on the same input."
+  },
+  {
+    "id": "feature-extraction",
+    "term": "Feature extraction",
+    "domain": 11,
+    "tier": 2,
+    "aliases": [
+      "Image descriptors"
+    ],
+    "definition": "Converting raw images into measured quantities or representations supplied to a model.",
+    "detail": "A predefined feature such as surface regularity and a learned activation summarize different aspects of the signal. Their values can depend on acquisition and preprocessing.",
+    "example": "Extracting lesion shape after segmentation may retain a ratio of area to volume while discarding its location relative to a tract.",
+    "limit": "A reproducible extracted number still needs evidence that it predicts the intended endpoint.",
+    "refs": [
+      "molIDH",
+      "molGaw"
+    ],
+    "section": 6,
+    "related": [
+      "representation-learning",
+      "inductive-bias"
+    ],
+    "visual": "network"
+  },
+  {
+    "id": "representation-learning",
+    "term": "Representation learning",
+    "domain": 11,
+    "tier": 2,
+    "aliases": [
+      "Learned features"
+    ],
+    "definition": "Learning an intermediate description of data that supports a prediction or reconstruction task.",
+    "detail": "Features emerge from the objective and examples. A representation useful for reconstructing an MRI may emphasize appearance over dynamics.",
+    "example": "A network compressing a pair of contours can retain information about profile width while losing evidence about a small satellite focus.",
+    "limit": "A compact embedding axis cannot be interpreted as a biological rate without an independent test.",
+    "refs": [
+      "compLMI",
+      "molGaw"
+    ],
+    "section": 5,
+    "related": [
+      "feature-extraction",
+      "convolutional-network"
+    ],
+    "visual": "network"
+  },
+  {
+    "id": "ensemble-learning",
+    "term": "Model ensemble",
+    "domain": 11,
+    "tier": 2,
+    "aliases": [
+      "Ensemble learning"
+    ],
+    "definition": "Combining predictions or proposed parameters from several trained models.",
+    "detail": "Averaging can reduce variation across fits. The spread reflects the kinds of differences represented in the ensemble, which may omit important sources of uncertainty.",
+    "example": "A deep ensemble can propose starting points for an evolutionary search over tumor growth parameters.",
+    "limit": "Agreement among networks trained on the same biased simulator can coexist with large error in patients.",
+    "refs": [
+      "compPrior",
+      "compPredict"
+    ],
+    "section": 5,
+    "related": [
+      "epistemic-uncertainty",
+      "learned-inverse"
+    ],
+    "visual": "network"
+  },
+  {
+    "id": "surrogate-model",
+    "term": "Forward surrogate model",
+    "domain": 11,
+    "tier": 1,
+    "aliases": [
+      "Emulator"
+    ],
+    "definition": "A computational shortcut trained to approximate the outputs of a slower forward simulator.",
+    "detail": "The surrogate maps anatomy, parameters and initial data to predicted fields. Validation should cover the parameter region favored by each patient’s measurements.",
+    "example": "A geometry-aware neural solver can replace repeated numerical evaluations in a Bayesian inversion and be checked against the original solver on selected draws.",
+    "limit": "Faithful emulation of a numerical model establishes agreement with that model, leaving clinical accuracy to be tested separately.",
+    "refs": [
+      "compNeural",
+      "sReduce"
+    ],
+    "section": 5,
+    "related": [
+      "forward-problem",
+      "learned-inverse"
+    ],
+    "visual": "field",
+    "question": "What should first be used to check a fast simulator emulator?",
+    "wrong": "Its own fitted training examples",
+    "answer": "Reference solver outputs on withheld inputs",
+    "why": "A separate solver comparison directly measures approximation error before biological validation."
+  },
+  {
+    "id": "learned-inverse",
+    "term": "Learned inverse model",
+    "domain": 11,
+    "tier": 2,
+    "aliases": [
+      "Amortized inversion",
+      "Learn-Morph-Infer"
+    ],
+    "definition": "A network that estimates hidden parameters or states directly from observations after training on many inverse examples.",
+    "detail": "Training shifts much of the computational work before patient arrival. A numerical optimizer can refine the inferred parameters when greater precision is needed.",
+    "example": "Learn-Morph-Infer estimates a spatial tumor distribution from postcontrast T1 and FLAIR images on a timescale of minutes.",
+    "limit": "When several rate pairs fit the observation, a fast point estimate can hide the ambiguity.",
+    "refs": [
+      "compLMI",
+      "compPrior"
+    ],
+    "section": 5,
+    "related": [
+      "surrogate-model",
+      "inverse-problem"
+    ],
+    "visual": "network"
+  },
+  {
+    "id": "neural-operator",
+    "term": "Neural operator",
+    "domain": 11,
+    "tier": 2,
+    "aliases": [
+      "Operator learning"
+    ],
+    "definition": "A learned mapping between functions, such as a spatial coefficient field and the solution field of an equation.",
+    "detail": "Implementations work with sampled functions. Generalization must be checked across new anatomies, parameter ranges and discretizations.",
+    "example": "An operator could map tissue-dependent diffusivity and a starting density to a later density across the whole brain.",
+    "limit": "Good accuracy on one grid does not guarantee conservation or comparable error on another grid.",
+    "refs": [
+      "rDeep",
+      "sReduce"
+    ],
+    "section": 5,
+    "related": [
+      "fourier-neural-operator",
+      "deeponet"
+    ],
+    "visual": "network"
+  },
+  {
+    "id": "fourier-neural-operator",
+    "term": "Fourier neural operator",
+    "domain": 11,
+    "tier": 3,
+    "aliases": [
+      "FNO",
+      "Spectral layer"
+    ],
+    "definition": "An operator architecture that learns interactions among spatial features using Fourier modes.",
+    "detail": "A spectral layer transforms fields into frequency space, modifies selected modes with learned weights and returns to spatial coordinates. Local paths can carry additional detail.",
+    "example": "A glioma surrogate could transmit long-range spatial context through low modes while using a tissue mask to describe excluded cavities.",
+    "limit": "Truncating modes can suppress small interfaces. Fourier mixing alone does not enforce a no-flux boundary.",
+    "refs": [
+      "rDeep",
+      "compNeural"
+    ],
+    "section": 5,
+    "related": [
+      "neural-operator",
+      "no-flux-boundary"
+    ],
+    "visual": "network"
+  },
+  {
+    "id": "deeponet",
+    "term": "Deep Operator Network",
+    "domain": 11,
+    "tier": 3,
+    "aliases": [
+      "DeepONet"
+    ],
+    "definition": "A neural operator that combines information about an input function with a requested output coordinate.",
+    "detail": "A branch network encodes samples of the input function. A trunk network represents the query point, and their outputs are combined to estimate the solution there.",
+    "example": "A branch can encode initial cell-density samples while a trunk receives the location and time of a proposed forecast.",
+    "limit": "The ability to query an arbitrary coordinate does not guarantee accurate extrapolation beyond training times.",
+    "refs": [
+      "rDeep"
+    ],
+    "section": 5,
+    "related": [
+      "neural-operator",
+      "representation-learning"
+    ],
+    "visual": "network",
+    "math": "G(u)(r) ≈ Σⱼ bⱼ(u) tⱼ(r)"
+  },
+  {
+    "id": "physics-informed-network",
+    "term": "Physics-informed neural network",
+    "domain": 11,
+    "tier": 2,
+    "aliases": [
+      "PINN"
+    ],
+    "definition": "A neural representation trained with constraints derived from governing equations alongside data.",
+    "detail": "A residual measures how far network derivatives depart from the chosen PDE. Loss terms may also constrain initial values, boundary conditions and agreement with images.",
+    "example": "A glioblastoma study pretrained on dimensionless groups and then refined the fit for an individual three-dimensional scan.",
+    "limit": "A low residual cannot resolve a genuine symmetry of the equation or validate the assumed imaging link.",
+    "refs": [
+      "compPINN",
+      "compGliODIL"
+    ],
+    "section": 5,
+    "related": [
+      "gliodil",
+      "inductive-bias"
+    ],
+    "visual": "network",
+    "question": "A network satisfies the PDE very accurately. Which problem can remain?",
+    "wrong": "Any structural ambiguity has been removed",
+    "answer": "Several rate combinations explain the same image",
+    "why": "The residual measures agreement with the equation, whose solutions may share the same baseline."
+  },
+  {
+    "id": "gliodil",
+    "term": "GliODIL",
+    "domain": 11,
+    "tier": 2,
+    "aliases": [
+      "Glioma Optimizing the Discrete Loss"
+    ],
+    "definition": "A method that estimates a spatial glioma field by jointly penalizing image mismatch and violations of a discretized growth model.",
+    "detail": "The field itself is optimized on a grid. A soft physics weight permits departures from an idealized Fisher–Kolmogorov law where the images favor a different solution.",
+    "example": "The original study evaluated recurrence in 152 patients and reported about 45 ± 20 minutes per patient on one GPU for its implementation.",
+    "limit": "A residual could reflect image artifacts or model inadequacy. It cannot automatically be interpreted as a local biological mechanism.",
+    "refs": [
+      "compGliODIL",
+      "compPredict"
+    ],
+    "section": 5,
+    "related": [
+      "physics-informed-network",
+      "predict-gbm"
+    ],
+    "visual": "grid"
+  },
+  {
+    "id": "generative-diffusion",
+    "term": "Generative diffusion model",
+    "domain": 11,
+    "tier": 1,
+    "aliases": [
+      "Denoising diffusion model"
+    ],
+    "definition": "A learned generator that samples plausible outputs by reversing a noise-adding process.",
+    "detail": "The denoising sequence is an algorithmic construction. Clinical follow-up time, prior images and treatment can be supplied separately as conditioning variables.",
+    "example": "A pediatric study supplied a target size to generate plausible future growth patterns. That tests where the lesion could extend at that size.",
+    "limit": "The number of denoising steps does not measure biological elapsed time, and the model’s diffusion is distinct from cell movement.",
+    "refs": [
+      "compGeneration",
+      "compDMG"
+    ],
+    "section": 5,
+    "related": [
+      "reaction-diffusion",
+      "counterfactual"
+    ],
+    "visual": "network",
+    "question": "What does a denoising step represent?",
+    "wrong": "A day of tumor-cell migration",
+    "answer": "An operation in the image generator",
+    "why": "Biological time must be specified or inferred separately from the sampling algorithm."
+  },
+  {
+    "id": "reinforcement-learning",
+    "term": "Reinforcement learning",
+    "domain": 11,
+    "tier": 2,
+    "aliases": [
+      "RL",
+      "Q-learning"
+    ],
+    "definition": "A method for learning which action to take in a sequence by optimizing expected cumulative reward.",
+    "detail": "A policy maps available state information to an action. A learned action value summarizes the expected return of taking it and following subsequent choices.",
+    "example": "A virtual glioblastoma model was used to search for temozolomide schedules that minimized simulated end-of-treatment size.",
+    "limit": "A reward that omits toxicity can favor an unsafe regimen even if optimization succeeds.",
+    "refs": [
+      "compQ",
+      "compDense"
+    ],
+    "section": 9,
+    "related": [
+      "policy-evaluation",
+      "virtual-patient"
+    ],
+    "visual": "network"
+  },
+  {
+    "id": "digital-twin",
+    "term": "Digital twin",
+    "domain": 12,
+    "tier": 1,
+    "aliases": [
+      "Patient digital twin",
+      "Virtual counterpart"
+    ],
+    "definition": "A computational representation linked to a particular person, built to follow changes and inform a defined decision.",
+    "detail": "Specify the person, the evolving state, what is measured, when the representation can change and which decision its output could inform. The survey separates five capabilities because these links can be tested independently.",
+    "example": "A postoperative model receives new MRI measurements, updates its estimate of residual disease and forecasts the next scan for a planning review.",
+    "limit": "Calling software a twin does not establish that it has been updated, predicted a future visit or helped patients. Each claim needs its own test.",
+    "refs": [
+      "rNASEM",
+      "rSingh"
+    ],
+    "section": 3,
+    "related": [
+      "personalized-simulator",
+      "updated-twin",
+      "policy-evaluation"
+    ],
+    "visual": "timeline",
+    "question": "A patient-specific 3D rendering contains no time model. What can one establish?",
+    "wrong": "A tested growth forecast",
+    "answer": "Anatomical personalization",
+    "why": "The rendering ties geometry to one person. Forecasting needs a time-dependent prediction evaluated against unseen data."
+  },
+  {
+    "id": "anatomical-twin",
+    "term": "Anatomical personalization",
+    "domain": 12,
+    "tier": 1,
+    "aliases": [
+      "Anatomical twin",
+      "L1"
+    ],
+    "definition": "The model uses anatomy reconstructed from one individual.",
+    "detail": "The patient's tissue classes, cavities or displacement fields define the geometry on which later calculations could run. Check whether each structure comes from this patient, an atlas or an assumed template.",
+    "example": "A preoperative MRI yields a patient-specific brain mesh with the ventricular surface marked as a separate boundary.",
+    "limit": "Patient-specific geometry can coexist with completely generic kinetics. A convincing mesh alone establishes no growth rate.",
+    "refs": [
+      "compClatz",
+      "compMass"
+    ],
+    "section": 3,
+    "related": [
+      "anatomical-domain",
+      "personalized-simulator"
+    ],
+    "visual": "grid"
+  },
+  {
+    "id": "personalized-simulator",
+    "term": "Personalized simulator",
+    "domain": 12,
+    "tier": 1,
+    "aliases": [
+      "L2",
+      "Patient-specific simulation"
+    ],
+    "definition": "A model that evolves a state or response using inputs particular to one patient.",
+    "detail": "Personalization may enter through anatomical constraints, estimated coefficients, an initial field or a treatment schedule. Record which quantities are fitted and which are fixed across patients.",
+    "example": "An inferred seed and invasion length produce alternative density fields on the patient's own tissue map.",
+    "limit": "A plausible simulated continuation is still a hypothesis until an observation withheld from fitting can test it.",
+    "refs": [
+      "compLipkova",
+      "compLMI"
+    ],
+    "section": 3,
+    "related": [
+      "anatomical-twin",
+      "transition-model",
+      "validated-forecast"
+    ],
+    "visual": "wave"
+  },
+  {
+    "id": "updated-twin",
+    "term": "Updated twin",
+    "domain": 12,
+    "tier": 1,
+    "aliases": [
+      "Updating model",
+      "L3"
+    ],
+    "definition": "A patient model whose earlier estimate is revised using later observations from the same person.",
+    "detail": "An auditable update preserves the prior prediction, the new measurement, the discrepancy and the revised state. Distinguish correction of the current patient from retraining a model across a population.",
+    "example": "A week-two scan adjusts viable-cell estimates propagated from week one. The week-three scan can then test the corrected trajectory.",
+    "limit": "A fit using all scans at once may reconstruct history well while providing no evidence of what a sequential system would have predicted.",
+    "refs": [
+      "compAssim",
+      "rNASEM"
+    ],
+    "section": 3,
+    "related": [
+      "data-assimilation",
+      "validated-forecast"
+    ],
+    "visual": "timeline",
+    "question": "Which records best demonstrate an update?",
+    "wrong": "Two images aligned in a viewer",
+    "answer": "A prior estimate, a new observation and the resulting revision",
+    "why": "The second scan must change an estimate tied to the same patient."
+  },
+  {
+    "id": "validated-forecast",
+    "term": "Tested future forecast",
+    "domain": 12,
+    "tier": 1,
+    "aliases": [
+      "Validated forecast",
+      "L4",
+      "Unseen forecast"
+    ],
+    "definition": "A prediction checked against an observation that occurred later and was withheld from the prediction process.",
+    "detail": "State exactly what was known at the origin. A prediction given eventual tumor volume tests spatial allocation conditional on that volume. Predicting size by a calendar date is a stronger temporal claim.",
+    "example": "Use pretreatment and midtreatment images to predict the first post-treatment scan, then measure spatial error against that hidden visit.",
+    "limit": "A forecast can pass this test after a single baseline fit. L4 alone says nothing about sequential updating or improved clinical outcomes.",
+    "refs": [
+      "compMid",
+      "compADC"
+    ],
+    "section": 3,
+    "related": [
+      "forecast-origin",
+      "forecast-horizon",
+      "updated-twin"
+    ],
+    "visual": "timeline",
+    "question": "Does a tested baseline forecast require repeated assimilation?",
+    "wrong": "Yes, all five levels must be completed in order.",
+    "answer": "No, the future observation can be hidden from a single baseline fit.",
+    "why": "The levels describe separable capabilities. A valid future test does not require a second calibration."
+  },
+  {
+    "id": "policy-evaluation",
+    "term": "Clinical evaluation of a treatment policy",
+    "domain": 12,
+    "tier": 1,
+    "aliases": [
+      "Policy evaluation",
+      "L5"
+    ],
+    "definition": "A clinical test of a rule that uses patient-specific alternative trajectories to select care.",
+    "detail": "Specify feasible actions, the comparator policy, when assignment occurs and how outcomes and harms will be collected. The estimand concerns the consequences of following the rule in the eligible population.",
+    "example": "A trial could compare model-guided adaptation with standard adaptation while holding scan access constant in both groups.",
+    "limit": "Agreement with outcomes under the treatment actually received cannot show that selecting a different treatment would have improved them.",
+    "refs": [
+      "rTarget",
+      "rDecide",
+      "compRisk"
+    ],
+    "section": 3,
+    "related": [
+      "counterfactual",
+      "validated-forecast",
+      "benchmark-suite"
+    ],
+    "visual": "timeline",
+    "question": "Which comparison best isolates the value of the model-guided rule?",
+    "wrong": "A simulated optimum versus each patient's observed scan",
+    "answer": "Two policies with comparable access to scans and follow-up",
+    "why": "Clinical evaluation requires a credible comparison of care strategies. Comparing a modeled outcome to an observed image mixes different targets."
+  },
+  {
+    "id": "state-space-model",
+    "term": "State-space model",
+    "domain": 12,
+    "tier": 2,
+    "aliases": [
+      "Dynamical observation model"
+    ],
+    "definition": "A mathematical description with one rule for how hidden quantities evolve and another for how they appear in measurements.",
+    "detail": "The state must retain enough history to predict the next interval once known inputs are specified. The observation rule maps that state to measured images or assays. The two rules may have different error sources.",
+    "example": "A growth law advances cell density after radiation, while a separate measurement model predicts the scanner's diffusion signal.",
+    "limit": "If delayed treatment effects depend on prior exposure, current volume alone may omit information required for the next step.",
+    "refs": [
+      "rEvensen",
+      "compAssim"
+    ],
+    "section": 3,
+    "related": [
+      "latent-state",
+      "transition-model",
+      "observation-operator"
+    ],
+    "visual": "timeline",
+    "math": "xₖ₊₁ = F(xₖ,uₖ) + wₖ,   yₖ = H(xₖ) + vₖ"
+  },
+  {
+    "id": "latent-state",
+    "term": "Latent state",
+    "domain": 12,
+    "tier": 1,
+    "aliases": [
+      "Hidden state",
+      "State variable"
+    ],
+    "definition": "A quantity the model tries to track even though it cannot be read directly from the available observations.",
+    "detail": "A latent state may be a spatial field, a collection of cell populations or a lower-dimensional vector. Different states can yield the same measured signal through the observation model.",
+    "example": "Two mixtures of viable cells and treatment injury could generate the same enhancing volume while responding differently to the next fraction.",
+    "limit": "A precise estimate of a hidden variable can still reflect restrictive assumptions. Independent biological measurements help test its meaning.",
+    "refs": [
+      "compLipkova",
+      "compAssim"
+    ],
+    "section": 3,
+    "related": [
+      "state-space-model",
+      "observation-operator",
+      "cell-density"
+    ],
+    "visual": "field"
+  },
+  {
+    "id": "observation-operator",
+    "term": "Observation operator",
+    "domain": 12,
+    "tier": 1,
+    "aliases": [
+      "Measurement model",
+      "Forward imaging map"
+    ],
+    "definition": "The rule that converts a proposed biological state into the quantity a scanner or assay could report.",
+    "detail": "It can include blurring, sampling, intensity conversion and a threshold. The residual used for fitting must compare predictions and data in the same units and coordinate frame.",
+    "example": "Average a predicted density over each MRI voxel, then apply a visibility threshold to predict a binary contour.",
+    "limit": "Thresholds can change with protocol or treatment. A fixed visibility rule can misattribute a contrast change to altered cell growth.",
+    "refs": [
+      "compLipkova",
+      "rKO"
+    ],
+    "section": 3,
+    "related": [
+      "latent-state",
+      "model-discrepancy",
+      "inverse-problem"
+    ],
+    "visual": "field",
+    "math": "yₖ = Hₖ(xₖ) + εₖ",
+    "question": "Where should scanner blur enter a mechanistic forecast?",
+    "wrong": "In the cell proliferation coefficient",
+    "answer": "In the observation operator",
+    "why": "Blur affects the appearance of a state in a measurement. It need not change the underlying growth law."
+  },
+  {
+    "id": "transition-model",
+    "term": "State transition",
+    "domain": 12,
+    "tier": 2,
+    "aliases": [
+      "Transition model",
+      "Evolution operator"
+    ],
+    "definition": "A rule that advances the current state across a specified time interval under known inputs.",
+    "detail": "The transition can combine continuous growth with discrete interventions. Process error captures unmodeled change between visits and should be distinguished from errors in measuring the endpoint.",
+    "example": "Advance an infiltrating density field for ten days, apply a treatment event on its dated boundary, then advance to the next visit.",
+    "limit": "Equal scan indices can span very different durations. Using a single transition per visit without accounting for elapsed time can distort the rates.",
+    "refs": [
+      "compSwanson",
+      "compAssim"
+    ],
+    "section": 3,
+    "related": [
+      "state-space-model",
+      "reaction-diffusion",
+      "observation-operator"
+    ],
+    "visual": "wave",
+    "math": "xₖ₊₁ = FΔₖ(xₖ, uₖ, θ) + wₖ"
+  },
+  {
+    "id": "data-assimilation",
+    "term": "Data assimilation",
+    "domain": 12,
+    "tier": 1,
+    "aliases": [
+      "Sequential updating",
+      "Prediction and correction"
+    ],
+    "definition": "A procedure that combines a model prediction with a new observation to revise the estimated state.",
+    "detail": "Propagate uncertainty to the measurement date, predict the measurement, compare it with the observation and update in proportion to the uncertainties. Save the original forecast before correcting it.",
+    "example": "In a high-grade glioma study, weekly updating produced median concordance of 0.91 for an MRI-derived total cell count, versus 0.65 for sparse individual calibration.",
+    "limit": "A correction can improve agreement at the assimilation date by construction. Its predictive value belongs to a later, unused measurement.",
+    "refs": [
+      "compAssim",
+      "rEvensen"
+    ],
+    "section": 8,
+    "related": [
+      "updated-twin",
+      "filtering",
+      "ensemble-kalman-filter"
+    ],
+    "visual": "timeline",
+    "math": "p(xₖ given y₁…ₖ) ∝ p(yₖ given xₖ) p(xₖ given y₁…ₖ₋₁)",
+    "question": "Which observation tests the predictive benefit of a week-two update?",
+    "wrong": "The week-two scan used to correct the state",
+    "answer": "A later scan held out from the update",
+    "why": "A better fit to the correction input can arise mechanically. The later observation tests whether the improvement persists."
+  },
+  {
+    "id": "ensemble-kalman-filter",
+    "term": "Ensemble Kalman filter",
+    "domain": 12,
+    "tier": 3,
+    "aliases": [
+      "EnKF",
+      "Kalman gain"
+    ],
+    "definition": "A sequential estimator that uses a collection of forecasts to approximate how measurements should correct the state.",
+    "detail": "Cross-covariance between the state and predicted observations determines which state components move with an observed residual. Adding measurement-error covariance reduces reliance on noisy observations.",
+    "example": "If ensemble members with greater peripheral density also predict larger visible radii, an unexpectedly large radius can raise the estimate of peripheral density.",
+    "limit": "Small ensembles create spurious spatial correlations. A linear correction can average two separate routes of invasion into a biologically implausible middle path.",
+    "refs": [
+      "rEvensen",
+      "compAssim"
+    ],
+    "section": 8,
+    "related": [
+      "data-assimilation",
+      "monte-carlo",
+      "filtering"
+    ],
+    "visual": "distribution",
+    "math": "K = Cₓᵧ(Cᵧᵧ + R)⁻¹"
+  },
+  {
+    "id": "filtering",
+    "term": "Filtering",
+    "domain": 12,
+    "tier": 2,
+    "aliases": [
+      "Filtered estimate"
+    ],
+    "definition": "Estimation of the current state using observations available up to the current time.",
+    "detail": "A filter propagates the previous estimate and corrects it when the next observation arrives. Each step retains the information boundary that a live system would face.",
+    "example": "A week-four state uses the baseline and weeks one to four. It may seed a week-six prediction.",
+    "limit": "Retrospective access to a complete series makes it easy to initialize a filter with a parameter fitted using later outcomes.",
+    "refs": [
+      "rEvensen",
+      "compAssim"
+    ],
+    "section": 8,
+    "related": [
+      "smoothing",
+      "forecast-origin",
+      "data-assimilation"
+    ],
+    "visual": "timeline",
+    "math": "p(xₖ given y₁…ₖ)"
+  },
+  {
+    "id": "smoothing",
+    "term": "State smoothing",
+    "domain": 12,
+    "tier": 2,
+    "aliases": [
+      "Smoothing",
+      "Smoothed estimate"
+    ],
+    "definition": "Reconstruction of a past state using observations made both before and after that time.",
+    "detail": "A smoother uses later evidence to resolve earlier uncertainty. This is useful for physiological reconstruction, retrospective quality checks and inference on trajectories.",
+    "example": "A recurrence scan helps infer which of two plausible residual foci was likely present immediately after surgery.",
+    "limit": "A smoothed postoperative map already reflects information from recurrence. Evaluating it as a baseline prediction of that recurrence leaks the answer.",
+    "refs": [
+      "rEvensen",
+      "rKO"
+    ],
+    "section": 8,
+    "related": [
+      "filtering",
+      "retrospective-replay",
+      "data-leakage"
+    ],
+    "visual": "timeline",
+    "math": "p(xₖ given y₁…ₜ),   T > k",
+    "question": "A month-six scan revises the estimated month-two state. What operation is this?",
+    "wrong": "Filtering at month two",
+    "answer": "Smoothing",
+    "why": "The revised estimate conditions on information from after the estimated date."
+  },
+  {
+    "id": "forecast-horizon",
+    "term": "Forecast horizon",
+    "domain": 12,
+    "tier": 1,
+    "aliases": [
+      "Lead time",
+      "Prediction horizon"
+    ],
+    "definition": "The elapsed time from the point a forecast is issued to the target observation or event.",
+    "detail": "Report error and interval coverage by elapsed time. A useful horizon can be defined in advance by the longest interval meeting an error tolerance and improving on a comparator.",
+    "example": "Two next-visit predictions issued today may have horizons of 14 and 84 days because surveillance schedules differ.",
+    "limit": "An average next-visit score mixes time scales and can hide rapid loss of accuracy at clinically relevant intervals.",
+    "refs": [
+      "sLimits",
+      "sRegrow"
+    ],
+    "section": 8,
+    "related": [
+      "forecast-origin",
+      "validated-forecast",
+      "predictive-calibration"
+    ],
+    "visual": "timeline",
+    "math": "h = t_target − t_origin"
+  },
+  {
+    "id": "forecast-origin",
+    "term": "Forecast origin",
+    "domain": 12,
+    "tier": 1,
+    "aliases": [
+      "Prediction landmark",
+      "Information cutoff"
+    ],
+    "definition": "The time at which a prediction is issued and all its inputs must be available.",
+    "detail": "Record both collection and availability dates for scans, reports, assays and treatments. A prespecified future treatment plan can be an input if it is distinguished from its later delivery record.",
+    "example": "For a prediction at the end of week three, include a biopsy result released in week two and exclude one released in week four, even if both specimens were collected before treatment.",
+    "limit": "File order and specimen dates alone cannot establish what a clinician or model knew at the decision time.",
+    "refs": [
+      "compMid",
+      "rTarget"
+    ],
+    "section": 8,
+    "related": [
+      "forecast-horizon",
+      "retrospective-replay",
+      "data-leakage"
+    ],
+    "visual": "timeline",
+    "question": "A specimen was collected on day 1 and reported on day 9. Can the result inform a day-5 replay?",
+    "wrong": "Yes, collection preceded the origin.",
+    "answer": "No, the result was unavailable at that origin.",
+    "why": "The model must respect the time at which the information entered the clinical record."
+  },
+  {
+    "id": "retrospective-replay",
+    "term": "Retrospective replay",
+    "domain": 12,
+    "tier": 2,
+    "aliases": [
+      "Time-ordered replay",
+      "Rolling-origin evaluation"
+    ],
+    "definition": "A test that walks through archived visits in order and withholds everything that would have been unavailable at each decision date.",
+    "detail": "Freeze the algorithm, reconstruct the available history, save a dated forecast, then reveal its target. After scoring, the revealed visit may be used for the next update.",
+    "example": "For a library of 144 trajectories, choose a trajectory using the first two scans and compare it with scan three before any reselection.",
+    "limit": "Finding the trajectory closest to an already revealed recurrence measures the library's range. It overstates the performance of a usable selection rule.",
+    "refs": [
+      "sTrack",
+      "compRange"
+    ],
+    "section": 8,
+    "related": [
+      "forecast-origin",
+      "filtering",
+      "validated-forecast"
+    ],
+    "visual": "timeline"
+  },
+  {
+    "id": "counterfactual",
+    "term": "Counterfactual outcome",
+    "domain": 12,
+    "tier": 1,
+    "aliases": [
+      "Potential outcome",
+      "What-if scenario"
+    ],
+    "definition": "The outcome that would occur under a specified intervention, including an alternative the person did not receive.",
+    "detail": "Define interventions precisely enough to distinguish their timing, dose and co-interventions. Estimating the effect of choosing between them requires credible assumptions about assignment, comparability and follow-up.",
+    "example": "A model forecasts two radiation schedules from the same baseline. The treated patient supplies an observation under only one schedule.",
+    "limit": "Sharing anatomy across two simulations removes some numerical variation. It cannot verify the unobserved treatment effect for that individual.",
+    "refs": [
+      "rTarget",
+      "compRisk"
+    ],
+    "section": 9,
+    "related": [
+      "policy-evaluation",
+      "confounding",
+      "virtual-patient"
+    ],
+    "visual": "timeline",
+    "math": "Individual contrast = Y(a) − Y(b)",
+    "question": "Two schedules are simulated for one treated patient. How many realized treatment trajectories can usually be observed?",
+    "wrong": "Both, if the simulator is deterministic",
+    "answer": "One",
+    "why": "A deterministic simulator fixes both model outputs. The patient follows a single realized course."
+  },
+  {
+    "id": "virtual-patient",
+    "term": "Virtual patient",
+    "domain": 12,
+    "tier": 2,
+    "aliases": [
+      "In silico patient",
+      "Synthetic patient"
+    ],
+    "definition": "A simulated individual whose assigned anatomy, parameters and exposures define a trajectory for a computational experiment.",
+    "detail": "Specify how the population was sampled, which correlations were preserved and whether the same simulator generated observations and fitted them. A virtual cohort can have a known ground truth by construction.",
+    "example": "A study used 100 simulated high-grade glioma patients to compare schedules under a modeled control objective and reported a median simulated dose reduction of 16.7%.",
+    "limit": "Increasing the number of virtual patients reduces Monte Carlo noise. It leaves systematic differences between the model and real patients untouched.",
+    "refs": [
+      "compRisk",
+      "sLimits"
+    ],
+    "section": 9,
+    "related": [
+      "counterfactual",
+      "parameter-recovery",
+      "personalized-simulator"
+    ],
+    "visual": "distribution"
+  },
+  {
+    "id": "abstention",
+    "term": "Abstention",
+    "domain": 12,
+    "tier": 2,
+    "aliases": [
+      "Selective prediction",
+      "Deferral"
+    ],
+    "definition": "An explicit decision to withhold a prediction or recommendation when the case falls outside defined operating conditions.",
+    "detail": "Prespecify triggers, the alternative workflow and how deferred cases will be counted. Report error among accepted cases together with the fraction accepted and subgroup-specific deferral rates.",
+    "example": "If postoperative registration fails near the cavity, the software flags the case for manual review and withholds the spatial target.",
+    "limit": "Discarding difficult cases can improve the published score while reducing usefulness. Evaluate what happens to patients whose cases are deferred.",
+    "refs": [
+      "sFuture",
+      "rDecide"
+    ],
+    "section": 14,
+    "related": [
+      "distribution-shift",
+      "predictive-calibration",
+      "policy-evaluation"
+    ],
+    "visual": "distribution"
+  },
+  {
+    "id": "brats",
+    "term": "BraTS",
+    "domain": 15,
+    "tier": 1,
+    "aliases": [
+      "Brain Tumor Segmentation Challenge",
+      "Brain Tumor Segmentation benchmark"
+    ],
+    "definition": "A family of challenges that supply brain tumor images and common tasks for comparing image-analysis methods.",
+    "detail": "The 2021 segmentation task used preoperative multimodal MRI and regional targets for enhancing tumor, tumor core and whole tumor. The separate MGMT task used a different labeled subset.",
+    "example": "Initialize two growth models with the same BraTS contours to separate differences in the dynamics from differences in segmentation.",
+    "limit": "A baseline contour gives no elapsed time since initiation. Check release year, task and reused patients before claiming independent evaluation.",
+    "refs": [
+      "rBRATS",
+      "rPenn"
+    ],
+    "section": 10,
+    "related": [
+      "cohort-overlap",
+      "benchmark-suite",
+      "training-set"
+    ],
+    "visual": "dataset",
+    "question": "What can a single preoperative BraTS mask directly test?",
+    "wrong": "Accuracy of the individual growth rate per day",
+    "answer": "Reconstruction of a labeled region",
+    "why": "The mask provides a spatial reference. It contains no measured time interval."
+  },
+  {
+    "id": "upenn-gbm",
+    "term": "UPenn-GBM",
+    "domain": 15,
+    "tier": 2,
+    "aliases": [
+      "University of Pennsylvania glioblastoma cohort"
+    ],
+    "definition": "An MRI resource linking glioblastoma imaging to clinical and molecular information, with a smaller paired follow-up subset.",
+    "detail": "The release describes 630 patients, 611 preoperative studies and 60 follow-up examinations. Among the preoperative group, 515 have IDH information and 317 have MGMT status.",
+    "example": "An analysis needing both baseline and follow-up starts from the 41 paired patients and then checks assay availability in that subset.",
+    "limit": "The number with both serial scans and MGMT cannot be read from either marginal count. Follow-up before a second surgery also selects a particular population.",
+    "refs": [
+      "rPenn"
+    ],
+    "section": 10,
+    "related": [
+      "brats",
+      "cohort-overlap",
+      "informative-missingness"
+    ],
+    "visual": "dataset",
+    "question": "How many paired trajectories are established by the release description?",
+    "wrong": "60",
+    "answer": "41",
+    "why": "Nineteen follow-up examinations have no corresponding preoperative examination in the release."
+  },
+  {
+    "id": "ucsf-pdgm",
+    "term": "UCSF-PDGM",
+    "domain": 15,
+    "tier": 2,
+    "aliases": [
+      "UCSF Preoperative Diffuse Glioma MRI"
+    ],
+    "definition": "A predominantly preoperative adult diffuse glioma imaging collection with integrated pathology and curated tumor masks.",
+    "detail": "The corrected archive identifies 495 distinct people across 501 studies. It includes structural MRI and advanced sequences such as diffusion and arterial spin labeling, with assay coverage varying across diagnoses.",
+    "example": "Group study identifiers by person before testing an imaging classifier for tissue-defined IDH status.",
+    "limit": "Treating all 501 studies as different people risks overlap across partitions. Six additional study identifiers correspond to follow-up examinations.",
+    "refs": [
+      "rUCSF"
+    ],
+    "section": 10,
+    "related": [
+      "statistical-unit",
+      "study-manifest",
+      "ucsf-alptdg"
+    ],
+    "visual": "dataset"
+  },
+  {
+    "id": "ucsf-alptdg",
+    "term": "UCSF-ALPTDG",
+    "domain": 15,
+    "tier": 1,
+    "aliases": [
+      "UCSF Adult Longitudinal Post-Treatment Diffuse Glioma MRI"
+    ],
+    "definition": "A collection of paired surveillance MRI studies with expert labels for treated adult diffuse gliomas.",
+    "detail": "Each of 298 participants contributes two successive examinations. Labels distinguish enhancing tissue, nonenhancing core, resection cavity and surrounding FLAIR abnormality, enabling compartment-specific change tests.",
+    "example": "Make a prediction from visit one and evaluate its error at visit two separately for the cavity and enhancing tissue.",
+    "limit": "After using visit two to update a state, the pair has no third observation with which to test the updated forecast.",
+    "refs": [
+      "rPost"
+    ],
+    "section": 10,
+    "related": [
+      "forecast-origin",
+      "updated-twin",
+      "lumiere"
+    ],
+    "visual": "dataset",
+    "question": "How many visits would let you update at visit two and independently score the next forecast?",
+    "wrong": "Two",
+    "answer": "At least three",
+    "why": "The second visit is consumed by the proposed correction. A later target must remain unseen."
+  },
+  {
+    "id": "lumiere",
+    "term": "LUMIERE",
+    "domain": 15,
+    "tier": 1,
+    "aliases": [
+      "Longitudinal glioblastoma MRI with expert RANO evaluations"
+    ],
+    "definition": "A longitudinal glioblastoma imaging collection linking serial scans to expert response assessments where available.",
+    "detail": "The published series covers 638 study dates from 91 patients. Visit spacing, available MRI sequences and expert assessments vary. Automated masks and expert response judgments have different sources of error.",
+    "example": "At each eligible date, forecast the following image, score by actual elapsed days and summarize repeated predictions within each patient.",
+    "limit": "Multiple sequences on one date do not provide multiple independent forecasts. Selective response review can also change the population being scored.",
+    "refs": [
+      "rLumi",
+      "rRANO"
+    ],
+    "section": 10,
+    "related": [
+      "retrospective-replay",
+      "forecast-horizon",
+      "predict-gbm"
+    ],
+    "visual": "dataset"
+  },
+  {
+    "id": "rhuh-gbm",
+    "term": "RHUH-GBM",
+    "domain": 15,
+    "tier": 2,
+    "aliases": [
+      "Río Hortega University Hospital Glioblastoma dataset"
+    ],
+    "definition": "A collection of 40 patients with imaging before surgery, soon after resection and at diagnosed recurrence.",
+    "detail": "Early postoperative imaging within 72 hours helps distinguish the surgical cavity from the original lesion. Expert-checked masks across visits support tests of spatial correspondence.",
+    "example": "Map recurrence back to the early postoperative anatomy and repeat coverage calculations under plausible registration perturbations.",
+    "limit": "Selection for extensive resection and recorded recurrence supports a conditional location question. Estimating the probability of ever recurring needs an appropriate at-risk denominator.",
+    "refs": [
+      "rRHUH"
+    ],
+    "section": 10,
+    "related": [
+      "predict-gbm",
+      "selection-bias",
+      "coordinate-frame"
+    ],
+    "visual": "dataset"
+  },
+  {
+    "id": "cfb-gbm",
+    "term": "CFB-GBM",
+    "domain": 15,
+    "tier": 2,
+    "aliases": [
+      "CFB-GBM v4",
+      "Centre François Baclesse glioblastoma collection"
+    ],
+    "definition": "An imaging archive that links MRI with radiotherapy planning data for a subset of patients with glioblastoma.",
+    "detail": "Version 4 describes 264 patients and 194 RTDOSE records. Contrast-enhanced T1 counts fall from 264 before chemoradiation to 163 and 118 at subsequent study times.",
+    "example": "Intersect baseline MRI, a spatially aligned dose record and a dated later scan before testing a dose-aware forecast.",
+    "limit": "An RTDOSE record alone cannot prove delivery. The archive selected deceased patients outside clinical trials, and the number of complete trajectories must be measured directly.",
+    "refs": [
+      "compMid",
+      "rRANO"
+    ],
+    "section": 10,
+    "related": [
+      "data-provenance",
+      "informative-missingness",
+      "study-manifest"
+    ],
+    "visual": "dataset"
+  },
+  {
+    "id": "mu-glioma-post",
+    "term": "MU-Glioma-Post",
+    "domain": 15,
+    "tier": 2,
+    "aliases": [
+      "MU-Glioma Post"
+    ],
+    "definition": "A postoperative glioma resource with MRI at one to six visits per patient, processed masks and available pathology fields.",
+    "detail": "The publication describes 594 examinations in 203 people, while the archive summary lists 596 time points. Record the downloaded release and reconcile identifiers before counting usable trajectories.",
+    "example": "Test transfer of a segmentation model to a postoperative cohort, then select only patients with sufficient dated visits for a forecasting analysis.",
+    "limit": "An archive summary and a paper may count different units or versions. Neither count alone specifies how many people support a sequential test.",
+    "refs": [
+      "rMU"
+    ],
+    "section": 10,
+    "related": [
+      "study-manifest",
+      "distribution-shift",
+      "statistical-unit"
+    ],
+    "visual": "dataset"
+  },
+  {
+    "id": "predict-gbm",
+    "term": "PREDICT-GBM",
+    "domain": 15,
+    "tier": 1,
+    "aliases": [
+      "PREDICT glioblastoma benchmark"
+    ],
+    "definition": "A multicenter platform for comparing spatial predictions with mapped glioblastoma recurrence.",
+    "detail": "The published evaluation combined 142 Munich, 40 RHUH and 61 LUMIERE participants. Comparing targets at matched volume controls the advantage of drawing a larger region.",
+    "example": "In 243 evaluated patients, reported enhancing-recurrence coverage was 79.37% for U-Net, 78.91% for GliODIL and 77.34% for the 15 mm comparator.",
+    "limit": "The endpoint concerns location among patients with observed recurrence. Better coverage alone does not establish a safer plan, delayed progression or longer survival.",
+    "refs": [
+      "compPredict",
+      "rLumi",
+      "rRHUH"
+    ],
+    "section": 10,
+    "related": [
+      "cohort-overlap",
+      "geometric-dilation",
+      "gliodil"
+    ],
+    "visual": "dataset",
+    "question": "Why constrain candidate regions to the same volume?",
+    "wrong": "To guarantee equal delivered dose to every healthy structure",
+    "answer": "To prevent a method gaining coverage simply by including more tissue",
+    "why": "Equal volume controls the size advantage. Shape, dose and exposure to critical structures can still differ."
+  },
+  {
+    "id": "glass",
+    "term": "GLASS",
+    "domain": 15,
+    "tier": 2,
+    "aliases": [
+      "Glioma Longitudinal Analysis Consortium"
+    ],
+    "definition": "A consortium studying how the molecular composition of diffuse gliomas changes between initial and recurrent disease.",
+    "detail": "In the cited analysis, 304 adults passed quality checks. Paired RNA and DNA information covered different subsets, with 115 individuals contributing both assays at multiple times.",
+    "example": "Use a measured shift in cellular composition between resections to test a proposed state change in a multicomponent model.",
+    "limit": "A paired-tissue denominator does not establish an equal number of MRI trajectories. Repeated surgery also selects patients who can undergo sampling again.",
+    "refs": [
+      "molVarn"
+    ],
+    "section": 10,
+    "related": [
+      "latent-state",
+      "selection-bias",
+      "data-provenance"
+    ],
+    "visual": "dataset"
+  },
+  {
+    "id": "ivy-gap",
+    "term": "Ivy GAP",
+    "domain": 15,
+    "tier": 2,
+    "aliases": [
+      "Ivy Glioblastoma Atlas Project",
+      "Ivy Glioblastoma Atlas"
+    ],
+    "definition": "A glioblastoma atlas relating histologically defined anatomical regions to gene-expression measurements.",
+    "detail": "The molecular atlas covers 42 tumors from 41 people. The imaging archive counts 39 people. Microdissected regions such as the leading edge and perinecrotic zones have feature-specific profiles.",
+    "example": "Use the regional expression profiles to formulate distinct biological hypotheses for the invasive edge and tissue surrounding necrosis.",
+    "limit": "Transferring those hypotheses to an individual MRI voxel requires patient linkage and spatial registration. Region-level expression is not a voxel label.",
+    "refs": [
+      "molIvy"
+    ],
+    "section": 10,
+    "related": [
+      "anatomical-domain",
+      "observation-operator",
+      "coordinate-frame"
+    ],
+    "visual": "dataset"
+  },
+  {
+    "id": "ucsd-ptgbm",
+    "term": "UCSD-PTGBM",
+    "domain": 15,
+    "tier": 2,
+    "aliases": [
+      "UCSD post-treatment glioblastoma collection"
+    ],
+    "definition": "A postoperative high-grade glioma resource for distinguishing recurrence from treatment-related imaging changes.",
+    "detail": "The imaging cohort contains 243 examinations in 178 people. Requiring treatment and MGMT data in a related analysis retained 135 examinations from 97 people.",
+    "example": "Compare an imaging-only classifier with a model using added clinical information on the same 97 people, then examine imaging-only performance in the excluded group.",
+    "limit": "A change in performance across differently selected groups can reflect case mix. Enrichment for known outcomes also changes the prevalence encountered by the model.",
+    "refs": [
+      "molBelbadaoui"
+    ],
+    "section": 10,
+    "related": [
+      "paired-comparison",
+      "selection-bias",
+      "observation-operator"
+    ],
+    "visual": "dataset"
+  },
+  {
+    "id": "cohort-overlap",
+    "term": "Cohort overlap",
+    "domain": 15,
+    "tier": 1,
+    "aliases": [
+      "Patient overlap",
+      "Dataset overlap"
+    ],
+    "definition": "The same people appear in more than one nominal dataset, model-development stage or evaluation sample.",
+    "detail": "Reconcile subject crosswalks, centers, release dates and upstream training data. A frozen segmentation model can carry previous exposure to patients even when the final predictor was fitted separately.",
+    "example": "A model trained on the full published PREDICT-GBM cohort has already encountered its 61 LUMIERE participants. Testing those people again cannot establish external transfer.",
+    "limit": "Different dataset names and pseudonyms are weak evidence of independence. Record unresolved overlap explicitly when a crosswalk is unavailable.",
+    "refs": [
+      "compPredict",
+      "rPenn",
+      "sNesting"
+    ],
+    "section": 10,
+    "related": [
+      "data-leakage",
+      "study-manifest",
+      "predict-gbm"
+    ],
+    "visual": "dataset",
+    "question": "A training pool contains the full RHUH cohort. Is an RHUH-only retest external validation?",
+    "wrong": "Yes, the archive carries a different name.",
+    "answer": "No, the same people contributed to training.",
+    "why": "The unit of independence is the person. A new packaging of an existing cohort does not create new participants."
+  },
+  {
+    "id": "data-provenance",
+    "term": "Data provenance",
+    "domain": 15,
+    "tier": 1,
+    "aliases": [
+      "Data lineage"
+    ],
+    "definition": "The recorded history of where a measurement came from and how it became an analysis input.",
+    "detail": "Track source collection and version, acquisition and availability dates, identifiers, preprocessing transforms, label authorship and any later revisions. Keep derived masks traceable to their source images.",
+    "example": "A cavity mask may originate from a preoperative model, receive a clinician correction and then be resampled to planning space. Record all three operations.",
+    "limit": "A filename and a shared grid do not show whether an annotator saw later scans. That knowledge can contaminate a baseline label.",
+    "refs": [
+      "rClaim",
+      "rTripod"
+    ],
+    "section": 10,
+    "related": [
+      "study-manifest",
+      "forecast-origin",
+      "cohort-overlap"
+    ],
+    "visual": "dataset"
+  },
+  {
+    "id": "benchmark-suite",
+    "term": "Six-task benchmark",
+    "domain": 15,
+    "tier": 1,
+    "aliases": [
+      "B1–B6",
+      "Benchmark suite"
+    ],
+    "definition": "The survey's proposed set of six evaluation tasks, each with a separate prediction target and reference.",
+    "detail": "B1 tests reconstruction, B2 parameter recovery, B3 dated future imaging, B4 recurrence location, B5 response under specified therapy and B6 the consequences of following a treatment policy.",
+    "example": "A model that receives the eventual recurrence size can compete on conditional spatial coverage in B4. A B3 claim about future size requires hiding that size.",
+    "limit": "The tasks answer distinct questions. Combining their scores into one ranking can hide that a method has never faced an intervention comparison.",
+    "refs": [
+      "rMetrics",
+      "rTarget",
+      "compPredict"
+    ],
+    "section": 11,
+    "related": [
+      "parameter-recovery",
+      "validated-forecast",
+      "policy-evaluation"
+    ],
+    "visual": "dataset",
+    "question": "Which task tests a treatment-selection rule against another policy?",
+    "wrong": "B5",
+    "answer": "B6",
+    "why": "B5 evaluates response under specified care. B6 asks whether choosing care with the rule changes outcomes."
+  },
+  {
+    "id": "tumortwin",
+    "term": "TumorTwin",
+    "domain": 15,
+    "tier": 2,
+    "aliases": [
+      "TumorTwin software framework"
+    ],
+    "definition": "A Python framework for constructing patient-specific computational models in oncology.",
+    "detail": "Its modular, differentiable components can connect forward simulation to parameter fitting on CPUs or GPUs. A model configuration must still specify observations, solver settings and an error criterion.",
+    "example": "Time a forward solve and the gradient evaluation separately when comparing implementations of an individualized growth fit.",
+    "limit": "A shared framework makes comparisons easier to reproduce. It cannot certify a particular observation model or establish that a fitted parameter is identifiable.",
+    "refs": [
+      "compSoftware"
+    ],
+    "section": 5,
+    "related": [
+      "forward-problem",
+      "adjoint-method",
+      "numerical-verification"
+    ],
+    "visual": "network"
+  },
+  {
+    "id": "monai",
+    "term": "MONAI",
+    "domain": 15,
+    "tier": 2,
+    "aliases": [
+      "Medical Open Network for AI"
+    ],
+    "definition": "An open-source software framework for medical-imaging workflows, including transformations applied before learning or simulation.",
+    "detail": "A transform pipeline can standardize orientation, spacing and intensity while tracking spatial metadata. Use interpolation appropriate to each object and retain enough information to map predictions back.",
+    "example": "Resample a continuous MR image and its categorical segmentation onto the same grid, using nearest-neighbor sampling for the label map.",
+    "limit": "Applying different random spatial transforms to an image and its mask breaks correspondence. Matching array shapes will not expose that mistake.",
+    "refs": [
+      "rClaim",
+      "rBRATS"
+    ],
+    "section": 5,
+    "related": [
+      "coordinate-frame",
+      "voxel-spacing",
+      "data-provenance"
+    ],
+    "visual": "grid"
+  },
+  {
+    "id": "fenicsx",
+    "term": "FEniCSx",
+    "domain": 15,
+    "tier": 3,
+    "aliases": [
+      "FEniCS finite-element platform"
+    ],
+    "definition": "A software platform for expressing and solving partial differential equations with finite elements.",
+    "detail": "A modeler specifies a mesh, approximation spaces, variational forms and boundary conditions. Assembled algebraic systems then require a suitable solver and convergence tolerances.",
+    "example": "Represent tissue-dependent dispersal in a weak diffusion form and verify that a constant field remains constant with zero reaction and closed boundaries.",
+    "limit": "A converged algebraic solve can still approximate a poorly resolved problem. Test refinement of the mesh and time step separately.",
+    "refs": [
+      "compFEM",
+      "compClatz"
+    ],
+    "section": 5,
+    "related": [
+      "finite-element",
+      "adaptive-mesh",
+      "numerical-verification"
+    ],
+    "visual": "grid"
+  },
+  {
+    "id": "physicsnemo",
+    "term": "PhysicsNeMo",
+    "domain": 15,
+    "tier": 3,
+    "aliases": [
+      "NVIDIA PhysicsNeMo"
+    ],
+    "definition": "A scientific machine-learning framework that provides components for training models such as neural operators.",
+    "detail": "A learned operator workflow needs a distribution of input fields, reference solutions, a training loss and checks on unseen geometries. The framework supplies tools for these steps.",
+    "example": "Train a surrogate on simulated tissue maps and compare its predictions with independent solver runs on brains with unfamiliar cavity shapes.",
+    "limit": "A successful example on another physical system does not establish accuracy on glioma. Test the quantities used by the downstream inverse problem.",
+    "refs": [
+      "compNeural",
+      "rDeep"
+    ],
+    "section": 5,
+    "related": [
+      "neural-operator",
+      "fourier-neural-operator",
+      "surrogate-model"
+    ],
+    "visual": "network"
+  },
+  {
+    "id": "study-manifest",
+    "term": "Study manifest",
+    "domain": 15,
+    "tier": 2,
+    "aliases": [
+      "Analysis manifest",
+      "Cohort manifest"
+    ],
+    "definition": "A versioned inventory of the exact people, visits, files and labels that enter an analysis.",
+    "detail": "Record pseudonymous person and visit keys, source release, time information, modality flags, exclusions, split assignment and integrity checks. Keep identifiable crosswalks in authorized storage.",
+    "example": "For MU-Glioma-Post, compare unique person and visit counts with the archive report and the paper before freezing a forecasting subset.",
+    "limit": "A manifest can make a cohort reproducible while preserving a biased selection. Also report who was excluded and which measurements were missing.",
+    "refs": [
+      "rClaim",
+      "rTripod",
+      "rMU"
+    ],
+    "section": 10,
+    "related": [
+      "data-provenance",
+      "cohort-overlap",
+      "statistical-unit"
+    ],
+    "visual": "dataset"
+  }
+]

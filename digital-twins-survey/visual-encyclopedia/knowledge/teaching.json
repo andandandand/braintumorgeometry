@@ -1,0 +1,290 @@
+[
+  {
+    "lab": 1,
+    "id": "time-scaling",
+    "question": "In the archived 3D run with a 0.25-day reference step, both histories start the forecast at 5.992 mL. What happens after 40 calendar days?",
+    "answer": "The volumes separate to 19.840 and 51.504 mL.",
+    "wrong": "Both end at 19.840 mL because their baseline fields match.",
+    "why": "Doubling both rates and halving the time to baseline preserves the starting field. Giving both processes the same additional 40 days breaks that time equivalence."
+  },
+  {
+    "lab": 1,
+    "id": "flux-conservation",
+    "question": "In Explore, keep the default diffusivity and set proliferation to zero. At day 36 no pixel reaches 0.50. What happens to the integrated fraction?",
+    "answer": "It stays near 65.3 mm².",
+    "wrong": "It drops to zero with the contour area.",
+    "why": "Reflecting boundaries retain the material. Diffusion lowers the peak to about 0.379, leaving all the burden below the displayed cutoff."
+  },
+  {
+    "lab": 1,
+    "id": "forward-euler",
+    "question": "In the archived run, what happens to the baseline RMS discrepancy at a shared physical step when that step falls from 0.50 to 0.25 days?",
+    "answer": "It falls from about 0.00131 to 0.000674.",
+    "wrong": "It becomes exactly zero at the finer shared step.",
+    "why": "The shared step produces different numerical errors at the two rates. Scaling the faster simulation’s step with its clock makes the discrete updates match exactly."
+  },
+  {
+    "lab": 2,
+    "id": "anisotropy",
+    "question": "At day 32, set the directional ratio to one and keep cross-fiber diffusivity at 0.08 mm²/day. What will rotating the axis do?",
+    "answer": "Both widths stay near 3.76 mm at every angle.",
+    "wrong": "The longer direction follows the rotated axis.",
+    "why": "The tensor has equal eigenvalues. The initial circular distribution therefore has no preferred transport direction."
+  },
+  {
+    "lab": 2,
+    "id": "diffusion-tensor",
+    "question": "At the default ratio of three, how wide are the two profiles after 32 days if width means standard deviation?",
+    "answer": "About 4.94 mm along the fibers and 3.76 mm across",
+    "wrong": "About 11.28 mm along the fibers and 3.76 mm across",
+    "why": "The initial variance is 9 mm² on both axes. Each variance gains 2Dt. Taking its square root yields a width ratio much smaller than the diffusivity ratio."
+  },
+  {
+    "lab": 2,
+    "id": "no-flux-boundary",
+    "question": "The default anisotropic simulation starts with unit total mass. What should the total read after changing the angle and advancing time?",
+    "answer": "1.00000, up to numerical roundoff",
+    "wrong": "Less than one as the distribution flattens",
+    "why": "Each outward exchange between two pixels is an equal inward exchange for its neighbor. The boundary reflects flux and there is no growth term."
+  },
+  {
+    "lab": 3,
+    "id": "threshold",
+    "question": "In the noise-free archive, what happens to the forecast area when the initial cutoff rises from 0.30 to 0.70?",
+    "answer": "It falls from 686 to 367 mm².",
+    "wrong": "It returns to 606 mm² because the final threshold is identical.",
+    "why": "The initial contour determines the reconstructed field. Forty days of identical growth and a shared final cutoff cannot restore the lost density profile."
+  },
+  {
+    "lab": 3,
+    "id": "dice",
+    "question": "In the clean archive, the 0.50 reconstruction reaches Dice 0.920. How does its forecast area compare with the 606 mm² reference?",
+    "answer": "It is 516 mm², about 14.9% smaller.",
+    "wrong": "It is 606 mm² because the cutoff agrees with the final cutoff.",
+    "why": "The reference retains a continuous field. A smooth profile rebuilt from a binary mask can overlap well and still underestimate area."
+  },
+  {
+    "lab": 3,
+    "id": "segmentation",
+    "question": "In Explore, set noise and blur to zero and keep the cutoff at 0.50. Which comparison should appear?",
+    "answer": "383 mm² and Dice 1.000",
+    "wrong": "516 mm² and Dice 0.920",
+    "why": "Explore compares a mask directly with its own unblurred reference. The second pair of numbers belongs to a different experiment that propagates the reconstructed field for 40 days."
+  },
+  {
+    "lab": 4,
+    "id": "curvature",
+    "question": "Set lobe depth to zero and keep the mean radius at 15 mm. What happens to signed curvature as you change the smoothing width?",
+    "answer": "It stays near 0.067 per mm everywhere.",
+    "wrong": "It approaches zero as smoothing increases.",
+    "why": "With no lobes the outline is a circle. Its curvature is one divided by its radius, and there is no oscillatory component to attenuate."
+  },
+  {
+    "lab": 4,
+    "id": "shape-feature",
+    "question": "Keep the default 2.5 mm lobe depth and 0.16 rad smoothing width. What happens to the residual depth when the lobe count rises from six to twelve?",
+    "answer": "It falls from about 1.577 to 0.396 mm.",
+    "wrong": "It doubles from about 1.577 to 3.154 mm.",
+    "why": "The smoothing factor contains the square of the lobe count in a negative exponent. Shorter angular features are attenuated more strongly."
+  },
+  {
+    "lab": 4,
+    "id": "contour",
+    "question": "Keep the default six-lobed outline. What happens to its perimeter as smoothing rises from zero to 0.16 rad?",
+    "answer": "It falls from 114.7 to 103.0 mm.",
+    "wrong": "It stays at 114.7 mm because mean radius is fixed.",
+    "why": "Perimeter depends on how quickly the radius changes with angle. Reducing the oscillations shortens the path even though the mean radius stays at 15 mm."
+  },
+  {
+    "lab": 5,
+    "id": "mass-effect-model",
+    "question": "At the default expansion scale of 8 mm and decay length of 10 mm, the center stays in place. What is the local area multiplier there?",
+    "answer": "3.24",
+    "wrong": "1.00",
+    "why": "At the center each direction stretches by 1 + 8/10 = 1.8. The area multiplier is 1.8 squared even though the central point itself has zero displacement."
+  },
+  {
+    "lab": 5,
+    "id": "deformable-registration",
+    "question": "Set expansion to 20 mm and decay length to 5 mm. What happens to the sampled Jacobian determinant?",
+    "answer": "It becomes nonpositive at 360 grid locations.",
+    "wrong": "It stays positive everywhere because all displacements point outward.",
+    "why": "The radial stretch changes sign where outward displacement falls off too abruptly. Local orientation reverses even though motion points away from the center."
+  },
+  {
+    "lab": 5,
+    "id": "brain-shift",
+    "question": "For an 8 mm expansion scale, what maximum displacement does the continuous radial map predict?",
+    "answer": "About 4.85 mm",
+    "wrong": "Exactly 8 mm",
+    "why": "The displacement peaks one decay length from the center. Its maximum is the expansion scale multiplied by exp(−½). This prescribed map is a geometry demonstration."
+  },
+  {
+    "lab": 6,
+    "id": "identifiability",
+    "question": "Compare a 30-day history at twice the rate with a 60-day reference history. With one observation, what gap appears 40 days after their matched baseline?",
+    "answer": "About 5.16 mm",
+    "wrong": "Exactly 0 mm",
+    "why": "The starting radius depends on rate multiplied by age. Over the next 40 days the extra speed is about 0.1291 mm/day, producing a gap of about 5.16 mm."
+  },
+  {
+    "lab": 6,
+    "id": "likelihood-ridge",
+    "question": "With just the baseline, choose a rate multiplier of 1.5. Which assumed age puts the selected history on the zero-loss curve?",
+    "answer": "40 days",
+    "wrong": "90 days",
+    "why": "The product of rate multiplier and age must equal 60 days. Dividing 60 by 1.5 gives 40."
+  },
+  {
+    "lab": 6,
+    "id": "structural-identifiability",
+    "question": "Keep the doubled rate and 30-day age. Add a second observation 28 days after baseline. What happens to the fit loss?",
+    "answer": "It rises from zero to about 13.067 mm².",
+    "wrong": "It stays zero because the two baseline radii coincide.",
+    "why": "The new discrepancy is 28 times the reference speed. Squaring it adds about 13.067 mm² even though the baseline term remains zero."
+  },
+  {
+    "lab": 7,
+    "id": "bayes-rule",
+    "question": "The prior mean is 0.12 mm/day and the measurement is 0.22 mm/day. Set both standard deviations to 0.04 mm/day. Where is the posterior mean?",
+    "answer": "About 0.170 mm/day",
+    "wrong": "About 0.220 mm/day",
+    "why": "Equal variances give equal precision weights. Their midpoint is 0.170 mm/day, with negligible grid truncation at these settings."
+  },
+  {
+    "lab": 7,
+    "id": "posterior",
+    "question": "At the default prior and measurement, the measurement SD is 0.03 and prior SD is 0.04 mm/day. Which posterior mean should appear?",
+    "answer": "0.184 mm/day, closer to the measurement",
+    "wrong": "0.156 mm/day, closer to the prior",
+    "why": "The measurement receives 64% of the precision weight. Applying that weight to 0.22 and the remainder to 0.12 gives 0.184 mm/day."
+  },
+  {
+    "lab": 7,
+    "id": "credible-interval",
+    "question": "The default central 90% speed interval is 0.145 to 0.223 mm/day. What happens to its implied radius band between day zero and day 56?",
+    "answer": "It widens from zero to about 4.37 mm.",
+    "wrong": "It retains a width of 0.078 mm throughout.",
+    "why": "Both trajectories start at 16 mm. Their separation after 56 days is the elapsed time times the speed difference. This band excludes future measurement noise."
+  },
+  {
+    "lab": 8,
+    "id": "molecular-conditioning",
+    "question": "In the archive, switch from matched assumptions to the biased proxy. How does adding the assay to two measured radii change volume error, G minus F?",
+    "answer": "It changes from −3.82 to +0.86 percentage points.",
+    "wrong": "It remains an improvement of 3.82 percentage points.",
+    "why": "The added observation has an unmodeled offset. Its apparent precision can pull the estimate away from two informative radius measurements."
+  },
+  {
+    "lab": 8,
+    "id": "interval-coverage",
+    "question": "In the archive with future speed drift, arm G covers about 89.7% of the true baseline log multipliers. What happens to coverage of the future radius?",
+    "answer": "It falls to about 60.7%.",
+    "wrong": "It remains about 89.7%.",
+    "why": "The altered future speed enters the generated trajectory but is missing from the forecast model. Calibration of today’s parameter need not carry over to tomorrow’s state."
+  },
+  {
+    "lab": 8,
+    "id": "molecular-surrogate",
+    "question": "In Explore, keep the default assay value of 0.30 and reverse the assumed link. Which result changes?",
+    "answer": "The day-56 volume falls from 105.19 to 71.74 mL while the log-speed SD stays near 0.160.",
+    "wrong": "The day-56 volume stays fixed while the log-speed SD doubles.",
+    "why": "The link sign reverses the posterior mean of the log multiplier. Its variance depends on the square of the link, leaving the spread unchanged."
+  },
+  {
+    "lab": 9,
+    "id": "spatial-biopsy",
+    "question": "Keep the default sample radius, contrast and vertical location. Move the sample center from x = 11 to x = −11 mm. What happens?",
+    "answer": "The local fraction falls from 85.9% to 11.6% while the lesion mean stays at 51.3%.",
+    "wrong": "Both the local and lesion-wide fractions fall to 11.6%.",
+    "why": "Moving the sampling disk changes which 49 grid cells contribute to the local mean. The underlying lesion still contains the same 1,559 grid cells."
+  },
+  {
+    "lab": 9,
+    "id": "heterogeneity",
+    "question": "Set spatial contrast to zero while keeping the sample within the lesion. What happens to population A?",
+    "answer": "Both the sample and lesion means become 50%.",
+    "wrong": "Population A disappears and both means fall to zero.",
+    "why": "Contrast scales the variation around one half. Setting it to zero creates a uniform mixture, with half the cells in each population."
+  },
+  {
+    "lab": 9,
+    "id": "biopsy",
+    "question": "Keep the sample radius at 4 mm and move its center to (30, 30) mm. Which assay result should be recorded?",
+    "answer": "No tissue sampled",
+    "wrong": "A measured population A fraction of 0%",
+    "why": "The disk misses the lesion. Its average has a zero denominator, so there is no observation of either population."
+  },
+  {
+    "lab": 10,
+    "id": "linear-quadratic",
+    "question": "At α = 0.20 per Gy and β = 0.03 per Gy², compare ten 2 Gy fractions with five 4 Gy fractions. Which produces greater modeled log kill?",
+    "answer": "Five 4 Gy fractions give 6.40 versus 5.20.",
+    "wrong": "Both schedules give 5.20 because they deliver 20 Gy.",
+    "why": "The linear contribution is four in either schedule. The quadratic contribution rises from 1.20 to 2.40 with the larger fraction size."
+  },
+  {
+    "lab": 10,
+    "id": "fractionation",
+    "question": "Set β to zero and compare schedules delivering the same total dose. What happens to their survival curves at that dose?",
+    "answer": "The curves meet at equal cumulative dose.",
+    "wrong": "The larger fractions retain a quadratic survival advantage.",
+    "why": "With β equal to zero the exponent reduces to minus α times cumulative dose. The lab omits repopulation and other time-dependent effects."
+  },
+  {
+    "lab": 10,
+    "id": "radiosensitivity",
+    "question": "At the default 12 fractions of 2 Gy, α = 0.20 and β = 0.03. What fraction survives under the lab assumptions?",
+    "answer": "About 0.0019",
+    "wrong": "About 0.59",
+    "why": "The modeled one-fraction survival is about 0.59. Applying the same response across 12 fractions gives exp(−6.24), approximately 0.00195."
+  },
+  {
+    "lab": 11,
+    "id": "recurrence-coverage",
+    "question": "With default settings, shift the 377 mm² target to the displayed center (5, 1) mm. What changes relative to the centered target?",
+    "answer": "Coverage rises by 18.7 points and nearby mean dose rises by 16.9 Gy.",
+    "wrong": "Coverage rises by 18.7 points with unchanged nearby mean dose.",
+    "why": "Both fields have equal area. The shift captures more of the fixed recurrence ellipse while also bringing high exposure closer to the orange structure."
+  },
+  {
+    "lab": 11,
+    "id": "organs-at-risk",
+    "question": "Keep the default geometry and set target dose to zero. What happens to the two displayed differences?",
+    "answer": "Coverage still differs by 18.7 points, and the dose difference becomes zero.",
+    "wrong": "Both differences become zero.",
+    "why": "The coverage calculation counts geometrically included recurrence pixels regardless of dose. The exposure map scales directly with target dose."
+  },
+  {
+    "lab": 11,
+    "id": "margin",
+    "question": "Keep the added margin at 3 mm and set target shift to zero. What will rotating the direction control do?",
+    "answer": "Both fields remain identical, with zero coverage and dose differences.",
+    "wrong": "The target rotates around the recurrence and changes nearby dose.",
+    "why": "With zero displacement, both circles have the same center and 11 mm radius. An angle alone cannot move a circle."
+  },
+  {
+    "lab": 12,
+    "id": "data-assimilation",
+    "question": "At the default visit three, the updated radius is 19.59 mm. What radius does the model forecast at visit four before seeing its scan?",
+    "answer": "21.27 mm",
+    "wrong": "20.48 mm",
+    "why": "The model adds 14 days times 0.12 mm/day, or 1.68 mm. The value 20.48 mm is obtained only after incorporating the next measurement."
+  },
+  {
+    "lab": 12,
+    "id": "filtering",
+    "question": "Set process SD to zero and reveal visit one after initialization. What weight does the first update assign to the new scan’s residual?",
+    "answer": "0.50",
+    "wrong": "1.00",
+    "why": "The first scan sets the starting variance equal to scan variance. With no process noise the two variances still match at the first update, giving equal weights."
+  },
+  {
+    "lab": 12,
+    "id": "forecast-horizon",
+    "question": "Using the default seed and settings, move the last observed visit from three to four. Which next-visit forecast should you now see?",
+    "answer": "22.16 mm at visit five",
+    "wrong": "21.27 mm at visit five",
+    "why": "After the fourth follow-up the updated radius is 20.48 mm. Adding the same 1.68 mm drift yields 22.16 mm. The former 21.27 mm forecast belongs to visit four."
+  }
+]

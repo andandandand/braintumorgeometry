@@ -1,0 +1,55 @@
+.kg{padding:0 0 2rem;--kg-surface:color-mix(in srgb,var(--panel) 62%,var(--paper))}
+.kg .kg-select{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) max-content;gap:1.15rem;align-items:end;margin:0 0 1.35rem}
+.kg .kg-select label,.kg .kg-layout>*{min-width:0}
+.kg .kg-select .btn{min-height:46px;min-width:8.6rem}
+.kg-layout{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(270px,1fr);gap:clamp(1.2rem,2.7vw,2.6rem);align-items:start}
+.kg .kg-stage{border:1px solid var(--line);border-radius:13px;background:var(--kg-surface);overflow:hidden}
+.kg-topline,.kg-bar{display:flex;align-items:center;justify-content:space-between;padding:.72rem 1rem;gap:.45rem;color:var(--muted)}
+.kg-topline{font:500 .78rem/1.5 var(--mono);letter-spacing:-.02em}
+#kgCount{color:var(--teal)}
+.kg #graphmap{display:block;position:relative;width:100%;height:clamp(395px,43vw,595px);min-width:0;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;overflow:hidden;background:transparent;border:0}
+.kg #graphmap:focus-visible{outline:2.5px solid var(--rust);outline-offset:-3px}
+.kg #graphmap svg{width:100%;height:100%;display:block;overflow:hidden}
+.kg #graphmap a{cursor:pointer;text-decoration:none}
+.kg #graphmap.kg-drag,.kg #graphmap.kg-drag *{cursor:grabbing}
+.kg .kg-bar{border-top:1px solid var(--line);background:var(--paper);min-height:60px;justify-content:flex-start;flex-wrap:wrap;gap:.25rem;padding:.45rem .8rem}
+.kg-bar .icon{font:500 1.25rem/1 var(--sans);color:var(--ink);border:1px solid transparent;min-height:40px}
+.kg-bar .icon:hover{border-color:var(--line)}
+.kg-bar label{margin-left:auto;display:flex;align-items:center;gap:.65rem;font-size:.81rem}
+.kg-bar input{width:clamp(90px,9vw,135px);min-width:0}
+#kgHelp{padding:.35rem 1.1rem .96rem;background:var(--paper);font-size:.8rem}
+.kg-side{min-width:0}
+.kg-domain{font-size:.8rem;line-height:1.4;color:var(--teal);font-weight:600;letter-spacing:.015em;margin-bottom:.65rem}
+.kg-summary h2{font-size:clamp(1.65rem,2.4vw,2.2rem);line-height:1.12;overflow-wrap:anywhere}
+.kg-summary h2 a{color:var(--ink);text-decoration:none}
+.kg-summary h2 a:hover{text-decoration:underline}
+.kg-summary p{margin-top:.7rem;font-size:.96rem}
+.kg-outline{margin:1.25rem 0 .45rem;border-top:1px solid var(--line);padding-top:1.15rem}
+.kg-outline h3{display:flex;align-items:baseline;gap:.6rem;font-size:1.4rem;margin-bottom:.4rem}
+#kgRelated{font:500 .83rem var(--mono);color:var(--muted)}
+.kg #neighborlist{max-height:clamp(280px,30vw,425px);overflow:auto;scrollbar-color:var(--line) transparent;overscroll-behavior:contain}
+.kg #neighborlist a{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:.08rem;padding:.65rem .55rem;border-bottom:1px solid var(--line);text-decoration:none;line-height:1.4;font-weight:550;font-size:.93rem}
+.kg #neighborlist a:focus-visible{outline-offset:-3px}
+.kg #neighborlist a.kg-lit,.kg #neighborlist a:hover{background:var(--soft)}
+.kg #neighborlist small{font-size:.75rem;font-weight:450}
+@media(max-width:980px){
+  .kg-layout{grid-template-columns:minmax(0,1fr)}
+  .kg .kg-side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:1.65rem}
+  .kg .kg-summary{grid-row:1/3}
+  .kg .kg-outline{border-top:0;padding:0;margin:0}
+  .kg #graphmap{height:clamp(375px,65vw,520px)}
+}
+@media(max-width:640px){
+  .kg .kg-select{grid-template-columns:minmax(0,1fr) auto;gap:.65rem}
+  .kg .kg-select label:first-child{grid-column:1/-1}
+  .kg .kg-select .btn{font-size:.83rem;padding-inline:.6rem;min-width:6.5rem}
+  .kg .kg-side{display:block}
+  .kg .kg-outline{border-top:1px solid var(--line);padding-top:1rem;margin:1.1rem 0 .45rem}
+  .kg .kg-bar{justify-content:space-evenly;gap:.08rem;padding:.3rem .28rem}
+  .kg-bar .icon{width:clamp(32px,10.6vw,43px)}
+  .kg-bar label{width:100%;justify-content:center;margin:.2rem .8rem .35rem}
+  .kg-bar input{width:55%}
+  .kg-topline{padding:.58rem .7rem;font-size:.7rem;flex-wrap:wrap}
+  #kgHelp{padding-inline:.8rem}
+  .kg #graphmap{height:clamp(315px,91vw,425px)}
+}

@@ -1,0 +1,1082 @@
+{
+  "brain-parenchyma": [
+    "Structural MRI",
+    "Separate tissue classes",
+    "Growth domain",
+    "The modeled region changes when fluid spaces are excluded from the available tissue."
+  ],
+  "gray-matter": [
+    "Cortical tissue",
+    "Assign local dispersal",
+    "Simulated spread",
+    "A slower front in cortex can arise from reduced movement even at an unchanged division rate."
+  ],
+  "white-matter": [
+    "Axon bundles",
+    "Model directional spread",
+    "Elongated front",
+    "A single tissue-wide rate loses the orientation of individual bundles."
+  ],
+  "fiber-tract": [
+    "Diffusion MRI",
+    "Estimate orientation",
+    "Candidate pathway",
+    "The preferred direction of water motion suggests a pathway without measuring the speed of invading cells."
+  ],
+  "corpus-callosum": [
+    "Left hemisphere",
+    "Follow callosal fibers",
+    "Right hemisphere",
+    "A model that seals the entire midline can block a real connection between hemispheres."
+  ],
+  "cortex": [
+    "Folded surface",
+    "Trace tissue path",
+    "Anatomical distance",
+    "Two points across a sulcus may be close in a slice yet far apart through tissue."
+  ],
+  "eloquent-tissue": [
+    "Proposed removal",
+    "Map functional overlap",
+    "Neurological risk",
+    "Equal volumes of removed tissue can carry different costs for speech or movement."
+  ],
+  "ventricles": [
+    "Ventricular wall",
+    "Set boundary flux",
+    "Constrained spread",
+    "A reflecting wall redirects modeled cells while allowing spread through adjacent brain tissue."
+  ],
+  "csf": [
+    "Ventricular fluid",
+    "Suppress free fluid",
+    "Dark FLAIR signal",
+    "Water within edematous tissue can remain bright when nearby ventricular fluid becomes dark."
+  ],
+  "meninges": [
+    "Dural attachment",
+    "Trace surface contact",
+    "Adjacent cortex",
+    "A tumor attached to the meninges may compress the nearby cortex from outside the brain."
+  ],
+  "brainstem": [
+    "Proposed dose map",
+    "Check local exposure",
+    "Brainstem hotspot",
+    "A small high-dose region may disappear in a whole-brain average."
+  ],
+  "bbb": [
+    "Blood contrast agent",
+    "Cross disrupted barrier",
+    "Tissue enhancement",
+    "Infiltrating cells can remain undetected where the barrier still restricts contrast passage."
+  ],
+  "permeability": [
+    "Vessel and tracer",
+    "Model tracer transfer",
+    "Leakage estimate",
+    "The observed transfer depends on delivery and vessel surface as well as permeability."
+  ],
+  "perfusion": [
+    "Tissue blood volume",
+    "Divide by transit time",
+    "Blood flow",
+    "The same vascular volume can support different flow rates when transit times differ."
+  ],
+  "angiogenesis": [
+    "Local oxygen demand",
+    "Recruit new vessels",
+    "Altered blood supply",
+    "New vessels can leak or carry little blood, leaving oxygen delivery uneven."
+  ],
+  "edema": [
+    "Leaky capillaries",
+    "Fluid enters tissue",
+    "Water-rich region",
+    "Edema and infiltrating cells can contribute to the same bright FLAIR region."
+  ],
+  "hypoxia": [
+    "Oxygen supply",
+    "Compare with demand",
+    "Oxygen deficit",
+    "Viable cells with little oxygen can respond differently to radiation than well-oxygenated cells."
+  ],
+  "necrosis": [
+    "Injured tissue",
+    "Examine cell breakdown",
+    "Necrotic region",
+    "Counting necrotic tissue as living tumor overestimates viable burden."
+  ],
+  "mass-effect": [
+    "Expanding lesion",
+    "Displace nearby tissue",
+    "Shifted landmarks",
+    "A displaced ventricle can indicate compression even when cells have not entered the fluid space."
+  ],
+  "brain-shift": [
+    "Preoperative anatomy",
+    "Track surgical movement",
+    "Updated coordinates",
+    "Alignment at the skull can leave a substantial localization error at the biopsy site."
+  ],
+  "glioma": [
+    "Tissue specimen",
+    "Integrate test results",
+    "Glioma type",
+    "A broad glioma label can combine diseases with very different time scales of growth."
+  ],
+  "diffuse-glioma": [
+    "Tumor margin",
+    "Inspect surrounding brain",
+    "Infiltrating cells",
+    "Scattered cells beyond a visible edge explain why the imaging boundary can underestimate disease extent."
+  ],
+  "glioblastoma": [
+    "Adult diffuse glioma",
+    "Integrate IDH findings",
+    "Diagnostic classification",
+    "Historical glioblastoma cohorts may include IDH-mutant cases now assigned to a different tumor type."
+  ],
+  "astrocytoma": [
+    "IDH-mutant tumor",
+    "Assess lineage markers",
+    "Integrated diagnosis",
+    "IDH-mutant astrocytomas span several grades with distinct clinical courses."
+  ],
+  "oligodendroglioma": [
+    "IDH-mutant glioma",
+    "Test both whole arms",
+    "1p/19q status",
+    "Loss of both complete chromosome arms supports the diagnosis in an IDH-mutant diffuse glioma."
+  ],
+  "grade": [
+    "Established tumor type",
+    "Combine grading features",
+    "CNS WHO grade",
+    "A tumor can meet molecular grading criteria even when one specimen lacks visible necrosis."
+  ],
+  "lower-grade-glioma": [
+    "Historical cohort",
+    "Check inclusion rules",
+    "Eligible tumor types",
+    "Some studies pool grades 2 and 3 while others include only grade 2 tumors."
+  ],
+  "high-grade-glioma": [
+    "Pooled study cohort",
+    "Separate disease types",
+    "Subgroup results",
+    "A shared high-grade label can conceal substantial differences in treatment response."
+  ],
+  "midline-glioma": [
+    "Midline lesion",
+    "Assess H3 K27",
+    "Integrated tumor type",
+    "Location raises a diagnostic question that requires additional tissue and molecular evidence."
+  ],
+  "meningioma": [
+    "Two surveillance scans",
+    "Estimate enlargement",
+    "Future volume",
+    "Agreement on volume can coexist with a missed extension toward a critical structure."
+  ],
+  "brain-metastasis": [
+    "Multiple brain deposits",
+    "Group by patient",
+    "Independent cases",
+    "Several lesions in one patient share a treatment history and cannot supply independent patient outcomes."
+  ],
+  "infiltration": [
+    "Margin tissue",
+    "Look for tumor cells",
+    "Local invasion",
+    "A positive sample verifies invasion at one location while leaving the unsampled boundary uncertain."
+  ],
+  "proliferation": [
+    "Cell divisions",
+    "Account for losses",
+    "Net population growth",
+    "The same net growth can result from slow turnover or rapid division accompanied by heavy losses."
+  ],
+  "cellularity": [
+    "Microscopy field",
+    "Count nuclei per area",
+    "Local cell density",
+    "Immune cells can raise a total count without increasing the density of malignant cells."
+  ],
+  "quiescence": [
+    "Cycling population",
+    "Pause cell division",
+    "Living resting cells",
+    "Resting cells can re-enter the cycle and contribute to later growth."
+  ],
+  "microenvironment": [
+    "Cells and vessels",
+    "Measure local signals",
+    "Tissue context",
+    "A change in nearby immune cells can alter a bulk sample’s molecular profile."
+  ],
+  "heterogeneity": [
+    "Multiple tumor sites",
+    "Compare local assays",
+    "Regional variation",
+    "Differences between samples can reflect biology, purity or uncertainty about where the samples originated."
+  ],
+  "biopsy": [
+    "Selected region",
+    "Collect specimen",
+    "Local tissue sample",
+    "Many samples from one person still represent one patient for a test of generalization."
+  ],
+  "histology": [
+    "Tissue section",
+    "Stain and inspect",
+    "Microscopic structure",
+    "Nuclear positions provide spatial information. A growth rate also requires a time scale."
+  ],
+  "residual-disease": [
+    "Postoperative MRI",
+    "Outline remaining lesion",
+    "Visible residual",
+    "Even a scan without measurable enhancement can miss scattered residual cells."
+  ],
+  "recurrence": [
+    "Previously treated site",
+    "Identify returning tumor",
+    "Recurrence map",
+    "The map records relapse under the treatment the patient actually received."
+  ],
+  "progression": [
+    "Serial assessments",
+    "Apply response criteria",
+    "Adjudicated event",
+    "A later visit can confirm an earlier event but was unavailable when the first forecast was issued."
+  ],
+  "pseudoprogression": [
+    "Early enlargement",
+    "Review later imaging",
+    "Transient change",
+    "Treatment injury can produce a temporary increase in enhancement that resembles tumor growth."
+  ],
+  "radiation-necrosis": [
+    "Irradiated region",
+    "Assess tissue injury",
+    "Necrotic tissue",
+    "Late radiation injury may resemble recurrence, and viable tumor can coexist with injured tissue."
+  ],
+  "pseudoresponse": [
+    "Anti-VEGF exposure",
+    "Reduce vascular leakage",
+    "Less enhancement",
+    "A rapid drop in enhancement can overstate how many tumor cells have disappeared."
+  ],
+  "idh": [
+    "Tumor DNA",
+    "Test IDH1 and IDH2",
+    "IDH mutation status",
+    "A more diffuse imaging profile can reflect slower proliferation at an unchanged cell dispersal rate."
+  ],
+  "idh-wildtype": [
+    "Negative variant stain",
+    "Check assay coverage",
+    "Interpretable IDH result",
+    "A stain targeting one common variant can miss other alterations in IDH1 or IDH2."
+  ],
+  "two-hg": [
+    "Mutant IDH enzyme",
+    "Convert substrate",
+    "D-2HG production",
+    "Enzyme inhibition can lower metabolite production before a measurable change in tumor volume."
+  ],
+  "codeletion": [
+    "Tumor chromosomes",
+    "Test whole-arm loss",
+    "1p/19q codeletion",
+    "A small deletion at each probe site may mimic loss of both complete chromosome arms."
+  ],
+  "mgmt": [
+    "Tissue DNA",
+    "Test promoter sites",
+    "Methylation status",
+    "A promoter result can inform expected drug response without fixing an individual tumor’s sensitivity."
+  ],
+  "egfr": [
+    "Regional DNA",
+    "Measure gene copies",
+    "EGFR amplification",
+    "An alteration found at one site may be absent from another region of the lesion."
+  ],
+  "tert": [
+    "Regulatory DNA",
+    "Sequence TERT promoter",
+    "Promoter variant",
+    "A promoter alteration and measured telomerase activity describe different levels of regulation."
+  ],
+  "cdkn2a-b": [
+    "Tumor DNA",
+    "Resolve allele losses",
+    "Homozygous deletion",
+    "The diagnostic meaning depends on which genes and how many copies were lost."
+  ],
+  "ki67": [
+    "Stained nuclei",
+    "Count positive cells",
+    "Labeling index",
+    "A percentage of stained nuclei has no time unit and cannot directly supply a daily growth rate."
+  ],
+  "p53": [
+    "Tissue section",
+    "Stain p53 protein",
+    "Expression pattern",
+    "An altered staining pattern can suggest a TP53 variant while leaving the exact DNA sequence unresolved."
+  ],
+  "pdgfra": [
+    "Regional gene copies",
+    "Compare amplified sites",
+    "Population distribution",
+    "A larger amplified population could have started earlier or grown faster."
+  ],
+  "amplification": [
+    "Measured DNA",
+    "Estimate copy number",
+    "High-level gain",
+    "Many extra gene copies do not guarantee a corresponding increase in active protein."
+  ],
+  "mutation": [
+    "Tumor and normal DNA",
+    "Compare sequences",
+    "Somatic variant",
+    "A variant first detected at recurrence may have been present below the original detection threshold."
+  ],
+  "methylation": [
+    "Regulatory DNA",
+    "Measure methyl groups",
+    "Modified sites",
+    "A chemical change near a gene can alter regulation while preserving the underlying DNA sequence."
+  ],
+  "ihc": [
+    "Tissue section",
+    "Bind specific antibody",
+    "Protein staining",
+    "The antibody’s target determines which variants can be detected by the stain."
+  ],
+  "gene-expression": [
+    "Mixed tissue",
+    "Measure RNA abundance",
+    "Expression signal",
+    "A larger contribution from normal neurons can alter the bulk signal at the infiltrating edge."
+  ],
+  "transcriptome": [
+    "Sampled RNA",
+    "Sequence transcripts",
+    "Expression profile",
+    "A profile can change with cellular state, treatment and the tissue selected for sampling."
+  ],
+  "single-cell": [
+    "Individual nuclei",
+    "Profile their RNA",
+    "Cell populations",
+    "Sequencing more nuclei increases detail within a specimen without increasing the number of patients."
+  ],
+  "clone": [
+    "Shared DNA variants",
+    "Trace ancestry",
+    "Related cell lineage",
+    "Cells descended from one ancestor can occupy different functional states."
+  ],
+  "cell-state": [
+    "Cellular measurements",
+    "Compare active programs",
+    "Functional phenotype",
+    "A cell’s current program can change under treatment even when its genetic ancestry stays fixed."
+  ],
+  "plasticity": [
+    "Two cell states",
+    "Transfer cells",
+    "Changed composition",
+    "Switching between states conserves the total count immediately but can change the next treatment response."
+  ],
+  "clonal-selection": [
+    "Mixed lineages",
+    "Differential survival",
+    "Shifted clone fractions",
+    "A resistant population can shrink in number while increasing its share of surviving cells."
+  ],
+  "macrophage": [
+    "Local immune cells",
+    "Profile myeloid states",
+    "Immune composition",
+    "Inflammatory gene expression can reflect which immune populations entered the sample."
+  ],
+  "dna-repair": [
+    "Drug-induced DNA lesion",
+    "Process DNA damage",
+    "Remaining damage",
+    "MGMT reverses one important lesion while other repair systems handle other forms of damage."
+  ],
+  "metabolic-flux": [
+    "Labeled glucose",
+    "Track isotope movement",
+    "Pathway throughput",
+    "A stable metabolite pool can sustain rapid production balanced by equally rapid consumption."
+  ],
+  "mri": [
+    "Tissue hydrogen",
+    "Excite and detect",
+    "Spatial signal map",
+    "The same anatomy can look different when a sequence emphasizes another property of tissue."
+  ],
+  "t1": [
+    "Precontrast tissue",
+    "Weight T1 recovery",
+    "Native T1 image",
+    "An intrinsically bright focus can mimic enhancement if only the postcontrast image is inspected."
+  ],
+  "t1ce": [
+    "Administered contrast",
+    "Acquire T1 image",
+    "Postcontrast anatomy",
+    "Comparison with a matched precontrast image helps isolate signal caused by contrast administration."
+  ],
+  "t2": [
+    "Transverse signal",
+    "Weight T2 decay",
+    "Water-sensitive image",
+    "Free fluid and tissue with excess water can both appear bright on a T2-weighted image."
+  ],
+  "flair": [
+    "Inversion pulse",
+    "Null fluid signal",
+    "Visible tissue change",
+    "Suppressing ventricular fluid makes adjacent water-rich abnormalities easier to see."
+  ],
+  "contrast-agent": [
+    "Injected agent",
+    "Alter local relaxation",
+    "Signal change",
+    "The observed effect depends on dose, tissue delivery and the delay before imaging."
+  ],
+  "enhancement": [
+    "Paired T1 images",
+    "Compare signal",
+    "Enhancing region",
+    "Vessels, treatment injury and tumor can all produce a signal increase after contrast."
+  ],
+  "nonenhancing": [
+    "Abnormal tissue signal",
+    "Check contrast change",
+    "Nonenhancing region",
+    "Viable cells can occupy tissue with little visible contrast uptake."
+  ],
+  "dwi": [
+    "Moving water",
+    "Apply diffusion gradients",
+    "Weighted signal",
+    "A bright diffusion image can reflect long T2 relaxation as well as limited water motion."
+  ],
+  "adc": [
+    "Two diffusion signals",
+    "Fit log signal decay",
+    "Water mobility",
+    "Water motion over milliseconds cannot directly determine tumor-cell movement over days."
+  ],
+  "diffusion-restriction": [
+    "High-b DWI focus",
+    "Check local ADC",
+    "Reduced mobility",
+    "Dense cells and ischemic injury can produce similar patterns of restricted water motion."
+  ],
+  "dti": [
+    "Directional measurements",
+    "Fit diffusion tensor",
+    "Preferred orientation",
+    "A single local tensor can miss two crossing fiber populations."
+  ],
+  "perfusion-mri": [
+    "Vascular signal",
+    "Analyze change over time",
+    "Perfusion estimate",
+    "Blood flow, vascular volume and contrast transfer describe different aspects of the local blood supply."
+  ],
+  "dsc": [
+    "Contrast bolus",
+    "Track signal loss",
+    "Blood-volume estimate",
+    "Leakage from abnormal vessels can distort the bolus curve and bias the inferred volume."
+  ],
+  "dce": [
+    "Serial T1 signals",
+    "Fit tracer kinetics",
+    "Transfer constant",
+    "The transfer estimate can depend on both vessel permeability and blood delivery."
+  ],
+  "rcbv": [
+    "Regional blood volume",
+    "Normalize to reference",
+    "Relative blood volume",
+    "Changing the reference tissue can change the ratio even if the lesion estimate stays fixed."
+  ],
+  "spectroscopy": [
+    "MR frequency spectrum",
+    "Fit metabolite peaks",
+    "Metabolite estimate",
+    "A metabolite ratio can change through its numerator, its denominator or both."
+  ],
+  "pet": [
+    "Radioactive tracer",
+    "Detect photon pairs",
+    "Tracer distribution",
+    "Tracer chemistry determines what a hotspot can reveal about a tumor."
+  ],
+  "amino-acid-pet": [
+    "Labeled amino acid",
+    "Measure tissue uptake",
+    "Uptake map",
+    "Amino acid uptake can identify an abnormal region beyond the edge of MRI enhancement."
+  ],
+  "fmiso": [
+    "Hypoxia-sensitive tracer",
+    "Estimate local retention",
+    "Hypoxia-sensitive signal",
+    "Low oxygen can increase tracer retention in viable tissue when delivery is adequate."
+  ],
+  "spect": [
+    "Delivered radionuclide",
+    "Detect emitted photons",
+    "Activity map",
+    "A post-infusion activity map can inform response modeling only after the agent has been delivered."
+  ],
+  "multiparametric-mri": [
+    "Several MRI sequences",
+    "Align tissue locations",
+    "Regional feature set",
+    "More sequences at one visit provide complementary measurements but may leave growth timing unresolved."
+  ],
+  "voxel": [
+    "Three grid spacings",
+    "Multiply dimensions",
+    "Voxel volume",
+    "A 1 × 1 × 2 mm grid represents 2 mm³ per voxel."
+  ],
+  "partial-volume": [
+    "Adjacent compartments",
+    "Average local signals",
+    "Mixed voxel",
+    "A thin rim can fade when its signal is combined with surrounding tissue in a thick slice."
+  ],
+  "imaging-protocol": [
+    "Scanner settings",
+    "Match acquisition timing",
+    "Comparable visits",
+    "Changing contrast timing between visits can create apparent change unrelated to growth."
+  ],
+  "segmentation": [
+    "Medical image",
+    "Label image regions",
+    "Compartment masks",
+    "Agreement with an expert contour tests a visual labeling task while microscopic infiltration remains uncertain."
+  ],
+  "mask": [
+    "Voxel scores",
+    "Apply membership rule",
+    "Selected region",
+    "A binary mask loses continuous differences among voxels assigned to the same label."
+  ],
+  "tumor-core": [
+    "Central compartments",
+    "Combine core labels",
+    "Core mask",
+    "Necrotic tissue can contribute to the core volume despite containing few viable cells."
+  ],
+  "whole-tumor": [
+    "Core and outer labels",
+    "Take their union",
+    "Whole-tumor mask",
+    "The combined label can include edema while missing isolated cells beyond the visible edge."
+  ],
+  "enhancing-tumor": [
+    "Postcontrast image",
+    "Exclude known mimics",
+    "Enhancing mask",
+    "Even a carefully reviewed mask can contain both viable disease and treatment-related signal."
+  ],
+  "resection-cavity": [
+    "Postoperative anatomy",
+    "Trace excision space",
+    "Cavity boundary",
+    "Removed tissue lacks a matching postoperative location, limiting direct comparisons across surgery."
+  ],
+  "registration": [
+    "Two dated images",
+    "Align shared structures",
+    "Spatial correspondence",
+    "Fitting the changing lesion too closely can erase the displacement a model should predict."
+  ],
+  "deformable-registration": [
+    "Moving tissue",
+    "Fit local displacements",
+    "Spatial warp",
+    "Smooth one-to-one motion cannot represent the disappearance of tissue at surgery."
+  ],
+  "atlas": [
+    "Reference brains",
+    "Fit alternative anatomy",
+    "Candidate starting shapes",
+    "Different plausible healthy anatomies can yield different estimates of where growth began."
+  ],
+  "landmark": [
+    "Matched anatomy points",
+    "Measure residual offset",
+    "Local alignment error",
+    "A small error at the skull does not establish accuracy near the surgical cavity."
+  ],
+  "resampling": [
+    "Original image grid",
+    "Interpolate values",
+    "New image grid",
+    "Thinner reconstructed slices do not create independent measurements between the acquired slices."
+  ],
+  "spatial-resolution": [
+    "Nearby structures",
+    "Acquire blurred signals",
+    "Resolvable detail",
+    "The ability to distinguish neighboring structures depends on more than the displayed voxel spacing."
+  ],
+  "threshold": [
+    "Continuous signal",
+    "Choose a cutoff",
+    "Visible boundary",
+    "A shallow signal gradient turns a small threshold change into a large contour shift."
+  ],
+  "annotation": [
+    "Imaging protocol",
+    "Apply reader rules",
+    "Reference labels",
+    "Comparing labels across cohorts requires checking both reader conventions and which cases were selected."
+  ],
+  "ground-truth": [
+    "Clinical question",
+    "Select independent test",
+    "Reference standard",
+    "A biopsy can verify local infiltration while a later scan tests the location of visible recurrence."
+  ],
+  "dice": [
+    "Two masks",
+    "Normalize shared volume",
+    "Dice overlap",
+    "A prediction can overlap the reference closely while missing a small extension near critical tissue."
+  ],
+  "hausdorff": [
+    "Two boundaries",
+    "Find worst mismatch",
+    "Maximum distance",
+    "A tiny isolated false region can dominate the maximum distance between two surfaces."
+  ],
+  "surface-distance": [
+    "Paired surfaces",
+    "Find nearest points",
+    "Boundary discrepancies",
+    "A mean distance can conceal a large local miss at one end of the lesion."
+  ],
+  "volumetry": [
+    "Labeled voxels",
+    "Sum physical volumes",
+    "Lesion volume",
+    "The same total volume can hide local growth in one direction and regression elsewhere."
+  ],
+  "contour": [
+    "Spatial signal",
+    "Trace equal values",
+    "Boundary curve",
+    "The same outline can surround density fields with very different low-density tails."
+  ],
+  "radiomics": [
+    "Defined image region",
+    "Compute descriptors",
+    "Quantitative features",
+    "Shape and texture measurements can change when a different region or resolution is used."
+  ],
+  "texture": [
+    "Nearby voxel pairs",
+    "Count signal combinations",
+    "Spatial pattern",
+    "Two images with identical intensity histograms can arrange their bright and dark pixels differently."
+  ],
+  "shape-feature": [
+    "Segmented surface",
+    "Measure compactness",
+    "Geometry score",
+    "Rotating a lesion can preserve its compactness while bringing an extension closer to a critical pathway."
+  ],
+  "radiogenomics": [
+    "Images and assays",
+    "Test their association",
+    "Molecular image pattern",
+    "An image pattern associated with a marker still needs a separate test against future growth."
+  ],
+  "imaging-biomarker": [
+    "Specified MRI signal",
+    "Compare with tissue",
+    "Biological association",
+    "A repeatable measurement may still provide little information about the underlying process of interest."
+  ],
+  "molecular-surrogate": [
+    "MRI features",
+    "Apply frozen classifier",
+    "Estimated marker status",
+    "A label inferred from the same image adds a learned representation without adding a separate tissue measurement."
+  ],
+  "tissue-assay": [
+    "Collected specimen",
+    "Run laboratory test",
+    "Dated assay result",
+    "A result released after the decision cannot be used to make the earlier prediction."
+  ],
+  "habitat": [
+    "Aligned MRI features",
+    "Group similar regions",
+    "Imaging habitats",
+    "Tissue samples can test whether similar imaging patterns correspond to similar cellular environments."
+  ],
+  "spatial-biopsy": [
+    "Recorded specimen site",
+    "Model sample footprint",
+    "Local tissue estimate",
+    "A small localization error near a sharp edge can change which tissues contribute to the predicted sample."
+  ],
+  "tumor-purity": [
+    "Mixed specimen",
+    "Estimate malignant share",
+    "Tumor fraction",
+    "A lower malignant fraction can weaken bulk expression even if every tumor cell produces the same RNA."
+  ],
+  "spatial-transcriptomics": [
+    "Mapped tissue section",
+    "Measure local RNA",
+    "Expression map",
+    "An expression spot may include several cell types even when its coordinates are well established."
+  ],
+  "pseudotime": [
+    "Expression profiles",
+    "Infer state ordering",
+    "Relative position",
+    "Converting an ordering into days requires independent information about direction and elapsed time."
+  ],
+  "uncertainty-map": [
+    "Regional predictions",
+    "Estimate local spread",
+    "Confidence by location",
+    "Withholding uncertain predictions can improve reported accuracy while excluding clinically important tissue."
+  ],
+  "molecular-annotation": [
+    "Image-derived estimate",
+    "Compare with assay",
+    "Marker association",
+    "The assay helps interpret an existing estimate without changing the model that produced it."
+  ],
+  "molecular-stratification": [
+    "Measured marker",
+    "Group patients",
+    "Stratum-specific risk",
+    "Patients in the same molecular group can still have very different growth rates."
+  ],
+  "molecular-conditioning": [
+    "Assay before forecast",
+    "Adjust rate prior",
+    "Conditioned forecast",
+    "Compare later outcomes in the same patients with and without the assay to isolate its contribution."
+  ],
+  "regional-model": [
+    "Localized evidence",
+    "Assign regional values",
+    "Spatial biology map",
+    "A whole-tumor label cannot establish which margin contains a particular alteration."
+  ],
+  "molecular-evolution": [
+    "Serial specimens",
+    "Compare cell states",
+    "Compositional change",
+    "Changes observed in patients undergoing repeat surgery may differ from those in patients without further specimens."
+  ],
+  "target-engagement": [
+    "IDH inhibition",
+    "Measure tumor 2HG",
+    "Biochemical response",
+    "A change in metabolite production can precede any measurable loss of tumor cells."
+  ],
+  "double-counting": [
+    "Existing MRI",
+    "Infer molecular label",
+    "Dependent observation",
+    "Treating a label derived from the same scan as independent can make uncertainty intervals too narrow."
+  ],
+  "resection": [
+    "Proposed surgical extent",
+    "Estimate remaining tumor",
+    "Residual burden",
+    "Choosing an extent also requires considering the neurological cost of removing additional tissue."
+  ],
+  "gross-total-resection": [
+    "Postoperative MRI",
+    "Check residual signal",
+    "Visible removal status",
+    "Complete removal of visible enhancement leaves open whether microscopic disease remains."
+  ],
+  "fluorescence-guidance": [
+    "5-ALA exposure",
+    "Illuminate tissue",
+    "Fluorescent tissue",
+    "Visible fluorescence can guide removal, while postoperative imaging and follow-up assess separate outcomes."
+  ],
+  "radiotherapy": [
+    "Planned radiation beams",
+    "Deposit energy",
+    "Spatial dose map",
+    "The delivered exposure depends on the treatment geometry and timing as well as the prescription."
+  ],
+  "fractionation": [
+    "Total dose",
+    "Divide into exposures",
+    "Fraction schedule",
+    "The same total dose can yield different modeled cell survival when the dose per exposure changes."
+  ],
+  "gray-dose": [
+    "Deposited energy",
+    "Divide by mass",
+    "Dose in gray",
+    "One gray corresponds to one joule absorbed per kilogram of tissue."
+  ],
+  "radiosensitivity": [
+    "Defined cell population",
+    "Apply specified dose",
+    "Surviving fraction",
+    "Oxygen availability and cell state can change the response to the same physical dose."
+  ],
+  "linear-quadratic": [
+    "Dose per fraction",
+    "Combine dose terms",
+    "Log cell kill",
+    "The squared dose term gives larger fractions more modeled effect at a fixed cumulative dose."
+  ],
+  "imrt": [
+    "Target and constraints",
+    "Optimize beam intensity",
+    "Deliverable dose pattern",
+    "A desired distribution of tumor risk still needs to be converted into a physically achievable radiation plan."
+  ],
+  "target-volume": [
+    "Planning images",
+    "Outline gross disease",
+    "Gross tumor volume",
+    "A postoperative gross target can include the cavity as well as remaining visible disease."
+  ],
+  "clinical-target": [
+    "Gross disease",
+    "Include at-risk tissue",
+    "Clinical target volume",
+    "The clinical target accounts for suspected microscopic extension beyond visible disease."
+  ],
+  "planning-target": [
+    "Clinical target",
+    "Allow for positioning",
+    "Planning target volume",
+    "An added setup allowance can protect coverage without implying greater biological risk in that tissue."
+  ],
+  "margin": [
+    "Starting contour",
+    "Expand by distance",
+    "Larger region",
+    "The purpose of an expansion determines whether to test disease coverage or delivery robustness."
+  ],
+  "organs-at-risk": [
+    "Healthy structure",
+    "Inspect dose exposure",
+    "Constraint check",
+    "A small hotspot can matter even if the average exposure across the brain is low."
+  ],
+  "dose-boost": [
+    "Selected region",
+    "Increase local dose",
+    "Higher exposure",
+    "A higher dose to a suspicious region can increase injury without improving survival."
+  ],
+  "adaptive-rt": [
+    "New treatment scan",
+    "Revise current plan",
+    "Updated dose field",
+    "Adaptation to current anatomy can be tested separately from the value of anticipating tomorrow’s anatomy."
+  ],
+  "reirradiation": [
+    "Previous dose map",
+    "Align treated regions",
+    "Overlapping exposure",
+    "Estimating cumulative injury also requires the time between courses and the doses per fraction."
+  ],
+  "chemoradiation": [
+    "Drug and radiation",
+    "Observe joint response",
+    "Net treatment effect",
+    "Forecasting the combined regimen can be easier than predicting the effect of changing one component."
+  ],
+  "temozolomide": [
+    "Drug exposure",
+    "Form DNA lesions",
+    "Damage response",
+    "Differences in DNA repair can influence how many malignant cells survive an exposure."
+  ],
+  "pcv": [
+    "Three-drug regimen",
+    "Compare trial arms",
+    "Subgroup survival",
+    "A survival contrast within one molecular subgroup leaves the difference between subgroups to be tested."
+  ],
+  "vorasidenib": [
+    "Mutant IDH pathway",
+    "Inhibit enzyme activity",
+    "Reduced 2HG",
+    "A biochemical effect and a change in lesion growth require different measurements."
+  ],
+  "immunotherapy": [
+    "Checkpoint inhibition",
+    "Alter immune activity",
+    "Inflammatory response",
+    "Inflammation can change the image while the amount of viable tumor remains uncertain."
+  ],
+  "bevacizumab": [
+    "VEGF blockade",
+    "Change vessel leakage",
+    "Altered enhancement",
+    "A rapid decrease in contrast uptake can exaggerate the apparent loss of viable cells."
+  ],
+  "local-delivery": [
+    "Catheter position",
+    "Distribute local agent",
+    "Activity pattern",
+    "Predicting a delivery pattern before infusion is a separate task from using the measured distribution afterward."
+  ],
+  "tumor-treating-fields": [
+    "Scalp array positions",
+    "Model head conductivity",
+    "Electric field map",
+    "Spatial exposure estimates cannot establish the best time to start treatment."
+  ],
+  "rano": [
+    "Dated follow-up scans",
+    "Apply confirmation rules",
+    "Response category",
+    "A later confirming scan can adjudicate the event while remaining unavailable to the original forecast."
+  ],
+  "baseline-scan": [
+    "Imaging timeline",
+    "Choose comparison date",
+    "Reference scan",
+    "The correct starting image depends on whether the question concerns surgery, response or forecasting."
+  ],
+  "overall-survival": [
+    "Defined time origin",
+    "Follow vital status",
+    "Time to death",
+    "A difference between group medians does not specify the extra lifetime of any individual."
+  ],
+  "progression-free-survival": [
+    "Trial entry",
+    "Track first event",
+    "Event-free interval",
+    "Progression or death can end follow-up for this endpoint under the prespecified study rules."
+  ],
+  "censoring": [
+    "Incomplete follow-up",
+    "Record last known status",
+    "Censored time",
+    "A participant alive at last contact has an unknown later death time."
+  ],
+  "local-control": [
+    "Treated anatomy",
+    "Locate later failure",
+    "Local control status",
+    "A recurrence outside the evaluated region can occur despite sustained control within it."
+  ],
+  "toxicity": [
+    "Treatment exposure",
+    "Assess adverse effects",
+    "Harm and severity",
+    "A smaller lesion may come at the cost of impaired function or severe tissue injury."
+  ],
+  "clinical-endpoint": [
+    "Decision question",
+    "Define observable outcome",
+    "Study endpoint",
+    "An imaging change and a survival benefit require distinct outcomes and follow-up."
+  ],
+  "prognostic-marker": [
+    "Baseline marker",
+    "Compare outcome risks",
+    "Prognostic association",
+    "Higher baseline risk alone cannot identify who gains more from a particular treatment."
+  ],
+  "predictive-marker": [
+    "Marker-defined groups",
+    "Compare treatment effects",
+    "Differential benefit",
+    "Evidence from one treatment alone cannot identify a difference in benefit relative to an alternative."
+  ],
+  "interaction": [
+    "Two subgroup effects",
+    "Estimate their difference",
+    "Interaction contrast",
+    "Different significance labels across subgroups do not establish that the treatment effects differ."
+  ],
+  "randomized-trial": [
+    "Eligible participants",
+    "Assign by chance",
+    "Comparable policy groups",
+    "Equal access to imaging in both groups can isolate the effect of adding a forecast."
+  ],
+  "historical-control": [
+    "Earlier treated cohort",
+    "Match measured features",
+    "External comparison",
+    "Matching observed features leaves room for differences in unmeasured health and surveillance."
+  ],
+  "prospective-study": [
+    "Enrolled participants",
+    "Collect future outcomes",
+    "Planned observations",
+    "Collecting data prospectively does not guarantee that the model was fixed before outcomes became known."
+  ],
+  "external-validation": [
+    "Frozen model",
+    "Test at independent site",
+    "Transport performance",
+    "Two archives can share patients, so a change of dataset name alone cannot establish independence."
+  ],
+  "patient-split": [
+    "Repeated observations",
+    "Group by person",
+    "Disjoint patient sets",
+    "Keeping every biopsy from one patient together prevents shared anatomy from crossing into the test set."
+  ],
+  "temporal-holdout": [
+    "Decision date",
+    "Seal later measurements",
+    "Unseen test visit",
+    "A forecast must be stored before the next image is revealed for scoring."
+  ],
+  "recurrence-coverage": [
+    "Target and recurrence",
+    "Measure intersection",
+    "Recurrence fraction",
+    "Equal target size isolates spatial prioritization while leaving the effect of redistributed dose unknown."
+  ],
+  "days-gained": [
+    "Observed treated size",
+    "Match untreated curve",
+    "Modeled time delay",
+    "A delay in reaching the same tumor size need not equal added survival time."
+  ],
+  "clinical-utility": [
+    "Proposed decision rule",
+    "Weigh harms and benefits",
+    "Value of acting",
+    "Better predictions matter clinically when the resulting decisions improve outcomes at an acceptable cost."
+  ]
+}

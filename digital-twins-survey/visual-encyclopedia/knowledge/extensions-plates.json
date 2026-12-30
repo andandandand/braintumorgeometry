@@ -1,0 +1,152 @@
+{
+  "study-design-code": [
+    "Selected claim",
+    "Inspect study design",
+    "E0–E6 or NA",
+    "An intervention receives E6 even if the outcome is unchanged. Personalization and molecular roles are coded separately."
+  ],
+  "point-spread-function": [
+    "Ideal point",
+    "Spread its signal",
+    "Image footprint",
+    "Two nearby points can blur into one spot when their footprints overlap. Smaller displayed pixels alone cannot separate them."
+  ],
+  "jacobian-determinant": [
+    "Small tissue patch",
+    "Apply deformation",
+    "Local area ratio",
+    "Doubling a patch’s length and halving its width preserves its area despite the change in shape."
+  ],
+  "multiatlas-inversion": [
+    "Candidate anatomies",
+    "Fit the same scan",
+    "Range of forecasts",
+    "Moving a plausible pre-tumor ventricle changes the barrier encountered by an otherwise identical growth model."
+  ],
+  "physics-residual": [
+    "Estimated field",
+    "Check evolution law",
+    "Residual map",
+    "A mismatch at an interface can reflect the boundary condition, the fit to the image or the numerical grid."
+  ],
+  "sampling-kernel": [
+    "Local abundances",
+    "Weight by location",
+    "Specimen average",
+    "A biopsy samples a region. The predicted value at its center can differ from the regional average."
+  ],
+  "lineage-tracing": [
+    "Labeled ancestor",
+    "Track descendants",
+    "States by lineage",
+    "A lineage can occupy several cell states. Changing state frequencies alone cannot establish clonal replacement."
+  ],
+  "hierarchical-model": [
+    "Group estimates",
+    "Add individual data",
+    "Patient estimate",
+    "A precisely dated series can shift an individual estimate away from the group average. Sparse data favor the average."
+  ],
+  "cross-fitting": [
+    "Training folds",
+    "Hold out each fold",
+    "Out-of-fold features",
+    "All visits from one person stay together when the first model predicts inputs for a second model."
+  ],
+  "multimodal-posterior": [
+    "Alternative histories",
+    "Apply prior and fit",
+    "Distinct peaks",
+    "Two likely source locations can have an unlikely average. Keeping both alternatives preserves their separate forecasts."
+  ],
+  "innovation": [
+    "Pre-scan forecast",
+    "Subtract from scan",
+    "Forecast residual",
+    "A measured radius of 20 mm minus a predicted 18 mm gives an innovation of +2 mm."
+  ],
+  "persistence-forecast": [
+    "Latest image",
+    "Carry forward unchanged",
+    "Reference forecast",
+    "Persistence can perform well over short intervals. A useful comparison holds the prediction date and scoring rule fixed."
+  ],
+  "conditional-forecast": [
+    "Known future size",
+    "Predict the location",
+    "Spatial agreement",
+    "An accurate location at a supplied volume leaves the time needed to reach that volume unresolved."
+  ],
+  "robust-planning": [
+    "Plausible scenarios",
+    "Check each plan",
+    "Risk and feasibility",
+    "For each anatomy, evaluate both tumor coverage and exposure of nearby structures before comparing candidate plans."
+  ],
+  "concordance-correlation": [
+    "Paired measurements",
+    "Check line of equality",
+    "Agreement coefficient",
+    "A constant offset can preserve perfect linear correlation while reducing agreement with the reference."
+  ],
+  "estimand": [
+    "Eligible patients",
+    "Specify the contrast",
+    "Target quantity",
+    "Averaging visits within each person before combining patients keeps the most frequently scanned individual from dominating the estimate."
+  ],
+  "proper-scoring-rule": [
+    "Predicted distribution",
+    "Reveal the outcome",
+    "Forecast loss",
+    "With a proper score, a forecaster minimizes expected loss by reporting the distribution it believes is true."
+  ],
+  "ablation-study": [
+    "Complete model",
+    "Remove one component",
+    "Paired loss change",
+    "Keeping the same people, inputs and forecast dates in both comparisons isolates the contribution of the removed component."
+  ],
+  "numerical-quadrature": [
+    "Integration points",
+    "Sum weighted values",
+    "Integral estimate",
+    "More points can reduce spacing error. They cannot recover the contribution from a region left outside the grid."
+  ],
+  "mape": [
+    "Absolute error",
+    "Divide by reference",
+    "Mean percentage error",
+    "The same 2 mL miss contributes 20% for a 10 mL reference and 5% for a 40 mL reference."
+  ],
+  "negative-control": [
+    "Same proxy values",
+    "Reverse assumed link",
+    "Coverage failure",
+    "Reversing the assumed link preserved interval width but reduced synthetic log-speed coverage from 90.1% to 31.9%."
+  ],
+  "target-trial": [
+    "Clinical question",
+    "Specify trial protocol",
+    "Record-based analysis",
+    "Align eligibility, assignment and follow-up. Later group assignment can favor people who survived until that point."
+  ],
+  "positivity": [
+    "Decision histories",
+    "Check observed actions",
+    "Supported comparisons",
+    "If a group never received the proposed action, reweighting its records cannot reveal outcomes under that action."
+  ],
+  "off-policy-evaluation": [
+    "Recorded decisions",
+    "Compare action rules",
+    "Estimated policy value",
+    "When proposed actions rarely occurred under recorded care, a small number of trajectories can dominate the estimate."
+  ],
+  "silent-evaluation": [
+    "Prospective inputs",
+    "Run alongside care",
+    "Feasibility record",
+    "Time stamps reveal whether a forecast arrived before the decision. Withholding it prevents it from influencing care."
+  ]
+}
