@@ -153,6 +153,10 @@ The [driver](run_anatomy.sh) copies source into a fresh private directory and re
 
 The crossed bootstrap resamples whole brain and lesion labels independently, preserving all paired draws within cells. Intervals describe sensitivity to the selected levels. Permuting brain labels within lesions tests a common host effect on signed differences, with Holm correction across the four cutoffs. The two exploratory binary tests evaluate alignment of counts across lesions and agreement across seeds for a given lesion and host. The latter permutes entire brain rows independently per draw to retain the dependence among lesions. Neither test establishes a causal effect of anatomy. The lesion-by-brain remainder includes finite-seed variation. The reference anatomy was used during selection, so the analysis also reports a B02–B10 subset. All outputs, including geometry, media and measurements, remain private.
 
+## Native BraTS anatomy
+
+The [paired study](NATIVE.md) restores each of the ten lesions to its own MRI and original position. It compares all four models against the same lesions across ten generated hosts. A second run tests how estimating tissue beneath the lesion affects the results. The reproducible workflow includes a private interactive 3D comparison with optional matched axial slices beside both brains.
+
 ## Model choices and controls
 
 1. [Preparation](prepare.py) resamples the generated intensity volume to a 1 mm RAS grid. The seeded search takes the first fitting, connected 12–55 mL training annotation with all three labels. It checks the source digest, reorients axes and uses a whole-voxel translation with exact containment. No lesion scaling, clipping or MRI intensity transplantation occurs. Placement follows the approximate relative site and does not establish anatomical correspondence. This selects for moderate, contiguous lesions.

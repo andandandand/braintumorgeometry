@@ -1,0 +1,208 @@
+<style>
+#anatomy{margin-top:1.05rem;border-bottom:1px solid var(--line);padding-bottom:1.4rem}
+#anatomy :is(.settings,.timebar,.display,.tools,.setting,.pairtitle,.key){display:flex;align-items:center;flex-wrap:wrap}
+#anatomy .settings,#anatomy .display{justify-content:space-between;gap:.8rem 1.5rem}
+#anatomy .timebar,#anatomy .setting,#anatomy .tools{gap:.4rem;font-size:.94rem;color:var(--muted)}
+#anatomy .setting{gap:.6rem}#anatomy .tools{gap:.8rem 1.2rem}
+#anatomy button,#anatomy select{border:1px solid #446075;background:#102234;color:var(--ink);border-radius:5px;font:inherit;line-height:1.15;cursor:pointer;padding:.61rem .85rem;min-height:2.5rem;min-width:2.65rem;margin:0;width:auto}
+#anatomy button:hover,#anatomy select:hover{border-color:var(--native)}
+#anatomy button[aria-pressed=true]{background:var(--native);color:#08202a;font-weight:650;border-color:var(--native)}
+#anatomy a{color:var(--native);font-weight:550;text-underline-offset:.2em}
+#anatomy .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem;margin:1.2rem 0 .65rem}
+#anatomy .pairtitle{gap:.3rem 1rem;justify-content:space-between;color:var(--ink);font-weight:630;font-size:1.07rem}
+#anatomy output{color:var(--native);font-weight:600}
+#anatomy .stage{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;position:relative;}
+#anatomy .stage canvas{width:100%;height:clamp(290px,44vh,510px);display:block;touch-action:none;cursor:grab}
+#anatomy .stage canvas:active{cursor:grabbing}
+#anatomy .slice{display:none;align-items:center;justify-content:center;aspect-ratio:1;width:100%}
+#anatomy .slice svg{display:block;width:100%;height:auto;background:black;border:1px solid var(--line);border-radius:6px}
+#anatomy .slice text{fill:#c4dae9;font:10px system-ui}
+#anatomy .slice path{stroke-linejoin:round;stroke-width:1.7}
+#anatomy[data-ready=yes][data-axial=yes] .stage{grid-template-columns:minmax(0,1.52fr) minmax(0,1fr);gap:.25rem}
+#anatomy[data-ready=yes][data-axial=yes] .slice{display:flex}
+#anatomy[data-ready=yes][data-axial=yes] canvas{height:auto;aspect-ratio:1}
+#anatomy .stage{overflow:hidden}
+#anatomy .stage canvas:focus-visible{outline-offset:-3px}
+#anatomy #an-working{color:var(--gold);font-size:1rem;margin:.5rem 0}
+#anatomy .display{border-top:1px solid var(--line);padding-top:.85rem}
+#anatomy .key{gap:1rem;font-size:.92rem;color:var(--muted)}
+#anatomy input{accent-color:var(--native);cursor:pointer}#anatomy input[type=range]{width:115px;margin:0}
+#anatomy input[type=checkbox]{width:17px;height:17px;margin:0}
+#anatomy .key i{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--native);margin-right:.45rem}
+#anatomy .key .annotation{color:#d8b8ff}#anatomy .key .annotation input{accent-color:#c79dfc}
+#anatomy .note{font-size:.92rem;margin:.75rem 0 0}
+#anatomy .subtle{font-weight:400;color:var(--muted)}
+#anatomy[data-ready=no] canvas{visibility:hidden}
+#anatomy #an-axial-note{display:none;color:#f5cd84}#anatomy[data-ready=yes][data-axial=yes] #an-axial-note{display:inline}
+@media(max-width:62rem){
+ #anatomy .settings{justify-content:flex-start;gap:.6rem 1rem}
+ #anatomy .duo{gap:.8rem}#anatomy .stage canvas{height:auto;aspect-ratio:1}
+ #anatomy .pairtitle{font-size:1rem}
+}
+@media(max-width:48rem){
+ #anatomy .duo{gap:1rem .5rem}
+ #anatomy[data-axial=yes] .duo{grid-template-columns:1fr}
+ #anatomy[data-ready=yes][data-axial=yes] .stage{grid-template-columns:1.45fr 1fr}
+ #anatomy .pairtitle{font-size:.92rem;gap:.1rem .5rem}
+ #anatomy :is(.setting,.timebar,.tools,.key,.note){font-size:.85rem}
+ #anatomy .timebar{gap:.23rem}#anatomy :is(button,select){padding:.55rem .48rem;min-width:2.2rem}
+ #anatomy .tools{gap:.7rem 1rem}#anatomy .settings{gap:.55rem .85rem}
+ #anatomy .timebar:first-of-type{order:4;flex-basis:100%}
+ #anatomy .settings>a{display:none}
+}
+@media print{#anatomy .settings,#anatomy .tools{display:none}#anatomy .duo,.stage{break-inside:avoid}#anatomy .stage canvas{height:auto;aspect-ratio:1}}
+</style>
+<section id="anatomy" aria-label="Linked 3D brain and tumor comparison" data-ready="no" data-axial="no">
+<div class="settings">
+<label class="setting">Lesion <select id="an-case"></select></label>
+<div class="timebar" id="an-day" role="group" aria-label="Simulation day">Day</div>
+<div class="timebar" id="an-cut" role="group" aria-label="Density cutoff">Density ≥</div>
+<button id="an-slice" aria-pressed="false">Axial slices</button>
+<a href="#measurements">Results ↓</a>
+</div>
+<div id="an-working" role="status">Loading the two 3D brains…</div>
+<div class="duo">
+<div><div class="pairtitle"><span>Original BraTS brain</span><output id="an-ml0"></output></div>
+<div class="stage"><canvas id="an-left" tabindex="0" aria-label="Original brain and tumor in 3D. Drag or use arrow keys to rotate both brains."></canvas><div class="slice" id="an-plane0"></div></div></div>
+<div><div class="pairtitle"><span>Generated brain <span class="subtle">B01</span></span><output id="an-ml1"></output></div>
+<div class="stage"><canvas id="an-right" tabindex="0" aria-label="Generated brain and tumor in 3D. Drag or use arrow keys to rotate both brains."></canvas><div class="slice" id="an-plane1"></div></div></div>
+</div>
+<div class="display">
+<div class="key"><span><i></i>Local CA simulation</span>
+<label class="setting annotation"><input id="an-label" type="checkbox" checked> BraTS annotation</label></div>
+<div class="tools">
+<label class="setting">Brain opacity <input id="an-alpha" type="range" min="16" max="68" value="38"><output id="an-opacity">38%</output></label>
+<button id="an-reset">Reset view</button>
+</div></div>
+<p class="note">Drag either brain or use the arrow keys to rotate both. The blue surfaces approximate the brain outlines. The annotation includes swelling. The simulated tumor changes with the day and density cutoff. <span id="an-axial-note">Gold traces the axial level on each 3D brain. The slices show the same level within the lesion, with the patient’s right on the left.</span></p>
+<p class="note">The volumes above show one local cellular automaton (CA) draw, seed 42, with tissue estimated from the opposite side of the brain where possible. The results below average eight draws and ten generated brains. The simulated days represent model time.</p>
+<noscript>Enable JavaScript in an offline browser to view the 3D comparison.</noscript>
+</section>
+<script>
+__RENDERER__
+</script>
+<script>
+(()=>{
+'use strict';
+const data=__PAIRS__, packets=__PACKETS__;
+const get=id=>document.getElementById('an-'+id), section=document.getElementById('anatomy');
+const canvases=[get('left'),get('right')], days=[0,7,14,28,56], cuts=[20,30];
+const controls={day:4,cut:0}, initial=[.57,.65];
+let [yaw,pitch]=initial, token=0, active=null, scene, frame, finish, pressed=null;
+const cache=new Map();
+try{scene=new GliomaGL()}catch{scene=new Software3D()}
+function markReady(value,message=''){
+ section.dataset.ready=value?'yes':'no';get('working').hidden=!message;get('working').textContent=message;
+}
+function mesh(name){
+ if(!cache.has(name)){
+  const s=atob(packets[name]),bytes=new Uint8Array(s.length);
+  for(let i=0;i<s.length;i++)bytes[i]=s.charCodeAt(i);
+  cache.set(name,GliomaGL.decode(bytes.buffer));
+ }
+ return cache.get(name);
+}
+function trim(keep){
+ for(const [name,loading] of cache)if(!keep.includes(name)){
+  cache.delete(name);loading.then(bank=>bank.forEach(m=>scene.dispose(m)),()=>{});
+ }
+}
+async function load(){
+ const request=++token,id=get('case').value;
+ markReady(false,'Loading the two 3D brains…');active=null;
+ for(let i=0;i<2;i++){get('ml'+i).textContent='';get('plane'+i).replaceChildren()}
+ const keys=['brain-'+id,'brain-B01','native-'+id,'generated-'+id];
+ trim(keys);
+ try{
+  const banks=await Promise.all(keys.map(mesh));if(token!==request)return;
+  const brains=banks.slice(0,2).map(b=>b.get('0:0:0'));
+  if(!brains.every(Boolean)||!banks.slice(2).every(b=>b.has('1:0:0')&&days.every(d=>cuts.every(c=>b.has('4:'+d+':'+c)))))throw Error();
+  active={id,brains,fields:banks.slice(2),views:data[id],width:1.105*Math.max(...brains.flatMap(b=>b.extent))};
+  markReady(true);render();
+ }catch{
+  if(token===request){active=null;trim([]);markReady(false,'3D data unavailable. Reopen this file in a current browser. Slices stay hidden until both 3D views load.')}
+ }
+}
+function drawLevel(canvas,view,config){
+ const ctx=canvas.getContext('2d'), r=GliomaGL.basis(yaw,pitch), scale=Math.min(canvas.width,canvas.height)/config.width;
+ const [cx,cy,cz]=config.center;
+ ctx.save();ctx.beginPath();
+ for(const [a,b] of view.level){
+  const x=a-cx,y=b-cy,z=view.z+1-cz;
+  ctx.lineTo(canvas.width/2+(x*r[0]+y*r[3])*scale,canvas.height/2-(x*r[1]+y*r[4]+z*r[7])*scale);
+ }
+ ctx.closePath();ctx.strokeStyle='#ffcb6e';ctx.lineWidth=Math.max(1,scale*.78);ctx.stroke();ctx.restore();
+}
+function draw(low=false){
+ if(!active)return;
+ const {brains,fields,width,views}=active;
+ const alpha=Number(get('alpha').value)/100;
+ try{
+  for(const [i,canvas] of canvases.entries()){
+   const rect=canvas.getBoundingClientRect();
+   const ratio=Math.min(low?.84:2,window.devicePixelRatio||1,(low?420:1100)/Math.max(1,rect.width));
+   const w=Math.max(1,Math.round(rect.width*ratio)),h=Math.max(1,Math.round(rect.height*ratio));
+   if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+   const brain=brains[i],field=fields[i],key='4:'+days[controls.day]+':'+cuts[controls.cut];
+   const layers=[{mesh:field.get(key),color:[.13,.97,.78]}];
+   if(get('label').checked)layers.push({mesh:field.get('1:0:0'),color:[.78,.52,1.],over:true,opacity:.22});
+   const config={brain,center:brain.center,width,yaw,pitch,alpha,layers};
+   scene.paint(canvas,config);
+   if(section.dataset.axial==='yes')drawLevel(canvas,views[i],config);
+  }
+  section.dataset.engine=scene instanceof GliomaGL?'webgl':'software';
+  section.dataset.case=active.id;
+  section.dataset.day=days[controls.day];section.dataset.cut=cuts[controls.cut];
+ }catch(err){
+  if(scene instanceof GliomaGL){scene=new Software3D();draw(low);return}
+  active=null;markReady(false,'Unable to render both brains. Reload the file or choose another case.');
+ }
+}
+function schedule(){
+ cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>draw(true));clearTimeout(finish);finish=setTimeout(()=>draw(),145);
+}
+function render(){
+ for(const key of ['day','cut'])get(key).querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===controls[key])));
+ get('opacity').textContent=get('alpha').value+'%';
+ if(!active)return;
+ const {views}=active,size=Math.max(...views.flatMap(v=>[v.w,v.h]));
+ draw();if(!active)return;
+ views.forEach((v,i)=>{
+  get('ml'+i).textContent=v.ml[controls.cut][controls.day].toFixed(3)+' mL';
+  get('plane'+i).innerHTML=section.dataset.axial!=='yes'?'':`<svg role="img" aria-label="Matched axial slice with simulated tumor and selected contour" viewBox="0 0 ${size} ${size}">
+  <g transform="translate(${(size-v.w)/2},${(size-v.h)/2})"><image width="${v.w}" height="${v.h}" href="${v.scan}"/>
+  <path fill="#11ddb944" stroke="#53f1de" d="${v.curves[controls.cut][controls.day]}"/>
+  <path fill="none" stroke="#d69bff" d="${get('label').checked?v.tumor:''}"/></g>
+  <text x="5" y="${size/2}">R</text><text x="${size-12}" y="${size/2}">L</text>
+  <path d="M7 ${size-10}h20" stroke="#fff"/><text x="31" y="${size-7}">20 mm</text></svg>`;
+ });
+}
+for(const id of Object.keys(data))get('case').add(new Option(id,id));
+for(const [key,values] of [['day',days],['cut',cuts]])values.forEach((v,i)=>{
+ const b=document.createElement('button');b.textContent=key==='cut'?(v/100).toFixed(2):v;
+ b.onclick=()=>{controls[key]=i;render()};get(key).append(b);
+});
+get('case').onchange=load;get('label').onchange=render;
+get('alpha').oninput=()=>{get('opacity').textContent=get('alpha').value+'%';schedule()};
+get('slice').onclick=()=>{
+ const enabled=section.dataset.axial!=='yes';section.dataset.axial=enabled?'yes':'no';
+ get('slice').setAttribute('aria-pressed',String(enabled));render();
+};
+function reset(){[yaw,pitch]=initial;get('alpha').value=38;render()}
+get('reset').onclick=reset;
+function orbit(dx,dy){yaw-=dx;pitch=Math.max(-1.56,Math.min(1.56,pitch+dy));schedule()}
+for(const c of canvases){
+ c.onpointerdown=e=>{if(!e.isPrimary)return;c.setPointerCapture(e.pointerId);pressed=[e.pointerId,e.clientX,e.clientY]};
+ c.onpointermove=e=>{if(pressed&&pressed[0]===e.pointerId){
+  const scale=3.15/c.clientWidth;orbit((e.clientX-pressed[1])*scale,(e.clientY-pressed[2])*scale);pressed=[e.pointerId,e.clientX,e.clientY];
+ }};
+ c.onpointerup=c.onlostpointercapture=c.onpointercancel=()=>{pressed=null};
+ c.onkeydown=e=>{
+  const delta={ArrowLeft:[-.2,0],ArrowRight:[.2,0],ArrowUp:[0,.2],ArrowDown:[0,-.2]}[e.key];
+  if(delta){e.preventDefault();orbit(...delta)}else if(e.key==='Home'){e.preventDefault();reset()}
+ };
+}
+const resize=new ResizeObserver(()=>{if(active)draw()});
+canvases.forEach(c=>resize.observe(c));render();load();
+})();
+</script>
