@@ -8,6 +8,7 @@ The [synthetic study](split-loss/README.md) includes a mirrored pair that the gl
 
 ## Explore the work
 
+- Download [Brain tumor modeling on NVIDIA DGX Spark](docs/nvidia-technology-briefing.html) and open it in a browser. This standalone presentation covers CUDA, PhysicsNeMo, synthetic MRI generation and Omniverse RTX. Use the arrow keys to advance and press **N** for speaker notes and sources.
 - Run the [DGX Spark glioma simulation](glioma_twin/README.md) to compare Fisher–Kolmogorov growth, a local cellular automaton and [two controls with global or regional rate matching](glioma_twin/README.md#four-model-comparison) in Omniverse RTX.
 - Read the [glioma digital twin assessment](docs/glioma-digital-twin.md) for a synthetic growth experiment, a hybrid cellular automaton and PDE proposal, and a test of what a later MRI could establish.
 - See the [BraTS glioma inverse-model study](glioma_inverse/README.md) for a DGX Spark comparison of diffusion-to-proliferation ratio recovery with three geometry losses.
