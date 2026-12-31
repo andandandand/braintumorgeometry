@@ -58,3 +58,18 @@ The private comparison includes mean changes, intervals, host ranges, case table
 The [surface exporter](native_meshes.py) derives an illustrative outer shell from the largest connected foreground of smoothed T1 at 0.43 and fills holes. Smoothing affects display geometry only. It checks closed triangle winding and every simulated voxel count. The [report builder](native_slices.py) verifies the matching source lesion, the full-volume measurements against both the audits and mesh metadata, and the common 1 mm offset used for surface coordinates. The [renderer](native_renderer.js) uses WebGL 2 with a software fallback. Use a current offline browser with gzip stream support.
 
 Position, tissue estimation, brain boundaries and automaton alignment can all affect this comparison. The ten lesions were originally selected for intact placement in a generated brain. These simulations do not measure clinical growth or validate a patient forecast. Keep all derived images, logs, manifests, per-case results and reports private.
+
+## Daily 3D playback
+
+The [daily exporter](daily.py) replays the first paired draw with the original simulation settings on the same CUDA runtime. The two input directories contain the completed crossed study and the original-brain study. Mount them read-only and use a separate private output directory.
+
+```sh
+umask 077
+python -m glioma_twin.daily "$CROSS_DIR" "$NATIVE_DIR" "$DAILY_DIR"
+```
+
+Day 0 is the initialized density field. Each of the next 56 frames follows one day of simulated growth. The replay uses the original time step, daily patch updates and random seeds. Before writing a case, the exporter checks every voxel against all four archived density fields on days 0, 7, 14, 28 and 56. A mismatch stops the export. To continue an interrupted export with unchanged inputs, use `--resume` in the same output directory.
+
+The synthetic packets contain all four models. The original-brain packets contain the local model used in the paired viewer. Each packet stores the masks for density at or above 0.20 and 0.30 and the corresponding voxel counts for all 57 days. On the 1 mm grid, divide each count by 1,000 for mL. Between frames, the packet records which voxels changed membership. Rendering can smooth the surface without changing the count.
+
+These are simulated daily states from one draw. The eight-draw study summaries stay unchanged. The packets retain lesion geometry and belong with the restricted study outputs.

@@ -87,8 +87,15 @@ class _Patches:
 @torch.inference_mode()
 def simulate(c0, diffusion, mask, spacing, *, device="cpu", days=DAYS,
              rho=0.025, contrast=0.5, patch_mm=4., seed=42, ensemble=3, shuffle_seed=None,
-             regional=False, time_refinement=1, tissue_only=False):
-    """Return NumPy trajectories and ensemble summaries. The first draw is retained."""
+             regional=False, time_refinement=1, tissue_only=False, retain_tissue_vectors=False):
+    """Return NumPy trajectories and ensemble summaries. The first draw is retained.
+
+    With tissue_only and retain_tissue_vectors, trajectory frames have shape
+    (1, 1, N) in mask.ravel() order. This avoids allocating a full grid for
+    every day of a dense time series. The default output remains ZYX.
+    """
+    if retain_tissue_vectors and not tissue_only:
+        raise ValueError("Retaining tissue vectors requires tissue_only")
     spacing = float(spacing)
     if not np.isfinite([spacing, rho, contrast, patch_mm]).all() or spacing <= 0 or rho < 0:
         raise ValueError("Expected finite parameters, positive spacing and nonnegative rho")
@@ -128,7 +135,9 @@ def simulate(c0, diffusion, mask, spacing, *, device="cpu", days=DAYS,
             from tissue import Tissue
         patches = Tissue(tissue, patches)
         start, d, tissue = map(patches.take, (start, d, tissue))
-        make_faces, advance, restore = patches.faces, patches.advance, patches.unpack
+        make_faces, advance = patches.faces, patches.advance
+        if not retain_tissue_vectors:
+            restore = patches.unpack
     shuffled_volumes, records, region_rates, state_counts = [], [], [], []
     cutoff_counts = []
     first_shuffled = None
