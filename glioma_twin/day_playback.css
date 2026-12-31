@@ -1,0 +1,44 @@
+.reveal .slides .day-player {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  vertical-align: middle;
+  gap: 12px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.reveal .slides .day-player .day-toggle {
+  display: grid;
+  place-items: center;
+  border: none;
+  background: var(--mint);
+  color: #04242b;
+  border-radius: 50%;
+  padding: 0;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  touch-action: manipulation;
+}
+.reveal .slides .day-player .day-toggle:hover { background: #99f5e5; color: #04242b }
+.day-toggle svg { display: block; width: 23px; height: 23px; fill: currentColor }
+.day-player[data-playing="true"] .play-icon,
+.day-player[data-playing="false"] .pause-icon { display: none }
+.reveal .slides .day-player .day-speed {
+  font: 600 18px/1.1 Source, sans-serif;
+  height: 34px;
+  min-height: 34px;
+  width: 77px;
+  padding: 2px 3px 2px 7px;
+  border-radius: 5px;
+  color: var(--ink);
+  background-color: #13293a;
+  border: 1px solid #536e82;
+  font-variant-numeric: tabular-nums;
+}
+.reveal .slides .day-player .day-speed:hover { border-color: var(--mint) }
+.reveal .slides .day-player :is(button, select):focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
