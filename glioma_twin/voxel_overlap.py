@@ -5,6 +5,7 @@ The JSON output contains lesion geometry. Keep it as private as the inputs.
 Each record [z, y, x, length, label] covers integer voxel centers, including
 the first x. Labels 1, 2 and 3 mean local only, regional only and both.
 """
+import argparse
 import json
 from pathlib import Path
 import sys
@@ -42,7 +43,33 @@ def overlap(local, regional, cutoff):
     return dict(cutoff=cutoff, counts=counts, runs=records)
 
 
-def export(directory):
+def sweep_events(local, regional):
+    """Emit the first excluded cutoff for each changing model/voxel pair.
+
+    Cutoffs use integer millionths from 200000 to 300000. Within this range
+    the .20 union, in ZYX scan order, contains every voxel we can count.
+    The second integer is twice the ordinal in that union plus 0 for local
+    or 1 for regional. Tied events must be applied together.
+    """
+    if local.ndim != 3 or local.shape != regional.shape:
+        raise ValueError("Both inputs must share one ZYX grid")
+    if any(x.dtype != np.float32 or not np.isfinite(x).all() for x in (local, regional)):
+        raise ValueError("Expected finite float32 density fields")
+    ticks = (np.arange(200000, 300001) / 1e6).astype(np.float32)
+    union = (local >= ticks[0]) | (regional >= ticks[0])
+    events = []
+    for model, field in enumerate((local, regional)):
+        values = field[union]
+        changed = np.flatnonzero((values >= ticks[0]) & (values < ticks[-1]))
+        first_out = np.searchsorted(ticks, values[changed], side='right')
+        if not (np.all(ticks[first_out - 1] <= values[changed])
+                and np.all(ticks[first_out] > values[changed])):
+            raise ValueError("Threshold boundary mismatch")
+        events.extend(zip((200000 + first_out).tolist(), (2 * changed + model).tolist()))
+    return sorted(events)
+
+
+def export(directory, sweep=False):
     directory = Path(directory)
     audit = json.loads((directory / 'checks.json').read_text())
     with np.load(directory / 'comparison.npz', allow_pickle=False) as data:
@@ -64,9 +91,17 @@ def export(directory):
         if [round(n * 1000) for n in recorded] != [a + common, b + common, a + b]:
             raise ValueError("Mismatch with saved model volumes or symmetric difference")
         cuts.append(result)
-    return dict(shape=list(local.shape), day=56, spacing=1, cuts=cuts)
+    result = dict(shape=list(local.shape), day=56, spacing=1, cuts=cuts)
+    if sweep:
+        result['events'] = sweep_events(local, regional)
+    return result
 
 
 if __name__ == '__main__':
-    json.dump(export(Path(sys.argv[1]) if len(sys.argv) > 1 else Path.cwd()),
-              sys.stdout, separators=(',', ':'), allow_nan=False)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('directory', nargs='?', default=Path.cwd(), type=Path)
+    parser.add_argument('--sweep', action='store_true',
+                        help='Include all voxel changes between 0.20 and 0.30')
+    args = parser.parse_args()
+    json.dump(export(args.directory, args.sweep), sys.stdout,
+              separators=(',', ':'), allow_nan=False)

@@ -3,9 +3,9 @@ import unittest
 import numpy as np
 
 if __package__:
-    from .voxel_overlap import overlap
+    from .voxel_overlap import overlap, sweep_events
 else:
-    from voxel_overlap import overlap
+    from voxel_overlap import overlap, sweep_events
 
 
 class TestVoxelOverlap(unittest.TestCase):
@@ -29,3 +29,27 @@ class TestVoxelOverlap(unittest.TestCase):
         for b in (a[0], a.astype('d'), a + np.nan):
             with self.assertRaises(ValueError):
                 overlap(a, b, .2)
+
+    def test_sweep_is_inclusive_and_groups_tied_events(self):
+        local = np.array([[[0, .20, .30, .225, .25, .199999]]], 'f')
+        regional = np.array([[[0, .20, .299999, .30, 0, .22]]], 'f')
+        self.assertEqual(sweep_events(local, regional), [
+            (200001, 0), (200001, 1), (220001, 9), (225001, 4),
+            (250001, 6), (300000, 3)])
+
+    def test_sweep_reconstructs_masks_in_scan_order(self):
+        rng = np.random.default_rng(42)
+        local, regional = rng.uniform(.14, .36, (2, 4, 5, 6)).astype('f')
+        events = sweep_events(local, regional)
+        union = (local >= .20) | (regional >= .20)
+        counts = ((local[union] >= .20).astype('u1')
+                  + 2 * (regional[union] >= .20).astype('u1'))
+        i = 0
+        for tick in sorted({200000, 300000} | {k for t, _ in events for k in (t-1, t)}):
+            while i < len(events) and events[i][0] <= tick:
+                _, code = events[i]
+                counts[code // 2] ^= 1 << (code % 2)
+                i += 1
+            threshold = np.float32(tick / 1e6)
+            direct = (local >= threshold).astype('u1') + 2 * (regional >= threshold).astype('u1')
+            np.testing.assert_array_equal(counts, direct[union])

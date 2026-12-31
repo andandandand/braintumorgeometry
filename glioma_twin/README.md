@@ -187,6 +187,10 @@ At each cutoff, 0.20 and 0.30, a model counts the full 1 mm³ voxel if its norma
 
 For each cutoff, subtract the regional-only count from the local-only count. Shared voxels cancel. Divide the difference by 1,000 for mL. A negative difference at 0.20 followed by a positive one at 0.30 shows a reversal for this pair of simulations. The study-wide count instead uses the paired means over eight runs per placement.
 
+Add `--sweep` to export the voxel changes for an interactive cutoff from 0.20 through 0.30 in steps of 0.000001. Start with the voxels counted by either model at 0.20, in ZYX scan order with X varying fastest. Each entry in `events` is a pair `[tick, code]`. The tick gives the first cutoff in millionths that excludes this voxel from one model. The exporter compares float32 densities and cutoffs, so equality still counts. The zero-based voxel index is `code // 2`. Even codes refer to the local model and odd codes to the regional model.
+
+As the cutoff rises, clear the indicated model bit for every event up to and including the selected tick. Restore those bits when moving down. Apply events at a shared tick together before comparing totals. Keep the event list private with the voxel maps.
+
 ## Model choices and controls
 
 1. [Preparation](prepare.py) resamples the generated intensity volume to a 1 mm RAS grid. The seeded search takes the first fitting, connected 12–55 mL training annotation with all three labels. It checks the source digest, reorients axes and uses a whole-voxel translation with exact containment. No lesion scaling, clipping or MRI intensity transplantation occurs. Placement follows the approximate relative site and does not establish anatomical correspondence. This selects for moderate, contiguous lesions.
