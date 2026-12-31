@@ -127,6 +127,19 @@ def _totals(counts):
     return np.concatenate([arms, gap], axis=-2)
 
 
+def _native_reversal_details(counts):
+    """Band means and seed checks for one lesion, using integer voxel counts."""
+    local, regional = counts[:, 1, :], counts[:, 3, :]
+    gaps = local - regional
+    omitted = gaps.sum(axis=0) - gaps
+    low, high = CUTS.index(.20), CUTS.index(.30)
+    band = {name: float((values[:, low] - values[:, high]).sum()*ML/len(counts))
+            for name, values in (("local", local), ("regional", regional),
+                                 ("local_minus_regional", gaps))}
+    return dict(native_band_ml=band, native_draw_counts=_tally(_classify(gaps)),
+                native_omit_one_counts=_tally(_classify(omitted)))
+
+
 def summarize(native, synthetic):
     counts, method = _native(Path(native))
     patients = _totals(counts)
@@ -145,7 +158,8 @@ def summarize(native, synthetic):
     host_sign = _classify(hosts[:, :, -1])
     average_sign = _classify(host_totals[:, -1])
     cases = [dict(case=case, native=str(native_sign[i]), synthetic_mean=str(average_sign[i]),
-                  host_counts=_tally(host_sign[:, i])) for i, case in enumerate(LESIONS)]
+                  host_counts=_tally(host_sign[:, i]), **_native_reversal_details(counts[i]))
+             for i, case in enumerate(LESIONS)]
     reversal = dict(native_counts=_tally(native_sign), placement_counts=_tally(host_sign),
                     synthetic_mean_counts=_tally(average_sign), cases=cases)
 

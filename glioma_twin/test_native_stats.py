@@ -110,6 +110,30 @@ def test_reversal_classifies_paired_draw_means_at_each_placement(study):
     assert high["above_hosts"] == 10
 
 
+def test_native_band_uses_paired_voxel_totals_before_rounding(study):
+    from glioma_twin.native_stats import summarize
+    report, rows = summarize(*study)
+    tied, fragile, stable = report["reversal"]["cases"][:3]
+    assert tied["native_band_ml"] == pytest.approx(
+        dict(local=4, regional=4.35, local_minus_regional=-.35))
+    # The low-cutoff gap is just one negative voxel summed over eight draws.
+    assert fragile["native_band_ml"] == pytest.approx(
+        dict(local=4, regional=4.350125, local_minus_regional=-.350125))
+    assert stable["native_band_ml"] == pytest.approx(
+        dict(local=4, regional=4.65, local_minus_regional=-.65))
+    assert not {"native_band_ml", "native_draw_counts", "native_omit_one_counts"} & rows[0].keys()
+
+
+def test_individual_draws_and_seven_draw_means_have_distinct_tallies(study):
+    from glioma_twin.native_stats import summarize
+    report, _ = summarize(*study)
+    tied, fragile, stable = report["reversal"]["cases"][:3]
+    assert tied["native_omit_one_counts"] == dict(expected=4, opposite=0, same=4, tie=0)
+    assert fragile["native_draw_counts"] == dict(expected=1, opposite=0, same=7, tie=0)
+    assert fragile["native_omit_one_counts"] == dict(expected=7, opposite=0, same=1, tie=0)
+    assert stable["native_omit_one_counts"] == dict(expected=8, opposite=0, same=0, tie=0)
+
+
 @pytest.mark.parametrize("index,wrong", [
     (0, "B11"), (1, "C00"), (2, "9"), (3, "43"), (4, "0.4"), (5, "hybrid"),
     (6, "18.0015"), (6, "nan"), (6, "17.999"), (7, "tie"),
