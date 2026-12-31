@@ -191,6 +191,17 @@ Add `--sweep` to export the voxel changes for an interactive cutoff from 0.20 th
 
 As the cutoff rises, clear the indicated model bit for every event up to and including the selected tick. Restore those bits when moving down. Apply events at a shared tick together before comparing totals. Keep the event list private with the voxel maps.
 
+Use `--inspect-final-switch` alone or with `--sweep` to locate the last change of leader on this grid.
+
+```bash
+umask 077
+python glioma_twin/voxel_overlap.py "$JOB/cross/B01/C01" --inspect-final-switch > "$JOB/switch.json"
+```
+
+The exporter skips ties when comparing leaders. If the lead never changes, `final_switch` is null. Otherwise, `previous_lead_tick` is the last tick the old leader was ahead and `switch_tick` is the first tick the new leader takes over. The intervening `last_tie_tick` is null for a direct switch. All ticks are in millionths.
+
+The exporter compares the original density grids at `switch_tick - 1` and `switch_tick`. The `changes` list contains each affected voxel once, with its zero-based `xyz` grid coordinates, `local_density`, `regional_density`, and `before` and `after` labels. Label 0 means neither model counts the voxel. A one-voxel difference in totals can involve several changes, so inspect the whole list before attributing the reversal to one voxel.
+
 ## Model choices and controls
 
 1. [Preparation](prepare.py) resamples the generated intensity volume to a 1 mm RAS grid. The seeded search takes the first fitting, connected 12–55 mL training annotation with all three labels. It checks the source digest, reorients axes and uses a whole-voxel translation with exact containment. No lesion scaling, clipping or MRI intensity transplantation occurs. Placement follows the approximate relative site and does not establish anatomical correspondence. This selects for moderate, contiguous lesions.

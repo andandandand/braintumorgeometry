@@ -69,7 +69,40 @@ def sweep_events(local, regional):
     return sorted(events)
 
 
-def export(directory, sweep=False):
+def final_switch(local, regional, events):
+    """Find the last strict change of leader, skipping ties between leads."""
+    start = np.float32(.20)
+    gap = np.zeros(100001, dtype=np.int64)
+    gap[0] = np.count_nonzero(local >= start) - np.count_nonzero(regional >= start)
+    for tick, code in events:
+        # A local loss decreases the gap. A regional loss increases it.
+        gap[tick - 200000] += 1 if code & 1 else -1
+    gap = gap.cumsum()
+    strict = np.flatnonzero(gap)
+    flips = np.flatnonzero(np.diff(np.sign(gap[strict])))
+    if not flips.size:
+        return None
+    i = flips[-1]
+    previous, switch = (200000 + strict[i:i+2]).tolist()
+    tie = switch - 1 if previous < switch - 1 else None
+
+    # Compare the original grids directly. Both models can lose the same
+    # voxel at one tick, or multiple voxels can change at once.
+    def labels(tick):
+        t = np.float32(tick / 1e6)
+        return (local >= t).astype('u1') + 2 * (regional >= t).astype('u1')
+
+    before, after = labels(switch - 1), labels(switch)
+    changes = []
+    for z, y, x in np.argwhere(before != after).tolist():
+        q = z, y, x
+        changes.append(dict(xyz=[x, y, z], before=int(before[q]), after=int(after[q]),
+                            local_density=float(local[q]), regional_density=float(regional[q])))
+    return dict(previous_lead_tick=previous, last_tie_tick=tie,
+                switch_tick=switch, changes=changes)
+
+
+def export(directory, sweep=False, inspect_final_switch=False):
     directory = Path(directory)
     audit = json.loads((directory / 'checks.json').read_text())
     with np.load(directory / 'comparison.npz', allow_pickle=False) as data:
@@ -92,8 +125,12 @@ def export(directory, sweep=False):
             raise ValueError("Mismatch with saved model volumes or symmetric difference")
         cuts.append(result)
     result = dict(shape=list(local.shape), day=56, spacing=1, cuts=cuts)
-    if sweep:
-        result['events'] = sweep_events(local, regional)
+    if sweep or inspect_final_switch:
+        events = sweep_events(local, regional)
+        if sweep:
+            result['events'] = events
+        if inspect_final_switch:
+            result['final_switch'] = final_switch(local, regional, events)
     return result
 
 
@@ -102,6 +139,8 @@ if __name__ == '__main__':
     parser.add_argument('directory', nargs='?', default=Path.cwd(), type=Path)
     parser.add_argument('--sweep', action='store_true',
                         help='Include all voxel changes between 0.20 and 0.30')
+    parser.add_argument('--inspect-final-switch', action='store_true',
+                        help='Include every voxel that changes on the final lead switch')
     args = parser.parse_args()
-    json.dump(export(args.directory, args.sweep), sys.stdout,
+    json.dump(export(args.directory, args.sweep, args.inspect_final_switch), sys.stdout,
               separators=(',', ':'), allow_nan=False)
