@@ -118,6 +118,25 @@ def test_native_local_only_checks_all_arms_and_preserves_input(tmp_path):
         daily.replay(folder, "cpu")
 
 
+def test_native_all_models_keeps_paired_packet_and_uses_same_case_id(tmp_path, monkeypatch):
+    fixture(tmp_path / "native" / "C01")
+    fixture(tmp_path / "cross" / "B03" / "C02")
+    out = tmp_path / "out"
+    args = ["daily", str(tmp_path / "cross"), str(tmp_path / "native"), str(out),
+            "--device", "cpu", "--only", "native-C01"]
+    monkeypatch.setattr(sys, "argv", args)
+    daily.main()
+    paired = out / "native-C01.bin"
+    original = paired.read_bytes()
+    decode(gzip.decompress(original), ("hybrid",))
+    monkeypatch.setattr(sys, "argv", args + ["B03-C02", "--all-native-models", "--resume"])
+    daily.main()
+    assert paired.read_bytes() == original
+    full = (out / "patient-C01.bin").read_bytes()
+    assert full == (out / "B03-C02.bin").read_bytes()
+    decode(gzip.decompress(full), daily.MODELS)
+
+
 def test_job_order_and_invalid_sparse_mode(tmp_path):
     queue = list(daily.jobs(tmp_path / "cross", tmp_path / "native"))
     assert [job[0] for job in queue[:11]] == [f"native-C{i:02d}" for i in range(1, 11)] + ["B03-C02"]

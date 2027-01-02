@@ -7,8 +7,8 @@ only. OUT must be private. Its packets retain lesion geometry.
 Each gzip member starts with <4s3i3I: DAY1, XYZ origin (mm), XYZ dimensions.
 Each track contains 57 frames. Each frame has a uint32 little-endian voxel
 count and the XOR against the preceding mask (initially zero). The x-fastest
-bits are packed low bit first. Track order is model then threshold. The native
-comparison uses only the local model. The same 1 mm halo covers all tracks.
+bits are packed low bit first. Track order is model then threshold. Native
+packets default to the local model. The same 1 mm halo covers all tracks.
 """
 import argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -98,14 +98,14 @@ def encode(stream, mask, vectors, models):
                 previous = packed
 
 
-def save(folder, path, mask, vectors, native):
+def save(folder, path, mask, vectors, local_only):
     verify(folder, mask, vectors)
     with NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
         temp = Path(tmp.name)
         try:
             with gzip.GzipFile(filename="", fileobj=tmp, mode="wb",
                                compresslevel=5, mtime=0) as stream:
-                encode(stream, mask, vectors, ("hybrid",) if native else MODELS)
+                encode(stream, mask, vectors, ("hybrid",) if local_only else MODELS)
             tmp.flush()
             # Publish atomically and never replace an existing verified case.
             os.link(temp, path)
@@ -130,6 +130,8 @@ def main():
     for name in ("cross", "native", "out"):
         parser.add_argument(name, type=Path)
     parser.add_argument("--only", nargs="+", help="Case IDs, e.g. native-C01 B03-C02")
+    parser.add_argument("--all-native-models", action="store_true",
+                        help="Write all four models to patient-Cxx.bin for each selected native case")
     parser.add_argument("--resume", action="store_true", help="Skip completed packets in this run")
     parser.add_argument("--device", default="cuda")
     args = parser.parse_args()
@@ -147,7 +149,8 @@ def main():
     with ThreadPoolExecutor(max_workers=1) as pool:
         pending = None
         for key, folder, native in queue:
-            path = args.out / (key + ".bin")
+            stem = "patient-" + folder.name if native and args.all_native_models else key
+            path = args.out / (stem + ".bin")
             if path.exists():
                 if args.resume and path.is_file() and path.stat().st_size:
                     continue
@@ -155,7 +158,8 @@ def main():
             mask, vectors = replay(folder, args.device)
             if pending is not None:
                 pending.result()
-            pending = pool.submit(save, folder, path, mask, vectors, native)
+            pending = pool.submit(save, folder, path, mask, vectors,
+                                  local_only=native and not args.all_native_models)
             del mask, vectors
         if pending is not None:
             pending.result()
